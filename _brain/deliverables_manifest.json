@@ -1,0 +1,98 @@
+{
+  "schema_version": "2.0.0",
+  "project_name": "Typikon Coded",
+  "spoke_uuid": "44e7dbeb",
+  "role": "Stage 4 Central Liturgical Logic Hub & Cross-Spoke Event Bus",
+  "updated_at": "2026-11-27T01:45:21.095055+00:00",
+  "canonical_deliverables": [
+    {
+      "id": "HUB-ENGINE-CORE",
+      "path": "ruthenian_engine.py",
+      "description": "Deterministic 2010 Lviv Typikon (Dolnytsky Recension) Liturgical Engine"
+    },
+    {
+      "id": "HUB-TEXT-AND-WITNESS-RESOLVER",
+      "path": "engine/text_db.py",
+      "description": "Stage 4 Hub Text & Witness-Stack Resolver connected to the 5-Shard Shared Atomic Corpus (113,265 verified entries), Two-Tier Backbone (264,520 canonical slots), Witness Coordinate Cube (42,628 Stage-1A chant units across 50 active / 51 registered codices, 200 Stage-1C runs, 23 Score Fact KB records), and 150 Tryzub Prong-1B sidecars"
+    },
+    {
+      "id": "HUB-JSON-DB-SHARDS",
+      "path": "Data/databases/json_db/",
+      "description": "Structured Dolnytsky Parts I-V & Liturgical Propers JSON Shards (including 02l_monument_ceremonial_index.json across 41 promoted monuments / 10 ceremonial target monuments)"
+    },
+    {
+      "id": "HUB-SERVICE-BOOKS-MONUMENTS",
+      "path": "Data/Service Books/monument_registry.json",
+      "description": "Promoted 41-Monument Universal Atomic Corpus (40 active Translation v5.0.0 Inbox monuments = 230,030 units staged + 184,023 v4.5 promoted units, 33 propers-bearing monuments, 31 podoben grids, 49 (irm|apo|lit|osm)_*_parsed.json, and 50 evidence_manifest_(irm|apo|lit|osm)_*.json in Codex_Dossiers/)"
+    },
+    {
+      "id": "HUB-ECOSYSTEM-BRIDGE",
+      "path": "Data/Inbox/ecosystem_hub_bridge/ecosystem_hub_spoke_bridge.json",
+      "description": "Schema v2.0 Cross-Spoke Provenance, Spoke Status, & Dispatch Queue Manifest (6 streams linking Chant Indexer, Translation, Kyivan Musicology, Festal Propers Comparisons, Cantor Work Orders, Shared_Lexicon, Chant Laboratory, and Liturgical Aggregator)"
+    },
+    {
+      "id": "HUB-SPOKE-STATUS",
+      "path": "Data/Inbox/spoke_status/typikon_coded.json",
+      "description": "Collision-Free v8.0 SGC-09 Hub Milestone Status & Runtime SGC-02 Artifact Digest Manifest"
+    },
+    {
+      "id": "HUB-CANTOR-DASHBOARD",
+      "path": "Data/prototypes/cantor_dashboard/server.py",
+      "description": "Interactive Cantor Dashboard & Liturgical Verification Server (including GET /api/ecosystem_bridge)"
+    },
+    {
+      "id": "HUB-CHRONICLE",
+      "path": "CHRONICLE.md",
+      "description": "Root Milestone & Architectural Chronicle"
+    },
+    {
+      "id": "STAMFORD-SHORT-TYPIKON-SIDECAR",
+      "path": "scripts/compile_stamford_office.py",
+      "description": "Isolated 2014 Stamford Divine Office ('4. Short Typicon') Sidecar Compiler (26 services, _Propers.md & linear _Full.md, zero Hub contamination, 68/68 tests)"
+    }
+  ],
+  "reports_index": [
+    {
+      "id": "HUB-REPORT-ARTIFACT-REGISTRY",
+      "path": "reports/ARTIFACT_REGISTRY.md",
+      "size_bytes": 1444948,
+      "sha256": "5165da3ebaf2935c72a258ec78e0b37b9c15b7cf943d47693d39491f1f250838",
+      "description": "Comprehensive Brain Harvest & Historical Artifact Registry"
+    },
+    {
+      "id": "HUB-REPORT-CHAT-RETIREMENT-69B392CE",
+      "path": "reports/CHAT_RETIREMENT_HANDOFF_69b392ce.md",
+      "size_bytes": 8613,
+      "sha256": "046f148fb0553bdaa8519e1be672149273d5684d348ca544a96b2857bcd57d50",
+      "description": "Archival Chat Retirement Handoff Report (Session 69b392ce)"
+    },
+    {
+      "id": "HUB-FORENSIC-AUDIT-REPORT",
+      "path": "reports/audits/FORENSIC_AUDIT_REPORT.md",
+      "size_bytes": 19073,
+      "sha256": "25e8148a63fe2ec9ef1b0e953bb23b92a06a7323951d92795a45fda86f925b13",
+      "description": "Canonical Forensic Audit & Compliance Report"
+    },
+    {
+      "id": "HUB-REPORT-CHAT-RETIREMENT-A7287EB8",
+      "path": "reports/CHAT_RETIREMENT_HANDOFF_a7287eb8.md",
+      "size_bytes": 9006,
+      "sha256": "a792278854290b048e5120e812cd3d8f363aee71bd82036c8bc2a96d7fa00901",
+      "description": "Archival Chat Retirement Handoff Report (Session a7287eb8)"
+    },
+    {
+      "id": "HUB-HANDOFF-20261124-WAVE1-SHARD06-40",
+      "path": "reports/handoffs/HANDOFF_20261124_WAVE1_SHARD06_40_INGEST_SYNC.md",
+      "size_bytes": 4997,
+      "sha256": "4252ce411e81e549b1533b2c0ab8d9674ec2dcd7715a14c9fab103abdb3d5d6d",
+      "description": "Wave-1 40-Corpus Shard 06 Ingest, 120 Tryzub Sidecars, Inbox Sweep & Parent Hub Sync Handoff"
+    },
+    {
+      "id": "HUB-REPORT-CHAT-RETIREMENT-86CB6360",
+      "path": "reports/CHAT_RETIREMENT_HANDOFF_86cb6360.md",
+      "size_bytes": 5502,
+      "sha256": "fb1d172a6b969bb28394a5ae9c7d346d5bb8c99b99cec9e56500e1d34e5b31dc",
+      "description": "Archival Chat Retirement Handoff Report (Session 86cb6360 — Stamford Short Typikon Matins & Daily Vespers Fidelity)"
+    }
+  ]
+}
