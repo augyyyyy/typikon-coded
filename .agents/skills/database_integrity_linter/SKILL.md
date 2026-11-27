@@ -3,17 +3,26 @@ name: Database Integrity Linter
 description: Validates JSON files against schemas, checks flat-key format compliance, and runs scripts/lint_liturgical_db.py.
 ---
 ## Trigger Conditions
-Triggers when editing, adding, or converting JSON database files in `json_db/` or `assets/`.
+Triggers when editing, adding, or auditing JSON database files in `json_db/`, `Data/Service Books/Recensions/`, or `schemas/`.
+
+## Progressive-Disclosure Reference
+- Read [development_rules.md](references/development_rules.md) — Schema conventions, flat-key naming, UTF-8, and testing standards.
 
 ## Step-by-Step Procedure
-1. Inspect the format of modified JSON files. Ensure they adhere to the flat-key schema with suffixes (prohibiting nested objects for text assets).
-2. Ensure no absolute paths are recorded in JSON attributes.
-3. Run the schema validation test suite: `python tests/validate_schemas.py`.
-4. Run the database linter: `python scripts/lint_liturgical_db.py`.
+1. Inspect modified JSON files to confirm flat-key schema compliance (except authorized nested Triodion files covered by `triodion_nested_asset.schema.json`).
+2. Confirm zero hardcoded absolute paths (`C:\` or `E:\`) appear inside JSON attributes.
+3. Run schema validation:
+   ```powershell
+   $env:PYTHONPATH="." ; .venv\Scripts\python.exe -m pytest tests/validate_schemas.py --verbose
+   ```
+4. Run the dual-recension database linter (`stamford`, `royal_doors`, or `both`):
+   ```powershell
+   $env:PYTHONPATH="." ; .venv\Scripts\python.exe scripts/lint_liturgical_db.py --recension both
+   ```
 
 ## Verification Checklist
-- Confirm all modified JSON files pass `jsonschema` checks.
-- Verify 0 validation failures in the schemas.
+- Confirm `53/53` active database files pass `jsonschema` checks with `0` errors.
+- Confirm both `reports/audit_results/stamford_lint_report.json` and `reports/audit_results/royal_doors_lint_report.json` refresh cleanly.
 
 ## Error Handling
-Reject any JSON changes that break schema structures or introduce absolute paths.
+Reject any JSON changes that break schema validation or introduce absolute paths.

@@ -3,41 +3,38 @@ name: Compliance Gate
 description: Enforces session-level compliance, pre-flight checklist verification, and recovery from compliance test failures.
 ---
 ## Trigger Conditions
-Activated at the beginning of all turns and during the post-flight handoff phase to ensure absolute compliance with repository standards.
+Activated at the beginning of all turns before workspace edits and during the post-flight handoff phase.
+
+## Progressive-Disclosure References
+- [project_facts.md](references/project_facts.md) — Verified codebase, recension, monument, and 5-shard corpus metrics.
+- [agent_compliance.md](references/agent_compliance.md) — Honesty Protocol, Evidence Gate, and historical failure post-mortems.
+- [agent_startup_context.md](references/agent_startup_context.md) — Architecture and canonical Hierarchy of Authority briefing.
 
 ## Step-by-Step Procedure
 
-### 1. Gate 1: Pre-Flight Celebration
-1. Intone the Rite of the Pre-Flight Checklist before making any code modifications.
-2. Read `.agents/AGENTS.md`, `.agents/references/project_facts.md`, `.agents/references/learnings.md`, and `.agents/references/anti_patterns.md`.
-3. State in the active conversation which rules are relevant to the current task.
-4. Execute the session compliance check to verify clean state:
+### 1. Gate 1: Progressive-Disclosure Pre-Flight
+1. Before modifying any workspace file, read lean core governance (`~22 KB`): `.agents/AGENTS.md`, `.agents/STATE.md`, [project_facts.md](references/project_facts.md), and `../anti_hallucination_gate/references/anti_patterns.md`.
+2. When editing `engine/`, `digest/`, or `json_db/` logic, also load `../rubric_compliance_checker/references/learnings.md`.
+3. State in the active conversation which rules apply to the current task.
+4. Execute the session compliance check:
    ```powershell
-   $env:PYTHONPATH="." ; .venv\Scripts\pytest tests/test_session_compliance.py --verbose
+   $env:PYTHONPATH="." ; $env:PAGER="cat" ; .venv\Scripts\python.exe -m pytest tests/test_session_compliance.py --verbose
    ```
 
 ### 2. Gate 2: In-Task Safety
-1. Before proposing or running any `git diff` or `git log` commands, ensure you bypass terminal pagers by setting the environment variable `$env:PAGER="cat"` or appending `--no-pager`.
-2. Never utilize banned phrases (e.g., declaring completion or verification without immediately displaying the matching terminal command output).
+1. Always bypass terminal pagers via `$env:PAGER="cat"` and `git --no-pager`.
+2. Never emit banned phrases without accompanying command/test evidence.
 
 ### 3. Gate 3: Post-Flight Handoff
-1. Stage your changes and print the diff statistics:
+1. Print diff statistics: `$env:PAGER="cat"; git --no-pager diff --stat HEAD`.
+2. Run compliance, spoke Gate 1–6 integrity, and full regression suites:
    ```powershell
-   $env:PAGER="cat"; git --no-pager diff --stat HEAD
+   $env:PYTHONPATH="." ; $env:PAGER="cat" ; .venv\Scripts\python.exe -m pytest tests/test_session_compliance.py --verbose
+   $env:PAGER="cat" ; .venv\Scripts\python.exe "../scripts/verify_ecosystem_integrity.py" --spoke "Typikon Coded"
+   $env:PYTHONPATH="." ; $env:PAGER="cat" ; .venv\Scripts\python.exe -m pytest --ignore=tests/test_ui_readability.py --verbose
    ```
-2. Execute the compliance test and the full pytest suite to verify zero regressions:
-   ```powershell
-   $env:PYTHONPATH="." ; $env:PAGER="cat" ; .venv\Scripts\pytest tests/test_session_compliance.py --verbose
-   ```
-   ```powershell
-   $env:PYTHONPATH="." ; $env:PAGER="cat" ; .venv\Scripts\pytest --ignore=tests/test_ui_readability.py --verbose
-   ```
-3. Copy all session planning files (`implementation_plan.md`, `task.md`, `walkthrough.md`) from their local directories to `.agents/brain/session_history/<date>/`.
-4. Output the final summary: "X tests pass, Y tests fail, Z files changed."
+3. Archive session planning artifacts to `docs/historical_artifacts/session_history/<date>/` (keeping core `.agents/ + _brain/ <= 250 KB`).
+4. State: "X tests pass, Y tests fail, Z files changed."
 
 ## Recovery Protocol
-If the compliance test `tests/test_session_compliance.py` fails:
-1. Examine the failure output to locate the violating step in the active conversation transcript.
-2. If the failure is due to a **Pre-flight Checklist Failure**: immediately write the pre-flight checklist in your next output turn, then re-run the compliance test.
-3. If the failure is due to a **Banned Phrase Violation**: run a verification command (such as `pytest` or `git diff`) and output the results in your next turn, then re-run the compliance test.
-4. If the failure is due to an **Interactive Pager Hazard**: adjust your commands to specify `--no-pager` or `$env:PAGER="cat"`, then re-run the compliance test.
+If `tests/test_session_compliance.py` fails, inspect the reported line in `transcript_full.jsonl` / `transcript.jsonl`, remediate the missing checklist, verification command, or pager flag, and re-run `pytest`.

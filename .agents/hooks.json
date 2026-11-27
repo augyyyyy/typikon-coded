@@ -1,0 +1,38 @@
+{
+  "typikon-coded-governance": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "py ../../scripts/ecosystem_runtime_hook.py --mode session-start",
+        "timeout": 15
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "py ../../scripts/ecosystem_runtime_hook.py --mode pre-invocation",
+        "timeout": 15
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file|run_command|invoke_subagent|swarm|read_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py ../../scripts/ecosystem_runtime_hook.py --mode pre-tool",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "py ../../scripts/ecosystem_runtime_hook.py --mode stop",
+        "timeout": 15
+      }
+    ]
+  }
+}

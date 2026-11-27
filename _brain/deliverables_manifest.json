@@ -3,7 +3,7 @@
   "project_name": "Typikon Coded",
   "spoke_uuid": "44e7dbeb",
   "role": "Stage 4 Central Liturgical Logic Hub & Cross-Spoke Event Bus",
-  "updated_at": "2026-11-27T01:45:21.095055+00:00",
+  "updated_at": "2026-11-27T04:14:56.455350+00:00",
   "canonical_deliverables": [
     {
       "id": "HUB-ENGINE-CORE",
@@ -49,6 +49,11 @@
       "id": "STAMFORD-SHORT-TYPIKON-SIDECAR",
       "path": "scripts/compile_stamford_office.py",
       "description": "Isolated 2014 Stamford Divine Office ('4. Short Typicon') Sidecar Compiler (26 services, _Propers.md & linear _Full.md, zero Hub contamination, 68/68 tests)"
+    },
+    {
+      "id": "HUB-REPO-MAP",
+      "path": "_brain/REPO_MAP.md",
+      "description": "Concise 6-Tier Repository Map, Entrypoints, & Data/Inbox/ Hub Contract"
     }
   ],
   "reports_index": [
@@ -90,9 +95,16 @@
     {
       "id": "HUB-REPORT-CHAT-RETIREMENT-86CB6360",
       "path": "reports/CHAT_RETIREMENT_HANDOFF_86cb6360.md",
-      "size_bytes": 5502,
-      "sha256": "fb1d172a6b969bb28394a5ae9c7d346d5bb8c99b99cec9e56500e1d34e5b31dc",
+      "size_bytes": 5528,
+      "sha256": "c7ca407802efff1ed7ea33dbe0bc17a23ea819b6b3257314d30195981bb114de",
       "description": "Archival Chat Retirement Handoff Report (Session 86cb6360 — Stamford Short Typikon Matins & Daily Vespers Fidelity)"
+    },
+    {
+      "id": "HUB-REPORT-CHRONICLE-INDEX",
+      "path": "reports/CHRONICLE_INDEX.md",
+      "size_bytes": 1949,
+      "sha256": "816946e97d71958baae59ea5c31db324617b038383fa3e1954206d04c898d393",
+      "description": "Index of CHRONICLE.md, active manifest-pinned reports, and reports/archive_cold/ split"
     }
   ]
 }

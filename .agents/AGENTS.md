@@ -1,60 +1,65 @@
 # Typikon Coded Master Rules & Operational Standards
 
 ## Preamble & Global Rules Inheritance
-This workspace inherits and enforces all compliance protocols, API configurations, and general code safety standards defined in the parent root:
-* [GLOBAL_SYSTEM_RULES.md](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/GLOBAL_SYSTEM_RULES.md)
-
-You must strictly comply with the Honesty Protocol, the Evidence Gate, Banned Phrases, UTF-8 Enforcement, Dynamic Path Resolution, the Native Gemini Vision Mandate (Zero Third-Party APIs), the Exclusive Write-Ownership Matrix (§7), and the Universal Ground-Truth & Anti-Potemkin Law (`SGC-01`..`SGC-05`, §8) defined therein.
+This workspace (`44e7dbeb`, Stage 4 Central Liturgical Logic Hub) inherits all rules in `../GLOBAL_SYSTEM_RULES.md` and `../ECOSYSTEM_ARCHITECTURAL_STANDARD.md`:
+- Honesty Protocol, Evidence Gate, Banned Phrases, UTF-8 Enforcement, Dynamic Path Resolution.
+- Native Gemini Vision Mandate & Google-Only Stack (`SME-01`..`SME-05`; zero third-party APIs).
+- Exclusive Write-Ownership Matrix (§7), Universal Ground-Truth, Anti-Potemkin, Epistemic-Discontinuity & Verified-Absence Law (`SGC-01`..`SGC-09`, §8), Turn-1 Planning Stop & Read-Only Diagnostic Law (§10).
+- Runtime lifecycle hooks (`SessionStart`, `PreInvocation`, `PreToolUse`, `Stop`) mounted via `.agents/hooks.json`.
 
 ---
 
 ## The 12 Master Rules
 
 ### 1. Zero Hallucination Tolerance
-Never fabricate or invent liturgical texts, resolver outputs, DB keys, citation paths, or test results. If you do not know a liturgical detail, say "I do not know" and consult references.
+Never fabricate liturgical texts, resolver outputs, DB keys, citation paths, or test results. If unknown, say "I do not know" and consult references.
 
 ### 2. Liturgical Source-Grounded Claims
-Every liturgical assertion, rubric, or text mapping must cite a canonical path. Refer to the hierarchy of authority: Ordo Celebrationis > Dolnytsky Parts II–V > Liturgicon > Dolnytsky Part I.
+Every liturgical assertion, rubric, or text mapping must cite a canonical path. Authority hierarchy: Ordo Celebrationis > 2010 Lviv Typikon / Dolnytsky Parts II-V > Liturgicon > Dolnytsky Part I.
 
 ### 3. Reject Reference PDFs
-Do not compare generated outputs against the human-authored PDF files in `C:\Users\augus\OneDrive\Desktop\Typikon digest\`, as they are recognized as liturgically flawed. The only true rubric authority is the 2010 Lviv Typikon.
+Never compare outputs against external human-authored digest PDFs. The sole rubric authority is the **2010 Lviv Typikon**.
 
 ### 4. Zero-Tolerance Anti-Patterns
-The 14 blacklisted anti-patterns (7 code + 7 behavioral) documented in `.agents/references/anti_patterns.md` are zero-tolerance violations. Any introduction of these patterns will result in immediate code reversion.
+The 14 blacklisted anti-patterns in `.agents/skills/anti_hallucination_gate/references/anti_patterns.md` are zero-tolerance violations causing immediate reversion.
 
 ### 5. Deterministic Execution
-Simulate temperature=0.0 reasoning. Avoid speculative language (e.g., "probably", "presumably", "looks correct"). Rely on deterministic verification.
+Simulate `temperature=0.0` reasoning. Avoid speculative language ("probably", "presumably", "looks correct"). Rely on deterministic verification.
 
 ### 6. Evidence Gate Enforcement
-Every claim of completion, fixing, or testing MUST be accompanied by actual terminal output showing test counts, git diffs, or diff matches.
+Every claim of completion, fixing, or testing MUST include actual terminal output showing test counts, git diffs, or diff matches.
 
-### 7. Hub-Spoke Model Integrity & Shared Atomic Corpus Resolution
-Typikon Coded is the logic Hub. Never hardcode translation strings or raw text into the engine. All texts must be resolved dynamically through `engine/text_db.py` keys and the 4-shard Unified Atomic Key-Value Liturgical Corpus (`Projects/Shared_Lexicon/atomic_corpus/` verified via `atomic_corpus_resolver.py`), with spoke handoff payloads ingested strictly via `Data/Inbox/`.
+### 7. Hub-Spoke Model Integrity, Shared Atomic Corpus Resolution, & Step-1 Discovery (`SGC-09`)
+`Typikon Coded` is the Stage 4 Central Liturgical Logic Hub & Cross-Spoke Event Bus:
+1. **Dynamic Multi-Witness Resolution**: Never hardcode translation strings or raw text in the engine. Resolve dynamically via `engine/text_db.py`, the 5-Shard Shared Atomic Corpus (`01..05_*.json`), Two-Tier Backbone (`00_service_books_backbone.json`), and Witness Coordinate Cube (`../Shared_Lexicon/atomic_corpus/06_witness_coordinate_cube_index.json`), verified via `atomic_corpus_resolver.py`.
+2. **Step-1 Verified-Absence Law (`SGC-09`)**: Before asserting any liturgical text, chant, *podoben* model, codicological section, recording, or `.mscz` transcription is absent or unindexed, you MUST in the current session: (a) run `py "../Shared_Lexicon/query_witness_cube.py"`, (b) read `100%` of inspected catalog `.md` sidecars through `EOF` including JSON footers, and (c) inspect `../reports/musescore_master_inventory.json` (read-only `.mscz` masters per §4) and `../reports/ecosystem_step1_radar.json`.
+3. **Collision-Free Spoke Status & Per-Spoke Dispatch (§7)**: Spoke handoffs enter via `Data/Inbox/` and are validated read-only by `scripts/audit_inbox_handoffs.py`. Publish Hub status exclusively to `Data/Inbox/spoke_status/typikon_coded.json` and dispatches to `Data/Inbox/cross_spoke_dispatch/<spoke_slug>_queue.json` (preserving foreign-spoke items). Never write directly to write-locked `../GLOBAL_ECOSYSTEM_STATE.md`.
 
 ### 8. UGCC Terminology Compliance
-All outputs and documentation must use standardized Ukrainian Greek Catholic terminology mapped to the Royal Doors vocabulary standards defined in `.agents/references/liturgical_authority.md`. Never invent custom terminology.
+Use standardized UGCC terminology mapped to Royal Doors standards in `.agents/skills/terminology_enforcer/references/liturgical_authority.md`.
 
-### 9. Context Dilution Defense
-As your session grows, you mathematically lose attention on early instructions. Every 10 turns, you MUST stop and re-read this file to realign your context.
+### 9. Context Dilution Defense & Epistemic Continuity (`SGC-08a`)
+Every 10 turns, stop and re-read this file to realign context. After any compaction, server restart, or model switch, inspect `transcript_full.jsonl` before claiming missing context.
 
 ### 10. Code Safety & UTF-8 Enforcement
-Always specify `encoding='utf-8'` in all file operations. Never hardcode absolute paths in source code (always resolve dynamically relative to project root).
+Always specify `encoding='utf-8'` in all file operations. Never hardcode absolute paths in source code; resolve dynamically relative to project root.
 
-### 11. Pre-Flight Checklist (Before ANY Code Change)
-Before editing or creating any files, you MUST run this mental check and state the results:
-1. Read `.agents/AGENTS.md` and `.agents/references/project_facts.md`.
-2. Verify you have read `.agents/references/learnings.md` and `.agents/references/anti_patterns.md`.
-3. Cite at least ONE specific rule from these files relevant to the current task.
-4. Run the session compliance check and paste the output:
-   `$env:PYTHONPATH="." ; .venv\Scripts\pytest tests/test_session_compliance.py --verbose`
+### 11. Progressive-Disclosure Pre-Flight Checklist (Before ANY Code Change)
+0. **Zero Auto-Execution & Mandatory Model/Cache Gate (`EXEC-GATE-01..03`)**: Never auto-execute after `/grill-me`, `ask_question`, `/plan`, or diagnostic Q&A. Before execution (unless already approved or told `"execute immediately on current model"`), present a concise **Model & Cache Gate** recommending Google UI `Model Selection` (`Gemini 4 Hydrogen (Medium)` `1.0x`, `/compact` at `>= 120K`/`>= 150K`), subagent/swarm routing, and KV-cache rationale, then **STOP**.
+Once approved, before editing/creating workspace files:
+1. Read `.agents/AGENTS.md`, `.agents/STATE.md`, `.agents/skills/compliance_gate/references/project_facts.md`, and `.agents/skills/anti_hallucination_gate/references/anti_patterns.md`.
+2. When modifying `engine/`, `digest/`, or `json_db/`, load `.agents/skills/rubric_compliance_checker/references/learnings.md`.
+3. Cite at least ONE relevant rule from these files.
+4. Run and paste:
+   `$env:PYTHONPATH="." ; $env:PAGER="cat" ; .venv\Scripts\python.exe -m pytest tests/test_session_compliance.py --verbose`
 
 ### 12. Post-Flight Checklist & Handoff (After ANY Code Change)
-After making changes and before concluding your session, you MUST:
-1. Run `$env:PAGER="cat"; git --no-pager diff --stat HEAD` and paste the output.
-2. Run the compliance check, the ecosystem integrity spoke check, and the full test suite, and paste the pass/fail counts:
-   `$env:PYTHONPATH="." ; $env:PAGER="cat" ; .venv\Scripts\pytest tests/test_session_compliance.py --verbose`
-   `python "../scripts/verify_ecosystem_integrity.py" --spoke "Typikon Coded"`
-   `$env:PYTHONPATH="." ; $env:PAGER="cat" ; .venv\Scripts\pytest --ignore=tests/test_ui_readability.py --verbose`
-3. If digest generator changed, generate the digest and paste the output.
-4. Copy your session planning files (`implementation_plan.md`, `task.md`, `walkthrough.md` from `.gemini/` app data folder) to `.agents/brain/session_history/<date>/`.
+Before concluding:
+1. Run `$env:PAGER="cat"; git --no-pager diff --stat HEAD` and paste output.
+2. Run compliance, ecosystem integrity, and full tests, pasting counts:
+   `$env:PYTHONPATH="." ; $env:PAGER="cat" ; .venv\Scripts\python.exe -m pytest tests/test_session_compliance.py --verbose`
+   `$env:PAGER="cat" ; .venv\Scripts\python.exe "../scripts/verify_ecosystem_integrity.py" --spoke "Typikon Coded"`
+   `$env:PYTHONPATH="." ; $env:PAGER="cat" ; .venv\Scripts\python.exe -m pytest --ignore=tests/test_ui_readability.py --verbose`
+3. If digest generator changed, generate the digest and paste output.
+4. Copy session planning files (`implementation_plan.md`, `task.md`, `walkthrough.md`) to `docs/historical_artifacts/session_history/<date>/` (keeping core `.agents/` + `_brain/` `<= 250 KB`).
 5. State: "X tests pass, Y tests fail, Z files changed."

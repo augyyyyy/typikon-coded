@@ -3,17 +3,20 @@ name: Liturgical Resolver Auditor
 description: Validates resolver output against expected structure, checks text DB keys, and prevents hardcoded strings.
 ---
 ## Trigger Conditions
-Triggers when creating, modifying, or auditing methods in the `engine/` package or when modifying layout formatting in `typikon_digest_generator.py`.
+Triggers when creating, modifying, or auditing `resolve_*` methods in `engine/` or `_format_resolve_*` methods in `digest/`.
+
+## Progressive-Disclosure Reference
+- Read [service_resolver_matrix.md](references/service_resolver_matrix.md) — Complete slot-to-resolver mapping across Daily Cycle structures (`01a`–`01k`).
 
 ## Step-by-Step Procedure
-1. Scan the `engine/` modules (especially `engine/resolvers/`) to identify all defined `resolve_` methods.
-2. Cross-reference these against unique resolvers used in JSON structures (`json_db/01*_struct_*.json`).
-3. Ensure that every resolver returns structured references instead of hardcoded strings.
-4. Verify that `typikon_digest_generator.py` contains a matching specific formatter `_format_resolve_[resolver_name]` to prevent fallback to generic formatters.
+1. Scan `engine/` modules (especially `engine/resolvers/`) to identify defined `resolve_` methods and verify `@liturgical_source` or structured `provenance` grounding (`D5` / `SGC-02`).
+2. Cross-reference resolvers against `json_db/01*_struct_*.json` and [service_resolver_matrix.md](references/service_resolver_matrix.md).
+3. Ensure every resolver returns structured references resolved dynamically via `engine/text_db.py` rather than hardcoded prose (`SGC-01`).
+4. Confirm `digest/` provides a matching `_format_resolve_<name>` formatter so zero active resolvers fall back to raw dict serialization.
 
 ## Verification Checklist
-- Run the python mapping audit script: `python scratch/count_unique_resolvers.py` (if available) or check engine methods.
-- Confirm there are exactly 0 resolvers falling back to `_format_generic`.
+- Run `pytest tests/test_source_grounding.py tests/test_all_days_compliance.py --verbose`.
+- Confirm `0` `GATE6-UNGROUNDED-CITATION` violations in `verify_ecosystem_integrity.py --spoke "Typikon Coded"`.
 
 ## Error Handling
-If a formatter is missing, output `[NOT IMPLEMENTED: formatter_name]` and log a warning instead of swallowing the missing formatter.
+If a formatter is missing, emit an explicit `[NOT IMPLEMENTED: formatter_name]` diagnostic rather than silently swallowing output.

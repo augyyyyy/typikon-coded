@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "spoke": "Typikon Coded",
+  "spoke_uuid": "44e7dbeb",
+  "workload_class": "STAGE_4_DETERMINISTIC_ENGINEERING",
+  "sme_rule": "SME-01",
+  "pinned_model_id": "gemini-4-hydrogen-medium",
+  "allowed_engineering_models": [
+    "gemini-4-hydrogen-medium",
+    "gemini-4-carbon",
+    "gemini-4-argon",
+    "gemini-4-hydrogen"
+  ],
+  "subagent_dispatch_model": "flash",
+  "enforce_pre_invocation_pin": false,
+  "third_party_models_banned": true,
+  "updated_at_utc": "2026-11-27T04:13:00Z"
+}
