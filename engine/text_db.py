@@ -164,9 +164,6 @@ ATOMIC_CORPUS_HUB_ALIASES = {
     "liturgikon.litanies_catechumens": "LIT.PRIM.LITANY_OF_CATECHUMENS",
     "triodion.presanctified.opening": "LIT.PRIM.KINGDOM_BLESSING",
     "liturgikon.litanies_catechumens_presanctified": "LIT.PRIM.LITANY_OF_CATECHUMENS",
-    "triodion.now_the_powers": "PROP.TRIOD.CHERUBIC_PRESANCTIFIED",
-    "liturgikon.cherubic_hymn_presanctified": "PROP.TRIOD.CHERUBIC_PRESANCTIFIED",
-    "cherubic_hymn_presanctified": "PROP.TRIOD.CHERUBIC_PRESANCTIFIED",
     "menaion.0908.troparion": "MEN.0908.TROPARION.APOLYTIKION",
     "menaion.09_08.troparion": "MEN.0908.TROPARION.APOLYTIKION",
     "menaion.0908.liturgy.troparion": "MEN.0908.TROPARION.APOLYTIKION",
@@ -179,6 +176,17 @@ ATOMIC_CORPUS_HUB_ALIASES = {
 _JSON_FILE_CACHE = {}
 _ASSETS_DIR_CACHE = {}
 _ATOMIC_CORPUS_CACHE = {}
+_MONUMENT_CORPUS_CACHE = {}
+_WITNESS_CUBE_CACHE = {}
+_BACKBONE_ALIAS_CACHE = {}
+_MEDIA_INDEX_CACHE = {}
+_SHARD_COLLATION_CACHE = {}
+
+CANONICAL_BOOK_PREFIXES_13 = (
+    "men", "oct", "pen", "typ", "tri", "gmen", "irm",
+    "lit", "hor", "trb", "psa", "aka", "syn",
+)
+_CANONICAL_BOOK_PREFIXES_13_SET = frozenset(CANONICAL_BOOK_PREFIXES_13)
 
 RECENSION_DISPLAY_LABELS = {
     "royal_doors": "Royal Doors",
@@ -404,15 +412,21 @@ class TextDBMixin:
 
     def _load_atomic_corpus(self):
         """
-        Loads the 4-Shard Unified Atomic Key-Value Liturgical Corpus
-        (../Shared_Lexicon/atomic_corpus/master_liturgical_corpus.json)
-        into self.atomic_corpus_db and self.atomic_corpus_aliases.
+        Loads the 5-Shard Unified Atomic Key-Value Liturgical Corpus
+        (../Shared_Lexicon/atomic_corpus/00_core_primitives_index.json or master_liturgical_corpus.json,
+        98,435 runtime-verified entries across Shards 01..05) into self.atomic_corpus_db and
+        self.atomic_corpus_aliases, while keeping the 879,540-entry hub_slot_alias_index.json
+        isolated in lazy _BACKBONE_ALIAS_CACHE so curated Royal Doors keys are never hijacked.
         """
         self.atomic_corpus_db = {}
         self.atomic_corpus_aliases = {}
-        corpus_path = os.path.abspath(
+        fast_index_path = os.path.abspath(
+            os.path.join(self.base_dir, "..", "Shared_Lexicon", "atomic_corpus", "00_core_primitives_index.json")
+        )
+        master_corpus_path = os.path.abspath(
             os.path.join(self.base_dir, "..", "Shared_Lexicon", "atomic_corpus", "master_liturgical_corpus.json")
         )
+        corpus_path = fast_index_path if os.path.exists(fast_index_path) else master_corpus_path
         if not os.path.exists(corpus_path):
             return
         try:
@@ -427,8 +441,10 @@ class TextDBMixin:
             with open(corpus_path, "r", encoding="utf-8") as f:
                 master_data = json.load(f)
             entries = master_data.get("entries", {})
+            alias_counts: dict[str, int] = {}
             for sid, entry in entries.items():
                 canon = entry.get("canonical_text", {})
+                rationale = entry.get("adjudication_rationale") or {}
                 text_val = canon.get("text") if canon.get("text") is not None else (canon.get("gap_marker") or "")
                 record = {
                     "id": sid,
@@ -442,15 +458,35 @@ class TextDBMixin:
                     "gap_marker": canon.get("gap_marker"),
                     "provenance": canon.get("provenance"),
                     "recension_witnesses": entry.get("recension_witnesses", {}),
+                    "podoben_id": rationale.get("podoben_id"),
+                    "parent_heirmos_id": rationale.get("parent_heirmos_id"),
+                    "canonical_slot_id": rationale.get("canonical_slot_id"),
+                    "attesting_codex_ids": rationale.get("attesting_codex_ids") or [],
+                    "slavonic_witnesses_stacked": rationale.get("slavonic_witnesses_stacked") or {},
                     "source": f"Shared Atomic Corpus ({entry.get('corpus_division', 'MASTER')})",
                 }
                 self.atomic_corpus_db[sid] = record
-                rationale = entry.get("adjudication_rationale") or {}
-                for alias in rationale.get("hub_key_aliases", []):
+                for alias in set(rationale.get("hub_key_aliases", [])):
+                    alias_counts[alias] = alias_counts.get(alias, 0) + 1
                     self.atomic_corpus_aliases[alias] = sid
+            # Evict all multi-entry collided / composite group aliases and cross-service mis-mapped
+            # aliases (e.g., `.vespers.` pointing to `-LITTLE_VESPERS-` / `-LITURGY-` / `-MATINS-`).
+            for collided_alias, cnt in alias_counts.items():
+                if cnt > 1:
+                    self.atomic_corpus_aliases.pop(collided_alias, None)
+            for a_key, a_sid in list(self.atomic_corpus_aliases.items()):
+                if ".vespers." in a_key and "little_vespers" not in a_key and any(
+                    bad_svc in a_sid for bad_svc in ("-LITTLE_VESPERS-", "-LITURGY-", "-MATINS-", "-THIRD_HOUR-", "-SIXTH_HOUR-")
+                ):
+                    self.atomic_corpus_aliases.pop(a_key, None)
+                elif ".matins." in a_key and any(
+                    bad_svc in a_sid for bad_svc in ("-LITTLE_VESPERS-", "-VESPERS-", "-LITURGY-")
+                ):
+                    self.atomic_corpus_aliases.pop(a_key, None)
             for hub_key, sid in ATOMIC_CORPUS_HUB_ALIASES.items():
-                if sid in self.atomic_corpus_db:
-                    self.atomic_corpus_aliases.setdefault(hub_key, sid)
+                resolved_sid = sid if sid in self.atomic_corpus_db else self.atomic_corpus_aliases.get(sid)
+                if resolved_sid and resolved_sid in self.atomic_corpus_db:
+                    self.atomic_corpus_aliases[hub_key] = resolved_sid
             for legacy_key, new_key in LEGACY_KEY_ALIASES.items():
                 if new_key in self.atomic_corpus_aliases:
                     self.atomic_corpus_aliases.setdefault(legacy_key, self.atomic_corpus_aliases[new_key])
@@ -471,6 +507,1275 @@ class TextDBMixin:
             _ATOMIC_CORPUS_CACHE[cache_key] = (dict(self.atomic_corpus_db), dict(self.atomic_corpus_aliases))
         except Exception as e:
             print(f"Warning: Failed to load Shared Atomic Corpus at {corpus_path}: {e}")
+
+    def _ensure_monument_corpus_index(self) -> dict:
+        """
+        Lazily builds and caches the process-wide multi-index over all 41 promoted
+        {monument_id}_atomic_corpus.json, 33 {monument_id}_propers_corpus.json, and
+        31 {monument_id}_podoben_grid.json deliverables.
+        """
+        abs_base = os.path.abspath(self.base_dir)
+        if abs_base in _MONUMENT_CORPUS_CACHE:
+            return _MONUMENT_CORPUS_CACHE[abs_base]
+
+        index_data = {
+            "monuments": {},
+            "by_corpus_id": {},
+            "by_monument_id": {},
+            "by_unit_class": {},
+            "by_unit_subtype": {},
+            "by_podoben_id": {},
+            "by_lxx_ref": {},
+            "by_lxx_norm": {},
+            "propers_paths": {},
+            "propers_cache": {},
+            "podoben_paths": {},
+            "podoben_cache": {},
+            "podoben_models": {},
+        }
+
+        ceremonial_idx = getattr(self, "monument_ceremonial_index", None)
+        if not ceremonial_idx:
+            ceremonial_idx = self._load_json("json_db/02l_monument_ceremonial_index.json")
+            self.monument_ceremonial_index = ceremonial_idx
+
+        registry = (ceremonial_idx or {}).get("monument_registry", {})
+        index_data["podoben_models"] = dict((ceremonial_idx or {}).get("podoben_models_index", {}))
+
+        # Discover atomic corpus paths from registry first, plus filesystem scan fallback
+        atomic_paths = {}
+        for mid, meta in registry.items():
+            rel_atomic = meta.get("atomic_corpus_path")
+            if rel_atomic:
+                full_p = os.path.join(abs_base, rel_atomic)
+                if os.path.exists(full_p):
+                    atomic_paths[mid] = full_p
+            rel_prop = meta.get("propers_corpus_path")
+            if rel_prop:
+                full_prop = os.path.join(abs_base, rel_prop)
+                if os.path.exists(full_prop):
+                    index_data["propers_paths"][mid] = full_prop
+            rel_pod = meta.get("podoben_grid_path")
+            if rel_pod:
+                full_pod = os.path.join(abs_base, rel_pod)
+                if os.path.exists(full_pod):
+                    index_data["podoben_paths"][mid] = full_pod
+
+        if len(atomic_paths) < 41:
+            for scan_sub in (
+                os.path.join(abs_base, "Data", "Service Books", "Typikon", "Monuments"),
+                os.path.join(abs_base, "Data", "Service Books", "Monuments"),
+                os.path.join(abs_base, "Data", "Inbox"),
+            ):
+                if not os.path.exists(scan_sub):
+                    continue
+                for root_d, _, files in os.walk(scan_sub):
+                    for fn in sorted(files):
+                        if fn.endswith("_atomic_corpus.json"):
+                            mid = fn[: -len("_atomic_corpus.json")]
+                            atomic_paths.setdefault(mid, os.path.join(root_d, fn))
+                        elif fn.endswith("_propers_corpus.json"):
+                            mid = fn[: -len("_propers_corpus.json")]
+                            index_data["propers_paths"].setdefault(mid, os.path.join(root_d, fn))
+                        elif fn.endswith("_podoben_grid.json"):
+                            mid = fn[: -len("_podoben_grid.json")]
+                            index_data["podoben_paths"].setdefault(mid, os.path.join(root_d, fn))
+
+        for mid, apath in sorted(atomic_paths.items()):
+            try:
+                with open(apath, "r", encoding="utf-8") as f:
+                    cdata = json.load(f)
+            except Exception as e:
+                print(f"Warning: Failed to load monument atomic corpus {apath}: {e}")
+                continue
+
+            units = cdata.get("units", [])
+            index_data["monuments"][mid] = {
+                "monument_id": mid,
+                "monument_title": cdata.get("monument_title", mid),
+                "monument_type": cdata.get("monument_type", ""),
+                "corpus_schema": cdata.get("corpus_schema", "3.0.0"),
+                "total_atomic_units": len(units),
+                "summary": cdata.get("summary", {}),
+                "has_propers_corpus": mid in index_data["propers_paths"],
+                "has_podoben_grid": mid in index_data["podoben_paths"],
+            }
+            index_data["by_monument_id"][mid] = units
+
+            for u in units:
+                cid = u.get("corpus_id")
+                if not cid:
+                    continue
+                index_data["by_corpus_id"][cid] = u
+
+                # Register Typikon Coded shorthand aliases: {monument_id}:Pxxxx.Uxxx and {monument_id}:Cxxx.Pxxxx.Uxxx
+                parts = cid.split(".")
+                if len(parts) >= 2:
+                    pu_tail = ".".join(parts[-2:])
+                    index_data["by_corpus_id"].setdefault(f"{mid}:{pu_tail}", u)
+                if len(parts) >= 3:
+                    cpu_tail = ".".join(parts[-3:])
+                    index_data["by_corpus_id"].setdefault(f"{mid}:{cpu_tail}", u)
+
+                hm = u.get("hymnographic_metadata") or {}
+                prop_item_id = hm.get("propers_item_id")
+                if prop_item_id:
+                    index_data["by_corpus_id"].setdefault(prop_item_id, u)
+
+                u_class = u.get("unit_class")
+                if u_class:
+                    index_data["by_unit_class"].setdefault(u_class, []).append(u)
+
+                u_sub = u.get("unit_subtype")
+                if u_sub:
+                    index_data["by_unit_subtype"].setdefault(u_sub, []).append(u)
+                raw_sub = u.get("raw_unit_subtype")
+                if raw_sub and raw_sub != u_sub:
+                    index_data["by_unit_subtype"].setdefault(raw_sub, []).append(u)
+
+                pod_id = hm.get("podoben_id")
+                if pod_id:
+                    index_data["by_podoben_id"].setdefault(pod_id, []).append(u)
+
+                em = u.get("euchological_and_rubrical_metadata") or {}
+                lxx_ref = em.get("lxx_or_biblical_ref")
+                if lxx_ref:
+                    index_data["by_lxx_ref"].setdefault(lxx_ref, []).append(u)
+                    norm_lxx = str(lxx_ref).strip().lower()
+                    index_data["by_lxx_norm"].setdefault(norm_lxx, []).append(u)
+
+        index_data["by_class"] = index_data["by_unit_class"]
+        index_data["by_subtype"] = index_data["by_unit_subtype"]
+        index_data["by_podoben"] = index_data["by_podoben_id"]
+        index_data["by_lxx"] = index_data["by_lxx_ref"]
+
+        _MONUMENT_CORPUS_CACHE[abs_base] = index_data
+        return index_data
+
+    def list_registered_monument_corpora(self) -> dict:
+        """Returns the registry of all 41 ingested monument corpora and their unit counts."""
+        ceremonial_idx = getattr(self, "monument_ceremonial_index", None)
+        if ceremonial_idx and ceremonial_idx.get("monument_registry"):
+            return dict(ceremonial_idx["monument_registry"])
+        idx = self._ensure_monument_corpus_index()
+        return dict(idx["monuments"])
+
+    def get_monument_atomic_unit(self, corpus_id: str, monument_id: str = None):
+        """
+        Retrieves an exact atomic liturgical unit by its canonical `corpus_id`
+        (e.g. `TYP.2010_LVIV_TYPIKON.C001.P0001.U001`), shorthand (`2010_lviv_typikon:P0001.U001`),
+        or `propers_item_id`.
+        """
+        if not corpus_id:
+            return None
+        idx = self._ensure_monument_corpus_index()
+        key = str(corpus_id).strip()
+        unit = idx["by_corpus_id"].get(key)
+        if unit is None and monument_id:
+            unit = idx["by_corpus_id"].get(f"{monument_id}:{key}")
+        if unit is not None and monument_id and unit.get("monument_id") != monument_id:
+            return None
+        return dict(unit) if unit is not None else None
+
+    def query_monument_atomic_units(
+        self,
+        *,
+        corpus_id: str = None,
+        monument_id: str = None,
+        unit_class: str = None,
+        unit_subtype: str = None,
+        podoben_id: str = None,
+        lxx_or_biblical_ref: str = None,
+        is_conditional: bool = None,
+        actor: str = None,
+        realia: str = None,
+        liturgical_cycle: str = None,
+        structural_slot: str = None,
+        limit: int = None,
+    ) -> list:
+        """
+        Multi-indexed rule-resolution query across all 41 registered `*_atomic_corpus.json` monuments.
+        Supports filtering by:
+        - `corpus_id` (exact canonical ID or shorthand)
+        - `monument_id` (single string or iterable of monument_ids)
+        - `unit_class` (`PROPER_HYMN`, `SACERDOTAL_PRAYER`, `LITANY_OR_DIALOGUE`,
+          `FIXED_ORDINARY_OR_LECTION`, `RUBRIC_OR_STATUTE`)
+        - `unit_subtype` (including `COLLISION_MARKIAN_RULE`, `NOMOCANON_CANON_OR_DEGREE`,
+          `SACRAMENTAL_CAUTELA`, `PASCHAL_ODE_EKTENIA_EXCLAMATION`)
+        - `podoben_id` (e.g. `POD.T3.DEVA_DNESS`)
+        - `lxx_or_biblical_ref` (exact or normalized substring match, e.g. `Ps 50`)
+        - `is_conditional`, `actor`, `realia`, `liturgical_cycle`, `structural_slot`
+        """
+        idx = self._ensure_monument_corpus_index()
+
+        if corpus_id is not None:
+            single = idx["by_corpus_id"].get(str(corpus_id).strip())
+            candidates = [single] if single is not None else []
+        elif podoben_id is not None:
+            candidates = list(idx["by_podoben_id"].get(podoben_id, []))
+        elif lxx_or_biblical_ref is not None and lxx_or_biblical_ref in idx["by_lxx_ref"]:
+            candidates = list(idx["by_lxx_ref"][lxx_or_biblical_ref])
+        elif unit_subtype is not None:
+            candidates = list(idx["by_unit_subtype"].get(unit_subtype, []))
+        elif unit_class is not None and monument_id is None:
+            candidates = list(idx["by_unit_class"].get(unit_class, []))
+        elif monument_id is not None:
+            if isinstance(monument_id, (list, tuple, set)):
+                candidates = []
+                for m in monument_id:
+                    candidates.extend(idx["by_monument_id"].get(m, []))
+            else:
+                candidates = list(idx["by_monument_id"].get(monument_id, []))
+        else:
+            candidates = []
+            for m_units in idx["by_monument_id"].values():
+                candidates.extend(m_units)
+
+        mon_filter_set = None
+        if monument_id is not None:
+            if isinstance(monument_id, (list, tuple, set)):
+                mon_filter_set = set(monument_id)
+            else:
+                mon_filter_set = {str(monument_id)}
+
+        lxx_norm_query = (
+            str(lxx_or_biblical_ref).replace(".", "").strip().lower()
+            if lxx_or_biblical_ref is not None
+            else None
+        )
+        slot_query = str(structural_slot).strip().lower() if structural_slot is not None else None
+        cycle_query = str(liturgical_cycle).strip().upper() if liturgical_cycle is not None else None
+
+        results = []
+        for u in candidates:
+            if mon_filter_set is not None and u.get("monument_id") not in mon_filter_set:
+                continue
+            if unit_class is not None and u.get("unit_class") != unit_class:
+                continue
+            if unit_subtype is not None and u.get("unit_subtype") != unit_subtype and u.get("raw_unit_subtype") != unit_subtype:
+                continue
+            hm = u.get("hymnographic_metadata") or {}
+            if podoben_id is not None and hm.get("podoben_id") != podoben_id:
+                continue
+            em = u.get("euchological_and_rubrical_metadata") or {}
+            if lxx_norm_query is not None:
+                u_lxx = str(em.get("lxx_or_biblical_ref") or "").replace(".", "").strip().lower()
+                if not u_lxx or (u_lxx != lxx_norm_query and lxx_norm_query not in u_lxx):
+                    continue
+            if is_conditional is not None and bool(em.get("is_conditional")) != bool(is_conditional):
+                continue
+            if actor is not None and actor not in (em.get("actors_referenced") or []):
+                continue
+            if realia is not None and realia not in (em.get("realia_referenced") or []):
+                continue
+            if cycle_query is not None:
+                u_cycle = str((u.get("coordinates") or {}).get("cycle") or "").strip().upper()
+                if u_cycle != cycle_query:
+                    continue
+            if slot_query is not None:
+                u_slot = str(em.get("structural_slot") or "").strip().lower()
+                if slot_query not in u_slot:
+                    continue
+
+            results.append(u)
+            if limit is not None and len(results) >= limit:
+                break
+
+        return results
+
+    def get_monument_propers_corpus(self, monument_id: str):
+        """Loads and caches `{monument_id}_propers_corpus.json` for the specified monument."""
+        idx = self._ensure_monument_corpus_index()
+        alias_map = {
+            "1902_lviv_samohlasen": "1895_lviv_octoechos",
+            "1902_lviv_samohlasen_tone1": "1895_lviv_octoechos",
+            "1600_ostroryk_octoechos": "1600s_prykarpattia_ms_octoechos",
+            "1600_ostroryk_octoechos_tone1": "1600s_prykarpattia_ms_octoechos",
+            "1630_lviv_octoechos_tone1": "1630_lviv_octoechos",
+            "1639_lviv_octoechos": "1629_kyiv_octoechos",
+            "1639_lviv_octoechos_tone1": "1629_kyiv_octoechos",
+            "1644_lviv_octoechos": "1491_krakow_fiol_octoechos",
+            "1644_lviv_octoechos_tone1": "1491_krakow_fiol_octoechos",
+        }
+        norm_id = alias_map.get(monument_id, monument_id)
+        if norm_id in idx["propers_cache"]:
+            return idx["propers_cache"][norm_id]
+        p_path = idx["propers_paths"].get(norm_id)
+        if not p_path or not os.path.exists(p_path):
+            return None
+        with open(p_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        items = data.get("items") or data.get("propers") or []
+        if "propers" not in data:
+            data["propers"] = items
+        for it in items:
+            iid = it.get("item_id")
+            acid = it.get("atomic_corpus_id")
+            if iid and acid and acid in idx["by_corpus_id"]:
+                idx["by_corpus_id"].setdefault(iid, idx["by_corpus_id"][acid])
+        idx["propers_cache"][norm_id] = data
+        return data
+
+    def get_monument_podoben_grid(self, monument_id: str):
+        """Loads and caches `{monument_id}_podoben_grid.json` for the specified monument."""
+        idx = self._ensure_monument_corpus_index()
+        if monument_id in idx["podoben_cache"]:
+            return idx["podoben_cache"][monument_id]
+        p_path = idx["podoben_paths"].get(monument_id)
+        if not p_path or not os.path.exists(p_path):
+            return None
+        with open(p_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        idx["podoben_cache"][monument_id] = data
+        return data
+
+    def resolve_podoben_model(self, podoben_id: str, monument_id: str = None) -> dict:
+        """
+        Resolves a canonical `podoben_id` (e.g. `POD.T3.DEVA_DNESS`) across the 31
+        `*_podoben_grid.json` tables and links all matching atomic units.
+        """
+        idx = self._ensure_monument_corpus_index()
+        model_meta = idx["podoben_models"].get(podoben_id)
+        units = self.query_monument_atomic_units(podoben_id=podoben_id, monument_id=monument_id)
+        return {
+            "podoben_id": podoben_id,
+            "model_metadata": model_meta,
+            "matched_units_count": len(units),
+            "total_matching_hymn_units": len(units),
+            "units": units,
+        }
+
+    # --- Stage 4 Witness Coordinate Cube & Multi-Witness Read-Through ---
+
+    def _get_shared_lexicon_dir(self) -> str:
+        return os.path.abspath(os.path.join(self.base_dir, "..", "Shared_Lexicon"))
+
+    def _ensure_backbone_alias_map(self) -> dict:
+        """
+        Lazily loads Shared_Lexicon/atomic_corpus/hub_slot_alias_index.json (879,540 aliases)
+        into _BACKBONE_ALIAS_CACHE without polluting self.atomic_corpus_aliases (preserving
+        curated Royal Doors primary recension keys).
+        """
+        alias_path = os.path.join(self._get_shared_lexicon_dir(), "atomic_corpus", "hub_slot_alias_index.json")
+        if not os.path.exists(alias_path):
+            return {}
+        stat = os.stat(alias_path)
+        cache_key = (alias_path, stat.st_mtime)
+        if cache_key not in _BACKBONE_ALIAS_CACHE:
+            with open(alias_path, "r", encoding="utf-8") as f:
+                raw = json.load(f)
+            aliases = raw.get("aliases", raw) if isinstance(raw, dict) else {}
+            _BACKBONE_ALIAS_CACHE[cache_key] = dict(aliases) if isinstance(aliases, dict) else {}
+        return _BACKBONE_ALIAS_CACHE[cache_key]
+
+    def _ensure_backbone_reverse_alias_map(self) -> dict:
+        """
+        Lazily builds and caches reverse mappings from canonical uppercase structural_id ->
+        canonical 5-segment lowercase dot coordinate (`dot_5seg`) and legacy 3-segment slot IDs
+        (`legacy_3seg`) from `hub_slot_alias_index.json` in `_BACKBONE_ALIAS_CACHE`.
+        """
+        alias_path = os.path.join(self._get_shared_lexicon_dir(), "atomic_corpus", "hub_slot_alias_index.json")
+        if not os.path.exists(alias_path):
+            return {"dot_5seg": {}, "legacy_3seg": {}}
+        stat = os.stat(alias_path)
+        rev_cache_key = ("_reverse", alias_path, stat.st_mtime)
+        if rev_cache_key not in _BACKBONE_ALIAS_CACHE:
+            backbone_aliases = self._ensure_backbone_alias_map()
+            dot_5seg: dict[str, str] = {}
+            legacy_3seg: dict[str, list[str]] = {}
+            for alias_key, canonical_sid in backbone_aliases.items():
+                if not isinstance(alias_key, str) or not isinstance(canonical_sid, str):
+                    continue
+                if ":" in alias_key:
+                    continue
+                parts = alias_key.split(".")
+                if len(parts) == 5 and parts[0] in _CANONICAL_BOOK_PREFIXES_13_SET and alias_key == alias_key.lower():
+                    dot_5seg.setdefault(canonical_sid, alias_key)
+                elif len(parts) == 3 and alias_key == alias_key.lower():
+                    legacy_3seg.setdefault(canonical_sid, []).append(alias_key)
+            for sid_k, leg_list in legacy_3seg.items():
+                if len(leg_list) > 1:
+                    leg_list.sort()
+            _BACKBONE_ALIAS_CACHE[rev_cache_key] = {
+                "dot_5seg": dot_5seg,
+                "legacy_3seg": legacy_3seg,
+            }
+        return _BACKBONE_ALIAS_CACHE[rev_cache_key]
+
+    def resolve_slot_alias_bidirectional(self, slot_or_coord: str) -> dict:
+        """
+        Bidirectionally resolves any canonical 5-segment lowercase dot coordinate
+        (`<book>.<locus>.<office>.<section>.<slot>` across all 13 books), legacy Typikon Coded
+        3-segment slot ID, or canonical uppercase hyphenated `structural_id` losslessly through
+        `Shared_Lexicon/atomic_corpus/hub_slot_alias_index.json`.
+        """
+        raw = str(slot_or_coord or "").strip()
+        if not raw:
+            return {
+                "input": raw,
+                "resolved": False,
+                "canonical_structural_id": None,
+                "canonical_dot_5seg": None,
+                "legacy_3seg_ids": [],
+                "book_prefix": None,
+            }
+
+        backbone_aliases = self._ensure_backbone_alias_map()
+        rev_map = self._ensure_backbone_reverse_alias_map()
+        dot_5seg_map = rev_map.get("dot_5seg") or {}
+        legacy_3seg_map = rev_map.get("legacy_3seg") or {}
+
+        canon_alias = LEGACY_KEY_ALIASES.get(raw, EXTENDED_KEY_ALIASES.get(raw, raw))
+        canonical_sid = None
+
+        for cand in (raw, raw.lower(), canon_alias, canon_alias.lower()):
+            if cand in backbone_aliases:
+                canonical_sid = backbone_aliases[cand]
+                break
+
+        if not canonical_sid:
+            cand_up = raw.upper()
+            if (
+                cand_up in dot_5seg_map
+                or cand_up in legacy_3seg_map
+                or (hasattr(self, "atomic_corpus_db") and self.atomic_corpus_db and cand_up in self.atomic_corpus_db)
+            ):
+                canonical_sid = cand_up
+            elif hasattr(self, "atomic_corpus_aliases") and self.atomic_corpus_aliases:
+                canonical_sid = self.atomic_corpus_aliases.get(raw) or self.atomic_corpus_aliases.get(canon_alias)
+
+        if not canonical_sid and "-" in raw:
+            cand_up = raw.upper()
+            if cand_up in self._ensure_backbone_valid_sids():
+                canonical_sid = cand_up
+
+        dot_5seg = dot_5seg_map.get(canonical_sid) if canonical_sid else None
+        if not dot_5seg and "." in raw:
+            raw_low = raw.lower()
+            parts = raw_low.split(".")
+            if len(parts) == 5 and parts[0] in _CANONICAL_BOOK_PREFIXES_13_SET and raw_low in backbone_aliases:
+                dot_5seg = raw_low
+
+        legacy_3segs = list(legacy_3seg_map.get(canonical_sid, [])) if canonical_sid else []
+
+        book_prefix = None
+        if dot_5seg:
+            book_prefix = dot_5seg.split(".", 1)[0]
+        elif canonical_sid and "-" in canonical_sid:
+            p0 = canonical_sid.split("-", 1)[0].lower()
+            if p0 in _CANONICAL_BOOK_PREFIXES_13_SET:
+                book_prefix = p0
+
+        return {
+            "input": raw,
+            "resolved": bool(canonical_sid),
+            "canonical_structural_id": canonical_sid,
+            "canonical_dot_5seg": dot_5seg,
+            "legacy_3seg_ids": legacy_3segs,
+            "book_prefix": book_prefix,
+        }
+
+    def normalize_dot_coordinate(self, slot_or_coord: str) -> str | None:
+        """Normalizes a legacy 3-segment slot ID, 5-segment dot coordinate, or structural_id to canonical 5-segment lowercase dot format."""
+        return self.resolve_slot_alias_bidirectional(slot_or_coord).get("canonical_dot_5seg")
+
+    def resolve_canonical_structural_id(self, slot_or_coord: str) -> str | None:
+        """Resolves a 5-segment dot coordinate or legacy 3-segment slot ID to its canonical uppercase structural_id."""
+        return self.resolve_slot_alias_bidirectional(slot_or_coord).get("canonical_structural_id")
+
+    def _get_monument_media_resolver(self):
+        """Lazily loads Drive-offline-safe MonumentMediaIndex from Shared_Lexicon."""
+        sl_dir = self._get_shared_lexicon_dir()
+        if sl_dir in _MEDIA_INDEX_CACHE:
+            return _MEDIA_INDEX_CACHE[sl_dir]
+        media_py = os.path.join(sl_dir, "monument_media_index.py")
+        media_json = os.path.join(sl_dir, "data", "monument_media_index.json")
+        if not os.path.exists(media_py) or not os.path.exists(media_json):
+            _MEDIA_INDEX_CACHE[sl_dir] = None
+            return None
+        try:
+            import importlib.util
+            import sys as _sys
+            from pathlib import Path as _Path
+
+            mod_name = "_shared_lexicon_monument_media_index"
+            if mod_name in _sys.modules:
+                mod = _sys.modules[mod_name]
+            else:
+                spec = importlib.util.spec_from_file_location(mod_name, media_py)
+                mod = importlib.util.module_from_spec(spec)
+                _sys.modules[mod_name] = mod
+                spec.loader.exec_module(mod)
+            inst = mod.MonumentMediaIndex(_Path(media_json))
+            _MEDIA_INDEX_CACHE[sl_dir] = (inst, mod.format_media_uri_record)
+            return _MEDIA_INDEX_CACHE[sl_dir]
+        except Exception:
+            _MEDIA_INDEX_CACHE[sl_dir] = None
+            return None
+
+    def _ensure_backbone_valid_sids(self) -> set:
+        """
+        Lazily caches the full 249,690-slot structural_id set from
+        `Shared_Lexicon/atomic_corpus/00_service_books_backbone.json` so unattested
+        5-segment skeleton slots resolve cleanly in `get_slot_witness_stack()`.
+        """
+        bb_path = os.path.join(
+            self._get_shared_lexicon_dir(), "atomic_corpus", "00_service_books_backbone.json"
+        )
+        if not os.path.exists(bb_path):
+            return set()
+        stat = os.stat(bb_path)
+        cache_key = ("_backbone_sids", bb_path, stat.st_mtime)
+        if cache_key not in _BACKBONE_ALIAS_CACHE:
+            with open(bb_path, "r", encoding="utf-8") as f:
+                raw = json.load(f)
+            slots = raw.get("slots", raw) if isinstance(raw, dict) else {}
+            _BACKBONE_ALIAS_CACHE[cache_key] = set(slots.keys()) if isinstance(slots, dict) else set()
+        return _BACKBONE_ALIAS_CACHE[cache_key]
+
+    @staticmethod
+    def _expand_witness_slot_candidates(query: str) -> list[str]:
+        """
+        Expands Octoechos, Menaion, Eothinon, Triodion, and Pentecostarion Hub keys into
+        canonical 5-segment `structural_id` and `atomic_corpus_aliases` / `hub_slot_alias_index.json`
+        lookup candidates exclusively for Stage 4 witness-stack inspection (zero impact on `get_text()`).
+        Prioritizes canonical single-item / curated slot candidates ahead of un-numbered
+        composite group keys (which collide across multiple hymns in `hub_slot_alias_index.json`),
+        while retaining `query` so Hub recension witnesses (`royal_doors`, `stamford_2014`)
+        continue to synthesize cleanly.
+        """
+        if not query:
+            return []
+        prioritized_cands: list[str] = []
+        trailing_cands: list[str] = []
+        canon = LEGACY_KEY_ALIASES.get(query, EXTENDED_KEY_ALIASES.get(query, query))
+
+        tone1_curated_map = {
+            "tone_1.sat_vespers.dogmatikon": "octoechos.tone_1.saturday_vespers.dogmatikon",
+            "tone_1.sat_vespers.theotokion": "octoechos.tone_1.saturday_vespers.dogmatikon",
+            "tone_1.sat_vespers.theotokion_lord_i_call": "octoechos.tone_1.saturday_vespers.dogmatikon",
+            "octoechos.dogmatikon_tone_1": "octoechos.tone_1.saturday_vespers.dogmatikon",
+            "tone_1.sat_vespers.stichera_resurrection_1": "octoechos.tone_1.saturday_vespers.stichera_resurrection_1",
+            "tone_1.sat_vespers.aposticha_1": "octoechos.tone_1.saturday_vespers.aposticha_1",
+        }
+        if query in tone1_curated_map:
+            prioritized_cands.append(tone1_curated_map[query])
+
+        m_trop_tone = re.match(r"^octoechos\.troparion_tone_(\d+)$", query)
+        if m_trop_tone:
+            t_num = m_trop_tone.group(1)
+            prioritized_cands.extend([
+                f"OCT-T{t_num}-SAT_VESPERS-TROPARION-1",
+                f"tone_{t_num}.sat_vespers.troparion_1",
+            ])
+            trailing_cands.append(f"tone_{t_num}.troparion.resurrection")
+
+        m_tone = re.match(r"^(?:octoechos\.)?tone_(\d+)\.(?:sunday\.)?([a-z0-9_]+)\.([a-z0-9_]+)$", query)
+        if m_tone:
+            t_num, svc, slot = m_tone.groups()
+            svc_norm = {
+                "saturday_vespers": "sat_vespers",
+                "sunday_matins": "sun_matins",
+                "sunday_vespers": "sun_vespers",
+            }.get(svc, svc)
+            svc_up = svc_norm.upper()
+
+            if svc_norm == "troparion" and slot == "resurrection":
+                prioritized_cands.extend([
+                    f"OCT-T{t_num}-SAT_VESPERS-TROPARION-1",
+                    f"tone_{t_num}.sat_vespers.troparion_1",
+                ])
+                trailing_cands.append(f"tone_{t_num}.troparion.resurrection")
+            elif slot in ("stichera_lord_i_call", "stichera_resurrection"):
+                prioritized_cands.extend([
+                    f"OCT-T{t_num}-{svc_up}-STICHERA_LORD_I_CALL-1",
+                    f"tone_{t_num}.{svc_norm}.stichera_lord_i_call_1",
+                    f"tone_{t_num}.{svc_norm}.stichera_resurrection_1",
+                ])
+                if t_num == "1" and svc_norm == "sat_vespers":
+                    prioritized_cands.append("octoechos.tone_1.saturday_vespers.stichera_resurrection_1")
+            elif slot in ("stichera_aposticha", "aposticha_resurrection", "aposticha"):
+                prioritized_cands.extend([
+                    f"OCT-T{t_num}-{svc_up}-STICHERA_APOSTICHA-1",
+                    f"tone_{t_num}.{svc_norm}.stichera_aposticha_1",
+                    f"tone_{t_num}.{svc_norm}.aposticha_1",
+                ])
+                if t_num == "1" and svc_norm == "sat_vespers":
+                    prioritized_cands.append("octoechos.tone_1.saturday_vespers.aposticha_1")
+            elif slot in ("troparia", "troparion", "troparion_resurrection"):
+                prioritized_cands.extend([
+                    f"OCT-T{t_num}-{svc_up}-TROPARION-1",
+                    f"tone_{t_num}.{svc_norm}.troparion_1",
+                    f"tone_{t_num}.{svc_norm}.troparion",
+                ])
+                if svc_norm == "sat_vespers":
+                    trailing_cands.append(f"tone_{t_num}.troparion.resurrection")
+            elif slot in ("sessionals", "sessional_resurrection_1", "sessional"):
+                prioritized_cands.extend([
+                    f"OCT-T{t_num}-{svc_up}-SESSIONALS-1",
+                    f"tone_{t_num}.{svc_norm}.sessionals_1",
+                    f"tone_{t_num}.{svc_norm}.sessional_1",
+                ])
+            elif slot == "stichera_praises":
+                prioritized_cands.extend([
+                    f"OCT-T{t_num}-{svc_up}-STICHERA_PRAISES-1",
+                    f"tone_{t_num}.{svc_norm}.stichera_praises_1",
+                ])
+            elif slot == "canon":
+                prioritized_cands.extend([
+                    f"OCT-T{t_num}-{svc_up}-CANON_ODE_1-C1_IRMOS",
+                    f"OCT-T{t_num}-{svc_up}-CANON_ODE_1-C1_1",
+                    f"OCT-T{t_num}-{svc_up}-CANON-1",
+                ])
+
+            slot_alts = [slot]
+            m_res_num = re.match(r"^stichera_resurrection_v?(\d+)$", slot)
+            if m_res_num:
+                slot_alts.append(f"stichera_lord_i_call_{m_res_num.group(1)}")
+            elif slot in ("dogmatikon", "theotokion", "theotokion_lord_i_call"):
+                slot_alts.extend([
+                    "stichera_lord_i_call_glory_both_now",
+                    "dogmatikon",
+                    "theotokion_lord_i_call",
+                    "stichera_lord_i_call_both_now",
+                ])
+            elif slot == "doxastichon_lord_i_call":
+                slot_alts.extend(["stichera_lord_i_call_glory", "stichera_lord_i_call_glory_both_now"])
+            elif slot == "doxastichon_aposticha":
+                slot_alts.extend(["stichera_aposticha_glory", "aposticha_glory"])
+            elif slot == "theotokion_aposticha":
+                slot_alts.extend(["stichera_aposticha_glory_both_now", "stichera_aposticha_both_now", "aposticha_both_now"])
+            elif slot == "doxastichon_praises":
+                slot_alts.extend(["stichera_praises_glory", "praises_glory"])
+            elif slot == "theotokion_praises":
+                slot_alts.extend(["stichera_praises_both_now", "stichera_praises_glory_both_now", "praises_both_now"])
+
+            for s_alt in slot_alts:
+                trailing_cands.append(f"tone_{t_num}.{svc_norm}.{s_alt}")
+
+        # Menaion 3-part / 4-part keys (menaion.0908.* and menaion.09_08.*)
+        m_men = re.match(r"^menaion\.(\d{2})_?(\d{2})\.(.+)$", query)
+        if m_men:
+            mm, dd, rest = m_men.groups()
+            mmdd = f"{mm}{dd}"
+            mm_dd = f"{mm}_{dd}"
+            trailing_cands.extend([f"menaion.{mmdd}.{rest}", f"menaion.{mm_dd}.{rest}"])
+            if rest in ("vespers.stichera_lord_i_call", "vespers.stichera_vespers", "stichera_vespers", "stichera_lord_i_call"):
+                prioritized_cands.append(f"MEN-{mmdd}-VESPERS-STICHERA_LORD_I_CALL-1")
+                trailing_cands.append(f"menaion.{mmdd}.vespers.stichera_lord_i_call")
+            elif rest in ("vespers.doxastichon_lord_i_call", "vespers.doxastikon", "vespers.stichera_lord_i_call_glory"):
+                prioritized_cands.extend([
+                    f"MEN-{mmdd}-VESPERS-STICHERA_LORD_I_CALL-GLORY",
+                    f"MEN-{mmdd}-VESPERS-DOXASTICHON_LORD_I_CALL-GLORY",
+                    f"MEN-{mmdd}-VESPERS-STICHERA_LORD_I_CALL-GLORY_BOTH_NOW",
+                ])
+                trailing_cands.append(f"menaion.{mmdd}.vespers.doxastichon_lord_i_call")
+            elif rest in ("vespers.theotokion_lord_i_call", "vespers.stichera_lord_i_call_both_now"):
+                prioritized_cands.extend([
+                    f"MEN-{mmdd}-VESPERS-STICHERA_LORD_I_CALL-BOTH_NOW",
+                    f"MEN-{mmdd}-VESPERS-STICHERA_LORD_I_CALL-GLORY_BOTH_NOW",
+                ])
+            elif rest in ("vespers.aposticha", "vespers.stichera_aposticha", "aposticha"):
+                prioritized_cands.extend([
+                    f"MEN-{mmdd}-VESPERS-STICHERA_APOSTICHA-1",
+                    f"MEN-{mmdd}-VESPERS-APOSTICHA-1",
+                ])
+                trailing_cands.extend([f"menaion.{mmdd}.vespers.aposticha", f"menaion.{mmdd}.vespers.stichera_aposticha"])
+            elif rest in ("vespers.doxastichon_aposticha", "vespers.aposticha_glory", "vespers.stichera_aposticha_glory"):
+                prioritized_cands.extend([
+                    f"MEN-{mmdd}-VESPERS-STICHERA_APOSTICHA-GLORY",
+                    f"MEN-{mmdd}-VESPERS-DOXASTICHON_APOSTICHA-GLORY",
+                    f"MEN-{mmdd}-VESPERS-STICHERA_APOSTICHA-GLORY_BOTH_NOW",
+                ])
+            elif rest in ("vespers.theotokion_aposticha", "vespers.aposticha_both_now", "vespers.stichera_aposticha_both_now"):
+                prioritized_cands.extend([
+                    f"MEN-{mmdd}-VESPERS-STICHERA_APOSTICHA-BOTH_NOW",
+                    f"MEN-{mmdd}-VESPERS-STICHERA_APOSTICHA-GLORY_BOTH_NOW",
+                ])
+            elif rest in ("vespers.litiya", "vespers.stichera_litiya", "litiya"):
+                prioritized_cands.extend([
+                    f"MEN-{mmdd}-VESPERS-LITIYA-1",
+                    f"MEN-{mmdd}-VESPERS-STICHERA_LITIYA-1",
+                    f"MEN-{mmdd}-LITTLE_VESPERS-LITIYA-1",
+                ])
+                trailing_cands.extend([f"menaion.{mmdd}.vespers.litiya", f"menaion.{mmdd}.vespers.stichera_litiya"])
+            elif rest in ("troparion", "vespers.troparion", "liturgy.troparion", "matins.troparion"):
+                prioritized_cands.extend([
+                    f"MEN-{mmdd}-TROPARION-CURATED-APOLYTIKION",
+                    f"MEN-{mmdd}-VESPERS-TROPARION-1",
+                    f"MEN-{mmdd}-GENERAL-TROPARION-1",
+                    f"MEN-{mmdd}-LITURGY-TROPARION-1",
+                ])
+                trailing_cands.append(f"menaion.{mmdd}.troparion")
+            elif rest in ("kontakion", "liturgy.kontakion", "matins.kontakion"):
+                prioritized_cands.extend([
+                    f"MEN-{mmdd}-GENERAL-KONTAKION-1",
+                    f"MEN-{mmdd}-MATINS-KONTAKION-1",
+                    f"MEN-{mmdd}-LITURGY-KONTAKION-1",
+                ])
+                trailing_cands.append(f"menaion.{mmdd}.kontakion")
+            elif rest in ("matins.sessional", "matins.sessionals", "sessional"):
+                prioritized_cands.append(f"MEN-{mmdd}-MATINS-SESSIONALS-1")
+            elif rest in ("matins.exapostilarion", "exapostilarion"):
+                prioritized_cands.append(f"MEN-{mmdd}-MATINS-EXAPOSTILARION-1")
+            elif rest in ("matins.stichera_praises", "stichera_praises"):
+                prioritized_cands.append(f"MEN-{mmdd}-MATINS-STICHERA_PRAISES-1")
+            elif rest == "matins.doxastichon_praises":
+                prioritized_cands.extend([
+                    f"MEN-{mmdd}-MATINS-STICHERA_PRAISES-GLORY",
+                    f"MEN-{mmdd}-MATINS-DOXASTICHON_PRAISES-GLORY",
+                ])
+            elif rest in ("matins.canon", "canon"):
+                prioritized_cands.extend([
+                    f"MEN-{mmdd}-MATINS-CANON_ODE_1-C1_IRMOS",
+                    f"MEN-{mmdd}-MATINS-CANON_ODE_1-IRMOS",
+                    f"MEN-{mmdd}-MATINS-CANON_ODE_1-C1_1",
+                ])
+
+        # Eothinon keys (eothinon.1.stichera, eothinon_1_stichera, horologion.eothinon_01, etc.)
+        m_eoth = re.match(
+            r"^(?:horologion\.)?eothinon[._](\d+)(?:[._]([a-z0-9_]+))?$",
+            query,
+        )
+        if m_eoth:
+            e_num = int(m_eoth.group(1))
+            e_slot = m_eoth.group(2) or "gospel"
+            if 1 <= e_num <= 11:
+                if e_slot in ("gospel", "pericope"):
+                    prioritized_cands.append(f"HOR-EOTHINON_{e_num:02d}-MATINS-GOSPEL-PERICOPE")
+                    trailing_cands.append(f"eothinon.{e_num}.gospel")
+                elif e_slot in ("stichera", "doxastikon", "hymn", "sticheron"):
+                    prioritized_cands.append(f"HOR-EOTHINON_{e_num:02d}-MATINS-STICHERA_PRAISES-DOXASTIKON")
+                    trailing_cands.append(f"eothinon.{e_num}.stichera")
+                elif e_slot == "exapostilarion":
+                    prioritized_cands.append(f"HOR-EOTHINON_{e_num:02d}-MATINS-EXAPOSTILARION-1")
+                    trailing_cands.append(f"eothinon.{e_num}.exapostilarion")
+
+        # Triodion & Pentecostarion keys (triodion.<day>.<rest>, pentecostarion.<day>.<rest>)
+        m_tp = re.match(r"^(triodion|pentecostarion)\.([a-z0-9_]+)\.(.+)$", query)
+        if m_tp:
+            tp_book, tp_day, tp_rest = m_tp.groups()
+            tp_pref = "TRI" if tp_book == "triodion" else "PEN"
+            day_up = tp_day.upper()
+            if tp_rest in ("vespers.stichera_lord_i_call", "sat_vespers.stichera_vespers", "vespers.stichera_vespers"):
+                prioritized_cands.extend([
+                    f"{tp_pref}-{day_up}-VESPERS-STICHERA_LORD_I_CALL-1",
+                    f"{tp_pref}-{day_up}-COMPLINE-STICHERA_LORD_I_CALL-1",
+                ])
+                trailing_cands.append(f"{tp_book}.{tp_day}.vespers.stichera_lord_i_call")
+            elif tp_rest in ("vespers.stichera_aposticha", "vespers.aposticha", "sat_vespers.aposticha"):
+                prioritized_cands.extend([
+                    f"{tp_pref}-{day_up}-VESPERS-STICHERA_APOSTICHA-1",
+                    f"{tp_pref}-{day_up}-COMPLINE-STICHERA_APOSTICHA-1",
+                ])
+                trailing_cands.extend([
+                    f"{tp_book}.{tp_day}.vespers.stichera_aposticha",
+                    f"{tp_book}.{tp_day}.vespers.aposticha",
+                ])
+            elif tp_rest in ("vespers.doxastichon_lord_i_call", "vespers.doxastikon"):
+                prioritized_cands.extend([
+                    f"{tp_pref}-{day_up}-VESPERS-STICHERA_LORD_I_CALL-GLORY",
+                    f"{tp_pref}-{day_up}-VESPERS-DOXASTICHON_LORD_I_CALL-GLORY",
+                    f"{tp_pref}-{day_up}-VESPERS-STICHERA_LORD_I_CALL-GLORY_BOTH_NOW",
+                ])
+            elif tp_rest == "vespers.doxastichon_aposticha":
+                prioritized_cands.extend([
+                    f"{tp_pref}-{day_up}-VESPERS-STICHERA_APOSTICHA-GLORY",
+                    f"{tp_pref}-{day_up}-VESPERS-DOXASTICHON_APOSTICHA-GLORY",
+                    f"{tp_pref}-{day_up}-VESPERS-STICHERA_APOSTICHA-GLORY_BOTH_NOW",
+                ])
+            elif tp_rest in ("troparion", "vespers.troparion"):
+                prioritized_cands.extend([
+                    f"{tp_pref}-{day_up}-VESPERS-TROPARION-1",
+                    f"{tp_pref}-{day_up}-GENERAL-TROPARION-1",
+                ])
+            elif tp_rest in ("kontakion", "matins.kontakion"):
+                prioritized_cands.extend([
+                    f"{tp_pref}-{day_up}-GENERAL-KONTAKION-1",
+                    f"{tp_pref}-{day_up}-MATINS-KONTAKION-1",
+                ])
+            elif tp_rest in ("matins.sessional", "matins.sessionals", "sun_matins.sessional"):
+                prioritized_cands.extend([
+                    f"{tp_pref}-{day_up}-MATINS-SESSIONALS-1",
+                    f"{tp_pref}-{day_up}-MATINS-SESSIONAL-1",
+                ])
+            elif tp_rest in ("matins.exapostilarion", "sun_matins.exapostilarion"):
+                prioritized_cands.append(f"{tp_pref}-{day_up}-MATINS-EXAPOSTILARION-1")
+            elif tp_rest in ("matins.stichera_praises", "sun_matins.stichera_praises"):
+                prioritized_cands.append(f"{tp_pref}-{day_up}-MATINS-STICHERA_PRAISES-1")
+            elif tp_rest in ("matins.canon", "sun_matins.canon"):
+                prioritized_cands.extend([
+                    f"{tp_pref}-{day_up}-MATINS-CANON_ODE_1-C1_IRMOS",
+                    f"{tp_pref}-{day_up}-MATINS-CANON_ODE_1-C1_1",
+                    f"{tp_pref}-{day_up}-MATINS-CANON-1",
+                ])
+
+        cands: list[str] = []
+        for cand_k in prioritized_cands + [query, canon] + trailing_cands:
+            if cand_k and cand_k not in cands:
+                cands.append(cand_k)
+        return cands
+
+    def _get_witness_cube_with_indexes(self) -> tuple[dict, dict]:
+        """
+        Internal loader returning `(cube_data, runtime_indexes)` without mutating `cube_data`
+        with private `_runtime_indexes` keys.
+        """
+        cube_path = os.path.join(
+            self._get_shared_lexicon_dir(), "atomic_corpus", "06_witness_coordinate_cube_index.json"
+        )
+        if not os.path.exists(cube_path):
+            return {}, {}
+        stat = os.stat(cube_path)
+        cache_key = (cube_path, stat.st_mtime)
+        if cache_key not in _WITNESS_CUBE_CACHE:
+            with open(cube_path, "r", encoding="utf-8") as f:
+                cube_data = json.load(f)
+            units = cube_data.get("stage1a_units") or []
+            slot_to_indices: dict = {}
+            pod_to_indices: dict = {}
+            irm_to_indices: dict = {}
+            uid_to_index: dict = {}
+            presanctified_cherubic_indices: list = []
+
+            for idx_u, u in enumerate(units):
+                uid = u.get("uid")
+                if uid:
+                    uid_to_index[uid] = idx_u
+                for s in u.get("slots") or []:
+                    slot_to_indices.setdefault(s, []).append(idx_u)
+                pod_val = u.get("pod")
+                if pod_val:
+                    pod_to_indices.setdefault(pod_val, []).append(idx_u)
+                irm_val = u.get("irm")
+                if irm_val:
+                    irm_to_indices.setdefault(irm_val, []).append(idx_u)
+                dip_low = str(u.get("dip") or "").lower()
+                if (
+                    ("нын" in dip_low or "нин" in dip_low)
+                    and ("сил" in dip_low or "сыл" in dip_low)
+                    and "небес" in dip_low
+                ):
+                    presanctified_cherubic_indices.append(idx_u)
+
+            pod_models_ci = {str(k).upper(): k for k in (cube_data.get("podoben_models") or {})}
+            pod_aliases_ci = {str(k).lower(): v for k, v in (cube_data.get("podoben_alias_map") or {}).items()}
+            heirmoi_ci = {str(k).upper(): k for k in (cube_data.get("sunday_heirmoi") or {})}
+
+            runtime_indexes = {
+                "slot_to_indices": slot_to_indices,
+                "pod_to_indices": pod_to_indices,
+                "irm_to_indices": irm_to_indices,
+                "uid_to_index": uid_to_index,
+                "presanctified_cherubic_indices": presanctified_cherubic_indices,
+                "pod_models_ci": pod_models_ci,
+                "pod_aliases_ci": pod_aliases_ci,
+                "heirmoi_ci": heirmoi_ci,
+            }
+            _WITNESS_CUBE_CACHE[cache_key] = (cube_data, runtime_indexes)
+        return _WITNESS_CUBE_CACHE[cache_key]
+
+    def get_witness_cube_index(self) -> dict:
+        """
+        Process-cached Stage 4 read-through over
+        `Shared_Lexicon/atomic_corpus/06_witness_coordinate_cube_index.json`
+        (23,102 Stage-1A notated chant units across 25 active / 38 registered codices,
+        72 duplicate leaf scans flagged, 7 Stage-1C symbolic runs, 23 Score Fact KB records).
+        Returns a clean public copy free of private `_runtime_indexes` keys and isolated
+        from caller-side mutations on top-level summary/metadata dictionaries.
+        """
+        cube_data, _ = self._get_witness_cube_with_indexes()
+        if not cube_data:
+            return {}
+        out = dict(cube_data)
+        out.pop("_runtime_indexes", None)
+        for mutable_meta_key in ("summary", "monuments", "stage1c_symbolic_witnesses", "score_fact_kb_pointers"):
+            if mutable_meta_key in out:
+                out[mutable_meta_key] = copy.deepcopy(out[mutable_meta_key])
+        return out
+
+    def _load_shard_entry_collation(self, corpus_division: str, structural_id: str) -> dict:
+        """Lazily reads `adjudication_rationale` (including `witness_collation_matrix`) from Shard 01..05."""
+        shard_map = {
+            "ORDINARIUM_PRIMITIVES": "01_ordinarium_primitives.json",
+            "STICHERARION": "02_sticherarion.json",
+            "IRMOLOGION": "03_irmologion.json",
+            "KANONNIK": "04_kanonnik.json",
+            "STATUTES_AND_LEXICA": "05_typikon_and_statutes.json",
+        }
+        shard_file = shard_map.get(corpus_division or "")
+        if not shard_file:
+            return {}
+        shard_path = os.path.join(self._get_shared_lexicon_dir(), "atomic_corpus", shard_file)
+        if not os.path.exists(shard_path):
+            return {}
+        stat = os.stat(shard_path)
+        cache_key = (shard_path, stat.st_mtime)
+        if cache_key not in _SHARD_COLLATION_CACHE:
+            with open(shard_path, "r", encoding="utf-8") as f:
+                sdata = json.load(f)
+            _SHARD_COLLATION_CACHE[cache_key] = sdata.get("entries", {})
+        ent = _SHARD_COLLATION_CACHE[cache_key].get(structural_id) or {}
+        return copy.deepcopy(ent.get("adjudication_rationale") or {})
+
+    def get_slot_witness_stack(
+        self,
+        key_or_sid: str,
+        *,
+        include_duplicate_scans: bool = False,
+        include_shard_collation: bool = False,
+        strict_corpus_mode: bool | None = None,
+        active_recension: str | None = None,
+    ) -> dict:
+        """
+        Resolves multi-stratum textual, paleographical Stage-1A, symbolic Stage-1C, and
+        Score Fact KB witnesses for any Hub key, 5-segment `structural_id`, `POD.*` model ID
+        (or `automela.*` / `podoben_alias_map` key), `HEIRMOS.*` ID, or Stage-1A `chant_unit_id`:
+        - Collapses the 72 `"dup": true` duplicate leaf scans by default (`include_duplicate_scans=False`).
+        - Maps `liturgikon.cherubic_hymn_presanctified` / `LIT-CHERUBIC_HYMN_PRESANCTIFIED-GENERAL-GENERAL-1`
+          to its notated Stage-1A `IRM_*` witnesses even though the skeleton slot is unattested in Shard 01.
+        - Resolves portable `LITURGICAL_LIBRARY_ROOT/...` scan/PDF paths Drive-offline safely via
+          `Shared_Lexicon/monument_media_index.py` (emitting `file_uri` iff `verified_on_disk == True`).
+        - Optionally loads full Shard 01..05 `witness_collation_matrix` / `witness_stack[]` when
+          `include_shard_collation=True`.
+        """
+        query = str(key_or_sid or "").strip()
+        cube, rt = self._get_witness_cube_with_indexes()
+        units_all = cube.get("stage1a_units") or []
+
+        canon_q = LEGACY_KEY_ALIASES.get(query, EXTENDED_KEY_ALIASES.get(query, query))
+        expanded_cands = self._expand_witness_slot_candidates(query)
+        presanctified_keys = {
+            "liturgikon.cherubic_hymn_presanctified",
+            "cherubic_hymn_presanctified",
+            "triodion.now_the_powers",
+            "PROP.TRIOD.CHERUBIC_PRESANCTIFIED",
+            "LIT-CHERUBIC_HYMN_PRESANCTIFIED-GENERAL-GENERAL-1",
+        }
+        is_presanctified_cherubic = (query in presanctified_keys) or (canon_q in presanctified_keys)
+
+        # 1. Resolve canonical 5-segment structural_id (without hijacking get_text's Royal Doors aliases)
+        resolved_sid = None
+        valid_bb_sids = None
+        if hasattr(self, "atomic_corpus_db") and self.atomic_corpus_db:
+            for cand_q in expanded_cands:
+                if cand_q in self.atomic_corpus_db:
+                    resolved_sid = cand_q
+                    break
+                if cand_q in ATOMIC_CORPUS_HUB_ALIASES:
+                    cand_a = ATOMIC_CORPUS_HUB_ALIASES[cand_q]
+                    resolved_sid = cand_a if cand_a in self.atomic_corpus_db else self.atomic_corpus_aliases.get(cand_a)
+                    if resolved_sid:
+                        break
+                if hasattr(self, "atomic_corpus_aliases") and cand_q in self.atomic_corpus_aliases:
+                    resolved_sid = self.atomic_corpus_aliases[cand_q]
+                    break
+                if "-" in cand_q and re.match(r"^[A-Z0-9_]+(?:-[A-Z0-9_]+){3,}$", cand_q):
+                    if valid_bb_sids is None:
+                        valid_bb_sids = self._ensure_backbone_valid_sids()
+                    if cand_q in valid_bb_sids:
+                        resolved_sid = cand_q
+                        break
+
+        backbone_aliases = self._ensure_backbone_alias_map()
+        backbone_sid = None
+        for cand_q in expanded_cands:
+            if cand_q in backbone_aliases:
+                cand_bb = backbone_aliases[cand_q]
+                if not (
+                    ".vespers." in cand_q
+                    and "little_vespers" not in cand_q
+                    and any(b in cand_bb for b in ("-LITTLE_VESPERS-", "-LITURGY-", "-MATINS-"))
+                ):
+                    backbone_sid = cand_bb
+                    break
+            if "-" in cand_q and re.match(r"^[A-Za-z0-9_]+(?:-[A-Za-z0-9_]+){3,}$", cand_q):
+                if valid_bb_sids is None:
+                    valid_bb_sids = self._ensure_backbone_valid_sids()
+                cand_up = cand_q.upper()
+                if cand_up in valid_bb_sids:
+                    backbone_sid = cand_up
+                    break
+        if not resolved_sid and backbone_sid:
+            resolved_sid = backbone_sid
+        if is_presanctified_cherubic and not resolved_sid:
+            resolved_sid = "LIT-CHERUBIC_HYMN_PRESANCTIFIED-GENERAL-GENERAL-1"
+
+        # Recognize direct 5-segment unattested skeleton structural_ids from 00_service_books_backbone.json
+        if not resolved_sid and query and "-" in query and re.match(r"^[A-Za-z0-9_]+(?:-[A-Za-z0-9_]+){3,}$", query):
+            q_up = query.upper()
+            if q_up in (self.atomic_corpus_db or {}):
+                resolved_sid = q_up
+            else:
+                if valid_bb_sids is None:
+                    valid_bb_sids = self._ensure_backbone_valid_sids()
+                if q_up in valid_bb_sids:
+                    resolved_sid = q_up
+
+        entry_rec = (
+            self.atomic_corpus_db.get(resolved_sid)
+            if (resolved_sid and hasattr(self, "atomic_corpus_db") and self.atomic_corpus_db)
+            else None
+        )
+
+        # 2. Resolve canonical podoben_id & parent_heirmos_id (case-insensitively and across automela.* aliases)
+        pod_alias_map = cube.get("podoben_alias_map") or {}
+        pod_aliases_ci = rt.get("pod_aliases_ci") or {}
+        pod_models_ci = rt.get("pod_models_ci") or {}
+        heirmoi_ci = rt.get("heirmoi_ci") or {}
+
+        direct_pod_alias_hit = pod_alias_map.get(query) or (pod_aliases_ci.get(query.lower()) if query else None)
+        direct_pod_model_hit = pod_models_ci.get(query.upper()) if query else None
+        is_direct_podoben_query = bool(
+            direct_pod_alias_hit or direct_pod_model_hit or (query and query.upper().startswith("POD."))
+        )
+        podoben_id = (
+            direct_pod_alias_hit
+            or direct_pod_model_hit
+            or (entry_rec.get("podoben_id") if entry_rec else None)
+        )
+
+        direct_heirmos_hit = heirmoi_ci.get(query.upper()) if query else None
+        heirmos_id = (
+            direct_heirmos_hit
+            or (entry_rec.get("parent_heirmos_id") if entry_rec else None)
+        )
+        if not heirmos_id and resolved_sid:
+            m_irm = re.match(r"^IRM-T(\d+)-SUN_MATINS-ODE(\d+)-IRMOS$", resolved_sid)
+            if m_irm:
+                heirmos_id = f"HEIRMOS.T{m_irm.group(1)}.ODE{m_irm.group(2)}"
+
+        # 3. Collect Stage-1A unit indices across slot, backbone slot, chant_unit_id, uid, heirmos, podoben, or Presanctified
+        matched_indices: list[int] = []
+        seen_idx: set[int] = set()
+
+        def _add_indices(idx_list):
+            for ix in idx_list or []:
+                if ix not in seen_idx and 0 <= ix < len(units_all):
+                    seen_idx.add(ix)
+                    matched_indices.append(ix)
+
+        slot_idx_map = rt.get("slot_to_indices") or {}
+        for slot_cand in set(expanded_cands) | {resolved_sid, backbone_sid}:
+            if slot_cand and slot_cand in slot_idx_map:
+                _add_indices(slot_idx_map[slot_cand])
+
+        by_cuid = cube.get("by_chant_unit_id") or {}
+        if query in by_cuid:
+            _add_indices(by_cuid[query])
+        uid_map = rt.get("uid_to_index") or {}
+        if query in uid_map:
+            _add_indices([uid_map[query]])
+
+        if is_presanctified_cherubic:
+            _add_indices(rt.get("presanctified_cherubic_indices") or [])
+
+        if heirmos_id:
+            _add_indices((rt.get("irm_to_indices") or {}).get(heirmos_id, []))
+        if podoben_id and is_direct_podoben_query:
+            _add_indices((rt.get("pod_to_indices") or {}).get(podoben_id, []))
+
+        # Also bridge curated slots <-> their non-CURATED Saturday Vespers / Sunday Matins backbone counterparts
+        curated_backbone_pairs = {
+            "OCT-T1-SAT_VESPERS-CURATED-DOGMATIKON": "OCT-T1-SAT_VESPERS-STICHERA_LORD_I_CALL-DOGMATIKON",
+            "OCT-T1-SAT_VESPERS-STICHERA_LORD_I_CALL-DOGMATIKON": "OCT-T1-SAT_VESPERS-CURATED-DOGMATIKON",
+            "OCT-T1-SAT_VESPERS-CURATED-STICHERA_1": "OCT-T1-SAT_VESPERS-STICHERA_LORD_I_CALL-1",
+            "OCT-T1-SAT_VESPERS-STICHERA_LORD_I_CALL-1": "OCT-T1-SAT_VESPERS-CURATED-STICHERA_1",
+            "OCT-T1-SAT_VESPERS-CURATED-APOSTICHA_1": "OCT-T1-SAT_VESPERS-STICHERA_APOSTICHA-1",
+            "OCT-T1-SAT_VESPERS-STICHERA_APOSTICHA-1": "OCT-T1-SAT_VESPERS-CURATED-APOSTICHA_1",
+            "OCT-T1-SAT_VESPERS-TROPARION-1": "OCT-T1-SUN_MATINS-TROPARION-1",
+            "OCT-T1-SUN_MATINS-TROPARION-1": "OCT-T1-SAT_VESPERS-TROPARION-1",
+            "OCT-T2-SAT_VESP-CURATED_LIC-DOGMATIKON": "OCT-T2-SAT_VESPERS-STICHERA_LORD_I_CALL-GLORY_BOTH_NOW",
+            "OCT-T2-SAT_VESP-CURATED_LIC-STICHERON_1": "OCT-T2-SAT_VESPERS-STICHERA_LORD_I_CALL-1",
+            "OCT-T2-SAT_VESPERS-STICHERA_LORD_I_CALL-1": "OCT-T2-SAT_VESP-CURATED_LIC-STICHERON_1",
+            "OCT-T3-SAT_VESP-CURATED_LIC-STICHERON_1": "OCT-T3-SAT_VESPERS-STICHERA_LORD_I_CALL-1",
+            "OCT-T3-SAT_VESPERS-STICHERA_LORD_I_CALL-1": "OCT-T3-SAT_VESP-CURATED_LIC-STICHERON_1",
+        }
+        if resolved_sid in curated_backbone_pairs and not matched_indices:
+            _add_indices(slot_idx_map.get(curated_backbone_pairs[resolved_sid], []))
+
+        # If entry_rec has attesting irm_* witnesses in recension_witnesses and matched_indices is still empty,
+        # pull shard collation witness_stack UIDs lazily so curated Shard 01..04 slots expose their collated Stage-1A scans
+        shard_rationale = None
+        if entry_rec and (include_shard_collation or (not matched_indices and any(k.startswith("irm_") for k in (entry_rec.get("recension_witnesses") or {})))):
+            shard_rationale = self._load_shard_entry_collation(entry_rec.get("corpus_division"), resolved_sid)
+            wcm = (shard_rationale or {}).get("witness_collation_matrix") or {}
+            for _cid, cinfo in (wcm.get("notated_codices") or {}).items():
+                if isinstance(cinfo, dict):
+                    for ws_item in cinfo.get("witness_stack") or []:
+                        if isinstance(ws_item, dict):
+                            ws_cuid = ws_item.get("chant_unit_id")
+                            if ws_cuid and ws_cuid in by_cuid:
+                                _add_indices(by_cuid[ws_cuid])
+
+        media_bundle = self._get_monument_media_resolver()
+        media_idx = media_bundle[0] if media_bundle else None
+        fmt_uri_fn = media_bundle[1] if media_bundle else None
+        chant_codices_meta = (cube.get("monuments") or {}).get("chant_codices") or {}
+
+        duplicate_scans_collapsed = 0
+        stage1a_witnesses: list[dict] = []
+        for ix in matched_indices:
+            u = units_all[ix]
+            if u.get("dup") and not include_duplicate_scans:
+                duplicate_scans_collapsed += 1
+                continue
+            slug = u.get("slug") or ""
+            scan_rel = u.get("scan") or ""
+            codex_meta = chant_codices_meta.get(slug) or {}
+            portable_dir = codex_meta.get("portable_dir")
+            portable_scan = f"{portable_dir}/{scan_rel}" if (portable_dir and scan_rel) else None
+
+            media_info = None
+            if media_idx is not None and slug:
+                leaf_name = os.path.basename(scan_rel) if scan_rel else ""
+                resolved_leaf = media_idx.resolve_stage1a_leaf(slug, leaf_name) if leaf_name else None
+                if resolved_leaf:
+                    portable_scan = resolved_leaf.get("portable_scan_path") or portable_scan
+                    media_info = resolved_leaf.get("scan_uri_info")
+                elif portable_scan and fmt_uri_fn is not None:
+                    media_info = fmt_uri_fn(portable_scan, media_idx.lib_root)
+
+            if media_info is None:
+                media_info = {
+                    "portable_path": portable_scan,
+                    "file_uri": None,
+                    "verified_on_disk": False,
+                    "drive_status": "UNAVAILABLE",
+                }
+
+            stage1a_witnesses.append({
+                "unit_uid": u.get("uid"),
+                "chant_unit_id": u.get("cuid"),
+                "storage_slug": slug,
+                "codex_id": codex_meta.get("codex_id"),
+                "folio": u.get("fol"),
+                "pdf_page": u.get("ppg"),
+                "tone": u.get("tone"),
+                "genre": u.get("gen"),
+                "diplomatic_slavonic": u.get("dip"),
+                "scan_geometry": u.get("geom"),
+                "google_model_epoch_id": u.get("epoch"),
+                "is_duplicate_scan": bool(u.get("dup")),
+                "duplicate_of": u.get("dup_of"),
+                "portable_scan_path": portable_scan,
+                "media_uri_info": media_info,
+            })
+
+        # 4. Match Stage-1C certified symbolic witnesses (7 runs)
+        certified_runs = (cube.get("stage1c_symbolic_witnesses") or {}).get("certified_runs") or []
+        stage1c_matches: list[dict] = []
+        sid_upper = (resolved_sid or query).upper()
+        for run in certified_runs:
+            wid = str(run.get("witness_id") or "")
+            matched_s1c = False
+            if wid.upper() == query.upper() or wid.upper() == sid_upper:
+                matched_s1c = True
+            elif wid == "IRM.T1.ODE1_TVOYA_POBEDITELNAYA" and (
+                heirmos_id == "HEIRMOS.T1.ODE1" or sid_upper in ("IRM-T1-SUN_MATINS-ODE1-IRMOS", "OCT-T1-SUN_MATINS-CANON_ODE_1-C1_IRMOS")
+            ):
+                matched_s1c = True
+            elif wid == "IRM.T1.CANON_HEIRMOI_FULL" and (
+                (heirmos_id and heirmos_id.startswith("HEIRMOS.T1.")) or sid_upper.startswith("IRM-T1-SUN_MATINS-ODE")
+            ):
+                matched_s1c = True
+            elif wid == "ORD.VIGIL.PSALM103_AND_GREAT_LITANY" and sid_upper in (
+                "HOR-DAILY_OFFICE-VESPERS-ORDINARY-PSALM_103",
+                "HOR-DAILY_OFFICE-VESPERS-ORDINARY-GREAT_LITANY",
+            ):
+                matched_s1c = True
+            elif wid == "OCT.T1.DOGMATIKON_VSEMIRNUYU_SLAVU" and sid_upper in (
+                "OCT-T1-SAT_VESPERS-CURATED-DOGMATIKON",
+                "OCT-T1-SAT_VESPERS-STICHERA_LORD_I_CALL-DOGMATIKON",
+            ):
+                matched_s1c = True
+            elif wid == "OCT.T1.PSALM140_SAMOHLASEN_FORMULA" and sid_upper in (
+                "HOR-DAILY_OFFICE-VESPERS-ORDINARY-PSALM_140",
+                "OCT-T1-SAT_VESPERS-CURATED-STICHERA_1",
+                "OCT-T1-SAT_VESPERS-STICHERA_LORD_I_CALL-1",
+            ):
+                matched_s1c = True
+            elif wid == "PODOBEN.T5.PREPODOBNE_OTCHE" and podoben_id == "POD.T5.PREPODOBNE_OTCHE":
+                matched_s1c = True
+            elif wid == "MEN.FEB02.GREAT_VESPERS_BOOKLET" and (
+                sid_upper.startswith("MEN-0202-") or canon_q.startswith(("menaion.02_02.", "menaion.0202."))
+            ):
+                matched_s1c = True
+            if matched_s1c:
+                stage1c_matches.append(copy.deepcopy(run))
+
+        # 5. Match Score Fact KB pointers (22 podoben pointers / 23 total records)
+        sfkb_map = cube.get("score_fact_kb_pointers") or {}
+        sfkb_matches: list[dict] = []
+        if podoben_id and podoben_id in sfkb_map:
+            sfkb_matches.append(copy.deepcopy(sfkb_map[podoben_id]))
+        else:
+            for sf_entry in sfkb_map.values():
+                if query in (sf_entry.get("score_fact_kb_ids") or []) or query == sf_entry.get("score_fact_kb_id"):
+                    sfkb_matches.append(copy.deepcopy(sf_entry))
+
+        recension_witnesses = copy.deepcopy(entry_rec.get("recension_witnesses") or {}) if entry_rec else {}
+        slavonic_stacked = copy.deepcopy(entry_rec.get("slavonic_witnesses_stacked") or {}) if entry_rec else {}
+
+        # Supplement curated Hub recension witnesses (Royal Doors & Stamford 2014) when present on disk,
+        # respecting strict_corpus_mode so cross-recension witnesses are omitted when strict isolation is active.
+        strict_active = (
+            bool(strict_corpus_mode)
+            if strict_corpus_mode is not None
+            else bool(getattr(self, "strict_corpus_mode", False))
+        )
+        active_ver = active_recension or getattr(self, "version_id", "royal_doors")
+        rec_lookup_keys = (
+            ["liturgikon.cherubic_hymn_presanctified"]
+            if is_presanctified_cherubic
+            else [k for k in expanded_cands if k]
+        )
+        rd_map = getattr(self, "royal_doors_db", {}) or {}
+        st_map = getattr(self, "stamford_db", {}) or {}
+        if "royal_doors" not in recension_witnesses and (not strict_active or active_ver == "royal_doors"):
+            for rk in rec_lookup_keys:
+                rd_val = rd_map.get(rk)
+                if isinstance(rd_val, dict) and rd_val.get("content") and not self._is_stub_record(rd_val):
+                    recension_witnesses["royal_doors"] = {"text": rd_val["content"], "source": "Royal Doors"}
+                    break
+        if "stamford_2014" not in recension_witnesses and "stamford_or_1988_source" not in recension_witnesses and (
+            not strict_active or active_ver in ("stamford_2014", "stamford")
+        ):
+            for rk in rec_lookup_keys:
+                st_val = st_map.get(rk)
+                if isinstance(st_val, dict) and st_val.get("content") and not self._is_stub_record(st_val):
+                    recension_witnesses["stamford_2014"] = {"text": st_val["content"], "source": "Stamford 2014"}
+                    break
+
+        result = {
+            "query": query,
+            "resolved_structural_id": resolved_sid,
+            "podoben_id": podoben_id,
+            "parent_heirmos_id": heirmos_id,
+            "podoben_model": copy.deepcopy((cube.get("podoben_models") or {}).get(podoben_id)) if podoben_id else None,
+            "recension_witnesses": recension_witnesses,
+            "slavonic_witnesses_stacked": slavonic_stacked,
+            "stage1a_notated_witnesses": stage1a_witnesses,
+            "stage1a_count": len(stage1a_witnesses),
+            "duplicate_scans_collapsed": duplicate_scans_collapsed,
+            "stage1c_symbolic_witnesses": stage1c_matches,
+            "score_fact_kb_pointers": sfkb_matches,
+        }
+        if include_shard_collation:
+            if shard_rationale is None and entry_rec and resolved_sid:
+                shard_rationale = self._load_shard_entry_collation(entry_rec.get("corpus_division"), resolved_sid)
+            result["shard_collation_rationale"] = shard_rationale or {}
+            wcm_out = (shard_rationale or {}).get("witness_collation_matrix") or {}
+            flat_ws = []
+            for codex_k, codex_v in (wcm_out.get("notated_codices") or {}).items():
+                if isinstance(codex_v, dict):
+                    for ws_it in codex_v.get("witness_stack") or []:
+                        if isinstance(ws_it, dict):
+                            item_copy = dict(ws_it)
+                            item_copy.setdefault("codex_key", codex_k)
+                            flat_ws.append(item_copy)
+            result["witness_stack"] = flat_ws
+        return result
 
     @staticmethod
     def _is_stub_record(val) -> bool:
@@ -578,9 +1883,40 @@ class TextDBMixin:
 
     def _resolve_from_atomic_corpus(self, text_id: str, target_rec: str):
         """
-        Resolves a differentiated recension witness from the 4-Shard Shared Atomic Corpus
-        (`self.atomic_corpus_db`) if present and non-stubbed for `target_rec`.
+        Resolves a differentiated recension witness from the 5-Shard Shared Atomic Corpus
+        (`self.atomic_corpus_db`) if present and non-stubbed for `target_rec`, or from the
+        41-Monument Universal Atomic Corpus when `text_id` is a monument `corpus_id`.
         """
+        tid_str = str(text_id or "").strip()
+        if (
+            ":P" in tid_str
+            or ":C" in tid_str
+            or (
+                tid_str.startswith(("TYP.", "TRE.", "ANT.", "SYN.", "LEX.", "HOR.", "OCT.", "LIT.", "TRI.", "PEN."))
+                and (".C" in tid_str or ".T" in tid_str or ".P" in tid_str)
+            )
+        ):
+            mon_unit = self.get_monument_atomic_unit(tid_str)
+            if mon_unit:
+                cid = mon_unit.get("corpus_id", tid_str)
+                eng_txt = mon_unit.get("english_text") or ""
+                return {
+                    "id": text_id,
+                    "structural_id": cid,
+                    "corpus_id": cid,
+                    "monument_id": mon_unit.get("monument_id"),
+                    "unit_class": mon_unit.get("unit_class"),
+                    "unit_subtype": mon_unit.get("unit_subtype"),
+                    "content": eng_txt,
+                    "slavonic_incipit": mon_unit.get("slavonic_incipit"),
+                    "slavonic_text": mon_unit.get("slavonic_text"),
+                    "coordinates": mon_unit.get("coordinates"),
+                    "hymnographic_metadata": mon_unit.get("hymnographic_metadata"),
+                    "euchological_and_rubrical_metadata": mon_unit.get("euchological_and_rubrical_metadata"),
+                    "provenance": mon_unit.get("provenance"),
+                    "source": f"Monument Atomic Corpus ({mon_unit.get('monument_id')})",
+                    "recension_resolved": mon_unit.get("monument_id") or "atomic_corpus",
+                }
         if not hasattr(self, "atomic_corpus_db") or not self.atomic_corpus_db:
             return None
         canon_id = LEGACY_KEY_ALIASES.get(text_id, EXTENDED_KEY_ALIASES.get(text_id, text_id))
@@ -594,6 +1930,17 @@ class TextDBMixin:
             is_direct_sid = True
         elif hasattr(self, "atomic_corpus_aliases"):
             sid = self.atomic_corpus_aliases.get(text_id) or self.atomic_corpus_aliases.get(canon_id)
+        if not sid:
+            backbone_aliases = self._ensure_backbone_alias_map()
+            for cand_k in (text_id, tid_str.lower(), canon_id):
+                cand_bb = backbone_aliases.get(cand_k)
+                if cand_bb and not (
+                    ".vespers." in cand_k
+                    and "little_vespers" not in cand_k
+                    and any(b in cand_bb for b in ("-LITTLE_VESPERS-", "-LITURGY-", "-MATINS-"))
+                ):
+                    sid = cand_bb
+                    break
         if not sid:
             return None
         entry_rec = self.atomic_corpus_db.get(sid)
@@ -769,6 +2116,7 @@ class TextDBMixin:
         expanded = []
         if text_id in ("troparion_resurrection", "resurrection_troparion"):
             expanded.extend([
+                f"tone_{tone}.troparion.resurrection",
                 f"tone_{tone}.sat_vespers.troparia",
                 f"octoechos.tone_{tone}.vespers.troparion",
                 f"octoechos.troparion_tone_{tone}",
@@ -815,6 +2163,7 @@ class TextDBMixin:
         elif text_id in ("stichera_feast", "stichera_saint", "stichera_forefeast", "stichera_afterfeast"):
             if mm_dd:
                 expanded.extend([
+                    f"menaion.{mmdd}.vespers.stichera_lord_i_call",
                     f"menaion.{mm_dd}.vespers.stichera_lord_i_call",
                     f"menaion.{mm_dd}.stichera_vespers",
                     f"menaion.{mmdd}.vespers.stichera_vespers",
@@ -822,6 +2171,8 @@ class TextDBMixin:
         elif text_id in ("doxastikon_feast", "feast_doxastikon", "doxastikon_saint", "saint_doxastikon", "doxastikon_forefeast"):
             if mm_dd:
                 expanded.extend([
+                    f"menaion.{mmdd}.vespers.doxastichon_lord_i_call",
+                    f"menaion.{mm_dd}.vespers.doxastichon_lord_i_call",
                     f"menaion.{mm_dd}.vespers.stichera_lord_i_call_glory",
                     f"menaion.{mm_dd}.vespers.doxastikon",
                     f"menaion.{mmdd}.vespers.doxastikon",
@@ -829,6 +2180,8 @@ class TextDBMixin:
         elif text_id in ("aposticha_feast", "aposticha_saint", "aposticha_forefeast", "aposticha_afterfeast"):
             if mm_dd:
                 expanded.extend([
+                    f"menaion.{mmdd}.vespers.stichera_aposticha",
+                    f"menaion.{mm_dd}.vespers.stichera_aposticha",
                     f"menaion.{mm_dd}.vespers.aposticha",
                     f"menaion.{mmdd}.vespers.aposticha",
                 ])
@@ -998,7 +2351,7 @@ class TextDBMixin:
         return None
 
 
-    def get_text(self, text_id, logic_requirement=None, context=None):
+    def get_text(self, text_id, logic_requirement=None, context=None, *, include_witness_summary: bool = False):
         """
         Public accessor for text_db.
         Implements domain-aware recension resolution ('ordinaries' vs. 'propers') and deterministic fallback:
@@ -1008,7 +2361,42 @@ class TextDBMixin:
              Selected Recension -> Royal Doors -> Stamford 2014 -> General Menaion (for minor saints)
           3. Psalter / Biblical Lectionary Cantorial Directive handler
           4. Structured Unresolved Canonical Gap (`is_missing=True`, `canonical_gap_badge`)
+          5. Optional Stage 4 witness-cube summary (`include_witness_summary=True`, default `False`).
         """
+        resolved_lookup_key = str(text_id or "")
+
+        def _attach_opt_in_witness_summary(res_obj):
+            if not include_witness_summary or not isinstance(res_obj, dict):
+                return res_obj
+            if "witness_summary" in res_obj:
+                return res_obj
+            raw_tid = str(text_id or "")
+            target_ws_key = str(
+                res_obj.get("structural_id")
+                or (resolved_lookup_key if resolved_lookup_key and resolved_lookup_key != raw_tid else None)
+                or res_obj.get("id")
+                or res_obj.get("canonical_gap_key")
+                or resolved_lookup_key
+                or raw_tid
+            )
+            stack = self.get_slot_witness_stack(
+                target_ws_key,
+                include_duplicate_scans=False,
+                include_shard_collation=False,
+                strict_corpus_mode=strict_mode,
+                active_recension=active_rec,
+            )
+            res_obj["witness_summary"] = {
+                "resolved_structural_id": stack.get("resolved_structural_id"),
+                "podoben_id": stack.get("podoben_id"),
+                "parent_heirmos_id": stack.get("parent_heirmos_id"),
+                "recension_witness_count": len(stack.get("recension_witnesses") or {}),
+                "slavonic_stacked_count": len(stack.get("slavonic_witnesses_stacked") or {}),
+                "stage1a_notated_count": stack.get("stage1a_count", 0),
+                "stage1c_symbolic_count": len(stack.get("stage1c_symbolic_witnesses") or []),
+                "score_fact_kb_count": len(stack.get("score_fact_kb_pointers") or []),
+            }
+            return res_obj
         item = None
         explicit_recension = context.get("recension") if context else None
         strict_mode = bool(
@@ -1170,9 +2558,24 @@ class TextDBMixin:
                 return None
 
             # 2. Primary Modular Recensions: royal_doors, stamford_2014, st_sergius, sheptytsky_2021, lviv
+            def _is_curated_atomic_hub_override(cand_k: str, canon_key: str) -> bool:
+                if cand_k in ATOMIC_CORPUS_HUB_ALIASES or canon_key in ATOMIC_CORPUS_HUB_ALIASES:
+                    return True
+                if not hasattr(self, "atomic_corpus_aliases") or not hasattr(self, "atomic_corpus_db"):
+                    return False
+                sid_hit = self.atomic_corpus_aliases.get(cand_k) or self.atomic_corpus_aliases.get(canon_key)
+                if not sid_hit or sid_hit not in self.atomic_corpus_db:
+                    return False
+                rec_hit = self.atomic_corpus_db[sid_hit]
+                return bool(
+                    rec_hit.get("corpus_division") == "ORDINARIUM_PRIMITIVES"
+                    or "CURATED" in sid_hit
+                    or "royal_doors" in (rec_hit.get("recension_witnesses") or {})
+                )
+
             if target_rec == "royal_doors":
                 canon_k = LEGACY_KEY_ALIASES.get(candidate_key, EXTENDED_KEY_ALIASES.get(candidate_key, candidate_key))
-                is_hub_alias = (candidate_key in ATOMIC_CORPUS_HUB_ALIASES) or (canon_k in ATOMIC_CORPUS_HUB_ALIASES) or (hasattr(self, "atomic_corpus_aliases") and (candidate_key in self.atomic_corpus_aliases or canon_k in self.atomic_corpus_aliases))
+                is_hub_alias = _is_curated_atomic_hub_override(candidate_key, canon_k)
                 rd_domain_db = getattr(self, f"royal_doors_{domain}_db", None)
                 rd_direct = (db_get(self.royal_doors_db, candidate_key) if hasattr(self, "royal_doors_db") else None) or (db_get(rd_domain_db, candidate_key) if rd_domain_db else None)
                 if rd_direct and not self._is_stub_record(rd_direct) and not is_hub_alias:
@@ -1198,7 +2601,7 @@ class TextDBMixin:
 
             if target_rec in ("stamford_2014", "stamford"):
                 canon_k = LEGACY_KEY_ALIASES.get(candidate_key, EXTENDED_KEY_ALIASES.get(candidate_key, candidate_key))
-                is_hub_alias = (candidate_key in ATOMIC_CORPUS_HUB_ALIASES) or (canon_k in ATOMIC_CORPUS_HUB_ALIASES) or (hasattr(self, "atomic_corpus_aliases") and (candidate_key in self.atomic_corpus_aliases or canon_k in self.atomic_corpus_aliases))
+                is_hub_alias = _is_curated_atomic_hub_override(candidate_key, canon_k)
                 st_domain_db = getattr(self, f"stamford_{domain}_db", None)
                 st_direct = (db_get(self.stamford_db, candidate_key) if hasattr(self, "stamford_db") else None) or (db_get(st_domain_db, candidate_key) if st_domain_db else None)
                 if st_direct and not self._is_stub_record(st_direct) and not is_hub_alias:
@@ -1317,6 +2720,7 @@ class TextDBMixin:
                 item = lookup_in_recension_tier(active_rec, c_key)
                 if item:
                     resolved_recension = active_rec
+                    resolved_lookup_key = c_key
                     break
 
         # 1. Deterministic Fallback Chain (disabled when strict_corpus_mode is True)
@@ -1342,6 +2746,7 @@ class TextDBMixin:
                         item = lookup_in_recension_tier(fb_rec, c_key)
                         if item:
                             resolved_recension = fb_rec
+                            resolved_lookup_key = c_key
                             warn_msg = f"WARNING: Key '{text_id}' missing in '{active_rec}' for language '{language}'. Falling back to '{fb_rec}'."
                             if hasattr(self, "log"):
                                 self.log(warn_msg)
@@ -1364,6 +2769,7 @@ class TextDBMixin:
                         item = lookup_in_recension_tier(fb_rec, c_key)
                         if item:
                             resolved_recension = fb_rec
+                            resolved_lookup_key = c_key
                             break
                     if item:
                         break
@@ -1374,12 +2780,15 @@ class TextDBMixin:
                     item = db_get(self.text_db, c_key)
                     if item and not self._is_unpopulated_gap(item):
                         resolved_recension = "stamford_2014"
+                        resolved_lookup_key = c_key
                         break
                     item = None
 
             if not item and hasattr(self, "propers_web_db") and self.propers_web_db:
                 for c_key in candidate_keys:
                     item = db_get(self.propers_web_db, c_key)
+                    if item:
+                        resolved_lookup_key = c_key
                     if not item:
                         m = re.match(r'menaion\.([a-z]{3})_(\d{2})\.(?:.*?\.)?([a-z_]+)$', c_key)
                         if m:
@@ -1398,24 +2807,39 @@ class TextDBMixin:
                                     item = db_get(self.propers_web_db, cand_k)
                                     if item:
                                         resolved_recension = "royal_doors"
+                                        resolved_lookup_key = c_key
                                         break
                     if item:
                         break
 
         # 1.5 Dynamic Variable Resolution
         if not item and context:
-            resolved_val = self._resolve_variable_ref(text_id, context)
+            resolved_val = self._resolve_variable_ref(text_id, context, logic_requirement=logic_requirement)
             if resolved_val:
                 if isinstance(resolved_val, dict):
-                    item = resolved_val
+                    if "_unresolved_concrete_key" in resolved_val:
+                        resolved_lookup_key = str(resolved_val["_unresolved_concrete_key"])
+                    else:
+                        resolved_id = resolved_val.get("id") or resolved_val.get("canonical_gap_key")
+                        if resolved_id:
+                            resolved_lookup_key = str(resolved_id)
+                        item = resolved_val
                 elif isinstance(resolved_val, str) and resolved_val != text_id:
-                    item = self.get_text(resolved_val, logic_requirement, context)
+                    resolved_lookup_key = resolved_val
+                    item = self.get_text(
+                        resolved_val,
+                        logic_requirement,
+                        context,
+                        include_witness_summary=include_witness_summary,
+                    )
 
         if item:
             # Deep copy to avoid mutation
             item = copy.deepcopy(item)
             if isinstance(item, str):
                 item = {"id": text_id, "content": item, "source": "System Logic"}
+            elif isinstance(item, dict) and not item.get("id") and not item.get("is_missing"):
+                item["id"] = resolved_lookup_key or text_id
             
             # Attach fallback provenance pill when resolved from a fallback recension
             if (
@@ -1467,7 +2891,7 @@ class TextDBMixin:
                 if "rubric" in item and isinstance(item["rubric"], str):
                     item["rubric"] = self._normalize_ugcc_text(item["rubric"])
                 
-            return item
+            return _attach_opt_in_witness_summary(item)
         
         # 2. General Menaion Fallback (when not in strict_corpus_mode)
         if not strict_mode and self.general_menaion_db:
@@ -1507,12 +2931,12 @@ class TextDBMixin:
                         rendered_item["_source"] = f"General Menaion ({st_class})"
                         rendered_item["is_fallback"] = True
                         rendered_item["provenance_pill"] = f"[General Menaion: {cat_label}]"
-                        return rendered_item
+                        return _attach_opt_in_witness_summary(rendered_item)
 
         # 3. Psalter Kathisma & Biblical Lectionary Cantorial Directive Handler
         directive_item = self._resolve_cantorial_directive(text_id, context)
         if directive_item:
-            return directive_item
+            return _attach_opt_in_witness_summary(directive_item)
 
         # 4. Missing Handler (Human-readable clean placeholder + structured SGC-04 gap metadata)
         humanized = self.canonical_humanize_key(text_id)
@@ -1526,14 +2950,14 @@ class TextDBMixin:
             rec_name = RECENSION_DISPLAY_LABELS.get(active_rec, active_rec.replace("_", " ").title())
         else:
             rec_name = getattr(self, "version_id", "royal_doors").replace("_", " ").title()
-        return {
+        return _attach_opt_in_witness_summary({
             "title": humanized,
             "content": f"[{humanized} (Missing in {rec_name}{req_str})]",
             "source": "System Logic",
             "is_missing": True,
             "canonical_gap_key": text_id,
             "canonical_gap_badge": f"[UNRESOLVED_CANONICAL_GAP: {text_id}]"
-        }
+        })
 
     @staticmethod
     def canonical_humanize_key(key: str) -> str:
@@ -1638,119 +3062,211 @@ class TextDBMixin:
         return None
 
 
-    def _resolve_variable_ref(self, ref_key, context):
+    def _resolve_variable_ref(self, ref_key, context, logic_requirement=None):
         """
-        Resolves a dynamic reference like 'stichera_resurrection' to a concrete key 
+        Resolves a dynamic reference like 'stichera_resurrection' to a concrete key
         like 'tone_1.sat_vespers.stichera_lord_i_call' based on context.
         """
-        tone = context.get('tone', 1)
-        
-        # Mapping table for abstract variable_refs -> concrete DB keys
-        mapping = {
-            "stichera_resurrection": f"tone_{tone}.sat_vespers.stichera_lord_i_call",
-            "aposticha_resurrection": f"tone_{tone}.sat_vespers.stichera_aposticha",
-            "troparion_resurrection": f"tone_{tone}.sat_vespers.troparia",
-            "sessional_resurrection_1": f"tone_{tone}.sun_matins.sessionals",
-            "stichera_praises": f"tone_{tone}.sun_matins.stichera_praises",
+        def _try_concrete_candidates(cand_keys: list[str]):
+            valid_cands = [ck for ck in cand_keys if ck and ck != ref_key]
+            for ck in valid_cands:
+                res_item = self.get_text(ck, logic_requirement=logic_requirement, context=context)
+                if isinstance(res_item, dict) and not res_item.get("is_missing"):
+                    if not res_item.get("id"):
+                        res_item["id"] = ck
+                    return res_item
+            if valid_cands:
+                return {"_unresolved_concrete_key": valid_cands[0]}
+            return None
+
+        tone = context.get("tone", 1)
+
+        # Mapping table for abstract variable_refs -> ordered concrete DB key candidates
+        mapping: dict[str, list[str]] = {
+            "stichera_resurrection": [f"tone_{tone}.sat_vespers.stichera_lord_i_call"],
+            "aposticha_resurrection": [f"tone_{tone}.sat_vespers.stichera_aposticha"],
+            "troparion_resurrection": [
+                f"tone_{tone}.troparion.resurrection",
+                f"tone_{tone}.sat_vespers.troparia",
+            ],
+            "sessional_resurrection_1": [f"tone_{tone}.sun_matins.sessionals"],
+            "stichera_praises": [f"tone_{tone}.sun_matins.stichera_praises"],
         }
-        
-        # Eothinon mapping
-        eothinon_id = context.get('eothinon_gospel', 1)
+
+        # Eothinon mapping (supports eothinon_gospel, eothinon_number, and eothinon context keys)
+        eothinon_id = (
+            context.get("eothinon_gospel")
+            or context.get("eothinon_number")
+            or context.get("eothinon")
+            or 1
+        )
         mapping.update({
-            "eothinon_gospel": f"eothinon_{eothinon_id}_gospel",
-            "eothinon_hymn": f"eothinon_{eothinon_id}_stichera", 
-            "exapostilarion_resurrection": f"eothinon_{eothinon_id}_exapostilarion",
+            "eothinon_gospel": [f"eothinon.{eothinon_id}.gospel", f"eothinon_{eothinon_id}_gospel"],
+            "eothinon_hymn": [f"eothinon.{eothinon_id}.stichera", f"eothinon_{eothinon_id}_stichera"],
+            "eothinon_gospel_sticheron": [f"eothinon.{eothinon_id}.stichera", f"eothinon_{eothinon_id}_stichera"],
+            "exapostilarion_resurrection": [
+                f"eothinon.{eothinon_id}.exapostilarion",
+                f"eothinon_{eothinon_id}_exapostilarion",
+            ],
         })
 
-        # Triodion Mapping
-        triodion_key = context.get('triodion_day_key') 
+        # Triodion Mapping (flat recension keys first, then legacy nested root fallback)
+        triodion_key = context.get("triodion_day_key")
         if triodion_key:
-             # Look up the text_key from logic
-             logic_entry = self.triodion_logic.get('logic_map', {}).get(triodion_key, {})
-             # Try top-level then variables
-             text_key = logic_entry.get('text_key')
-             if not text_key:
-                  text_key = logic_entry.get('variables', {}).get('text_key')
-                  
-             # Look up root in primary_db, backup_db, or text_db
-             root = None
-             if text_key:
-                 root = (self.primary_db.get(text_key) if hasattr(self, "primary_db") and self.primary_db is not None else None) or (self.backup_db.get(text_key) if hasattr(self, "backup_db") and self.backup_db else None) or self.text_db.get(text_key)
-             
-             if root:
-                  # Resolver Helper
-                  def get_triodion_content(service_prefix, section_prefix):
-                      service_key = self._find_fuzzy_key(root, service_prefix)
-                      if service_key:
-                          section_key = self._find_fuzzy_key(root[service_key], section_prefix)
-                          if section_key:
-                              return root[service_key][section_key]
-                      return None
+            logic_entry = self.triodion_logic.get("logic_map", {}).get(triodion_key, {})
+            text_key = logic_entry.get("text_key") or logic_entry.get("variables", {}).get("text_key")
 
-                  # Map Dynamic Keys
-                  result = None
-                  if ref_key == "stichera_triodion":
-                      result = get_triodion_content("saturday_vespers", "stichera_at_o_lord")
-                  elif ref_key == "aposticha_triodion":
-                      result = get_triodion_content("saturday_vespers", "aposticha")
-                  elif ref_key == "canon_triodion":
-                      result = get_triodion_content("sunday_matins", "ode_9")
-                  elif ref_key == "exapostilarion_triodion":
-                      result = get_triodion_content("sunday_matins", "exapostilarion")
-                  elif ref_key == "stichera_praises_triodion":
-                      result = get_triodion_content("sunday_matins", "stichera_at_the_praises")
-                  elif ref_key == "sessional_triodion":
-                       # Try Matins Sessional
-                       result = get_triodion_content("sunday_matins", "sessional")
+            tri_slugs: list[str] = []
+            for raw_tk in (triodion_key, text_key):
+                if not raw_tk:
+                    continue
+                s = str(raw_tk)
+                if s.startswith("triodion."):
+                    s = s[len("triodion."):]
+                for cand_s in (
+                    s,
+                    re.sub(r"^sunday_of_the_", "", s).replace("_and_", "_"),
+                    re.sub(r"^sunday_", "", s),
+                    f"{re.sub(r'^sunday_', '', s)}_sunday" if s.startswith("sunday_") else None,
+                ):
+                    if cand_s and cand_s not in tri_slugs:
+                        tri_slugs.append(cand_s)
 
-                  if result is not None:
-                      if isinstance(result, list):
-                          return {"content": "\n\n".join(result), "title": "Triodion Prop"}
-                      return result
+            tri_slot_map = {
+                "stichera_triodion": ("vespers.stichera_lord_i_call", "vespers.stichera_vespers"),
+                "aposticha_triodion": ("vespers.stichera_aposticha", "vespers.aposticha"),
+                "canon_triodion": ("matins.canon",),
+                "exapostilarion_triodion": ("matins.exapostilarion",),
+                "stichera_praises_triodion": ("matins.stichera_praises",),
+                "sessional_triodion": ("matins.sessional", "matins.sessionals"),
+            }
+            if ref_key in tri_slot_map and tri_slugs:
+                tri_cands = [
+                    f"triodion.{slug}.{sub_slot}"
+                    for slug in tri_slugs
+                    for sub_slot in tri_slot_map[ref_key]
+                ]
+                for t_ck in tri_cands:
+                    res_t = self.get_text(t_ck, logic_requirement=logic_requirement, context=context)
+                    if isinstance(res_t, dict) and not res_t.get("is_missing"):
+                        res_t.setdefault("id", t_ck)
+                        return res_t
 
-        # Menaion Mapping (Flattened Keys)
-        menaion_key = context.get('menaion_key')
+            root = None
+            if text_key:
+                root = (
+                    (self.primary_db.get(text_key) if hasattr(self, "primary_db") and self.primary_db is not None else None)
+                    or (self.backup_db.get(text_key) if hasattr(self, "backup_db") and self.backup_db else None)
+                    or self.text_db.get(text_key)
+                )
+
+            if root:
+                def get_triodion_content(service_prefix, section_prefix):
+                    service_key = self._find_fuzzy_key(root, service_prefix)
+                    if service_key:
+                        section_key = self._find_fuzzy_key(root[service_key], section_prefix)
+                        if section_key:
+                            return root[service_key][section_key]
+                    return None
+
+                result = None
+                if ref_key == "stichera_triodion":
+                    result = get_triodion_content("saturday_vespers", "stichera_at_o_lord")
+                elif ref_key == "aposticha_triodion":
+                    result = get_triodion_content("saturday_vespers", "aposticha")
+                elif ref_key == "canon_triodion":
+                    result = get_triodion_content("sunday_matins", "ode_9")
+                elif ref_key == "exapostilarion_triodion":
+                    result = get_triodion_content("sunday_matins", "exapostilarion")
+                elif ref_key == "stichera_praises_triodion":
+                    result = get_triodion_content("sunday_matins", "stichera_at_the_praises")
+                elif ref_key == "sessional_triodion":
+                    result = get_triodion_content("sunday_matins", "sessional")
+
+                if result is not None:
+                    fallback_tri_id = (
+                        f"triodion.{tri_slugs[0]}.{tri_slot_map[ref_key][0]}"
+                        if (tri_slugs and ref_key in tri_slot_map)
+                        else ref_key
+                    )
+                    if isinstance(result, list):
+                        return {"id": fallback_tri_id, "content": "\n\n".join(result), "title": "Triodion Prop"}
+                    if isinstance(result, str):
+                        return {"id": fallback_tri_id, "content": result, "title": "Triodion Prop"}
+                    if isinstance(result, dict):
+                        out_tri = copy.deepcopy(result)
+                        out_tri.setdefault("id", fallback_tri_id)
+                        return out_tri
+                    return result
+
+        # Menaion Mapping (supports both menaion.0908 and menaion.09_08 base keys)
+        menaion_key = context.get("menaion_key")
         if menaion_key:
-             target_key = None
-             if ref_key == "stichera_menaion":
-                  target_key = f"{menaion_key}.vespers.stichera_lord_i_call"
-             elif ref_key == "aposticha_menaion":
-                  target_key = f"{menaion_key}.vespers.aposticha"
-             elif ref_key == "litiya_menaion":
-                  target_key = f"{menaion_key}.vespers.litiya"
-             elif ref_key == "sessional_menaion":
-                  target_key = f"{menaion_key}.matins.sessional"
-             elif ref_key == "exapostilarion_menaion":
-                  target_key = f"{menaion_key}.matins.exapostilarion"
-             elif ref_key == "stichera_praises_menaion":
-                  target_key = f"{menaion_key}.matins.stichera_praises"
-             elif ref_key == "canon_menaion":
-                  target_key = f"{menaion_key}.matins.canon"
-             
-             if target_key:
-                  return self.get_text(target_key, context=context)
+            men_bases = [menaion_key]
+            m_mk = re.match(r"^menaion\.(\d{2})_?(\d{2})$", str(menaion_key))
+            if m_mk:
+                mm, dd = m_mk.groups()
+                for b_cand in (f"menaion.{mm}{dd}", f"menaion.{mm}_{dd}"):
+                    if b_cand not in men_bases:
+                        men_bases.append(b_cand)
+
+            men_suffixes = {
+                "stichera_menaion": ("vespers.stichera_lord_i_call",),
+                "aposticha_menaion": ("vespers.stichera_aposticha", "vespers.aposticha"),
+                "litiya_menaion": ("vespers.stichera_litiya", "vespers.litiya"),
+                "sessional_menaion": ("matins.sessional", "matins.sessionals"),
+                "exapostilarion_menaion": ("matins.exapostilarion",),
+                "stichera_praises_menaion": ("matins.stichera_praises",),
+                "canon_menaion": ("matins.canon",),
+            }.get(ref_key)
+            if men_suffixes:
+                men_cands = [f"{mb}.{sfx}" for mb in men_bases for sfx in men_suffixes]
+                return _try_concrete_candidates(men_cands)
 
         # Pentecostarion Mapping
-        pentecostarion_key = context.get('pentecostarion_day_key')
+        pentecostarion_key = context.get("pentecostarion_day_key")
         if pentecostarion_key:
-             mapping.update({
-                  "stichera_pentecostarion": f"{pentecostarion_key}.sat_vespers.stichera_vespers",
-                  "aposticha_pentecostarion": f"{pentecostarion_key}.sat_vespers.aposticha",
-                  "canon_pentecostarion": f"{pentecostarion_key}.sun_matins.canon",
-                  "exapostilarion_pentecostarion": f"{pentecostarion_key}.sun_matins.exapostilarion",
-                  "stichera_praises_pentecostarion": f"{pentecostarion_key}.sun_matins.stichera_praises",
-             })
+            p_base = (
+                pentecostarion_key
+                if str(pentecostarion_key).startswith("pentecostarion.")
+                else f"pentecostarion.{pentecostarion_key}"
+            )
+            mapping.update({
+                "stichera_pentecostarion": [
+                    f"{p_base}.vespers.stichera_lord_i_call",
+                    f"{pentecostarion_key}.sat_vespers.stichera_vespers",
+                ],
+                "aposticha_pentecostarion": [
+                    f"{p_base}.vespers.stichera_aposticha",
+                    f"{p_base}.vespers.aposticha",
+                    f"{pentecostarion_key}.sat_vespers.aposticha",
+                ],
+                "sessional_pentecostarion": [
+                    f"{p_base}.matins.sessional",
+                    f"{pentecostarion_key}.sun_matins.sessional",
+                ],
+                "canon_pentecostarion": [
+                    f"{p_base}.matins.canon",
+                    f"{pentecostarion_key}.sun_matins.canon",
+                ],
+                "exapostilarion_pentecostarion": [
+                    f"{p_base}.matins.exapostilarion",
+                    f"{pentecostarion_key}.sun_matins.exapostilarion",
+                ],
+                "stichera_praises_pentecostarion": [
+                    f"{p_base}.matins.stichera_praises",
+                    f"{pentecostarion_key}.sun_matins.stichera_praises",
+                ],
+            })
 
         # Special Logic Keys
         if ref_key == "vespers_readings_logic":
-             if context.get('pentecostarion_day_key') == 'thomas_sunday':
-                  return {"title": "Readings", "content": "Prokimenon (Saturday). There are no readings."}
+            if context.get("pentecostarion_day_key") == "thomas_sunday":
+                return {"title": "Readings", "content": "Prokimenon (Saturday). There are no readings."}
 
         if ref_key in mapping:
-             concrete_key = mapping[ref_key]
-             if concrete_key:
-                  return self.get_text(concrete_key, context=context)
-        
+            return _try_concrete_candidates(mapping[ref_key])
+
         # Assets Map Fallback Check
         if hasattr(self, "assets_map") and self.assets_map:
             for domain, domain_data in self.assets_map.get("asset_domains", {}).items():
@@ -1765,10 +3281,14 @@ class TextDBMixin:
                             filename = parts[2].replace(".json", "")
                             section = "vespers" if filename in ("litiya", "stichera_vespers", "stichera_vespers_great", "aposticha") else "matins"
                             concrete_key = f"menaion.{month}{day}.{section}.{filename}"
-                            exists = (hasattr(self, "primary_db") and self.primary_db is not None and concrete_key in self.primary_db) or (hasattr(self, "backup_db") and self.backup_db and concrete_key in self.backup_db) or concrete_key in self.text_db
+                            exists = (
+                                (hasattr(self, "primary_db") and self.primary_db is not None and concrete_key in self.primary_db)
+                                or (hasattr(self, "backup_db") and self.backup_db and concrete_key in self.backup_db)
+                                or concrete_key in self.text_db
+                            )
                             if exists:
-                                return self.get_text(concrete_key, context=context)
-        
+                                return _try_concrete_candidates([concrete_key])
+
         return None
 
 

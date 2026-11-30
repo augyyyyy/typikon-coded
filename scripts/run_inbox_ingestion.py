@@ -44,6 +44,14 @@ SERVICE_MONUMENTS_DIR = SERVICE_BOOKS_DIR / "Monuments"
 CODEX_DOSSIERS_DIR = SERVICE_BOOKS_DIR / "Codex_Dossiers"
 ARCHIVE_DIR = DATA_DIR / "archive"
 MANIFEST_PATH = REPO_ROOT / "_dedup_meta" / "reorg_manifest.json"
+HUB_SLOT_ALIAS_INDEX_PATH = REPO_ROOT.parent / "Shared_Lexicon" / "atomic_corpus" / "hub_slot_alias_index.json"
+
+CANONICAL_BOOK_PREFIXES_13: tuple[str, ...] = (
+    "men", "oct", "pen", "typ", "tri", "gmen", "irm",
+    "lit", "hor", "trb", "psa", "aka", "syn",
+)
+_CANONICAL_BOOK_PREFIXES_13_SET: frozenset[str] = frozenset(CANONICAL_BOOK_PREFIXES_13)
+_HUB_ALIAS_CACHE: dict[tuple[str, float], tuple[dict[str, str], dict[str, str], dict[str, list[str]]]] = {}
 
 TYPIKON_MONUMENT_FOLDERS: tuple[str, ...] = (
     "2010_Lviv_Typikon",
@@ -145,6 +153,106 @@ def normalize_ugcc_terms(text: str) -> str:
     text = re.sub(r"\bIrmos\b", "Heirmos", text)
     text = re.sub(r"\birmos\b", "heirmos", text)
     return text
+
+
+def load_hub_slot_alias_index(
+    alias_path: Path = HUB_SLOT_ALIAS_INDEX_PATH,
+) -> tuple[dict[str, str], dict[str, str], dict[str, list[str]]]:
+    """Load and cache forward and reverse maps from Shared_Lexicon hub_slot_alias_index.json."""
+    if not alias_path.is_file():
+        return {}, {}, {}
+    mtime = alias_path.stat().st_mtime
+    cache_key = (str(alias_path), mtime)
+    if cache_key in _HUB_ALIAS_CACHE:
+        return _HUB_ALIAS_CACHE[cache_key]
+
+    with alias_path.open("r", encoding="utf-8") as f:
+        raw = json.load(f)
+    aliases = raw.get("aliases", raw) if isinstance(raw, dict) else {}
+    forward: dict[str, str] = dict(aliases) if isinstance(aliases, dict) else {}
+    sid_to_dot5: dict[str, str] = {}
+    sid_to_legacy3: dict[str, list[str]] = {}
+    for alias_key, canonical_sid in forward.items():
+        if not isinstance(alias_key, str) or not isinstance(canonical_sid, str) or ":" in alias_key:
+            continue
+        parts = alias_key.split(".")
+        if len(parts) == 5 and parts[0] in _CANONICAL_BOOK_PREFIXES_13_SET and alias_key == alias_key.lower():
+            sid_to_dot5.setdefault(canonical_sid, alias_key)
+        elif len(parts) == 3 and alias_key == alias_key.lower():
+            sid_to_legacy3.setdefault(canonical_sid, []).append(alias_key)
+    for leg_list in sid_to_legacy3.values():
+        if len(leg_list) > 1:
+            leg_list.sort()
+    _HUB_ALIAS_CACHE[cache_key] = (forward, sid_to_dot5, sid_to_legacy3)
+    return _HUB_ALIAS_CACHE[cache_key]
+
+
+def resolve_slot_coordinate_bidirectional(
+    slot_or_coord: str,
+    alias_path: Path = HUB_SLOT_ALIAS_INDEX_PATH,
+) -> dict:
+    """
+    Bidirectionally resolve any 5-segment lowercase dot coordinate across the 13 canonical books,
+    legacy Typikon Coded 3-segment slot ID, or canonical uppercase structural_id via hub_slot_alias_index.json.
+    """
+    raw = str(slot_or_coord or "").strip()
+    if not raw:
+        return {
+            "input": raw,
+            "resolved": False,
+            "canonical_structural_id": None,
+            "canonical_dot_5seg": None,
+            "legacy_3seg_ids": [],
+            "book_prefix": None,
+        }
+
+    forward, sid_to_dot5, sid_to_legacy3 = load_hub_slot_alias_index(alias_path)
+    canonical_sid = forward.get(raw) or forward.get(raw.lower())
+    if not canonical_sid:
+        cand_up = raw.upper()
+        if cand_up in sid_to_dot5 or cand_up in sid_to_legacy3:
+            canonical_sid = cand_up
+
+    dot_5seg = sid_to_dot5.get(canonical_sid) if canonical_sid else None
+    if not dot_5seg and "." in raw:
+        raw_low = raw.lower()
+        parts = raw_low.split(".")
+        if len(parts) == 5 and parts[0] in _CANONICAL_BOOK_PREFIXES_13_SET and raw_low in forward:
+            dot_5seg = raw_low
+
+    legacy_3segs = list(sid_to_legacy3.get(canonical_sid, [])) if canonical_sid else []
+    book_prefix = None
+    if dot_5seg:
+        book_prefix = dot_5seg.split(".", 1)[0]
+    elif canonical_sid and "-" in canonical_sid:
+        p0 = canonical_sid.split("-", 1)[0].lower()
+        if p0 in _CANONICAL_BOOK_PREFIXES_13_SET:
+            book_prefix = p0
+
+    return {
+        "input": raw,
+        "resolved": bool(canonical_sid),
+        "canonical_structural_id": canonical_sid,
+        "canonical_dot_5seg": dot_5seg,
+        "legacy_3seg_ids": legacy_3segs,
+        "book_prefix": book_prefix,
+    }
+
+
+def normalize_slot_coordinate(
+    slot_or_coord: str,
+    alias_path: Path = HUB_SLOT_ALIAS_INDEX_PATH,
+) -> str | None:
+    """Normalize a legacy 3-segment slot ID, 5-segment dot coordinate, or structural_id to 5-segment lowercase dot format."""
+    return resolve_slot_coordinate_bidirectional(slot_or_coord, alias_path=alias_path).get("canonical_dot_5seg")
+
+
+def resolve_canonical_structural_id(
+    slot_or_coord: str,
+    alias_path: Path = HUB_SLOT_ALIAS_INDEX_PATH,
+) -> str | None:
+    """Resolve a 5-segment dot coordinate or legacy 3-segment slot ID to its canonical uppercase structural_id."""
+    return resolve_slot_coordinate_bidirectional(slot_or_coord, alias_path=alias_path).get("canonical_structural_id")
 
 
 def run_track1_pdf_and_baseline_cleanup(
@@ -540,6 +648,14 @@ def run_track3_musicology_and_dossiers(ledger: list[dict]) -> dict[str, int]:
                     for field in ("liturgical_title", "canonical_english_incipit", "genre"):
                         if isinstance(item.get(field), str):
                             item[field] = normalize_ugcc_terms(item[field])
+                    if HUB_SLOT_ALIAS_INDEX_PATH.is_file():
+                        for slot_field in ("canonical_slot_id", "structural_id", "slot_id"):
+                            raw_slot = item.get(slot_field)
+                            if isinstance(raw_slot, str) and raw_slot.strip():
+                                dot_coord = normalize_slot_coordinate(raw_slot)
+                                if dot_coord and not item.get("canonical_dot_5seg"):
+                                    item["canonical_dot_5seg"] = dot_coord
+                                break
 
         dest_p = DATA_DIR / p_path.name
         with dest_p.open("w", encoding="utf-8") as f:
