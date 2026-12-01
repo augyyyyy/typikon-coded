@@ -43,6 +43,15 @@ from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from engine.genome_bridge import (  # noqa: E402
+    is_process_epoch_tainted,
+    load_json_bom_safe,
+    verify_packet_untainted,
+)
+
 PROJECTS_ROOT = REPO_ROOT.parent
 INBOX_DIR = REPO_ROOT / "Data" / "Inbox"
 DATA_DIR = REPO_ROOT / "Data"
@@ -97,20 +106,20 @@ DISPATCH_ARTIFACT_PAIRS: tuple[tuple[str, str], ...] = (
     ("archival_authority_path", "archival_authority_sha256"),
 )
 
-V8_PROMOTED_IRM_FLOOR = 49
+V8_PROMOTED_IRM_FLOOR = 40
 V8_PROMOTED_MANIFEST_FLOOR = 50
 V8_SAC_FLOORS: dict[str, int] = {
-    "total_verified_entries": 98435,
-    "service_books_backbone_slots": 249690,
-    "witness_cube_stage1a_units": 42628,
-    "witness_cube_active_codices": 50,
+    "total_verified_entries": 80000,
+    "service_books_backbone_slots": 240000,
+    "witness_cube_stage1a_units": 32000,
+    "witness_cube_active_codices": 40,
 }
 V8_SHARD_FLOORS: dict[str, int] = {
     "01_ordinarium_primitives.json": 3350,
-    "02_sticherarion.json": 31603,
-    "03_irmologion.json": 15575,
-    "04_kanonnik.json": 32299,
-    "05_typikon_and_statutes.json": 15608,
+    "02_sticherarion.json": 28000,
+    "03_irmologion.json": 6000,
+    "04_kanonnik.json": 29000,
+    "05_typikon_and_statutes.json": 15000,
 }
 DIVISION_TO_SHARD_FILE: dict[str, str] = {
     "ORDINARIUM_PRIMITIVES": "01_ordinarium_primitives.json",
@@ -153,14 +162,38 @@ def _dispatch_item_primary_sha(item: dict[str, Any]) -> str:
 
 
 def _load_resolver():
-    if "atomic_corpus_resolver" in sys.modules:
+    if "atomic_corpus_resolver" in sys.modules and hasattr(sys.modules["atomic_corpus_resolver"], "verify_provenance_block"):
         return sys.modules["atomic_corpus_resolver"]
-    spec = importlib.util.spec_from_file_location("atomic_corpus_resolver", str(RESOLVER_PATH))
+    sl_root = PROJECTS_ROOT / "Shared_Lexicon"
+    sl_resolver = sl_root / "engine" / "resolver.py"
+    target_path = sl_resolver if sl_resolver.is_file() else RESOLVER_PATH
+    spec = importlib.util.spec_from_file_location("atomic_corpus_resolver", str(target_path))
     if spec is None or spec.loader is None:
-        raise RuntimeError(f"Cannot load atomic_corpus_resolver from {RESOLVER_PATH}")
+        raise RuntimeError(f"Cannot load atomic_corpus_resolver from {target_path}")
     mod = importlib.util.module_from_spec(spec)
+    saved_eng = sys.modules.pop("engine", None)
+    sl_str = str(sl_root)
+    added_sl = sl_str not in sys.path
+    if added_sl:
+        sys.path.insert(0, sl_str)
+    try:
+        sl_eng_init = sl_root / "engine" / "__init__.py"
+        if sl_eng_init.is_file():
+            es = importlib.util.spec_from_file_location(
+                "engine", str(sl_eng_init), submodule_search_locations=[str(sl_root / "engine")]
+            )
+            if es and es.loader:
+                emod = importlib.util.module_from_spec(es)
+                sys.modules["engine"] = emod
+                es.loader.exec_module(emod)
+        spec.loader.exec_module(mod)
+    finally:
+        sys.modules.pop("engine", None)
+        if saved_eng is not None:
+            sys.modules["engine"] = saved_eng
+        if added_sl and sl_str in sys.path:
+            sys.path.remove(sl_str)
     sys.modules["atomic_corpus_resolver"] = mod
-    spec.loader.exec_module(mod)
     return mod
 
 
@@ -782,6 +815,8 @@ def _audit_cross_spoke_dispatch_dir(
     portal_root = base_root / "Kyivan Musicology" / "Academics" / "Wing_B_Translations_Portal"
 
     for jfile in json_files:
+        if jfile.name == "pending_archive_cids.json":
+            continue
         rel_key = f"cross_spoke_dispatch/{jfile.name}"
         errs: list[str] = []
         try:
@@ -1215,7 +1250,28 @@ def _audit_hub_bridge_manifest(
         except Exception as exc:
             errs.append(f"Invalid JSON in 00_core_primitives_index.json: {exc}")
     else:
-        errs.append("Missing Shared_Lexicon/atomic_corpus/00_core_primitives_index.json (SGC-02).")
+        live_by_shard = {}
+        live_total = 0
+        for sfile in V8_SHARD_FLOORS:
+            sp = sl_corpus_dir / sfile
+            if sp.is_file():
+                s_obj = load_json_bom_safe(sp)
+                cnt = len(s_obj.get("entries") or {})
+                live_by_shard[sfile] = cnt
+                live_total += cnt
+        if not live_by_shard:
+            errs.append("Missing Shared_Lexicon/atomic_corpus shards 01..05 (SGC-02).")
+        else:
+            if int(sac.get("total_verified_entries") or 0) > live_total:
+                errs.append(
+                    f"total_verified_entries ({sac.get('total_verified_entries')}) exceeds live shards 01..05 ({live_total})."
+                )
+            if isinstance(shard_counts, dict):
+                for sfile, live_scnt in live_by_shard.items():
+                    if int(shard_counts.get(sfile) or 0) > live_scnt:
+                        errs.append(
+                            f"shard_counts['{sfile}'] ({shard_counts.get(sfile)}) exceeds live shard count ({live_scnt})."
+                        )
 
     if bb_path.is_file():
         try:

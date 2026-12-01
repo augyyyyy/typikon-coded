@@ -52,7 +52,7 @@ Liturgical variables are resolved by overlaying cyclic data layers, matching the
 
 ## 2. The Mixin Framework Composition
 
-The [RuthenianEngine](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/__init__.py#L29-L45) class does not exist as a single monolithic block of code. Instead, it utilizes Python's multiple-inheritance mixin architecture to compose distinct domain sub-systems into a unified API.
+The [RuthenianEngine](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/__init__.py#L29-L45) class does not exist as a single monolithic block of code. Instead, it utilizes Python's multiple-inheritance mixin architecture to compose distinct domain sub-systems into a unified API.
 
 ```mermaid
 classDiagram
@@ -101,11 +101,11 @@ classDiagram
 ```
 
 ### Mixin Component Map
-*   [EngineCore](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/core.py#L34): Core initialization, registry setups, and filesystem logic.
-*   [TextDBMixin](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/text_db.py): Handles loading recension directories, merging text files, and mapping logical IDs.
-*   [CalendarMixin](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/calendar.py): Computes dates, movable Pascha offsets, and basic cycle variables.
-*   [RubricsMixin](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/rubrics.py): The decision engine matching the active context to the master paradigms.
-*   [GenerationMixin](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/generation.py): Executes structure expansion and compiles the final booklet or typikon digest.
+*   [EngineCore](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/core.py#L34): Core initialization, registry setups, and filesystem logic.
+*   [TextDBMixin](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/text_db.py): Handles loading recension directories, merging text files, and mapping logical IDs.
+*   [CalendarMixin](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/calendar.py): Computes dates, movable Pascha offsets, and basic cycle variables.
+*   [RubricsMixin](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/rubrics.py): The decision engine matching the active context to the master paradigms.
+*   [GenerationMixin](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/generation.py): Executes structure expansion and compiles the final booklet or typikon digest.
 *   **Resolver Mixins**: Individual modules containing target functions for specific services (Vespers, Matins, Liturgy, Hours, Compline, Lenten, Paschal).
 
 ---
@@ -173,7 +173,7 @@ The engine processes each service in the `daily_cycle` list. It loads the skelet
 
 #### Step 4: Slot Resolution & Dynamic Execution
 The expanded sequence is processed slot-by-slot. For slots of `type: "variable_logic"`, the engine looks up the target function (e.g. `resolve_vespers_stichera`) in the mixins and executes it:
-*   Before execution, the function is validated against the [ResolverRegistry](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolver_registry.py#L5) to ensure it is registered and permitted for the active service structure.
+*   Before execution, the function is validated against the [ResolverRegistry](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolver_registry.py#L5) to ensure it is registered and permitted for the active service structure.
 *   The function runs and returns a set of logical elements (such as `{"type": "stichera", "id": "stichera_resurrection_tone_2_1"}`).
 
 #### Step 5: Text Retrieval & Booklet Assembly
@@ -187,7 +187,7 @@ The engine iterates over the final array of components. For every `fixed_ref` sl
 ## 4. Key Code Design Patterns
 
 ### A. Decorator-Based Source Grounding
-To maintain canonical precision and prevent deviations from authoritative rubrics, the codebase uses a custom `@liturgical_source` decorator defined in [core.py](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/core.py#L15).
+To maintain canonical precision and prevent deviations from authoritative rubrics, the codebase uses a custom `@liturgical_source` decorator defined in [core.py](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/core.py#L15).
 
 ```python
 @liturgical_source(
@@ -200,7 +200,7 @@ def resolve_canon_interludes(self, ode_number, context):
 This forces all logic functions to document their exact textual source grounding inside the Lviv Recension (Dolnytsky) and Rome Recension (Ordo Celebrationis) guides.
 
 ### B. Execution Safety via ResolverRegistry
-To prevent code fragility and ensure structural consistency, the [ResolverRegistry](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolver_registry.py#L5) pre-compiles a list of allowed logic resolvers for each service structure.
+To prevent code fragility and ensure structural consistency, the [ResolverRegistry](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolver_registry.py#L5) pre-compiles a list of allowed logic resolvers for each service structure.
 *   It dynamically scans all structural JSON schemas at startup.
 *   If a JSON structure attempts to execute a resolver function that is not linked or inherited in the structure's blueprint, the registry flags it, preventing runtime logic contamination across services.
 

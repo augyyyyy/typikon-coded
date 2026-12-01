@@ -60,7 +60,7 @@ On Lenten Sundays, the weekday three-ode structure is not used. Instead, the sta
 ---
 
 ## 4. Code Mapping and Variables
-- The Lenten canon merger is resolved by `resolve_lenten_canon_merger(context)` in [lenten.py](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon Coded/engine/resolvers/lenten.py).
+- The Lenten canon merger is resolved by `resolve_lenten_canon_merger(context)` in [lenten.py](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon Coded/engine/resolvers/lenten.py).
 
 ## 5. Authority & Citations
 - **Triodion/Menaion Ode Combinations:** *Authority: Dolnytsky Part IV, Line 183*

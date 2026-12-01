@@ -101,7 +101,7 @@ During the Phase 3 Audit, the following limitations and mathematical gaps were i
 ---
 
 ## 5. Code Mapping and Variables
-- The engine implementation in `construct_dismissal(context, temple_saint)` in [common.py](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/common.py) must:
+- The engine implementation in `construct_dismissal(context, temple_saint)` in [common.py](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/common.py) must:
   1. Retrieve `temple_patron` from the context if it is defined; otherwise, use the default argument.
   2. Implement the updated weekly theme suppression logic matching `day_of_week` and `rank <= 3`.
   3. Correctly format and combine the components, eliminating double spaces or double punctuation.

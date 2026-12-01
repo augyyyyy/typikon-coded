@@ -1113,8 +1113,10 @@ class DigestGeneratorBase:
             else:
                 title = self.humanize_key(raw_title).upper()
         elif "SAINT OF THE DAY" in raw_title.upper():
-            saints = enriched.get("saints", [])
-            if saints:
+            saints = enriched.get("saints") or enriched.get("calendar_saints") or []
+            if d_title_clean:
+                title = d_title_clean.upper()
+            elif saints:
                 st_name = "; ".join(self._get_saint_display_name(enriched, idx, form="full") for idx in range(len(saints)))
                 title = st_name.replace("**", "").strip().rstrip(".").strip().upper()
             else:
@@ -1181,6 +1183,21 @@ class DigestGeneratorBase:
                     title = f"{d_title_clean}; {saint_name_clean}".upper()
                 else:
                     title = d_title_clean.upper()
+
+        if enriched.get("day_of_week") == 0:
+            spec_sun = enriched.get("specific_menaion_sunday") or {}
+            sun_label_map = {
+                "sunday_forefathers": "SUNDAY OF THE HOLY FOREFATHERS",
+                "sunday_before_nativity": "SUNDAY BEFORE THE NATIVITY OF CHRIST (HOLY FATHERS)",
+                "sunday_after_nativity": "SUNDAY AFTER THE NATIVITY OF CHRIST",
+                "sunday_before_theophany": "SUNDAY BEFORE THEOPHANY",
+                "sunday_after_theophany": "SUNDAY AFTER THEOPHANY",
+            }
+            s_lbl = sun_label_map.get(spec_sun.get("id", ""))
+            if s_lbl and s_lbl not in title and spec_sun.get("id", "").replace("_", " ").upper() not in title:
+                title = f"{s_lbl}; {title}"
+            if (spec_sun.get("joined_triodion_id") == "sunday_zacchaeus" or enriched.get("joined_triodion_id") == "sunday_zacchaeus") and "ZACCHAEUS" not in title:
+                title = f"{title}; SUNDAY OF ZACCHAEUS"
 
         tone_str = enriched.get('tone', '')
         is_weekday = enriched.get("day_of_week", 0) != 0
@@ -1329,7 +1346,12 @@ class DigestGeneratorBase:
                     continue
                 day = context.get("day_of_week")
                 v_type = rubrics.get("overrides", {}).get("vespers_type") or rubrics.get("variables", {}).get("vespers_type") or context.get("vespers_type")
-                if day != 0 and v_type == "great_vespers_vigil":
+                c_type_cur = rubrics.get("overrides", {}).get("compline_type") or rubrics.get("variables", {}).get("compline_type")
+                if service_name == "Compline" and c_type_cur == "great_compline_vigil":
+                    pass
+                elif service_name == "Midnight Office" and c_type_cur == "great_compline_vigil":
+                    continue
+                elif day != 0 and v_type == "great_vespers_vigil":
                     continue
             
             # Group Hours into a single section
@@ -1368,6 +1390,10 @@ class DigestGeneratorBase:
                                       "  - Troparia: *\"In the tomb with the body...\"*; *Glory...* *\"How life-giving...\"*; *Both now...* *\"Rejoice, O sanctified tabernacle...\"*  \n"
                                       "  - *\"Lord, have mercy\"* (40 times), *\"Glory... Both now... More honorable than the Cherubim...\"*  \n"
                                       "  - *\"Christ is risen...\"* (thrice), and the Paschal Dismissal.")
+                        digest.append("")
+                    elif "royal" in str(rubrics.get("variables", {}).get("hours_type", "")).lower():
+                        digest.append("## ROYAL HOURS (WITH TYPIKA)")
+                        digest.append("**Royal Hours (1st, 3rd, 6th, 9th) with Typika:** Celebrated together in church with special festal Psalms, Idiomela Stichera, Prokeimena, Old Testament Prophecies, Epistles, and Gospels (Dolnytsky §3.4.7).")
                         digest.append("")
                     else:
                         digest.append("## HOURS")
@@ -1532,6 +1558,11 @@ class DigestGeneratorBase:
                             digest.append(callouts_str)
             except Exception:
                 pass
+            digest.append("")
+
+        if enriched.get("water_blessing") == "great_sanctification_jordan" or rubrics.get("variables", {}).get("water_blessing") == "great_sanctification_jordan":
+            digest.append("## GREAT SANCTIFICATION OF WATER")
+            digest.append("The Rite of the Great Blessing of Water (Jordan Sanctification) is celebrated solemnly (Dolnytsky §3.5.4 L1722).")
             digest.append("")
 
         # Collision notes
@@ -1879,6 +1910,21 @@ class DigestGeneratorBase:
                 else:
                     title = d_title.upper()
 
+        if enriched.get("day_of_week") == 0:
+            spec_sun = enriched.get("specific_menaion_sunday") or {}
+            sun_label_map = {
+                "sunday_forefathers": "SUNDAY OF THE HOLY FOREFATHERS",
+                "sunday_before_nativity": "SUNDAY BEFORE THE NATIVITY OF CHRIST (HOLY FATHERS)",
+                "sunday_after_nativity": "SUNDAY AFTER THE NATIVITY OF CHRIST",
+                "sunday_before_theophany": "SUNDAY BEFORE THEOPHANY",
+                "sunday_after_theophany": "SUNDAY AFTER THEOPHANY",
+            }
+            s_lbl = sun_label_map.get(spec_sun.get("id", ""))
+            if s_lbl and s_lbl not in title and spec_sun.get("id", "").replace("_", " ").upper() not in title:
+                title = f"{s_lbl}; {title}"
+            if (spec_sun.get("joined_triodion_id") == "sunday_zacchaeus" or enriched.get("joined_triodion_id") == "sunday_zacchaeus") and "ZACCHAEUS" not in title:
+                title = f"{title}; SUNDAY OF ZACCHAEUS"
+
         tone_str = enriched.get('tone', '')
         is_weekday = enriched.get("day_of_week", 0) != 0
         rank = enriched.get("rank")
@@ -1985,9 +2031,24 @@ class DigestGeneratorBase:
                     continue
             active_services.append(s_name)
         
-        is_vespers_active = "Vespers" in active_services and rubrics.get("overrides", {}).get("vespers_type") != "structure_suppressed"
-        if context.get("day_of_week") == 0:
+        c_type_qr = rubrics.get("overrides", {}).get("compline_type") or rubrics.get("variables", {}).get("compline_type")
+        l_type_qr = str(rubrics.get("overrides", {}).get("liturgy_type") or rubrics.get("variables", {}).get("liturgy_type") or "")
+        is_vespers_active = (
+            "Vespers" in active_services
+            and rubrics.get("overrides", {}).get("vespers_type") != "structure_suppressed"
+            and "vesperal_merge_logic" not in l_type_qr
+        )
+        if context.get("day_of_week") == 0 and c_type_qr != "great_compline_vigil":
             is_vespers_active = True
+
+        if c_type_qr == "great_compline_vigil":
+            fname_gc = self._get_feast_display_name(enriched, form="short")
+            digest.append("## GREAT COMPLINE WITH ALL-NIGHT VIGIL AND LITIYA")
+            digest.append("")
+            digest.append(f"**Note:** Vespers of {fname_gc} was celebrated on the Eve; the All-Night Vigil begins with Great Compline (Dolnytsky §1.3.3 & §3.4.8).  ")
+            digest.append(f"**Part I & II:** Six Psalms, *\"God is with us\"* (solemn melody), Troparion of {fname_gc}; Psalms 50 & 101, Prayer of Manasseh, Kontakion of {fname_gc}.  ")
+            digest.append(f"**Part III & Litiya:** Psalms 69 & 142, Sung Great Doxology, followed immediately by **Litiya**, **Aposticha of {fname_gc}**, and **Blessing of Loaves** (*Troparion of {fname_gc}* thrice).  ")
+            digest.append("")
             
         if is_vespers_active:
             eve_type = self.engine.resolve_evening_service_type(enriched)
@@ -2182,7 +2243,14 @@ class DigestGeneratorBase:
                 digest.append(self._format_paschal_matins(enriched, rubrics))
                 digest.append("")
             else:
-                matins_title = "## SUNDAY MATINS" if is_sunday else ("## FESTAL MATINS" if is_vigil else "## DAILY MATINS")
+                is_great_mat = bool(
+                    is_vigil
+                    or enriched.get("matins_type") == "great_matins"
+                    or enriched.get("doxology_type") == "great_doxology"
+                    or rubrics.get("variables", {}).get("matins_type") == "great_matins"
+                    or rubrics.get("variables", {}).get("doxology_type") == "great_doxology"
+                )
+                matins_title = "## SUNDAY MATINS" if is_sunday else ("## FESTAL MATINS" if is_vigil else ("## GREAT MATINS" if is_great_mat else "## DAILY MATINS"))
                 digest.append(matins_title)
                 digest.append("")
                 
@@ -2270,13 +2338,18 @@ class DigestGeneratorBase:
                 try:
                     res = self.engine.resolve_matins_gospel(enriched)
                     if res:
-                        if res.get("type") == "saint":
+                        if res.get("type") in ("saint", "feast", "proper") or (not enriched.get("eothinon_number") and not enriched.get("eothinon")):
                             prok_res = self.engine.resolve_matins_prokeimenon(enriched, rubrics)
-                            if prok_res:
+                            if prok_res and prok_res.get("text"):
                                 digest.append(f"**Prokeimenon:**  \n> {prok_res.get('text')} (Tone {self._roman_tone(prok_res.get('tone'))}).  ")
-                            digest.append(f"**Matins Gospel:** {res.get('title')}: {res.get('text')}.  ")
+                            g_cit = res.get("text") or res.get("citation") or self._format_scripture_key(res.get("ref_key", "")) or self.humanize_key(res.get("ref_key", ""))
+                            g_title = res.get("title")
+                            if g_title and g_cit and g_title != g_cit:
+                                digest.append(f"**Matins Gospel:** {g_title}: {g_cit}.  ")
+                            elif g_cit:
+                                digest.append(f"**Matins Gospel:** {g_cit}.  ")
                         else:
-                            eothinon_num = enriched.get("eothinon_number", 1)
+                            eothinon_num = enriched.get("eothinon_number") or enriched.get("eothinon") or 1
                             citation = self._get_eothinon_gospel_citation(eothinon_num)
                             rom_num = self._roman_tone(eothinon_num)
                             cit_str = f": {citation}" if citation else ""
@@ -2365,12 +2438,17 @@ class DigestGeneratorBase:
                             enriched.get("is_forefeast") or
                             enriched.get("is_apodosis")
                         )
-                        is_afterfeast_or_apodosis = bool(enriched.get("is_afterfeast") or enriched.get("is_apodosis"))
-                        if is_afterfeast_or_apodosis and kat_res and kat_res.get("text") and kat_res.get("katavasia_id") != "irmos_last_canon":
+                        is_seasonal_kat = bool(
+                            kat_res
+                            and kat_res.get("text")
+                            and kat_res.get("katavasia_id") not in (None, "", "irmos_last_canon", "katavasia_generic")
+                        )
+                        if is_seasonal_kat:
                             k_text = kat_res.get("text")
                             k_tone = kat_res.get("tone")
                             k_tone_str = f" in Tone {self._roman_tone(k_tone)}" if k_tone else ""
-                            kat_str = f"Katavasia: Heirmos (*\"{k_text}\"*{k_tone_str}) after Odes 3, 6, 8, and 9."
+                            k_freq = "after each Ode" if kat_res.get("frequency") == "after_each_ode" else "after Odes 3, 6, 8, and 9"
+                            kat_str = f"Katavasia: Heirmos (*\"{k_text}\"*{k_tone_str}) {k_freq}."
                         elif enriched.get("day_of_week") == 6 or (canon_stack and canon_stack.get("katavasia_rule") == "octoechos_irmos"):
                             kat_str = "Katavasia: Heirmos of the Octoechos canon after Odes 3, 6, 8, and 9."
                         else:
@@ -2609,6 +2687,11 @@ class DigestGeneratorBase:
                               "  - *\"Lord, have mercy\"* (40 times), *\"Glory... Both now... More honorable than the Cherubim...\"*  \n"
                               "  - *\"Christ is risen...\"* (thrice), and the Paschal Dismissal.")
                 digest.append("")
+            elif "royal" in str(enriched.get("hours_type", "")).lower():
+                digest.append("## ROYAL HOURS (WITH TYPIKA)")
+                digest.append("")
+                digest.append("**Royal Hours (1st, 3rd, 6th, 9th) with Typika:** Celebrated together in church with special festal Psalms, Idiomela Stichera, Prokeimena, Old Testament Prophecies, Epistles, and Gospels (Dolnytsky §3.4.7).")
+                digest.append("")
             else:
                 digest.append("## HOURS")
                 try:
@@ -2629,10 +2712,12 @@ class DigestGeneratorBase:
             except (ValueError, TypeError):
                 p_off = None
             dt_s = str(enriched.get("date", ""))
-            is_annun = dt_s.endswith("-03-25") or enriched.get("feast_id") == "annunciation" or "annunciation" in str(enriched.get("title", "")).lower()
+            is_annun = dt_s.endswith("-03-25") or (enriched.get("month") == 3 and enriched.get("day") == 25) or enriched.get("feast_id") == "annunciation" or "annunciation" in str(enriched.get("title", "")).lower()
 
             if "chrysostom_vesperal" in lit_type.lower() or (enriched.get("scenario_id") == "collision_annunciation_great_friday"):
                 digest.append("## VESPERAL DIVINE LITURGY OF ST. JOHN CHRYSOSTOM")
+            elif "vesperal_merge_logic" in lit_type.lower():
+                digest.append("## VESPERAL DIVINE LITURGY OF SAINT BASIL THE GREAT")
             elif p_off == 0 and is_annun:
                 digest.append("## DIVINE LITURGY OF ST. JOHN CHRYSOSTOM (KYRIOPASCHA)")
             elif "basil" in lit_type.lower():
@@ -2698,6 +2783,11 @@ class DigestGeneratorBase:
                 
             digest.append("")
             
+            if enriched.get("water_blessing") == "great_sanctification_jordan" or rubrics.get("variables", {}).get("water_blessing") == "great_sanctification_jordan":
+                digest.append("## GREAT SANCTIFICATION OF WATER")
+                digest.append("The Rite of the Great Blessing of Water (Jordan Sanctification) is celebrated solemnly (Dolnytsky §3.5.4 L1722).  ")
+                digest.append("")
+
         collision_rule = self.engine.check_collision(context)
         if collision_rule and "rubric" in collision_rule and "notes" in collision_rule["rubric"]:
             notes = collision_rule["rubric"]["notes"]
@@ -3454,12 +3544,17 @@ class DigestGeneratorBase:
                             enriched.get("is_forefeast") or
                             enriched.get("is_apodosis")
                         )
-                        is_afterfeast_or_apodosis = bool(enriched.get("is_afterfeast") or enriched.get("is_apodosis"))
-                        if is_afterfeast_or_apodosis and kat_res and kat_res.get("text") and kat_res.get("katavasia_id") != "irmos_last_canon":
+                        is_seasonal_kat = bool(
+                            kat_res
+                            and kat_res.get("text")
+                            and kat_res.get("katavasia_id") not in (None, "", "irmos_last_canon", "katavasia_generic")
+                        )
+                        if is_seasonal_kat:
                             k_text = kat_res.get("text")
                             k_tone = kat_res.get("tone")
                             k_tone_str = f" in Tone {self._roman_tone(k_tone)}" if k_tone else ""
-                            kat_str = f"Katavasia: Heirmos (*\"{k_text}\"*{k_tone_str}) after Odes 3, 6, 8, and 9."
+                            k_freq = "after each Ode" if kat_res.get("frequency") == "after_each_ode" else "after Odes 3, 6, 8, and 9"
+                            kat_str = f"Katavasia: Heirmos (*\"{k_text}\"*{k_tone_str}) {k_freq}."
                         elif enriched.get("day_of_week") == 6 or (canon_stack and canon_stack.get("katavasia_rule") == "octoechos_irmos"):
                             kat_str = "Katavasia: Heirmos of the Octoechos canon after Odes 3, 6, 8, and 9."
                         else:
@@ -3488,19 +3583,58 @@ class DigestGeneratorBase:
                 
                 if not getattr(self, "_matins_canon_printed", False):
                     try:
+                        kat_res = enriched.get("_cached_katavasia")
+                        if kat_res is None:
+                            kat_res = self.engine.resolve_katavasia(enriched)
+                            enriched["_cached_katavasia"] = kat_res
+                        kat_id = (kat_res or {}).get("katavasia_id", "")
+                        kat_text = (kat_res or {}).get("text") or "Seasonal Katavasia"
+                        kat_odes = (kat_res or {}).get("odes") or {}
+                        kat_tone = self._roman_tone((kat_res or {}).get("tone"))
+                        kat_freq = (kat_res or {}).get("frequency", "after_each_ode")
+                        after_odes = (kat_res or {}).get("after_odes") or (
+                            [1, 2, 3, 4, 5, 6, 7, 8, 9] if kat_freq == "after_each_ode" else [3, 6, 8, 9]
+                        )
+                        freq_desc = "sung after each Ode" if kat_freq == "after_each_ode" else "sung after Odes 3, 6, 8, and 9"
+                        tone_prefix = f"Tone {kat_tone} — " if kat_tone else ""
+                        tone_comma = f", Tone {kat_tone}" if kat_tone else ""
+                        tone_paren = f" (Tone {kat_tone})" if kat_tone else ""
+                        ode_romans = {1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII", 9: "IX"}
+
+                        def _fmt_ode_kat(ode_n):
+                            r = ode_romans[ode_n]
+                            if kat_id == "irmos_last_canon":
+                                return f"  * *End of Ode {r}:* Katavasia (Ode {r}): Heirmos of the last canon"
+                            ode_entry = kat_odes.get(str(ode_n)) or kat_odes.get(ode_n) or {}
+                            ode_inc = ode_entry.get("incipit")
+                            if ode_inc:
+                                return f"  * *End of Ode {r}:* Katavasia (Ode {r}{tone_comma}): \"{ode_inc}\""
+                            return f"  * *End of Ode {r}:* Ode {r} Katavasia{tone_paren} (from the \"{kat_text}\" cycle)"
+
                         res = self.engine.resolve_canon_structure(1, enriched)
                         formatted = self._format_resolve_canon_structure(res, enriched)
                         if formatted:
+                            digest.append(f"**Katavasia:** {tone_prefix}\"{kat_text}\" ({freq_desc}).")
                             digest.append(formatted)
                             digest.append("")
+                            for ode_n in (1, 3):
+                                if ode_n in after_odes:
+                                    digest.append(_fmt_ode_kat(ode_n))
                             ode3_str = self._format_canon_interludes_ode_3(enriched)
-                            ode6_str = self._format_canon_interludes_ode_6(enriched)
                             if ode3_str:
                                 digest.append(ode3_str.strip())
+                            for ode_n in (4, 5, 6):
+                                if ode_n in after_odes:
+                                    digest.append(_fmt_ode_kat(ode_n))
+                            ode6_str = self._format_canon_interludes_ode_6(enriched)
                             if ode6_str:
                                 digest.append(ode6_str.strip())
-                            if ode3_str or ode6_str:
-                                digest.append("")
+                            for ode_n in (7, 8, 9):
+                                if ode_n == 8 and (ode_n in after_odes or kat_id != "irmos_last_canon"):
+                                    digest.append("  * *Ode VIII Refrain:* \"We praise, we bless, and we worship the Lord, singing and exalting Him above all forever.\"")
+                                if ode_n in after_odes:
+                                    digest.append(_fmt_ode_kat(ode_n))
+                            digest.append("")
                     except Exception as e:
                         digest.append(f"[ERROR: resolve_canon_structure failed - {str(e)}]")
                     self._matins_canon_printed = True

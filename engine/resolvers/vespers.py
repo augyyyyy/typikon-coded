@@ -623,6 +623,22 @@ class VespersMixin:
         }
 
 
+    def resolve_litiya_stichera(self, context, rubrics=None, **kwargs):
+        """
+        Canonical hook for components.litiya_procession ('resolve_litiya_stichera').
+        Delegates to resolve_litya_content, ensuring Great Compline Vigil (Dec 25, Jan 6)
+        forces Litiya inclusion per Dolnytsky §1.3.3 & §3.4.8.
+        """
+        enriched = dict(context)
+        if (
+            context.get("compline_type") == "great_compline_vigil"
+            or context.get("variables", {}).get("compline_type") == "great_compline_vigil"
+            or (isinstance(rubrics, dict) and rubrics.get("variables", {}).get("compline_type") == "great_compline_vigil")
+        ):
+            enriched["force_litiya"] = True
+        return self.resolve_litya_content(enriched)
+
+
     @liturgical_source(ordo="Ordo_Celebrationis_1996_CLEAN.md:L491-505,§63")
     def resolve_artoklasia(self, context, rubrics=None, moment=None):
         """
@@ -1553,12 +1569,17 @@ class VespersMixin:
                   "ref_key": f"pentecostarion.great_prokeimenon_bright_week_tone_{t}",
                   "content": "Who is so great a God as our God..." if t == 8 else "Our God is in heaven and on earth..."
               }
-        elif (context.get("is_feast_evening") and (paradigm == "p_feast_lord" or rank == 1)) or (offset is not None and offset == 60 and day == 4):
+        elif (
+            (context.get("is_feast_evening") and (paradigm == "p_feast_lord" or rank == 1))
+            or (offset is not None and offset == 60 and day == 4)
+            or ((context.get("month"), context.get("day")) in ((12, 26), (1, 7)) and day != 0)
+        ):
              prokeimenon = {
                   "type": "prokeimenon",
                   "variant": "great",
                   "ref_key": "menaion.great_prokeimenon_feast_evening",
                   "tone": 7,
+                  "text": "Who is so great a God as our God? You are the God Who works wonders.",
                   "content": "Who is so great a God as our God? Thou art the God Who workest wonders."
               }
         elif day == 0 or context.get("is_sunday_vigil"): # Sunday (Sat Eve)
@@ -1678,6 +1699,18 @@ class VespersMixin:
     def resolve_aposticha(self, context, rubrics=None):
         if context.get("is_small_vespers"):
             return self.resolve_small_vespers_aposticha(context)
+
+        p_off = context.get("pascha_offset")
+        if p_off is not None and 1 <= int(p_off) <= 6:
+            return {
+                "total_count": 4,
+                "components": [
+                    {"source": "pentecostarion", "id": "paschal_sticheron_1", "count": 1},
+                    {"source": "pentecostarion", "id": "paschal_stichera_verses", "count": 3},
+                    {"source": "pentecostarion", "id": "pascha_doxastikon", "type": "glory_both_now"},
+                ],
+                "distribution_summary": "Paschal Stichera with verses (Let God arise...); Glory, Both now: Pascha",
+            }
         
         # Check collision override first
         distribution_config = context.get("variables", {}).get("aposticha_distribution")
@@ -1953,9 +1986,10 @@ class VespersMixin:
                 return {"type": "kathisma", "number": 4, "ref_key": "horologion.kathisma_4", "rubric_note": "Kathisma 4"}
             return {"type": "none", "number": 0, "ref_key": None, "rubric_note": "No Kathisma on Sunday evening."}
 
-        # Great Feasts suppress weekday Vespers Kathisma
-        if is_great_feast_day:
-            return {"type": "none", "number": 0, "ref_key": None, "rubric_note": "Kathisma suppressed on Great Feasts."}
+        # Great Feasts and post-Vigil Synaxes (Dec 26, Jan 7 on Mon-Sat) suppress Vespers Kathisma
+        # Citation: Dolnytsky §3.5.5 L1738 ("The Kathisma is not taken, in view of the All-Night Vigil that has taken place")
+        if is_great_feast_day or ((context.get("month"), context.get("day")) in ((12, 26), (1, 7)) and day != 0):
+            return {"type": "none", "number": 0, "ref_key": None, "rubric_note": "Kathisma omitted after All-Night Vigil / Great Feast."}
 
         # 2. Determine Psalter schedule
         is_lent = (

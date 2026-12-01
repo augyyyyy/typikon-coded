@@ -72,49 +72,84 @@ class ServiceCardFormatterMixin:
         # ----------------------------------------------------
         canon_format = self.engine.resolve_canonical_format_number(context)
 
-        # Service Title
+        rv = rubrics.get("variables", {}) if isinstance(rubrics, dict) else {}
+        ro = rubrics.get("overrides", {}) if isinstance(rubrics, dict) else {}
+        v_type = str(rv.get("vespers_type") or ro.get("vespers_type") or "")
+        m_type = str(rv.get("matins_type") or ro.get("matins_type") or "")
+        l_type = str(rv.get("liturgy_type") or ro.get("liturgy_type") or "")
+        c_type = str(rv.get("compline_type") or ro.get("compline_type") or "")
+        h_type = str(rv.get("hours_type") or ro.get("hours_type") or "")
+        has_polyeleos = bool(rv.get("has_polyeleos") or ro.get("has_polyeleos") or context.get("has_polyeleos"))
+        has_gt_dox = (rv.get("doxology_type") == "great_doxology" or ro.get("doxology_type") == "great_doxology")
+
+        # Service Title (strictly driven by unified rubrics["variables"])
         if service_name.lower() in ("vespers", "great vespers", "daily vespers"):
-            if is_presanctified:
+            if is_presanctified or "presanctified" in v_type:
                 s_title = "Vesperal Liturgy of the Presanctified Gifts"
-            elif is_vesperal_liturgy:
+            elif is_vesperal_liturgy or "vesperal_liturgy" in v_type:
                 s_title = "Vesperal Divine Liturgy"
+            elif v_type == "served_on_eve":
+                s_title = "Vespers of the Feast (Celebrated on the Eve)"
             elif is_bright_week and pascha_offset == 0:
                 s_title = "Paschal Vespers (Agape Vespers)"
-            elif is_bright_week:
+            elif is_bright_week or v_type == "paschal_vespers":
                 s_title = "Bright Week Vespers"
-            elif is_sunday or is_vigil or day_of_week == 6:
+            elif v_type == "kneeling_vespers":
+                s_title = "Great Vespers with Kneeling Prayers"
+            elif v_type in ("great_vespers_vigil", "great_vespers_simple", "great_vespers", "great_vespers_polyeleos", "separate_great_vespers_for_feast") or is_sunday or is_vigil:
                 s_title = "Great Vespers"
+            elif v_type == "lenten_vespers":
+                s_title = "Lenten Vespers"
             else:
                 s_title = "Daily Vespers"
         elif service_name.lower() in ("matins", "orthros"):
-            if is_bright_week:
+            if is_bright_week or m_type == "bright_matins":
                 s_title = "Bright Matins (Paschal Orthros)"
-            elif pascha_offset == -2:
+            elif pascha_offset == -2 or m_type == "passion_matins":
                 s_title = "Matins of Great and Holy Friday (Twelve Passion Gospels)"
-            elif pascha_offset == -1:
+            elif pascha_offset == -1 or m_type == "tomb_matins":
                 s_title = "Matins of Great and Holy Saturday (Jerusalem Matins / Lamentations)"
+            elif m_type == "bridegroom_matins" or pascha_offset in (-6, -5, -4):
+                s_title = "Bridegroom Matins (Orthros)"
             elif is_sunday:
                 s_title = f"Sunday Matins (Orthros) — Tone {tone_roman}"
-            elif rank_int <= 3:
+            elif has_polyeleos or rank_int <= 2:
                 s_title = "Festive Matins (Orthros with Polyeleos)"
+            elif m_type == "great_matins" or has_gt_dox:
+                s_title = "Great Matins (Orthros with Great Doxology)"
+            elif m_type == "lenten_matins_weekday":
+                s_title = "Lenten Matins (Alleluia)"
             else:
                 s_title = "Daily Matins (Orthros)"
         elif service_name.lower() in ("divine liturgy", "liturgy"):
-            if is_presanctified:
+            if l_type in ("structure_suppressed", "none", "no_liturgy"):
+                s_title = "Aliturgical Day (No Divine Liturgy)"
+            elif is_presanctified:
                 s_title = "Liturgy of the Presanctified Gifts"
-            elif rubrics.get("variables", {}).get("liturgy_type") == "basil" or pascha_offset in (-3, -1):
+            elif l_type == "vesperal_merge_logic":
+                s_title = "Vesperal Divine Liturgy of St. Basil the Great"
+            elif l_type == "liturgy_chrysostom_vesperal":
+                s_title = "Vesperal Divine Liturgy of St. John Chrysostom"
+            elif l_type in ("basil", "liturgy_basil") or pascha_offset in (-3, -1):
                 s_title = "Divine Liturgy of St. Basil the Great"
             else:
                 s_title = "Divine Liturgy of St. John Chrysostom"
         elif "hour" in service_name.lower():
-            if is_bright_week:
+            if is_bright_week or h_type == "structure_paschal":
                 s_title = "Paschal Hours"
             elif pascha_offset == -2:
                 s_title = "Royal Hours of Great Friday"
+            elif "royal" in h_type.lower():
+                s_title = "Royal Hours (with Typika)"
             else:
                 s_title = service_name
         elif "compline" in service_name.lower():
-            s_title = "Great Compline" if is_great_lent else "Small Compline"
+            if c_type == "great_compline_vigil":
+                s_title = "Great Compline with All-Night Vigil and Litiya"
+            elif c_type in ("great_compline", "great_compline_lenten") or (is_great_lent and day_of_week in (1, 2, 3, 4, 5)) or pascha_offset in (-54, -52, -6, -5):
+                s_title = "Great Compline"
+            else:
+                s_title = "Small Compline"
         elif "midnight" in service_name.lower():
             s_title = "Sunday Midnight Office" if is_sunday else "Daily Midnight Office"
         else:
@@ -294,18 +329,26 @@ class ServiceCardFormatterMixin:
                 doxastikon = "Glory: Menaion Saint (if appointed)"
                 dogmatikon = "Both now: Octoechos Weekday Theotokion"
         elif "matins" in service_name.lower():
+            kat_res = context.get("_cached_katavasia")
+            if kat_res is None and hasattr(self.engine, "resolve_katavasia"):
+                kat_res = self.engine.resolve_katavasia(context)
+                context["_cached_katavasia"] = kat_res
+            kat_text = (kat_res or {}).get("text") or "appointed Katavasia"
+            kat_tone_num = (kat_res or {}).get("tone")
+            kat_tone_str = self._roman_tone(kat_tone_num) if hasattr(self, "_roman_tone") else str(kat_tone_num or "")
+            kat_desc = f'Katavasia (Tone {kat_tone_str}: "{kat_text}")' if kat_tone_str else f'Katavasia ("{kat_text}")'
             if is_sunday:
-                canon_stack = f"Resurrection Canon (4), Cross-Resurrection (2), Theotokos (2), Menaion (4) — Total: 12 with Katavasia"
+                canon_stack = f"Resurrection Canon (4), Cross-Resurrection (2), Theotokos (2), Menaion (4) — Total: 12 with {kat_desc}"
                 praises_dist = f"Praises on 8: 8 Resurrection Stichera in Tone {tone_roman} (or 4 Resurrection + 4 Feast/Saint)"
                 doxastikon = "Glory: Gospel Sticheron (1 of 11 Eothina Stichera)"
                 dogmatikon = 'Both now: "Most blessed art thou, O Virgin Theotokos..." in Tone II'
             elif rank_int <= 3:
-                canon_stack = "Canon of the Feast / Saint on 8 or 12 with appointed Katavasia"
+                canon_stack = f"Canon of the Feast / Saint on 8 or 12 with {kat_desc}"
                 praises_dist = "Praises on 4 or 6: Feast / Saint Stichera"
                 doxastikon = "Glory: Feast / Saint Doxastikon"
                 dogmatikon = "Both now: Theotokion of the Tone"
             else:
-                canon_stack = "Canons from Octoechos and Menaion on 12 with Biblical Canticles"
+                canon_stack = f"Canons from Octoechos and Menaion on 12 with Biblical Canticles ({kat_desc})"
                 praises_dist = "Praises read (Daily praises)"
                 doxastikon = "Glory: Menaion Saint (if appointed)"
                 dogmatikon = "Both now: Octoechos Daily Theotokion"

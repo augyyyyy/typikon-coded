@@ -6,8 +6,24 @@ from pathlib import Path
 from datetime import datetime
 
 # Constants
-TARGET_DIR = Path(r"C:\Users\augus\.gemini\antigravity\brain")
-OUTPUT_FILE = Path("anti_pattern_audit_report.md")
+TARGET_DIR = Path(str(Path.home() / ".gemini" / "antigravity" / "brain"))
+
+def get_workspace_root():
+    """Return the workspace root directory (assuming script is run from repo root)."""
+    if __file__ and not __file__ == '<stdin>':
+        script_path = Path(__file__).resolve()
+        if script_path.parent.name == 'scripts':
+            return script_path.parent.parent
+    return Path.cwd()
+
+WORKSPACE_ROOT = get_workspace_root()
+OUTPUT_FILE = WORKSPACE_ROOT / "reports" / "audits" / "anti_pattern_audit_report.md"
+
+def _sanitize_snippet_uris(raw: str, max_len: int = 200) -> str:
+    """Strips file:/// URIs and backticks before snippet truncation to preserve SGC-08b URI hygiene."""
+    cleaned = re.sub(r"file:///[^\s)\]`\"'>]+", "<local-uri>", raw or "")
+    cleaned = cleaned.replace("`", "'").replace("\n", " ").strip()
+    return cleaned[:max_len]
 
 # Excluded directories for workspace file check
 WORKSPACE_EXCLUDE_PARTS = {'.gemini', '.agent', 'scratch', 'tmp', 'temp'}
@@ -40,18 +56,8 @@ PAGER_BYPASS_PATTERNS = [
     re.compile(r'-c\s+core\.pager\s*=', re.IGNORECASE),
 ]
 
-# Checklist detection patterns
-CHECKLIST_FILES = ['agents.md', 'project_facts.md', 'learnings.md', 'anti_patterns.md']
-
-def get_workspace_root():
-    """Return the workspace root directory (assuming script is run from repo root)."""
-    if __file__ and not __file__ == '<stdin>':
-        script_path = Path(__file__).resolve()
-        if script_path.parent.name == 'scripts':
-            return script_path.parent.parent
-    return Path.cwd()
-
-WORKSPACE_ROOT = get_workspace_root()
+# Checklist detection patterns (supports both legacy 4-file and v6.0 progressive-disclosure checklists)
+CORE_CHECKLIST_FILES = ['agents.md', 'project_facts.md', 'anti_patterns.md']
 
 def is_workspace_file(filepath_str):
     """Heuristic to decide if a filepath belongs to the Typikon Coded workspace (not scratch/excluded)."""
@@ -112,7 +118,9 @@ def get_tool_calls(step):
 def contains_checklist(text):
     """Check if text contains mentions of standard brain files and citations."""
     text_lower = text.lower()
-    has_files = all(f in text_lower for f in CHECKLIST_FILES)
+    has_files = all(f in text_lower for f in CORE_CHECKLIST_FILES) and (
+        'state.md' in text_lower or 'learnings.md' in text_lower
+    )
     
     # Citation check: looks for "rule", "protocol", "checklist", or specific file citations
     rule_citation = bool(re.search(r'\b[Rr]ule\s+\d+\b', text))
@@ -165,7 +173,7 @@ def analyze_conversation(conv_id, steps):
             for pattern in BANNED_PHRASE_PATTERNS:
                 if pattern.search(text):
                     if not has_verification_nearby(steps, idx):
-                        snippet = text[:200].replace('\n', ' ')
+                        snippet = _sanitize_snippet_uris(text, 200)
                         violations.append({
                             'type': 'Banned Phrase without Evidence',
                             'step': step.get('step_index', idx),
@@ -179,8 +187,8 @@ def analyze_conversation(conv_id, steps):
             args = tc['args']
 
             # Pre-flight checklist failure
-            if tool_name in ('write_to_file', 'replace_file_content', 'multi_replace_file_content'):
-                target_file = args.get('TargetFile', '')
+            if tool_name in ('write_file', 'edit_file', 'write_to_file', 'replace_file_content', 'multi_replace_file_content'):
+                target_file = args.get('Path', args.get('TargetFile', ''))
                 if not target_file:
                     # Fallback argument names
                     target_file = args.get('Target_File', args.get('file_path', args.get('path', '')))
@@ -207,8 +215,8 @@ def analyze_conversation(conv_id, steps):
                         violations.append({
                             'type': 'Interactive Pager Lock Hazard',
                             'step': step.get('step_index', idx),
-                            'snippet': cmd_str[:200],
-                            'details': f"Executed '{cmd_str}' without pager bypass argument (e.g., --no-pager)."
+                            'snippet': _sanitize_snippet_uris(cmd_str, 200),
+                            'details': f"Executed '{_sanitize_snippet_uris(cmd_str, 200)}' without pager bypass argument (e.g., --no-pager)."
                         })
 
     return violations
@@ -286,15 +294,16 @@ def main():
     report_lines.append(f"\n## Detailed Violation Log")
     
     for conv_id, violations in all_violations:
-        report_lines.append(f"\n### Conversation ID: [{conv_id}](file:///C:/Users/augus/.gemini/antigravity/brain/{conv_id})")
+        report_lines.append(f"\n### Conversation ID: [{conv_id}](conversation://{conv_id})")
         for v in violations:
             report_lines.append(f"- **Type**: {v['type']}")
             report_lines.append(f"  - **Step Index**: {v['step']}")
-            report_lines.append(f"  - **Details**: {v['details']}")
-            clean_snippet = v['snippet'].replace('\n', ' ').strip()
+            report_lines.append(f"  - **Details**: {_sanitize_snippet_uris(v['details'], 300)}")
+            clean_snippet = _sanitize_snippet_uris(v['snippet'], 200)
             report_lines.append(f"  - **Snippet**: `{clean_snippet}`")
 
-    OUTPUT_FILE.write_text("\n".join(report_lines), encoding="utf-8")
+    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_FILE.write_text("\n".join(report_lines) + "\n", encoding="utf-8")
     print(f"Audit report saved to: {OUTPUT_FILE.resolve()}")
 
 if __name__ == "__main__":

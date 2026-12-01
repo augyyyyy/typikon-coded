@@ -24,22 +24,39 @@ class RubricsMixin:
         Returns the specific collision rule from 02k_logic_collisions.json if found.
         """
         date_str = context.get("date", "")
-        if not date_str: return None
-        
-        # Extract MM-DD
-        try:
-             parts = date_str.split("-")
-             if len(parts) == 3:
-                 key = f"{parts[1]}-{parts[2]}"
-             else:
-                 key = None
-        except Exception:
-             key = None
+        m_c = context.get("month")
+        d_c = context.get("day")
+        if m_c is not None and d_c is not None:
+            try:
+                key = f"{int(m_c):02d}-{int(d_c):02d}"
+            except (ValueError, TypeError):
+                key = None
+        elif date_str:
+            try:
+                parts = date_str.split("-")
+                key = f"{parts[1]}-{parts[2]}" if len(parts) == 3 else None
+            except Exception:
+                key = None
+        else:
+            return None
              
         offset = context.get("pascha_offset")
 
+        # Dolnytsky Part III §3.6.3 (ll. 2426-2448): Meeting Afterfeast ends early on
+        # Meatfare Friday (-58) when Feb 2 falls on Prodigal Sunday (-63) or Meatfare Mon/Tue (-62, -61).
+        skip_meeting_afterfeast = False
+        if key and key.startswith("02-") and offset is not None:
+            try:
+                day_num = int(key.split("-")[1])
+                if 3 <= day_num <= 9:
+                    apod_off = self._get_meeting_apodosis_offset(offset, 2, day_num)
+                    if apod_off is not None and offset > apod_off:
+                        skip_meeting_afterfeast = True
+            except (ValueError, TypeError):
+                pass
+
         # 1. Check Fixed Date Collision Database
-        if key and key in self.collision_db.get("collisions", {}):
+        if key and key in self.collision_db.get("collisions", {}) and not skip_meeting_afterfeast:
             feast_rules = self.collision_db["collisions"][key].get("rules", [])
             movable_match = self._map_offset_to_collision_key(offset)
             
@@ -48,6 +65,9 @@ class RubricsMixin:
                 rmd = rule.get("movable_day")
                 if rmd not in ["Weekday", "Lenten_Weekday", "Pentecostarion_Weekday"]:
                     if (movable_match and rmd == movable_match) or self._offset_matches_rule(rmd, offset):
+                        rvars = rule.get("rubric", {}).get("variables", {})
+                        if skip_meeting_afterfeast and (rvars.get("feast_id") == "meeting" or rvars.get("is_afterfeast")):
+                            continue
                         rule_copy = copy.deepcopy(rule)
                         rule_copy["_feast_name"] = self.collision_db["collisions"][key].get("feast_name")
                         return rule_copy
@@ -57,6 +77,9 @@ class RubricsMixin:
                 rmd = rule.get("movable_day")
                 if rmd in ["Weekday", "Lenten_Weekday", "Pentecostarion_Weekday"]:
                     if (movable_match and rmd == movable_match) or self._offset_matches_rule(rmd, offset):
+                        rvars = rule.get("rubric", {}).get("variables", {})
+                        if skip_meeting_afterfeast and (rvars.get("feast_id") == "meeting" or rvars.get("is_afterfeast")):
+                            continue
                         rule_copy = copy.deepcopy(rule)
                         rule_copy["_feast_name"] = self.collision_db["collisions"][key].get("feast_name")
                         return rule_copy
@@ -68,6 +91,25 @@ class RubricsMixin:
 
         return None
 
+
+    def _get_meeting_apodosis_offset(self, offset, month, day):
+        """Returns Pascha offset of the Apodosis of the Meeting per Dolnytsky Part III §3.6.3 (ll. 2426-2448)."""
+        if offset is None or month != 2 or not (2 <= day <= 9):
+            return None
+        feb2_off = offset - (day - 2)
+        if feb2_off in (-63, -62, -61):
+            return -58  # Meatfare Friday
+        if feb2_off in (-60, -59, -58, -57):
+            return -54  # Cheesefare Tuesday
+        if feb2_off in (-56, -55):
+            return -52  # Cheesefare Thursday
+        if feb2_off in (-54, -53):
+            return -50  # Cheesefare Saturday
+        if feb2_off in (-52, -51, -50):
+            return -49  # Cheesefare Sunday
+        if feb2_off in (-49, -48):
+            return feb2_off  # No separate afterfeast past Feb 2 / Cheesefare Sun
+        return feb2_off + 7  # Feb 9 general rule
 
     def _offset_matches_rule(self, rule_movable_day, offset):
         """
@@ -166,12 +208,24 @@ class RubricsMixin:
         - Pre/Post Theophany (Saturdays & Sundays)
         """
         date_str = context.get("date", "")
-        if not date_str: return None
+        m = context.get("month")
+        d = context.get("day")
         try:
-            parts = [int(p) for p in date_str.split("-")]
-            if len(parts) != 3: return None
-            y, m, d = parts
-            day_of_week = context.get("day_of_week", (date(y, m, d).weekday() + 1) % 7) # 0=Sun, 6=Sat
+            if m is not None and d is not None:
+                m = int(m)
+                d = int(d)
+                day_of_week = context.get("day_of_week")
+                if day_of_week is None and date_str:
+                    parts = [int(p) for p in date_str.split("-")]
+                    day_of_week = (date(parts[0], parts[1], parts[2]).weekday() + 1) % 7
+            elif date_str:
+                parts = [int(p) for p in date_str.split("-")]
+                if len(parts) != 3:
+                    return None
+                y, m, d = parts
+                day_of_week = context.get("day_of_week", (date(y, m, d).weekday() + 1) % 7)  # 0=Sun, 6=Sat
+            else:
+                return None
         except Exception:
             return None
 
@@ -1287,13 +1341,22 @@ class RubricsMixin:
             if rubric_data.get("action") == "TRANSFER_FIXED":
                 is_transferred = True
                 context["is_transferred_away"] = True
-                if context.get("triodion_priority", 0) < 90:
+                p_off_chk = context.get("pascha_offset")
+                is_clean_wk = p_off_chk is not None and -48 <= int(p_off_chk) <= -44
+                if context.get("triodion_priority", 0) < 90 or is_clean_wk:
                     context["rank"] = 5
                     context["dolnytsky_rank"] = "SIMPLE"
                     context["has_polyeleos"] = False
                     context["is_vigil"] = False
                     rubrics["variables"]["rank"] = "rank_simple"
                     rubrics["variables"]["has_polyeleos"] = False
+                    if is_clean_wk:
+                        context["dolnytsky_rank_code"] = "SIMPLE"
+                        context["fixed_rank_code"] = "SIMPLE"
+                        context["menaion_rank"] = "rank_simple"
+                        rubrics["overrides"]["has_polyeleos"] = False
+                        rubrics["overrides"]["doxology_type"] = "daily_read"
+                        rubrics["overrides"]["matins_type"] = "lenten_matins"
                 if "variables" in rubric_data and rubric_data["variables"]:
                     context["_collision_variables"] = rubric_data["variables"]
                 rubrics["_trace"].append("Collision Action: Fixed Feast Transferred (Menaion Suppressed for today).")
@@ -1317,14 +1380,27 @@ class RubricsMixin:
                             cg = self.collision_db.get("collisions", {}).get("04-23", {}).get("rules", [])
                             for rule in cg:
                                 if rule.get("movable_day") == "Bright_Week":
-                                    context["_collision_variables"] = rule.get("rubric", {}).get("variables", {})
+                                    context["_collision_variables"] = copy.deepcopy(rule.get("rubric", {}).get("variables", {}))
                                     break
-                            context["month"] = "04"
-                            context["day"] = 23
+                            context["transferred_saint_date"] = (4, 23)
+                            george_entry = {
+                                "id": "george",
+                                "name": "Holy Great-Martyr George",
+                                "rank": 2,
+                                "rank_code": "[POL]",
+                            }
+                            existing_saints = [
+                                s for s in (context.get("saints") or [])
+                                if "george" not in str(s.get("id", "")).lower() and "george" not in str(s.get("name", "")).lower()
+                            ]
+                            context["saints"] = [george_entry] + existing_saints
+                            context["transferred_saints_received"] = ["Holy Great-Martyr George"]
+                            month_int = 4
+                            day_val = 23
                             day_str = "23"
                             month_str = "04"
 
-                    # 2. Forty Martyrs (03-09) transferred to Saturday 1 (-43)
+                    # 2. Forty Martyrs (03-09) & Finding of Head (02-24) transferred to Saturday 1 (-43)
                     elif p_offset == -43:
                         mar9_date = date(ctx_date.year, 3, 9)
                         pascha_date = ctx_date - timedelta(days=-43)
@@ -1336,11 +1412,7 @@ class RubricsMixin:
                                 if rule.get("movable_day") == "Saturday_1_Theodore":
                                     context["_collision_variables"] = rule.get("rubric", {}).get("variables", {})
                                     break
-
-                    # 3. Finding of Head (02-24) transferred to Saturday 1 (-43) or Friday before Meatfare (-58)
-                    elif p_offset == -43:
                         feb24_date = date(ctx_date.year, 2, 24)
-                        pascha_date = ctx_date - timedelta(days=-43)
                         feb24_offset = (feb24_date - pascha_date).days
                         if -48 <= feb24_offset <= -44: # fell during Clean Week fast days
                             rubrics["_trace"].append("Transfer Lookback: Finding of Head transferred to Saturday 1.")
@@ -1505,12 +1577,33 @@ class RubricsMixin:
                     and context.get("dolnytsky_rank") != "LORD"
                 )
                 if is_sunday_non_lord_feast and base_id:
-                    if base_id in ("CASE_05", "case_05_weekday_polyeleos"):
-                        base_id = "CASE_04"
+                    sunday_case_map = {
+                        "CASE_02": "CASE_01",
+                        "CASE_03": "CASE_01",
+                        "case_02_weekday_simple_saint": "CASE_01",
+                        "case_03_saturday_simple_saint": "CASE_01",
+                        "CASE_05": "CASE_04",
+                        "case_05_weekday_polyeleos": "CASE_04",
+                        "CASE_09": "CASE_08",
+                        "case_09_weekday_forefeast": "CASE_08",
+                        "CASE_14": "CASE_13",
+                        "case_14_afterfeast_weekday_simple": "CASE_13",
+                        "CASE_16": "CASE_15",
+                        "case_16_afterfeast_weekday_polyeleos": "CASE_15",
+                        "CASE_18": "CASE_17",
+                        "case_18_afterfeast_weekday_vigil": "CASE_17",
+                        "CASE_20": "CASE_19",
+                        "case_20_apodosis_weekday": "CASE_19",
+                    }
+                    if base_id in sunday_case_map:
+                        base_id = sunday_case_map[base_id]
                     elif base_id in ("CASE_07", "case_07_weekday_vigil") and menaion_day.get("rank") != "rank_vigil_theotokos" and context.get("feast_level") != "theotokos":
                         base_id = "CASE_06"
-                    elif base_id in ("CASE_02", "CASE_03", "case_02_weekday_simple_saint", "case_03_saturday_simple_saint"):
-                        base_id = "CASE_01"
+                    if context.get("is_afterfeast") and not context.get("is_apodosis"):
+                        if base_id in ("CASE_04", "case_04_sunday_polyeleos"):
+                            base_id = "CASE_15"
+                        elif base_id in ("CASE_06", "case_06_sunday_vigil"):
+                            base_id = "CASE_17"
 
                 base_vars = {}
                 if base_id and hasattr(self, "general_cases"):
@@ -1644,8 +1737,10 @@ class RubricsMixin:
                                 if "has_polyeleos" in var_update:
                                     context["has_polyeleos"] = var_update["has_polyeleos"]
                             if "type" in action and "vesperal_liturgy" in action["type"]:
-                                rubrics["overrides"]["liturgy_type"] = "vesperal_merge_logic"
-                                rubrics["_trace"].append("Override: Triggered Vesperal Liturgy Merge.")
+                                v_lit = "liturgy_chrysostom_vesperal" if "chrysostom" in action["type"] else "vesperal_merge_logic"
+                                rubrics["overrides"]["liturgy_type"] = v_lit
+                                rubrics["variables"]["liturgy_type"] = v_lit
+                                rubrics["_trace"].append(f"Override: Triggered Vesperal Liturgy ({v_lit}).")
                             break
             elif not rubrics["title"] or rubrics["title"] == "Service for " + str(context.get("date", "Today")):
                 # FALLBACK: Simple Feast (Missing Data)
@@ -1740,21 +1835,40 @@ class RubricsMixin:
                  if self.check_presanctified_trigger(context):
                      rubrics["overrides"]["liturgy_type"] = "liturgy_presanctified"
                      rubrics["overrides"]["vespers_type"] = "structure_suppressed"
+                     rubrics["variables"]["liturgy_type"] = "liturgy_presanctified"
+                     rubrics["variables"]["vespers_type"] = "structure_suppressed"
                      rubrics["_trace"].append("Lenten Logic: Presanctified Liturgy selected.")
                  elif rank > 3 and pascha_off not in (-6, -5, -4): 
                      # Not Presanctified, Not Feast -> Aliturgical Day
                      rubrics["overrides"]["liturgy_type"] = "structure_suppressed"
                      rubrics["overrides"]["vespers_type"] = "lenten_vespers"
+                     rubrics["variables"]["liturgy_type"] = "structure_suppressed"
+                     rubrics["variables"]["vespers_type"] = "lenten_vespers"
                      rubrics["_trace"].append("Lenten Logic: Aliturgical Day (Liturgy Suppressed).")
+        elif pascha_off in (-53, -51) and not context.get("is_temple_feast"):
+             # Dolnytsky §4.1.5: Cheesefare Wednesday and Friday are aliturgical
+             rank = self.calculate_rank(context)
+             if rank > 3:
+                 rubrics["overrides"]["liturgy_type"] = "structure_suppressed"
+                 rubrics["overrides"]["vespers_type"] = "lenten_vespers"
+                 rubrics["variables"]["liturgy_type"] = "structure_suppressed"
+                 rubrics["variables"]["vespers_type"] = "lenten_vespers"
+                 rubrics["_trace"].append("Cheesefare Logic: Wed/Fri Aliturgical Day (Dolnytsky §4.1.5).")
 
-        # Lenten Saturday Logic (Alleluia Days -> Daily Matins + Chrysostom)
+        # Lenten Saturday Logic (Alleluia Days -> Daily Matins + Chrysostom; never Presanctified on Saturday)
         elif is_lent and dow == 6:
              if pascha_off not in [-1, -8]:
                  if "matins_type" not in rubrics["overrides"]:
                      rubrics["overrides"]["matins_type"] = "daily_matins"
-                 if "liturgy_type" not in rubrics["overrides"]:
+                 if "liturgy_type" not in rubrics["overrides"] or rubrics["overrides"].get("liturgy_type") == "liturgy_presanctified":
                      rubrics["overrides"]["liturgy_type"] = "liturgy_chrysostom"
+                     rubrics["variables"]["liturgy_type"] = "liturgy_chrysostom"
                  rubrics["_trace"].append("Lenten Logic: Saturday (Alleluia/Daily Matins + Chrysostom).")
+
+        # Dolnytsky [GT DOX] Movable/Fixed Apodoses (e.g. Mid-Pentecost +31, Meeting Feb 9)
+        if context.get("dolnytsky_rank") == "GT_DOX" and not (pascha_off is not None and -48 <= pascha_off <= -1 and dow in [1, 2, 3, 4, 5]):
+            rubrics["variables"]["doxology_type"] = "great_doxology"
+            rubrics["overrides"]["doxology_type"] = "great_doxology"
 
         # Apply Vespers Lookahead (Saturday Evening -> Sunday)
         self._apply_lookahead(context, rubrics)
@@ -1772,26 +1886,45 @@ class RubricsMixin:
                     rubrics["_trace"].append(f"Collision Override: Set {k}='{v}'.")
         
         # --- Evaluate Internal Logic Switches ---
-        # e.g., vespers_liturgy_logic_switch
+        # e.g., vespers_liturgy_logic_switch & hours_logic_switch
+        days_map = {"Sunday": 0, "Monday": 1, "Tuesday": 2, "Wednesday": 3, "Thursday": 4, "Friday": 5, "Saturday": 6}
         switch = rubrics.get("variables", {}).get("vespers_liturgy_logic_switch")
-        if switch:
+        if isinstance(switch, dict):
             is_match = False
             if "if_day" in switch:
-                days_map = {"Sunday": 0, "Monday": 1, "Tuesday": 2, "Wednesday": 3, "Thursday": 4, "Friday": 5, "Saturday": 6}
                 allowed_days = [days_map.get(d, -1) for d in switch["if_day"]]
                 if context.get("day_of_week") in allowed_days:
                     is_match = True
-                    
             target = switch.get("then") if is_match else switch.get("else")
             if target and isinstance(target, dict):
                 if "merge_logic" in target:
                     rubrics["overrides"]["liturgy_type"] = target["merge_logic"]
-                    rubrics["overrides"]["vespers_type"] = "structure_suppressed" # or maybe not suppressed here, but the generator does it
-                if "type" in target:
-                    if target["type"] == "standard_liturgy_chrysostom":
-                        rubrics["overrides"]["liturgy_type"] = "liturgy_chrysostom"
+                    rubrics["overrides"]["vespers_type"] = "structure_suppressed"
+                    rubrics["variables"]["liturgy_type"] = target["merge_logic"]
+                    rubrics["variables"]["vespers_type"] = "vesperal_liturgy_basil"
+                if target.get("type") == "standard_liturgy_chrysostom":
+                    rubrics["overrides"]["liturgy_type"] = "liturgy_chrysostom"
+                    rubrics["variables"]["liturgy_type"] = "liturgy_chrysostom"
+                    if "vespers" in target:
+                        rubrics["overrides"]["vespers_type"] = target["vespers"]
+                        rubrics["variables"]["vespers_type"] = target["vespers"]
+                rubrics["variables"]["vespers_liturgy_logic_switch"] = target.get("type", "resolved")
             elif target and isinstance(target, str):
                 rubrics["overrides"]["hours_type"] = target
+                rubrics["variables"]["vespers_liturgy_logic_switch"] = target
+
+        hours_switch = rubrics.get("variables", {}).get("hours_logic_switch")
+        if isinstance(hours_switch, dict):
+            is_match = False
+            if "if_day" in hours_switch:
+                allowed_days = [days_map.get(d, -1) for d in hours_switch["if_day"]]
+                if context.get("day_of_week") in allowed_days:
+                    is_match = True
+            h_target = hours_switch.get("then") if is_match else hours_switch.get("else")
+            if isinstance(h_target, str):
+                rubrics["overrides"]["hours_type"] = h_target
+                rubrics["variables"]["hours_type"] = h_target
+                rubrics["variables"]["hours_logic_switch"] = h_target
 
         # Suppress/transfer simple saints from the active context if transferred
         transfer_info = self.resolve_saint_transfer(context, rubrics)
@@ -1826,11 +1959,24 @@ class RubricsMixin:
                 context.get("day_of_week") == 0
                 and general_case.get("id") in ("CASE_01", "CASE_08", "CASE_13", "CASE_19")
                 and context.get("pascha_offset") not in (-63, -56, -49)
-                and context.get("rank") not in ("rank_polyeleos", "rank_vigil", "rank_vigil_lord", "rank_vigil_theotokos", 1, 2, 3)
+                and context.get("rank") not in ("rank_polyeleos", "rank_vigil", "rank_vigil_lord", "rank_vigil_theotokos", 1, 2)
             )
             for k, v in gc_vars.items():
+                cur_dist = rubrics["variables"].get("vespers_stichera_distribution") or {}
+                cur_dist_items = cur_dist.get("distribution") if isinstance(cur_dist, dict) else []
+                missing_afterfeast_in_vespers = (
+                    k == "vespers_stichera_distribution"
+                    and context.get("is_afterfeast")
+                    and not context.get("is_apodosis")
+                    and general_case.get("id") in ("CASE_15", "CASE_16", "CASE_17", "CASE_18")
+                    and not any(
+                        d.get("type") == "feast" or d.get("source") == "pentecostarion"
+                        for d in (cur_dist_items or [])
+                    )
+                )
                 if (
                     k not in rubrics["variables"]
+                    or missing_afterfeast_in_vespers
                     or (is_after_or_fore and k in ("aposticha_distribution", "suppress_octoechos"))
                     or (
                         is_after_or_fore
@@ -1838,7 +1984,7 @@ class RubricsMixin:
                         and k == "vespers_stichera_distribution"
                         and any(
                             d.get("source") == "octoechos"
-                            for d in rubrics["variables"].get("vespers_stichera_distribution", {}).get("distribution", [])
+                            for d in (cur_dist_items or [])
                         )
                     )
                     or (is_non_poly_sunday_case and k == "has_polyeleos" and v is False)
@@ -1851,20 +1997,27 @@ class RubricsMixin:
                 rubrics["variables"]["suppress_octoechos"] = True
 
         # Check for explicit suppress_saints or suppress_menaion_saint variable from collision/general case overrides
+        received_names = set(context.get("transferred_saints_received") or [])
         if (
             rubrics.get("variables", {}).get("suppress_saints") or
             rubrics.get("variables", {}).get("suppress_menaion_saint") is True or
             rubrics.get("variables", {}).get("suppress_menaion_saints") is True
         ):
-            context["saints"] = []
-            rubrics["_trace"].append("Saint Suppression: Suppressed all saints from active context.")
+            if received_names:
+                context["saints"] = [s for s in (context.get("saints") or []) if s.get("name") in received_names]
+            else:
+                context["saints"] = []
+            rubrics["_trace"].append("Saint Suppression: Suppressed non-transferred saints from active context.")
         elif (context.get("feast_level") == "lord" or context.get("menaion_class") == "Class I — Great Feast") and not (
             context.get("is_afterfeast") or
             context.get("is_forefeast") or
             context.get("period") in ("afterfeast", "forefeast", "apodosis")
         ) and rubrics.get("variables", {}).get("suppress_menaion_saint") is not False:
-            context["saints"] = []
-            rubrics["_trace"].append("Saint Suppression: Auto-suppressed all saints on Class I Great Feast.")
+            if received_names:
+                context["saints"] = [s for s in (context.get("saints") or []) if s.get("name") in received_names]
+            else:
+                context["saints"] = []
+            rubrics["_trace"].append("Saint Suppression: Auto-suppressed non-transferred saints on Class I Great Feast.")
 
         # Special Vigil Override (Dolnytsky §3.10.2): Saint's canon alone on 12 on weekdays
         m_val = context.get("month")
@@ -1905,6 +2058,260 @@ class RubricsMixin:
                     }
                 ]
             }
+        # Dynamic Nativity (Dec 25) & Theophany (Jan 6) Weekday vs. Weekend Eve/Feast & Transferred Royal Hours
+        # Citation: Dolnytsky §§3.4.6-3.4.8 (L1000-1182) & §§3.5.3-3.5.4 (L1700-1726)
+        if day_of_week == 5 and ((m_val == 12 and day_val in (22, 23)) or (m_val == 1 and day_val in (3, 4))):
+            r_hours = "royal_hours_nativity" if m_val == 12 else "royal_hours_theophany"
+            rubrics["overrides"]["hours_type"] = r_hours
+            rubrics["variables"]["hours_type"] = r_hours
+            for h_idx in (1, 3, 6, 9):
+                rubrics["overrides"][f"hours_type_{h_idx}"] = "structure_royal"
+                rubrics["variables"][f"hours_type_{h_idx}"] = "structure_royal"
+            rubrics["overrides"]["liturgy_type"] = "structure_suppressed"
+            rubrics["variables"]["liturgy_type"] = "structure_suppressed"
+            context["is_aliturgical"] = True
+            rubrics["_trace"].append(f"Dolnytsky §3.4.6 L1004: Transferred Royal Hours ({r_hours}) on Friday; Liturgy suppressed.")
+        elif (m_val, day_val) in ((12, 24), (1, 5)):
+            if day_of_week in (0, 6):
+                rubrics["overrides"]["hours_type"] = "standard_hours_forefeast"
+                rubrics["variables"]["hours_type"] = "standard_hours_forefeast"
+                for h_idx in (1, 3, 6, 9):
+                    rubrics["overrides"][f"hours_type_{h_idx}"] = "structure_standard"
+                    rubrics["variables"][f"hours_type_{h_idx}"] = "structure_standard"
+                rubrics["overrides"]["liturgy_type"] = "liturgy_chrysostom"
+                rubrics["variables"]["liturgy_type"] = "liturgy_chrysostom"
+                rubrics["overrides"]["vespers_type"] = "great_vespers_simple"
+                rubrics["variables"]["vespers_type"] = "separate_great_vespers_for_feast"
+                rubrics["_trace"].append("Dolnytsky §3.4.6 L1004: Weekend Eve -> Chrysostom Liturgy + separate Great Vespers of Feast.")
+            else:
+                r_hours = "royal_hours_nativity" if m_val == 12 else "royal_hours_theophany"
+                rubrics["overrides"]["hours_type"] = r_hours
+                rubrics["variables"]["hours_type"] = r_hours
+                for h_idx in (1, 3, 6, 9):
+                    rubrics["overrides"][f"hours_type_{h_idx}"] = "structure_royal"
+                    rubrics["variables"][f"hours_type_{h_idx}"] = "structure_royal"
+                rubrics["overrides"]["liturgy_type"] = "vesperal_merge_logic"
+                rubrics["variables"]["liturgy_type"] = "vesperal_merge_logic"
+                rubrics["overrides"]["vespers_type"] = "structure_suppressed"
+                rubrics["variables"]["vespers_type"] = "vesperal_liturgy_basil"
+                rubrics["_trace"].append("Dolnytsky §3.4.6 L1004: Weekday Eve -> Royal Hours + Vesperal Liturgy of St. Basil.")
+            if (m_val, day_val) == (1, 5):
+                rubrics["variables"]["water_blessing"] = "great_sanctification_jordan"
+                context["water_blessing"] = "great_sanctification_jordan"
+        elif (m_val, day_val) in ((12, 25), (1, 6)):
+            rubrics["overrides"]["compline_type"] = "great_compline_vigil"
+            rubrics["variables"]["compline_type"] = "great_compline_vigil"
+            rubrics["overrides"]["vespers_type"] = "structure_suppressed"
+            rubrics["variables"]["vespers_type"] = "served_on_eve"
+            rubrics["variables"]["vigil_vespers_served_on_eve"] = True
+            rubrics["overrides"]["matins_type"] = "great_matins"
+            rubrics["variables"]["matins_type"] = "great_matins"
+            feast_lit = "liturgy_basil" if day_of_week in (0, 1) else "liturgy_chrysostom"
+            rubrics["overrides"]["liturgy_type"] = feast_lit
+            rubrics["variables"]["liturgy_type"] = feast_lit
+            if (m_val, day_val) == (1, 6):
+                rubrics["variables"]["water_blessing"] = "great_sanctification_jordan"
+                context["water_blessing"] = "great_sanctification_jordan"
+            rubrics["_trace"].append(f"Dolnytsky §3.4.6 & §3.4.8: Great Compline Vigil + {feast_lit} on Feast Day.")
+
+        # Sunday after Theophany + Sunday of Zacchaeus Join (Dolnytsky §3.5.7.III)
+        spec_sun = context.get("specific_menaion_sunday") or {}
+        f_comms = context.get("floating_commemorations") or []
+        if spec_sun.get("joined_triodion_id") == "sunday_zacchaeus" or ("sunday_after_theophany" in f_comms and "sunday_zacchaeus" in f_comms):
+            rubrics["variables"]["joined_triodion_id"] = "sunday_zacchaeus"
+            context["joined_triodion_id"] = "sunday_zacchaeus"
+            rubrics["_trace"].append("Dolnytsky §3.5.7.III: Joined Sunday after Theophany with Sunday of Zacchaeus.")
+
+        # Annunciation (Mar 25), Apodosis of Annunciation (Mar 26), & Fixed [VIGIL]/[POL] Movable Collision Normalization
+        # Citation: Dolnytsky Part III §§3.7-3.8 (Annunciation 16-case matrix, 40 Martyrs, St. George)
+        fixed_rc = context.get("fixed_rank_code") or context.get("dolnytsky_rank_code") or ""
+        if (m_val, day_val) == (3, 25) and pascha_off is not None:
+            if 0 <= pascha_off <= 6:
+                rubrics["overrides"]["liturgy_type"] = "liturgy_chrysostom"
+                rubrics["variables"]["liturgy_type"] = "liturgy_chrysostom"
+                rubrics["overrides"]["has_polyeleos"] = False
+                rubrics["variables"]["has_polyeleos"] = False
+                rubrics["overrides"]["doxology_type"] = "paschal"
+                rubrics["variables"]["doxology_type"] = "paschal"
+            elif pascha_off == -7:
+                rubrics["overrides"]["liturgy_type"] = "liturgy_chrysostom"
+                rubrics["variables"]["liturgy_type"] = "liturgy_chrysostom"
+                rubrics["overrides"]["has_polyeleos"] = True
+                rubrics["variables"]["has_polyeleos"] = True
+                rubrics["overrides"]["doxology_type"] = "great_doxology"
+                rubrics["variables"]["doxology_type"] = "great_doxology"
+            elif pascha_off == -8:
+                rubrics["overrides"]["liturgy_type"] = "liturgy_chrysostom"
+                rubrics["variables"]["liturgy_type"] = "liturgy_chrysostom"
+                rubrics["overrides"]["has_polyeleos"] = False
+                rubrics["variables"]["has_polyeleos"] = False
+                rubrics["overrides"]["doxology_type"] = "great_doxology"
+                rubrics["variables"]["doxology_type"] = "great_doxology"
+            elif pascha_off == -3:
+                rubrics["overrides"]["liturgy_type"] = "vesperal_merge_logic"
+                rubrics["variables"]["liturgy_type"] = "vesperal_merge_logic"
+                rubrics["overrides"]["has_polyeleos"] = False
+                rubrics["variables"]["has_polyeleos"] = False
+                rubrics["overrides"]["doxology_type"] = "daily_read"
+                rubrics["variables"]["doxology_type"] = "daily_read"
+            elif pascha_off == -1:
+                rubrics["overrides"]["liturgy_type"] = "vesperal_merge_logic"
+                rubrics["variables"]["liturgy_type"] = "vesperal_merge_logic"
+                rubrics["overrides"]["has_polyeleos"] = False
+                rubrics["variables"]["has_polyeleos"] = False
+                rubrics["overrides"]["doxology_type"] = "great_doxology"
+                rubrics["variables"]["doxology_type"] = "great_doxology"
+            elif pascha_off in (-6, -5, -4, -2):
+                rubrics["overrides"]["liturgy_type"] = "liturgy_chrysostom_vesperal"
+                rubrics["variables"]["liturgy_type"] = "liturgy_chrysostom_vesperal"
+                rubrics["variables"]["vespers_type"] = "vesperal_liturgy_chrysostom"
+                rubrics["overrides"]["has_polyeleos"] = False
+                rubrics["variables"]["has_polyeleos"] = False
+                rubrics["overrides"]["doxology_type"] = "daily_read"
+                rubrics["variables"]["doxology_type"] = "daily_read"
+                if pascha_off == -2:
+                    rubrics["overrides"]["hours_type"] = "royal_hours"
+                    rubrics["variables"]["hours_type"] = "royal_hours"
+            elif -48 <= pascha_off <= -9:
+                if day_of_week == 0:
+                    rubrics["overrides"]["liturgy_type"] = "liturgy_basil"
+                    rubrics["variables"]["liturgy_type"] = "liturgy_basil"
+                elif day_of_week == 6:
+                    rubrics["overrides"]["liturgy_type"] = "liturgy_chrysostom"
+                    rubrics["variables"]["liturgy_type"] = "liturgy_chrysostom"
+                else:
+                    rubrics["overrides"]["liturgy_type"] = "liturgy_chrysostom_vesperal"
+                    rubrics["variables"]["liturgy_type"] = "liturgy_chrysostom_vesperal"
+                    rubrics["variables"]["vespers_type"] = "vesperal_liturgy_chrysostom"
+                    rubrics["overrides"]["hours_type"] = "standard_hours"
+                    rubrics["variables"]["hours_type"] = "standard_hours"
+                rubrics["overrides"]["has_polyeleos"] = True
+                rubrics["variables"]["has_polyeleos"] = True
+                rubrics["overrides"]["doxology_type"] = "great_doxology"
+                rubrics["variables"]["doxology_type"] = "great_doxology"
+                rubrics["overrides"]["matins_type"] = "great_matins"
+                rubrics["variables"]["matins_type"] = "great_matins"
+            else:
+                rubrics["overrides"]["liturgy_type"] = "liturgy_chrysostom"
+                rubrics["variables"]["liturgy_type"] = "liturgy_chrysostom"
+                rubrics["overrides"]["has_polyeleos"] = True
+                rubrics["variables"]["has_polyeleos"] = True
+                rubrics["overrides"]["doxology_type"] = "great_doxology"
+                rubrics["variables"]["doxology_type"] = "great_doxology"
+                rubrics["overrides"]["matins_type"] = "great_matins"
+                rubrics["variables"]["matins_type"] = "great_matins"
+        elif (m_val, day_val) == (3, 26) and pascha_off is not None:
+            if -8 <= pascha_off <= 6:
+                pass  # Governed strictly by Lazarus / Palm / Holy Week / Bright Week
+            elif -48 <= pascha_off <= -9 and day_of_week in (1, 2, 3, 4, 5):
+                rubrics["overrides"]["liturgy_type"] = "liturgy_presanctified"
+                rubrics["variables"]["liturgy_type"] = "liturgy_presanctified"
+                if pascha_off != -17 and not (-48 <= pascha_off <= -44):
+                    rubrics["overrides"]["doxology_type"] = "great_doxology"
+                    rubrics["variables"]["doxology_type"] = "great_doxology"
+                    rubrics["overrides"]["matins_type"] = "great_matins"
+                    rubrics["variables"]["matins_type"] = "great_matins"
+            elif day_of_week == 0 and -42 <= pascha_off <= -14:
+                rubrics["overrides"]["liturgy_type"] = "liturgy_basil"
+                rubrics["variables"]["liturgy_type"] = "liturgy_basil"
+                rubrics["overrides"]["has_polyeleos"] = False
+                rubrics["variables"]["has_polyeleos"] = False
+                rubrics["overrides"]["doxology_type"] = "great_doxology"
+                rubrics["variables"]["doxology_type"] = "great_doxology"
+            else:
+                rubrics["overrides"]["liturgy_type"] = "liturgy_chrysostom"
+                rubrics["variables"]["liturgy_type"] = "liturgy_chrysostom"
+                rubrics["overrides"]["doxology_type"] = "great_doxology"
+                rubrics["variables"]["doxology_type"] = "great_doxology"
+                rubrics["overrides"]["matins_type"] = "great_matins"
+                rubrics["variables"]["matins_type"] = "great_matins"
+        elif (
+            fixed_rc in ("[LORD]", "[MOG]", "[VIGIL]", "[POL]")
+            and pascha_off is not None
+            and -70 <= pascha_off <= 68
+            and not (-8 <= pascha_off <= 6)
+            and not (-48 <= pascha_off <= -44 and day_of_week in (1, 2, 3, 4, 5))
+            and pascha_off != -17
+        ):
+            rubrics["overrides"]["has_polyeleos"] = True
+            rubrics["variables"]["has_polyeleos"] = True
+            rubrics["overrides"]["doxology_type"] = "great_doxology"
+            rubrics["variables"]["doxology_type"] = "great_doxology"
+            rubrics["overrides"]["matins_type"] = "great_matins"
+            rubrics["variables"]["matins_type"] = "great_matins"
+            if -48 <= pascha_off <= -9 and day_of_week in (1, 2, 3, 4, 5) and not context.get("is_temple_feast"):
+                rubrics["overrides"]["liturgy_type"] = "liturgy_presanctified"
+                rubrics["variables"]["liturgy_type"] = "liturgy_presanctified"
+            elif -42 <= pascha_off <= -14 and day_of_week == 0:
+                rubrics["overrides"]["liturgy_type"] = "liturgy_basil"
+                rubrics["variables"]["liturgy_type"] = "liturgy_basil"
+            elif pascha_off in (-53, -51) or (-48 <= pascha_off <= -9 and day_of_week == 6) or rubrics["variables"].get("liturgy_type") == "liturgy_presanctified":
+                rubrics["overrides"]["liturgy_type"] = "liturgy_chrysostom"
+                rubrics["variables"]["liturgy_type"] = "liturgy_chrysostom"
+        elif pascha_off in (-53, -51) and not context.get("is_temple_feast"):
+            # Cheesefare Wed/Fri without [LORD]/[MOG]/[VIGIL]/[POL] saint (including Feb 9 when Meeting Apodosis moved earlier per Dolnytsky §3.6.3)
+            rubrics["overrides"]["liturgy_type"] = "structure_suppressed"
+            rubrics["variables"]["liturgy_type"] = "structure_suppressed"
+            rubrics["overrides"]["doxology_type"] = "daily_read"
+            rubrics["variables"]["doxology_type"] = "daily_read"
+        if m_val == 2 and day_val is not None and 3 <= day_val <= 9 and pascha_off is not None and not context.get("is_temple_feast"):
+            apod_off_m = self._get_meeting_apodosis_offset(pascha_off, 2, day_val)
+            if apod_off_m is not None:
+                if pascha_off == apod_off_m and not (-48 <= pascha_off <= 6):
+                    rubrics["overrides"]["doxology_type"] = "great_doxology"
+                    rubrics["variables"]["doxology_type"] = "great_doxology"
+                    rubrics["overrides"]["matins_type"] = "great_matins"
+                    rubrics["variables"]["matins_type"] = "great_matins"
+                elif (
+                    day_val == 9
+                    and pascha_off > apod_off_m
+                    and day_of_week != 0
+                    and pascha_off not in (-50, -43, -15, -8, -1)
+                    and not (-8 <= pascha_off <= 6)
+                ):
+                    rubrics["overrides"]["doxology_type"] = "daily_read"
+                    rubrics["variables"]["doxology_type"] = "daily_read"
+                    if rubrics["variables"].get("matins_type") == "great_matins":
+                        rubrics["overrides"]["matins_type"] = "daily_matins"
+                        rubrics["variables"]["matins_type"] = "daily_matins"
+
+        # Canonical End-of-Resolution Synchronization: overrides <-> variables
+        sync_keys = (
+            "vespers_type",
+            "matins_type",
+            "liturgy_type",
+            "compline_type",
+            "hours_type",
+            "typika_type",
+            "has_polyeleos",
+            "doxology_type",
+        )
+        for sk in sync_keys:
+            if sk in rubrics["overrides"]:
+                ov = rubrics["overrides"][sk]
+                if sk == "vespers_type" and ov == "structure_suppressed" and rubrics["variables"].get("vespers_type") in ("vesperal_liturgy_basil", "served_on_eve"):
+                    continue
+                if sk == "vespers_type" and ov == "great_vespers_simple" and rubrics["variables"].get("vespers_type") == "separate_great_vespers_for_feast":
+                    continue
+                rubrics["variables"][sk] = ov
+            elif sk in rubrics["variables"] and sk.endswith("_type"):
+                rubrics["overrides"][sk] = rubrics["variables"][sk]
+
+        # Sunday safeguard: ALL non-Pascha Sundays have Great Matins and Great Doxology
+        if day_of_week == 0 and pascha_off != 0:
+            rubrics["variables"]["matins_type"] = "great_matins"
+            rubrics["overrides"]["matins_type"] = "great_matins"
+            rubrics["variables"]["doxology_type"] = "great_doxology"
+            rubrics["overrides"]["doxology_type"] = "great_doxology"
+            if (m_val, day_val) not in ((12, 24), (12, 25), (1, 5), (1, 6)):
+                if rubrics["variables"].get("vespers_type") in (None, "", "daily_vespers"):
+                    sun_vesp = "great_vespers_simple" if (pascha_off is not None and -70 <= pascha_off <= -7) else "great_vespers_vigil"
+                    rubrics["variables"]["vespers_type"] = sun_vesp
+                    rubrics["overrides"]["vespers_type"] = sun_vesp
+
+        context["variables"] = rubrics["variables"]
+        context["overrides"] = rubrics["overrides"]
+
         title_val = rubrics.get("title", "")
         if title_val.startswith("menaion.") or title_val.startswith("triodion.") or "." in title_val:
             d_title = context.get("dolnytsky_title") or context.get("dolnytsky_commemoration")
@@ -2216,10 +2623,10 @@ class RubricsMixin:
         
         # Known critical exceptions from Dolnytsky
         exceptions = {
-            # Annunciation on Great Friday
+            # Annunciation on Great Friday (Dolnytsky §3.7 — NOT transferred)
             "03-25_great_friday": {
-                "override": "Transfer Annunciation to Bright Monday",
-                "note": "Dolnytsky Footnote 47"
+                "override": "Annunciation on Great Friday is NOT transferred: serve Vesperal Liturgy of St. John Chrysostom with Great Friday Vespers",
+                "note": "Dolnytsky Part III §3.7 (Annunciation)"
             },
             # St. George on Holy Saturday
             "04-23_holy_saturday": {

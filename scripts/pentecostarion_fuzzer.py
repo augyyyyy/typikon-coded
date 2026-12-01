@@ -1,3 +1,4 @@
+from pathlib import Path
 import os
 import sys
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
@@ -69,7 +70,7 @@ def main():
     output_content = "\n".join(output_lines) + "\n"
     
     # Path to artifacts dir
-    dest_path = r"C:\Users\augus\.gemini\antigravity\brain\960bb940-280e-4e01-8bf8-55bdfe4cfe4d\pentecostarion_audit_2026.md"
+    dest_path = str(Path.home() / ".gemini" / "antigravity" / "brain") + r"\960bb940-280e-4e01-8bf8-55bdfe4cfe4d\pentecostarion_audit_2026.md"
     
     with open(dest_path, "w", encoding="utf-8") as f:
         f.write(output_content)
@@ -77,7 +78,7 @@ def main():
     print(f"Audit written successfully to: {dest_path}")
     
     # Path to repo dir
-    repo_dest = os.path.join(os.path.dirname(os.path.dirname(__file__)), "audit_results", "pentecostarion_audit_2026.md")
+    repo_dest = os.path.join(os.path.dirname(os.path.dirname(__file__)), "reports/audit_results", "pentecostarion_audit_2026.md")
     os.makedirs(os.path.dirname(repo_dest), exist_ok=True)
     with open(repo_dest, "w", encoding="utf-8") as f:
         f.write(output_content)

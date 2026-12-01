@@ -75,6 +75,6 @@ This is completely false and represents a severe boundary confusion:
 ---
 
 ## 5. Code Mapping and Variables
-- Mode resolution: `resolve_midnight_office_mode(context)` in [hours.py](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/hours.py).
-- Closing prayer resolution: `resolve_midnight_prayer(context, rubrics)` in [hours.py](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/hours.py).
-- Troparia resolution: `resolve_midnight_troparia(context)` in [hours.py](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/hours.py).
+- Mode resolution: `resolve_midnight_office_mode(context)` in [hours.py](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/hours.py).
+- Closing prayer resolution: `resolve_midnight_prayer(context, rubrics)` in [hours.py](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/hours.py).
+- Troparia resolution: `resolve_midnight_troparia(context)` in [hours.py](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/hours.py).

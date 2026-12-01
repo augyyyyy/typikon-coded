@@ -36,7 +36,7 @@ class EngineCore:
     """Mixin providing core methods for RuthenianEngine."""
 
 
-    def __init__(self, base_dir=".", temple_feast_date=None, temple_patron=None, temple_type="saint", parish_profile=None, hierarchy=None, version="stamford_2014", paschalion="gregorian", fixed_recension_path=None, variable_recension_path=None, external_assets_dir=None, calendar_source=None, use_almanac_cache=False, ordinaries_recension=None, propers_recension=None, strict_corpus_mode=False):
+    def __init__(self, base_dir=".", temple_feast_date=None, temple_patron=None, temple_type="saint", parish_profile=None, hierarchy=None, version="royal_doors", paschalion="gregorian", fixed_recension_path=None, variable_recension_path=None, external_assets_dir=None, calendar_source=None, use_almanac_cache=False, ordinaries_recension=None, propers_recension=None, strict_corpus_mode=False):
         self.base_dir = base_dir
         self.use_almanac_cache = use_almanac_cache
         self.json_db = os.path.join(base_dir, "json_db")
@@ -114,6 +114,8 @@ class EngineCore:
         self.temple_logic = self._load_json("json_db/02d_logic_temple.json")
         self.liturgy_logic = self._load_json("json_db/02f_logic_liturgy.json")
         self.ceremonial_logic = self._load_json("json_db/02g_logic_ceremonial.json")
+        self.monument_ceremonial_index = self._load_json("json_db/02l_monument_ceremonial_index.json")
+        self.monument_corpora_registry = (self.monument_ceremonial_index or {}).get("monument_registry", {})
         self.presanctified_logic = self._load_json("json_db/02g_logic_presanctified.json")
         self.hours_logic = self._load_json("json_db/02h_logic_hours.json")
         self.compline_logic = self._load_json("json_db/02i_logic_compline.json")
@@ -274,7 +276,7 @@ class EngineCore:
         self.royal_doors_web_db = {k[:-3]: v for k, v in self.propers_web_db.items() if k.endswith("_en")}
         self.stamford_web_2026_db = {k[:-3]: v for k, v in self.propers_web_db.items() if k.endswith("_uk")}
 
-        # Load 4-Shard Unified Atomic Key-Value Liturgical Corpus (SGC-02 Master)
+        # Load 5-Shard Unified Atomic Key-Value Liturgical Corpus (SGC-02 Master, 98,435 entries)
         self.atomic_corpus_db = {}
         self.atomic_corpus_aliases = {}
         if hasattr(self, "_load_atomic_corpus"):

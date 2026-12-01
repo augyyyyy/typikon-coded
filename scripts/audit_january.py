@@ -56,7 +56,7 @@ def main():
     print(f"Failed Q1 Days:        {len(failed_days)}")
     
     # Write report file
-    output_dir = PROJECT_ROOT / "audit_results"
+    output_dir = PROJECT_ROOT / "reports" / "reports/audit_results"
     output_dir.mkdir(parents=True, exist_ok=True)
     report_path = output_dir / "q1_liturgical_corrections_report.md"
     summary_str = f"- **Total Q1 Days Audited**: {total_days}\n- **Passed Days**: {passed_days}\n- **Failed Days**: {len(failed_days)}"

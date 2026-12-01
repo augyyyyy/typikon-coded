@@ -20,7 +20,7 @@
             0
           ]
         },
-        "rank_override": "rank_polyeleos",
+        "rank_override": "rank_simple",
         "title_key": "menaion.floating.sunday_fathers_six_councils",
         "source_ref": "Dolnytsky_Typikon_Master.md:3.11",
         "variables": {
@@ -33,9 +33,9 @@
           "vespers_type": "great_vespers_simple",
           "matins_type": "great_matins",
           "liturgy_type": "liturgy_chrysostom",
-          "has_polyeleos": true,
+          "has_polyeleos": false,
           "doxology_type": "great_doxology",
-          "rank": "rank_polyeleos",
+          "rank": "rank_simple",
           "matins_canon_stacking": [
             "octoechos_4",
             "fathers_canon_8"

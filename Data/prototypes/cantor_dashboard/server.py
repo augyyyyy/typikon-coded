@@ -445,6 +445,8 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
             self.api_annual_patterns(query)
         elif path == "/api/musicology_catalogs":
             self.api_musicology_catalogs(query)
+        elif path == "/api/ecosystem_bridge":
+            self.api_ecosystem_bridge(query)
         else:
             self.send_json_error("Endpoint not found", 404)
 
@@ -627,7 +629,7 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
             date_str = date.today().isoformat()
 
         paschalion = query.get("paschalion", ["gregorian"])[0]
-        version = query.get("version", ["stamford_2014"])[0]
+        version = query.get("version", ["royal_doors"])[0]
         ordinaries_recension = query.get("ordinaries_recension", [None])[0]
         propers_recension = query.get("propers_recension", [None])[0]
         strict_corpus_val = query.get("strict_corpus_mode", ["false"])[0]
@@ -691,6 +693,10 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
                 strict_corpus_mode,
                 paschalion,
                 calendar_source,
+                temple_feast_date,
+                temple_patron or "",
+                temple_type or "saint",
+                json.dumps(parish_profile, sort_keys=True) if parish_profile else "",
             )
             engine = cache_map.get(engine_key)
             if engine is None:
@@ -805,11 +811,13 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
 
             # Add resolved service title to context
             serializable_context["service_title"] = engine.resolve_service_title(context, rubrics)
+            matins_canon_blueprint = engine.resolve_matins_canon_blueprint(context)
 
             response = {
                 "context": serializable_context,
                 "fasting": fasting,
                 "katavasia": katavasia,
+                "matins_canon_blueprint": matins_canon_blueprint,
                 "ceremonial": {
                     "vestment": vestment,
                     "prostrations": prostrations_info,
@@ -854,7 +862,7 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
             year = datetime.now().year
 
         paschalion = query.get("paschalion", ["gregorian"])[0]
-        version = query.get("version", ["stamford_2014"])[0]
+        version = query.get("version", ["royal_doors"])[0]
         calendar_source = query.get("calendar_source", [None])[0]
         temple_feast = query.get("temple_feast", [None])[0]
 
@@ -1018,7 +1026,7 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
         self.send_json_response(roadmap_data)
 
     def api_lint(self):
-        report_path = os.path.join(REPO_DIR, "audit_results", "stamford_lint_report.json")
+        report_path = os.path.join(REPO_DIR, "reports", "audit_results", "stamford_lint_report.json")
         if os.path.exists(report_path):
             try:
                 with open(report_path, "r", encoding="utf-8") as f:
@@ -1127,6 +1135,61 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
                 except Exception as e:
                     summaries[key] = {"filename": fname, "error": str(e)}
         self.send_json_response(summaries)
+
+    def api_ecosystem_bridge(self, query):
+        """
+        Read-only Stage 4 Ecosystem Bridge & Witness-Stack endpoint (Decision Q1).
+        - `GET /api/ecosystem_bridge` -> returns `ecosystem_hub_spoke_bridge.json` + Witness Cube summary.
+        - `GET /api/ecosystem_bridge?slot=<key_or_sid>` -> also resolves multi-witness stack for `slot`.
+        """
+        bridge_candidates = [
+            os.path.join(REPO_DIR, "Data", "Inbox", "ecosystem_hub_bridge", "ecosystem_hub_spoke_bridge.json"),
+            os.path.join(REPO_DIR, "Data", "Service Books", "ecosystem_hub_spoke_bridge.json"),
+        ]
+        bridge_data = None
+        for bp in bridge_candidates:
+            if os.path.exists(bp):
+                try:
+                    with open(bp, "r", encoding="utf-8") as f:
+                        bridge_data = json.load(f)
+                    break
+                except Exception as e:
+                    self.send_json_error(f"Failed to parse ecosystem bridge manifest: {e}", 500)
+                    return
+        if bridge_data is None:
+            self.send_json_error("Ecosystem bridge manifest not found.", 404)
+            return
+
+        cache_map = getattr(self.__class__, "_engine_cache", None)
+        if cache_map is None:
+            cache_map = {}
+            setattr(self.__class__, "_engine_cache", cache_map)
+        bridge_eng_key = ("royal_doors", "", "", False, "gregorian", None)
+        engine = cache_map.get(bridge_eng_key)
+        if engine is None:
+            engine = RuthenianEngine(base_dir=REPO_DIR, version="royal_doors", paschalion="gregorian")
+            cache_map[bridge_eng_key] = engine
+
+        cube = engine.get_witness_cube_index() if hasattr(engine, "get_witness_cube_index") else {}
+        payload = {
+            "status": "success",
+            "bridge_manifest": bridge_data,
+            "witness_cube_summary": cube.get("summary", {}),
+            "shared_atomic_corpus_entries_loaded": len(getattr(engine, "atomic_corpus_db", {})),
+        }
+
+        raw_slot = query.get("slot", [None])[0]
+        slot_query = str(raw_slot).strip() if raw_slot is not None else ""
+        if slot_query:
+            inc_dups = str(query.get("include_duplicate_scans", ["false"])[0]).lower() in ("true", "1", "yes")
+            inc_coll = str(query.get("include_shard_collation", ["false"])[0]).lower() in ("true", "1", "yes")
+            payload["slot_witness_stack"] = engine.get_slot_witness_stack(
+                slot_query,
+                include_duplicate_scans=inc_dups,
+                include_shard_collation=inc_coll,
+            )
+
+        self.send_json_response(payload)
 
     def send_json_response(self, data, status_code=200):
         try:

@@ -133,7 +133,7 @@ class GenerationMixin:
                 s_lower = s_clean.lower()
                 
                 # Check for feast / relic words
-                feast_words = ["return", "translation", "finding", "recovery", "protection", "conception", "nativity", "synaxis", "dormition", "entry", "annunciation", "relics"]
+                feast_words = ["return", "translation", "finding", "recovery", "protection", "conception", "nativity", "synaxis", "dormition", "entry", "annunciation", "relics", "dedication"]
                 titles = ["hieromartyr", "protomartyr", "great martyr", "greatmartyr", "venerable", "martyr", "apostle", "ap.", "archbishop", "bishop", "hierodeacon", "righteous", "prophet", "confessor", "holy"]
                 
                 if any(w in s_lower for w in feast_words):
@@ -195,26 +195,19 @@ class GenerationMixin:
                   
         # 2. Compline
         if base_name == "Compline":
+             c_override = context.get("overrides", {}).get("compline_type") or context.get("variables", {}).get("compline_type")
+             if c_override == "great_compline_vigil":
+                  return "Great Compline with All-Night Vigil and Litiya"
+             if c_override in ("great_compline", "great_compline_lenten"):
+                  return "Great Compline"
              if hasattr(self, "resolve_compline_type"):
                   ctype = self.resolve_compline_type(context)
                   if ctype == "paschal_hours": return "Paschal Hours"
-                  elif ctype == "great_compline": return "Great Compline"
+                  elif ctype in ("great_compline", "great_compline_vigil", "great_compline_lenten"): return "Great Compline"
                   return "Small Compline"
-                  if day == 5: return "Great Vespers" # Fri Eve
-                  return "Lenten Vespers"
-             
-             has_poly = context.get("has_polyeleos") is not False and context.get("variables", {}).get("has_polyeleos") is not False
-             if (rank <= 3 and (has_poly or rank <= 2)) or context.get("is_vigil"): return "Great Vespers"
-             if day == 6: return "Great Vespers" # Sat Eve for Sun
-             
-             return "Daily Vespers"
-
-        # 2. Compline
-        if base_name == "Compline":
              is_lent = context.get("season") == "lent"
              day = context.get("day_of_week")
-             # Mon-Thu Evening (Day 1-4)
-             if is_lent and day in [1,2,3,4]: return "Great Compline"
+             if is_lent and day in [1, 2, 3, 4, 5]: return "Great Compline"
              return "Small Compline"
 
         # 3. Midnight Office
@@ -237,17 +230,21 @@ class GenerationMixin:
              day = context.get("day_of_week")
              rank = parse_rank_integer(context.get("rank", 5))
              has_poly = context.get("has_polyeleos") is not False and context.get("variables", {}).get("has_polyeleos") is not False
+             m_override = context.get("overrides", {}).get("matins_type") or context.get("variables", {}).get("matins_type")
+             dox_override = context.get("overrides", {}).get("doxology_type") or context.get("variables", {}).get("doxology_type")
              
-             if is_lent and day in [1,2,3,4,5] and rank > 3: 
+             if is_lent and day in [1,2,3,4,5] and rank > 3 and m_override != "great_matins": 
                   return "Lenten Matins (Alleluia)"
              if day == 0: return "Sunday Matins"
-             if (rank <= 3 and (has_poly or rank <= 2)) or context.get("is_vigil"): return "Festal Matins"
+             if m_override == "great_matins" or dox_override == "great_doxology" or (rank <= 3 and (has_poly or rank <= 2)) or context.get("is_vigil"):
+                  return "Festal Matins"
              
              return "Daily Matins"
 
         # 5. Hours
         if "Hour" in base_name:
-             if self.check_royal_hours_trigger(context):
+             h_override = context.get("overrides", {}).get("hours_type") or context.get("variables", {}).get("hours_type") or ""
+             if "royal" in str(h_override).lower() or self.check_royal_hours_trigger(context):
                   return base_name.replace("Hour", "Royal Hour")
              
              is_lent = context.get("season") == "lent"
@@ -264,7 +261,7 @@ class GenerationMixin:
              except (ValueError, TypeError):
                  p_off = None
              dt_s = str(context.get("date", ""))
-             is_annun = dt_s.endswith("-03-25") or context.get("feast_id") == "annunciation" or "annunciation" in str(context.get("title", "")).lower()
+             is_annun = dt_s.endswith("-03-25") or (context.get("month") == 3 and context.get("day") == 25) or context.get("feast_id") == "annunciation" or "annunciation" in str(context.get("title", "")).lower()
 
              if p_off == 0 and is_annun:
                  return "Divine Liturgy of St. John Chrysostom (Kyriopascha)"
@@ -274,6 +271,8 @@ class GenerationMixin:
              if even_type == "vesperal_merge_logic": return "Vesperal Divine Liturgy of St. Basil the Great"
              if even_type == "liturgy_chrysostom_vesperal": return "Vesperal Divine Liturgy of St. John Chrysostom"
              if even_type == "liturgy_presanctified": return "Liturgy of the Presanctified Gifts"
+             if even_type in ("liturgy_basil", "basil"): return "Divine Liturgy of St. Basil the Great"
+             if even_type in ("liturgy_chrysostom", "chrysostom"): return "Divine Liturgy of St. John Chrysostom"
 
              if context.get("is_aliturgical"): return "Typika (Aliturgical)"
              
@@ -284,7 +283,7 @@ class GenerationMixin:
              if is_lent and day in [3, 5] and rank > 3: return "Liturgy of the Presanctified Gifts"
              
              if is_lent and day == 0 and context.get("pascha_offset", 0) <= -8: return "Divine Liturgy of St. Basil the Great"
-             if context.get("date", "").endswith("-01-01"): return "Divine Liturgy of St. Basil the Great"
+             if context.get("month") == 1 and context.get("day") == 1: return "Divine Liturgy of St. Basil the Great"
              
              return "Divine Liturgy of St. John Chrysostom"
 
@@ -300,6 +299,14 @@ class GenerationMixin:
         if not structure_def:
             root_alias_map = {
                 "great_vespers": "great_vespers_simple",
+                "separate_great_vespers_for_feast": "great_vespers_simple",
+                "vesperal_liturgy_basil": "structure_suppressed",
+                "served_on_eve": "structure_suppressed",
+                "great_compline": "great_compline_lenten",
+                "royal_hours_nativity": "structure_royal",
+                "royal_hours_theophany": "structure_royal",
+                "royal_hours_good_friday": "structure_royal",
+                "standard_hours_forefeast": "structure_standard",
                 "great_matins_simple": "sunday_matins",
                 "festal_matins": "sunday_matins",
                 "holy_thursday_matins": "passion_matins",
@@ -1634,23 +1641,23 @@ class GenerationMixin:
                     content_str = str(content_key)
                     text_item = self.get_text(content_str, context=context)
                     if text_item:
-                        title = text_item.get('title') or content_str.split(".")[-1].replace("_", " ").title()
+                        title = text_item.get('title') or self._humanize_key(content_str)
                         badges_html = self._format_booklet_item_badges(text_item)
                         html_prefix = f'<strong>{title}</strong>{badges_html}: '
                         output.extend(self._split_and_wrap(html_prefix, text_item.get("content", "")))
                     else:
-                        humanized = content_str.split(".")[-1].replace("_", " ").title()
+                        humanized = self._humanize_key(content_str)
                         output.append(f'<p class="rubric">[Missing text: {humanized} ({content_str})]</p>')
                         
             if kontakion_winner:
                 text_item = self.get_text(kontakion_winner, context=context)
                 if text_item:
-                    title = text_item.get('title') or kontakion_winner.split(".")[-1].replace("_", " ").title()
+                    title = text_item.get('title') or self._humanize_key(kontakion_winner)
                     badges_html = self._format_booklet_item_badges(text_item)
                     html_prefix = f'<strong>{title}</strong>{badges_html}: '
                     output.extend(self._split_and_wrap(html_prefix, text_item.get("content", "")))
                 else:
-                    humanized = kontakion_winner.split(".")[-1].replace("_", " ").title()
+                    humanized = self._humanize_key(kontakion_winner)
                     output.append(f'<p class="rubric">[Missing text: {humanized} ({kontakion_winner})]</p>')
             return "\n\n".join(output)
 

@@ -50,7 +50,7 @@ $$\text{Is\_Inter\_Hours} = \text{is\_lent} \land d \in \{1, 2, 3, 4, 5\} \land 
 ---
 
 ## 4. Code Mapping and Variables
-- The trigger is resolved by `check_meshchorie_trigger(context)` in [ceremonial.py](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/ceremonial.py).
+- The trigger is resolved by `check_meshchorie_trigger(context)` in [ceremonial.py](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/ceremonial.py).
 
 ## 5. Authority & Citations
 - **Inter-Hour Prayers (Meshchorie):** *Authority: Dolnytsky Part IV (Lenten Hours, e.g., week 1 Compline / Hours structure)*

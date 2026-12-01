@@ -16,8 +16,18 @@ Enforces SGC-02 and SGC-04:
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
+
+
+def _extract_complete_sentence(raw_text: str) -> str:
+    """Extracts the first complete sentence/clause without mid-sentence character slicing."""
+    for part in re.split(r"[.!?\n]+", raw_text or ""):
+        cand = part.strip()
+        if len(cand) >= 20:
+            return cand
+    return (raw_text or "").strip()
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO_ROOT / "Data"
@@ -71,8 +81,8 @@ def sanitize_pure_typikon_db() -> dict[str, int]:
             gap_count += 1
             continue
 
-        probe = content[:50].strip()
-        if len(probe) >= 25 and probe in menaion_raw:
+        probe = _extract_complete_sentence(content)
+        if len(probe) >= 20 and probe in menaion_raw:
             entry["provenance_status"] = "VERIFIED_PRIMARY_SOURCE"
             entry.pop("gap_marker", None)
             verified_count += 1
@@ -136,19 +146,16 @@ def _sanitize_tree(node: Any, source_label: str) -> int:
     return count
 
 
-def sanitize_inbox_json_files() -> dict[str, int]:
-    if not INBOX_DIR.is_dir():
-        return {"files_sanitized": 0, "records_sanitized": 0}
-
-    files_sanitized = 0
-    records_sanitized = 0
-    for jpath in sorted(INBOX_DIR.glob("*.json")):
-        raw_data = json.loads(jpath.read_text(encoding="utf-8-sig"))
-        records_sanitized += _sanitize_tree(raw_data, jpath.name)
-        jpath.write_text(json.dumps(raw_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        files_sanitized += 1
-
-    return {"files_sanitized": files_sanitized, "records_sanitized": records_sanitized}
+def sanitize_inbox_json_files() -> dict[str, Any]:
+    """
+    Disabled in-place mutation of Data/Inbox/*.json to preserve upstream spoke SHA-256 parity.
+    Read-only multi-schema provenance verification is enforced via scripts/audit_inbox_handoffs.py.
+    """
+    return {
+        "files_sanitized": 0,
+        "records_sanitized": 0,
+        "mode": "read_only_preserved",
+    }
 
 
 def main() -> int:

@@ -15,7 +15,41 @@
       "tone": 8,
       "feast": "Exaltation",
       "katavasia_id": "katavasia_exaltation",
-      "incipit_uk": "Крест начертав"
+      "incipit_uk": "Крест начертав",
+      "odes": {
+        "1": {
+          "incipit": "Moses inscribed the Cross, cutting the Red Sea directly with his rod...",
+          "corpus_key": "IRM-EXALTATION-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "Now the rod of Aaron that budded from the root of David, now the pure...",
+          "corpus_key": "IRM-EXALTATION-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "I understood Thy dispensation, O Almighty One, and with fear I...",
+          "corpus_key": "IRM-EXALTATION-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "Early in the morning from the night waking we sing unto Thee, O Christ...",
+          "corpus_key": "IRM-EXALTATION-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "Thou didst save the prophet from the whale, O Lover of mankind",
+          "corpus_key": "IRM-EXALTATION-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "The Children brought up together in piety, having disdained the ungodly...",
+          "corpus_key": "IRM-EXALTATION-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "Ye hymn-singers, praise Christ God, Who saved the children in the...",
+          "corpus_key": "IRM-EXALTATION-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "Thou art a mystical Paradise, O Mother of God, who untilled didst bud...",
+          "corpus_key": "IRM-EXALTATION-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "start_month": 9,
@@ -26,7 +60,41 @@
       "tone": 4,
       "feast": "General of Theotokos",
       "katavasia_id": "i_will_open_my_mouth",
-      "incipit_uk": "Отверзу уста моя"
+      "incipit_uk": "Отверзу уста моя",
+      "odes": {
+        "1": {
+          "incipit": "I will open my mouth, and it shall be filled with the Spirit, and I...",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "Establish thy singers, O Theotokos, thou living and plentiful fount of...",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "Perceiving the unsearchable divine counsel of the Incarnation of Thee...",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "All things were amazed at thy divine glory",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "I have entered into the depths of the sea, and the tempest of my many...",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "The godly-minded served not creation rather than the Creator, but...",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "The Childbirth of the Theotokos saved the pious youths in the furnace",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "Let every earthborn mortal leap for joy, enlightened in spirit",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "start_month": 11,
@@ -37,7 +105,41 @@
       "tone": 1,
       "feast": "Nativity of Christ",
       "katavasia_id": "katavasia_nativity",
-      "incipit_uk": "Христос рождається"
+      "incipit_uk": "Христос рождається",
+      "odes": {
+        "1": {
+          "incipit": "Christ is born, give ye glory",
+          "corpus_key": "IRM-NATIVITY-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "Unto the Son begotten of the Father without corruption before the ages...",
+          "corpus_key": "IRM-NATIVITY-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "A rod from the root of Jesse, and a blossom from him, O Christ, hast...",
+          "corpus_key": "IRM-NATIVITY-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "As Thou art the God of peace and Father of mercies, Thou hast sent unto...",
+          "corpus_key": "IRM-NATIVITY-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "The monster of the deep disgorged Jonah unharmed from its womb, even as...",
+          "corpus_key": "IRM-NATIVITY-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "The youths, brought up together in piety, disregarding the command of...",
+          "corpus_key": "IRM-NATIVITY-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "The furnace moist with dew prefigured the image of a supernatural wonder",
+          "corpus_key": "IRM-NATIVITY-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "A strange and most marvelous mystery do I behold: the cave is heaven",
+          "corpus_key": "IRM-NATIVITY-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "start_month": 1,
@@ -48,7 +150,41 @@
       "tone": 2,
       "feast": "Theophany",
       "katavasia_id": "katavasia_theophany",
-      "incipit_uk": "Глибини відкрив дно"
+      "incipit_uk": "Глибини відкрив дно",
+      "odes": {
+        "1": {
+          "incipit": "Unto Him Who by His divine command dried up the impassable surging sea...",
+          "corpus_key": "IRM-THEOPHANY-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "Establish us in Thee, O Lord, Who didst slay sin by the Tree, and plant...",
+          "corpus_key": "IRM-THEOPHANY-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "Thou hast come from the Virgin, not an ambassador, nor an angel, but...",
+          "corpus_key": "IRM-THEOPHANY-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "O Lord, Giver of light and Creator of the ages",
+          "corpus_key": "IRM-THEOPHANY-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "The uttermost abyss of sins hath encompassed me, but as the prophet...",
+          "corpus_key": "IRM-THEOPHANY-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "When the golden image was worshiped on the plain of Dura, Thy three...",
+          "corpus_key": "IRM-THEOPHANY-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "Unto God Who descended into the fiery furnace unto the Hebrew youths...",
+          "corpus_key": "IRM-THEOPHANY-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "God the Word of God, Who by ineffable wisdom came to renew Adam, who...",
+          "corpus_key": "IRM-THEOPHANY-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "start_month": 1,
@@ -59,7 +195,41 @@
       "tone": 3,
       "feast": "Meeting",
       "katavasia_id": "katavasia_meeting",
-      "incipit_uk": "Сушу глубородительную землю"
+      "incipit_uk": "Сушу глубородительную землю",
+      "odes": {
+        "1": {
+          "incipit": "If it be Sunday, Katavasia",
+          "corpus_key": "IRM-MEETING-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "O Lord, the Confirmation of those who hope in Thee, confirm the Church...",
+          "corpus_key": "IRM-MEETING-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "Thy virtue hath covered the heavens, O Christ",
+          "corpus_key": "IRM-MEETING-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "When Isaiah saw God typically exalted upon a throne, escorted by angels...",
+          "corpus_key": "IRM-MEETING-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "The elder cried unto Thee when he saw with his eyes the salvation that...",
+          "corpus_key": "IRM-MEETING-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "Let us hymn God the Word, Who in the fire bedewed the youths who...",
+          "corpus_key": "IRM-MEETING-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "Standing together for piety in unendurable fire, yet unhurt by the...",
+          "corpus_key": "IRM-MEETING-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "In the law, the shadow, and the scriptures, we, the faithful, behold an...",
+          "corpus_key": "IRM-MEETING-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "start_month": 2,
@@ -70,7 +240,41 @@
       "tone": 4,
       "feast": "General of Theotokos",
       "katavasia_id": "i_will_open_my_mouth",
-      "incipit_uk": "Отверзу уста моя"
+      "incipit_uk": "Отверзу уста моя",
+      "odes": {
+        "1": {
+          "incipit": "I will open my mouth, and it shall be filled with the Spirit, and I...",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "Establish thy singers, O Theotokos, thou living and plentiful fount of...",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "Perceiving the unsearchable divine counsel of the Incarnation of Thee...",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "All things were amazed at thy divine glory",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "I have entered into the depths of the sea, and the tempest of my many...",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "The godly-minded served not creation rather than the Creator, but...",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "The Childbirth of the Theotokos saved the pious youths in the furnace",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "Let every earthborn mortal leap for joy, enlightened in spirit",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "start_month": 8,
@@ -81,7 +285,41 @@
       "tone": 8,
       "feast": "Exaltation",
       "katavasia_id": "katavasia_exaltation",
-      "incipit_uk": "Крест начертав"
+      "incipit_uk": "Крест начертав",
+      "odes": {
+        "1": {
+          "incipit": "Moses inscribed the Cross, cutting the Red Sea directly with his rod...",
+          "corpus_key": "IRM-EXALTATION-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "Now the rod of Aaron that budded from the root of David, now the pure...",
+          "corpus_key": "IRM-EXALTATION-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "I understood Thy dispensation, O Almighty One, and with fear I...",
+          "corpus_key": "IRM-EXALTATION-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "Early in the morning from the night waking we sing unto Thee, O Christ...",
+          "corpus_key": "IRM-EXALTATION-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "Thou didst save the prophet from the whale, O Lover of mankind",
+          "corpus_key": "IRM-EXALTATION-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "The Children brought up together in piety, having disdained the ungodly...",
+          "corpus_key": "IRM-EXALTATION-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "Ye hymn-singers, praise Christ God, Who saved the children in the...",
+          "corpus_key": "IRM-EXALTATION-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "Thou art a mystical Paradise, O Mother of God, who untilled didst bud...",
+          "corpus_key": "IRM-EXALTATION-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "start_month": 8,
@@ -92,7 +330,41 @@
       "tone": 4,
       "feast": "Transfiguration",
       "katavasia_id": "katavasia_transfiguration",
-      "incipit_uk": "Лици ізраїльтестії"
+      "incipit_uk": "Лици ізраїльтестії",
+      "odes": {
+        "1": {
+          "incipit": "The choirs of Israel, having traversed the Red Sea and the watery deep...",
+          "corpus_key": "IRM-TRANSFIGURATION-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "The bow of the mighty is become weak, and the weak have girded...",
+          "corpus_key": "IRM-TRANSFIGURATION-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "I heard of the glorious dispensation, O Christ God, how Thou wast born...",
+          "corpus_key": "IRM-TRANSFIGURATION-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "Dividing the first-created light from darkness, so that in light Thy...",
+          "corpus_key": "IRM-TRANSFIGURATION-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "When I was afflicted, I cried unto the Lord, and the God of my...",
+          "corpus_key": "IRM-TRANSFIGURATION-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "The Abrahamic youths of old in Babylon trampled down the furnace flame...",
+          "corpus_key": "IRM-TRANSFIGURATION-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "The youths in Babylon, inflamed with divine zeal, manfully trampled...",
+          "corpus_key": "IRM-TRANSFIGURATION-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "Thy childbearing was revealed incorrupt",
+          "corpus_key": "IRM-TRANSFIGURATION-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "start_month": 8,
@@ -103,7 +375,41 @@
       "tone": 1,
       "feast": "Dormition",
       "katavasia_id": "katavasia_dormition",
-      "incipit_uk": "Преукрашенная"
+      "incipit_uk": "Преукрашенная",
+      "odes": {
+        "1": {
+          "incipit": "Adorned with divine glory, thy sacred and glorious memory, O Virgin...",
+          "corpus_key": "IRM-DORMITION-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "O Christ, Wisdom and Power of God, Who createst and upholdest all things",
+          "corpus_key": "IRM-DORMITION-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "The sayings and riddles of the prophets manifested Thine incarnation...",
+          "corpus_key": "IRM-DORMITION-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "We will tell of the divine and ineffable beauty of Thy virtues, O Christ",
+          "corpus_key": "IRM-DORMITION-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "The deep-sea inner fire of the sea-monster was a prefiguration of Thy...",
+          "corpus_key": "IRM-DORMITION-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "Divine longing, contending against shameless fury and fire, bedewed the...",
+          "corpus_key": "IRM-DORMITION-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "The almighty Angel of God showed unto the children a flame that bedewed...",
+          "corpus_key": "IRM-DORMITION-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "The bounds of nature are overcome in thee, O pure Virgin",
+          "corpus_key": "IRM-DORMITION-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "start_month": 8,
@@ -114,7 +420,41 @@
       "tone": 8,
       "feast": "Exaltation",
       "katavasia_id": "katavasia_exaltation",
-      "incipit_uk": "Крест начертав"
+      "incipit_uk": "Крест начертав",
+      "odes": {
+        "1": {
+          "incipit": "Moses inscribed the Cross, cutting the Red Sea directly with his rod...",
+          "corpus_key": "IRM-EXALTATION-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "Now the rod of Aaron that budded from the root of David, now the pure...",
+          "corpus_key": "IRM-EXALTATION-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "I understood Thy dispensation, O Almighty One, and with fear I...",
+          "corpus_key": "IRM-EXALTATION-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "Early in the morning from the night waking we sing unto Thee, O Christ...",
+          "corpus_key": "IRM-EXALTATION-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "Thou didst save the prophet from the whale, O Lover of mankind",
+          "corpus_key": "IRM-EXALTATION-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "The Children brought up together in piety, having disdained the ungodly...",
+          "corpus_key": "IRM-EXALTATION-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "Ye hymn-singers, praise Christ God, Who saved the children in the...",
+          "corpus_key": "IRM-EXALTATION-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "Thou art a mystical Paradise, O Mother of God, who untilled didst bud...",
+          "corpus_key": "IRM-EXALTATION-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     }
   ],
   "meeting_overlap_exception": {
@@ -127,7 +467,42 @@
     "feast": "Meeting",
     "incipit_uk": "Сушу глубородительную землю",
     "rule": "During the period of the Meeting (Jan 15–Feb 9), the Katavasia of the Meeting is sung, with the exception of Meatfare Sunday, which takes the Katavasia of the Triodion per Slavonic rubrics.",
-    "citation": "Dolnytsky Typikon Part V line 262 & note 693"
+    "citation": "Dolnytsky Typikon Part V line 262 & note 693",
+    "katavasia_id": "katavasia_meeting",
+    "odes": {
+      "1": {
+        "incipit": "If it be Sunday, Katavasia",
+        "corpus_key": "IRM-MEETING-MATINS-CANON_ODE_1-KATAVASIA"
+      },
+      "3": {
+        "incipit": "O Lord, the Confirmation of those who hope in Thee, confirm the Church...",
+        "corpus_key": "IRM-MEETING-MATINS-CANON_ODE_3-KATAVASIA"
+      },
+      "4": {
+        "incipit": "Thy virtue hath covered the heavens, O Christ",
+        "corpus_key": "IRM-MEETING-MATINS-CANON_ODE_4-KATAVASIA"
+      },
+      "5": {
+        "incipit": "When Isaiah saw God typically exalted upon a throne, escorted by angels...",
+        "corpus_key": "IRM-MEETING-MATINS-CANON_ODE_5-KATAVASIA"
+      },
+      "6": {
+        "incipit": "The elder cried unto Thee when he saw with his eyes the salvation that...",
+        "corpus_key": "IRM-MEETING-MATINS-CANON_ODE_6-KATAVASIA"
+      },
+      "7": {
+        "incipit": "Let us hymn God the Word, Who in the fire bedewed the youths who...",
+        "corpus_key": "IRM-MEETING-MATINS-CANON_ODE_7-KATAVASIA"
+      },
+      "8": {
+        "incipit": "Standing together for piety in unendurable fire, yet unhurt by the...",
+        "corpus_key": "IRM-MEETING-MATINS-CANON_ODE_8-KATAVASIA"
+      },
+      "9": {
+        "incipit": "In the law, the shadow, and the scriptures, we, the faithful, behold an...",
+        "corpus_key": "IRM-MEETING-MATINS-CANON_ODE_9-KATAVASIA"
+      }
+    }
   },
   "triodion_movable": [
     {
@@ -138,7 +513,41 @@
       "tone": 4,
       "feast": "Publican and Pharisee",
       "katavasia_id": "i_will_open_my_mouth",
-      "note": "General Katavasia of Theotokos unless Meeting overlap"
+      "note": "General Katavasia of Theotokos unless Meeting overlap",
+      "odes": {
+        "1": {
+          "incipit": "I will open my mouth, and it shall be filled with the Spirit, and I...",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "Establish thy singers, O Theotokos, thou living and plentiful fount of...",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "Perceiving the unsearchable divine counsel of the Incarnation of Thee...",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "All things were amazed at thy divine glory",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "I have entered into the depths of the sea, and the tempest of my many...",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "The godly-minded served not creation rather than the Creator, but...",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "The Childbirth of the Theotokos saved the pious youths in the furnace",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "Let every earthborn mortal leap for joy, enlightened in spirit",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "offset_start": -63,
@@ -148,7 +557,41 @@
       "tone": 2,
       "feast": "Prodigal Son",
       "katavasia_id": "katavasia_prodigal_son",
-      "note": "Triodion Katavasia unless Meeting overlap"
+      "note": "Triodion Katavasia unless Meeting overlap",
+      "odes": {
+        "1": {
+          "incipit": "A Song of Moses",
+          "corpus_key": "IRM-PRODIGAL_SON-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "Show my barren mind to be fruitful, O God, Farmer of good things and...",
+          "corpus_key": "IRM-PRODIGAL_SON-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "Foreseeing Thy Nativity from the Virgin, the Prophet proclaimed, crying...",
+          "corpus_key": "IRM-PRODIGAL_SON-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "The night having passed, the day has drawn near, and the light has...",
+          "corpus_key": "IRM-PRODIGAL_SON-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "In the depth of sin",
+          "corpus_key": "IRM-PRODIGAL_SON-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "Emulating the Cherubim, the Children in the furnace danced, crying aloud",
+          "corpus_key": "IRM-PRODIGAL_SON-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "Praise, bless, and supreme exalt Him unto all ages, Who of old...",
+          "corpus_key": "IRM-PRODIGAL_SON-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "Who of the earthborn has heard such a thing, or who has ever seen that...",
+          "corpus_key": "IRM-PRODIGAL_SON-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "offset_start": -56,
@@ -158,7 +601,41 @@
       "tone": 6,
       "feast": "Meatfare Sunday",
       "katavasia_id": "katavasia_meatfare",
-      "note": "Triodion Katavasia (always retained even during Meeting overlap period)"
+      "note": "Triodion Katavasia (always retained even during Meeting overlap period)",
+      "odes": {
+        "1": {
+          "incipit": "He was a helper and protector unto my salvation",
+          "corpus_key": "IRM-MEATFARE-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "Establish, O Lord, upon the rock of Thy commandments my shaken heart...",
+          "corpus_key": "IRM-MEATFARE-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "The Prophet heard",
+          "corpus_key": "IRM-MEATFARE-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "Rising early from the night",
+          "corpus_key": "IRM-MEATFARE-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "I cried with all my heart",
+          "corpus_key": "IRM-MEATFARE-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "We have sinned, we have transgressed",
+          "corpus_key": "IRM-MEATFARE-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "Him Whom the heavenly hosts glorify, and Cherubim and Seraphim tremble...",
+          "corpus_key": "IRM-MEATFARE-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "The conception without seed",
+          "corpus_key": "IRM-MEATFARE-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "offset_start": -49,
@@ -168,7 +645,41 @@
       "tone": 6,
       "feast": "Cheesefare Sunday",
       "katavasia_id": "katavasia_cheesefare",
-      "note": "Triodion Katavasia"
+      "note": "Triodion Katavasia",
+      "odes": {
+        "1": {
+          "incipit": "Traversing the deep on foot as on dry land, Israel, beholding the...",
+          "corpus_key": "IRM-CHEESEFARE-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "There is none holy as Thou, O Lord",
+          "corpus_key": "IRM-CHEESEFARE-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "Christ is my power",
+          "corpus_key": "IRM-CHEESEFARE-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "By Thy divine light",
+          "corpus_key": "IRM-CHEESEFARE-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "The sea of life",
+          "corpus_key": "IRM-CHEESEFARE-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "A dewy furnace",
+          "corpus_key": "IRM-CHEESEFARE-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "From the flame unto the venerable ones",
+          "corpus_key": "IRM-CHEESEFARE-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "God cannot be seen by men",
+          "corpus_key": "IRM-CHEESEFARE-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "offset_start": -42,
@@ -178,7 +689,41 @@
       "tone": 4,
       "feast": "Sunday of Orthodoxy",
       "katavasia_id": "katavasia_orthodoxy",
-      "note": "1st Sunday of Lent, Triodion Katavasia"
+      "note": "1st Sunday of Lent, Triodion Katavasia",
+      "odes": {
+        "1": {
+          "incipit": "Having traversed the watery deep of the Red Sea with dry feet, ancient...",
+          "corpus_key": "IRM-ORTHODOXY-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "Ode 3. First Canon of St. Theodore, Tone 4. Heirmos",
+          "corpus_key": "IRM-ORTHODOXY-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "Ode 4. First Canon, Tone 4. Heirmos",
+          "corpus_key": "IRM-ORTHODOXY-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "Ode 5. First Canon, Tone 4. Heirmos",
+          "corpus_key": "IRM-ORTHODOXY-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "Ode 6. First Canon, Tone 4. Heirmos",
+          "corpus_key": "IRM-ORTHODOXY-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "Ode 7. First Canon, Tone 4. Heirmos",
+          "corpus_key": "IRM-ORTHODOXY-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "Ode 8. First Canon, Tone 4. Heirmos",
+          "corpus_key": "IRM-ORTHODOXY-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "Ode 9. First Canon, Tone 4. Heirmos",
+          "corpus_key": "IRM-ORTHODOXY-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "offset_start": -28,
@@ -188,7 +733,41 @@
       "tone": 1,
       "feast": "Veneration of the Cross",
       "katavasia_id": "katavasia_cross",
-      "note": "3rd Sunday of Lent, Triodion Katavasia"
+      "note": "3rd Sunday of Lent, Triodion Katavasia",
+      "odes": {
+        "1": {
+          "incipit": "Tone 1, Ode 1. Heirmos",
+          "corpus_key": "IRM-CROSS-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "Come, let us drink a new drink\" (Прїиди́те, пи́во пїе́мъ)",
+          "corpus_key": "IRM-CROSS-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "Upon the divine watch\" (На бж҃е́ственнѣй стра́жи)",
+          "corpus_key": "IRM-CROSS-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "Let us rise early in the deep dawn\" (Оу҆́тренюемъ ᲂу҆́трꙋ глꙋбокꙋ̀)",
+          "corpus_key": "IRM-CROSS-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "Thou didst descend into the deepest parts of the earth\" (Снизше́лъ є҆сѝ)",
+          "corpus_key": "IRM-CROSS-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "He Who delivered the Children from the furnace\" (Ѻ҆́троки ѿ пе́щи)",
+          "corpus_key": "IRM-CROSS-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "This chosen and holy day\" (Се́й нарече́нный)",
+          "corpus_key": "IRM-CROSS-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "Shine, shine, O New Jerusalem\" (Свѣти́сѧ, свѣти́сѧ)",
+          "corpus_key": "IRM-CROSS-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "offset_start": -8,
@@ -198,7 +777,41 @@
       "tone": 8,
       "feast": "Lazarus Saturday",
       "katavasia_id": "katavasia_lazarus",
-      "note": "Triodion Katavasia"
+      "note": "Triodion Katavasia",
+      "odes": {
+        "1": {
+          "incipit": "Crossing the water as on dry land, and fleeing from the evils of Egypt...",
+          "corpus_key": "IRM-LAZARUS-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "Thou art the confirmation of those that run unto Thee, O Lord",
+          "corpus_key": "IRM-LAZARUS-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "I have heard, O Lord, the mystery of Thy dispensation",
+          "corpus_key": "IRM-LAZARUS-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "Why hast Thou cast me off from Thy presence, O never-setting Light",
+          "corpus_key": "IRM-LAZARUS-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "Thou didst cause Jonah alone to dwell in the sea-monster, O Lord",
+          "corpus_key": "IRM-LAZARUS-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "The Youths that came from Judea in Babylon of old, trampled upon the...",
+          "corpus_key": "IRM-LAZARUS-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "The King of Heaven, Whom the hosts of angels praise",
+          "corpus_key": "IRM-LAZARUS-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "Confessing thee to be truly the Mother of God, saved through thee, O...",
+          "corpus_key": "IRM-LAZARUS-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "offset_start": -7,
@@ -208,7 +821,41 @@
       "tone": 4,
       "feast": "Palm Sunday",
       "katavasia_id": "katavasia_palm_sunday",
-      "note": "Palm Sunday festal Katavasia"
+      "note": "Palm Sunday festal Katavasia",
+      "odes": {
+        "1": {
+          "incipit": "The springs of the deep were seen, lacking moisture, and the uncovered...",
+          "corpus_key": "IRM-PALM_SUNDAY-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "The hard rock, flowing when cleft at Thy command, poured forth drink...",
+          "corpus_key": "IRM-PALM_SUNDAY-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "Christ our God Who comes openly shall come and shall not delay, from...",
+          "corpus_key": "IRM-PALM_SUNDAY-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "Get thee up into the mountain, O thou that bringest good tidings unto...",
+          "corpus_key": "IRM-PALM_SUNDAY-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "The spirits of the righteous cried aloud in gladness",
+          "corpus_key": "IRM-PALM_SUNDAY-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "Thou Who didst save Thy children of Abraham in the fire, and didst slay...",
+          "corpus_key": "IRM-PALM_SUNDAY-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "Be glad, O Jerusalem",
+          "corpus_key": "IRM-PALM_SUNDAY-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "God is the Lord, and hath appeared unto us",
+          "corpus_key": "IRM-PALM_SUNDAY-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "offset_start": -6,
@@ -228,7 +875,41 @@
       "tone": 1,
       "feast": "Pascha",
       "katavasia_id": "katavasia_pascha",
-      "note": "Pascha to Mid-Pentecost eve"
+      "note": "Pascha to Mid-Pentecost eve",
+      "odes": {
+        "1": {
+          "incipit": "Tone 1, Ode 1. Heirmos",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "Come, let us drink a new drink\" (Прїиди́те, пи́во пїе́мъ)",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "Upon the divine watch\" (На бж҃е́ственнѣй стра́жи)",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "Let us rise early in the deep dawn\" (Оу҆́тренюемъ ᲂу҆́трꙋ глꙋбокꙋ̀)",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "Thou didst descend into the deepest parts of the earth\" (Снизше́лъ є҆сѝ)",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "He Who delivered the Children from the furnace\" (Ѻ҆́троки ѿ пе́щи)",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "This chosen and holy day\" (Се́й нарече́нный)",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "Shine, shine, O New Jerusalem\" (Свѣти́сѧ, свѣти́сѧ)",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "offset_start": 24,
@@ -237,7 +918,41 @@
       "tone": 8,
       "feast": "Mid-Pentecost",
       "katavasia_id": "katavasia_mid_pentecost",
-      "note": "Mid-Pentecost Wednesday through Saturday"
+      "note": "Mid-Pentecost Wednesday through Saturday",
+      "odes": {
+        "1": {
+          "incipit": "Thou didst thicken the sea, drowning proud Pharaoh with his arms",
+          "corpus_key": "IRM-MID_PENTECOST-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "My heart is established in the Lord, my horn is exalted in my God, my...",
+          "corpus_key": "IRM-MID_PENTECOST-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "With noetic eyes the Prophet Habakkuk foresaw Thy coming, O Lord",
+          "corpus_key": "IRM-MID_PENTECOST-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "O Lord our God, give us peace",
+          "corpus_key": "IRM-MID_PENTECOST-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "As by the waters of the sea, O Lover of mankind, am I overwhelmed by...",
+          "corpus_key": "IRM-MID_PENTECOST-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "The Chaldean furnace, kindled with fire, was bedewed by the Spirit at...",
+          "corpus_key": "IRM-MID_PENTECOST-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "Angels and heavens, bless, sing, and exalt above all unto all ages Him...",
+          "corpus_key": "IRM-MID_PENTECOST-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "Virginity is foreign to mothers, and childbearing is strange to virgins",
+          "corpus_key": "IRM-MID_PENTECOST-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "offset_start": 28,
@@ -246,7 +961,41 @@
       "tone": 1,
       "feast": "Pascha",
       "katavasia_id": "katavasia_pascha",
-      "note": "Sunday of the Samaritan Woman (5th Sunday after Pascha)"
+      "note": "Sunday of the Samaritan Woman (5th Sunday after Pascha)",
+      "odes": {
+        "1": {
+          "incipit": "Tone 1, Ode 1. Heirmos",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "Come, let us drink a new drink\" (Прїиди́те, пи́во пїе́мъ)",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "Upon the divine watch\" (На бж҃е́ственнѣй стра́жи)",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "Let us rise early in the deep dawn\" (Оу҆́тренюемъ ᲂу҆́трꙋ глꙋбокꙋ̀)",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "Thou didst descend into the deepest parts of the earth\" (Снизше́лъ є҆сѝ)",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "He Who delivered the Children from the furnace\" (Ѻ҆́троки ѿ пе́щи)",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "This chosen and holy day\" (Се́й нарече́нный)",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "Shine, shine, O New Jerusalem\" (Свѣти́сѧ, свѣти́сѧ)",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "offset_start": 29,
@@ -255,7 +1004,41 @@
       "tone": 8,
       "feast": "Mid-Pentecost",
       "katavasia_id": "katavasia_mid_pentecost",
-      "note": "Mon to Wed (Apodosis) of Mid-Pentecost"
+      "note": "Mon to Wed (Apodosis) of Mid-Pentecost",
+      "odes": {
+        "1": {
+          "incipit": "Thou didst thicken the sea, drowning proud Pharaoh with his arms",
+          "corpus_key": "IRM-MID_PENTECOST-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "My heart is established in the Lord, my horn is exalted in my God, my...",
+          "corpus_key": "IRM-MID_PENTECOST-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "With noetic eyes the Prophet Habakkuk foresaw Thy coming, O Lord",
+          "corpus_key": "IRM-MID_PENTECOST-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "O Lord our God, give us peace",
+          "corpus_key": "IRM-MID_PENTECOST-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "As by the waters of the sea, O Lover of mankind, am I overwhelmed by...",
+          "corpus_key": "IRM-MID_PENTECOST-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "The Chaldean furnace, kindled with fire, was bedewed by the Spirit at...",
+          "corpus_key": "IRM-MID_PENTECOST-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "Angels and heavens, bless, sing, and exalt above all unto all ages Him...",
+          "corpus_key": "IRM-MID_PENTECOST-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "Virginity is foreign to mothers, and childbearing is strange to virgins",
+          "corpus_key": "IRM-MID_PENTECOST-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "offset_start": 32,
@@ -263,7 +1046,42 @@
       "katavasia": "The Resurrection Day",
       "tone": 1,
       "feast": "Pascha",
-      "note": "Mon to Wed after Samaritan Woman"
+      "note": "Mon to Wed after Samaritan Woman",
+      "katavasia_id": "katavasia_pascha",
+      "odes": {
+        "1": {
+          "incipit": "Tone 1, Ode 1. Heirmos",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "Come, let us drink a new drink\" (Прїиди́те, пи́во пїе́мъ)",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "Upon the divine watch\" (На бж҃е́ственнѣй стра́жи)",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "Let us rise early in the deep dawn\" (Оу҆́тренюемъ ᲂу҆́трꙋ глꙋбокꙋ̀)",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "Thou didst descend into the deepest parts of the earth\" (Снизше́лъ є҆сѝ)",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "He Who delivered the Children from the furnace\" (Ѻ҆́троки ѿ пе́щи)",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "This chosen and holy day\" (Се́й нарече́нный)",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "Shine, shine, O New Jerusalem\" (Свѣти́сѧ, свѣти́сѧ)",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "offset_start": 35,
@@ -271,7 +1089,42 @@
       "katavasia": "To the Savior",
       "tone": 5,
       "feast": "Ascension",
-      "note": "Blind Man Sunday (6th Sunday after Pascha)"
+      "note": "Blind Man Sunday (6th Sunday after Pascha)",
+      "katavasia_id": "katavasia_ascension",
+      "odes": {
+        "1": {
+          "incipit": "Unto God the Savior, Who guided the people in the sea with dry feet...",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "By the power of Thy Cross, O Christ, establish my mind to hymn and...",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "I heard the report of the power of the Cross, that paradise was opened...",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "Rising early, we cry unto Thee, O Lord",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "The abyss compassed me, the whale became a grave unto me",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "O Thou Who didst save the hymn-singing youths in the fiery furnace...",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "Unto the Son and God, begotten of the Father before the ages, and...",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "Thee, the Mother of God beyond mind and word, who in time ineffably...",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "offset_start": 36,
@@ -279,7 +1132,42 @@
       "katavasia": "The Resurrection Day",
       "tone": 1,
       "feast": "Pascha",
-      "note": "Mon & Tue after Blind Man"
+      "note": "Mon & Tue after Blind Man",
+      "katavasia_id": "katavasia_pascha",
+      "odes": {
+        "1": {
+          "incipit": "Tone 1, Ode 1. Heirmos",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "Come, let us drink a new drink\" (Прїиди́те, пи́во пїе́мъ)",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "Upon the divine watch\" (На бж҃е́ственнѣй стра́жи)",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "Let us rise early in the deep dawn\" (Оу҆́тренюемъ ᲂу҆́трꙋ глꙋбокꙋ̀)",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "Thou didst descend into the deepest parts of the earth\" (Снизше́лъ є҆сѝ)",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "He Who delivered the Children from the furnace\" (Ѻ҆́троки ѿ пе́щи)",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "This chosen and holy day\" (Се́й нарече́нный)",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "Shine, shine, O New Jerusalem\" (Свѣти́сѧ, свѣти́сѧ)",
+          "corpus_key": "IRM-PASCHA-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "offset_start": 38,
@@ -287,7 +1175,42 @@
       "katavasia": "To the Savior",
       "tone": 5,
       "feast": "Ascension",
-      "note": "Apodosis of Pascha"
+      "note": "Apodosis of Pascha",
+      "katavasia_id": "katavasia_ascension",
+      "odes": {
+        "1": {
+          "incipit": "Unto God the Savior, Who guided the people in the sea with dry feet...",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "By the power of Thy Cross, O Christ, establish my mind to hymn and...",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "I heard the report of the power of the Cross, that paradise was opened...",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "Rising early, we cry unto Thee, O Lord",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "The abyss compassed me, the whale became a grave unto me",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "O Thou Who didst save the hymn-singing youths in the fiery furnace...",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "Unto the Son and God, begotten of the Father before the ages, and...",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "Thee, the Mother of God beyond mind and word, who in time ineffably...",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "offset_start": 39,
@@ -295,7 +1218,42 @@
       "katavasia": "Divine",
       "tone": 4,
       "feast": "Pentecost",
-      "note": "Ascension Thursday (Dolnytsky line 268)"
+      "note": "Ascension Thursday (Dolnytsky line 268)",
+      "katavasia_id": "katavasia_pentecost",
+      "odes": {
+        "1": {
+          "incipit": "Covered by the divine darkness, the slow-tongued one enunciated the...",
+          "corpus_key": "IRM-PENTECOST-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "The solitary prayer of the Prophetess Anna of old, bearing a contrite...",
+          "corpus_key": "IRM-PENTECOST-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "O King of kings, Who art One of the One, O Word Who didst proceed from...",
+          "corpus_key": "IRM-PENTECOST-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "Receive the fire-inspired dew of the Spirit, a liberating purification...",
+          "corpus_key": "IRM-PENTECOST-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "A cleansing and salvation for us, O Master Christ, Thou didst shine...",
+          "corpus_key": "IRM-PENTECOST-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "The symphonious song of instruments sounded forth to honor the golden...",
+          "corpus_key": "IRM-PENTECOST-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "The three-radiant image of the Godhead looses the bonds and bedews the...",
+          "corpus_key": "IRM-PENTECOST-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "Rejoice, O Queen, Virgin-motherly glory",
+          "corpus_key": "IRM-PENTECOST-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "offset_start": 40,
@@ -303,7 +1261,42 @@
       "katavasia": "To the Savior",
       "tone": 5,
       "feast": "Ascension",
-      "note": "Friday and Saturday after Ascension (Dolnytsky line 269)"
+      "note": "Friday and Saturday after Ascension (Dolnytsky line 269)",
+      "katavasia_id": "katavasia_ascension",
+      "odes": {
+        "1": {
+          "incipit": "Unto God the Savior, Who guided the people in the sea with dry feet...",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "By the power of Thy Cross, O Christ, establish my mind to hymn and...",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "I heard the report of the power of the Cross, that paradise was opened...",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "Rising early, we cry unto Thee, O Lord",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "The abyss compassed me, the whale became a grave unto me",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "O Thou Who didst save the hymn-singing youths in the fiery furnace...",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "Unto the Son and God, begotten of the Father before the ages, and...",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "Thee, the Mother of God beyond mind and word, who in time ineffably...",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "offset_start": 42,
@@ -311,7 +1304,42 @@
       "katavasia": "Divine",
       "tone": 4,
       "feast": "Pentecost",
-      "note": "7th Sunday after Pascha, Fathers of 1st Council (Dolnytsky line 270)"
+      "note": "7th Sunday after Pascha, Fathers of 1st Council (Dolnytsky line 270)",
+      "katavasia_id": "katavasia_pentecost",
+      "odes": {
+        "1": {
+          "incipit": "Covered by the divine darkness, the slow-tongued one enunciated the...",
+          "corpus_key": "IRM-PENTECOST-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "The solitary prayer of the Prophetess Anna of old, bearing a contrite...",
+          "corpus_key": "IRM-PENTECOST-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "O King of kings, Who art One of the One, O Word Who didst proceed from...",
+          "corpus_key": "IRM-PENTECOST-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "Receive the fire-inspired dew of the Spirit, a liberating purification...",
+          "corpus_key": "IRM-PENTECOST-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "A cleansing and salvation for us, O Master Christ, Thou didst shine...",
+          "corpus_key": "IRM-PENTECOST-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "The symphonious song of instruments sounded forth to honor the golden...",
+          "corpus_key": "IRM-PENTECOST-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "The three-radiant image of the Godhead looses the bonds and bedews the...",
+          "corpus_key": "IRM-PENTECOST-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "Rejoice, O Queen, Virgin-motherly glory",
+          "corpus_key": "IRM-PENTECOST-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "offset_start": 43,
@@ -319,7 +1347,42 @@
       "katavasia": "To the Savior",
       "tone": 5,
       "feast": "Ascension",
-      "note": "Mon to Fri through Apodosis of Ascension (Dolnytsky line 269)"
+      "note": "Mon to Fri through Apodosis of Ascension (Dolnytsky line 269)",
+      "katavasia_id": "katavasia_ascension",
+      "odes": {
+        "1": {
+          "incipit": "Unto God the Savior, Who guided the people in the sea with dry feet...",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "By the power of Thy Cross, O Christ, establish my mind to hymn and...",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "I heard the report of the power of the Cross, that paradise was opened...",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "Rising early, we cry unto Thee, O Lord",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "The abyss compassed me, the whale became a grave unto me",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "O Thou Who didst save the hymn-singing youths in the fiery furnace...",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "Unto the Son and God, begotten of the Father before the ages, and...",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "Thee, the Mother of God beyond mind and word, who in time ineffably...",
+          "corpus_key": "IRM-ASCENSION-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "offset_start": 48,
@@ -328,7 +1391,41 @@
       "tone": 8,
       "feast": "Sat. of Pentecost",
       "katavasia_id": "katavasia_sat_of_pentecost",
-      "note": "Pentecost Saturday / Saturday of Souls (Dolnytsky line 271)"
+      "note": "Pentecost Saturday / Saturday of Souls (Dolnytsky line 271)",
+      "odes": {
+        "1": {
+          "incipit": "Tone 8. Ode 1. Heirmos",
+          "corpus_key": "IRM-SAT_OF_PENTECOST-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "Thou Who hast established with Thy hand",
+          "corpus_key": "IRM-SAT_OF_PENTECOST-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "From the overshadowed mountain",
+          "corpus_key": "IRM-SAT_OF_PENTECOST-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "My spirit rises early",
+          "corpus_key": "IRM-SAT_OF_PENTECOST-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "Held fast by many sins",
+          "corpus_key": "IRM-SAT_OF_PENTECOST-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "Thou Who in the beginning didst establish the earth",
+          "corpus_key": "IRM-SAT_OF_PENTECOST-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "Praise the Lord and exalt Him above all unto all ages, Who was...",
+          "corpus_key": "IRM-SAT_OF_PENTECOST-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "The birthgiving of the Ever-Virgin revealed on the mountain",
+          "corpus_key": "IRM-SAT_OF_PENTECOST-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "offset_start": 49,
@@ -336,7 +1433,42 @@
       "katavasia": "Divine",
       "tone": 4,
       "feast": "Pentecost",
-      "note": "Pentecost Sunday to its Apodosis (Dolnytsky line 272)"
+      "note": "Pentecost Sunday to its Apodosis (Dolnytsky line 272)",
+      "katavasia_id": "katavasia_pentecost",
+      "odes": {
+        "1": {
+          "incipit": "Covered by the divine darkness, the slow-tongued one enunciated the...",
+          "corpus_key": "IRM-PENTECOST-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "The solitary prayer of the Prophetess Anna of old, bearing a contrite...",
+          "corpus_key": "IRM-PENTECOST-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "O King of kings, Who art One of the One, O Word Who didst proceed from...",
+          "corpus_key": "IRM-PENTECOST-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "Receive the fire-inspired dew of the Spirit, a liberating purification...",
+          "corpus_key": "IRM-PENTECOST-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "A cleansing and salvation for us, O Master Christ, Thou didst shine...",
+          "corpus_key": "IRM-PENTECOST-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "The symphonious song of instruments sounded forth to honor the golden...",
+          "corpus_key": "IRM-PENTECOST-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "The three-radiant image of the Godhead looses the bonds and bedews the...",
+          "corpus_key": "IRM-PENTECOST-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "Rejoice, O Queen, Virgin-motherly glory",
+          "corpus_key": "IRM-PENTECOST-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     },
     {
       "offset_start": 56,
@@ -344,7 +1476,42 @@
       "katavasia": "I will open",
       "tone": 4,
       "feast": "General of Theotokos",
-      "note": "All Saints Sunday to Eucharist eve (Dolnytsky line 273)"
+      "note": "All Saints Sunday to Eucharist eve (Dolnytsky line 273)",
+      "katavasia_id": "i_will_open_my_mouth",
+      "odes": {
+        "1": {
+          "incipit": "I will open my mouth, and it shall be filled with the Spirit, and I...",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_1-KATAVASIA"
+        },
+        "3": {
+          "incipit": "Establish thy singers, O Theotokos, thou living and plentiful fount of...",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_3-KATAVASIA"
+        },
+        "4": {
+          "incipit": "Perceiving the unsearchable divine counsel of the Incarnation of Thee...",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_4-KATAVASIA"
+        },
+        "5": {
+          "incipit": "All things were amazed at thy divine glory",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_5-KATAVASIA"
+        },
+        "6": {
+          "incipit": "I have entered into the depths of the sea, and the tempest of my many...",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_6-KATAVASIA"
+        },
+        "7": {
+          "incipit": "The godly-minded served not creation rather than the Creator, but...",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_7-KATAVASIA"
+        },
+        "8": {
+          "incipit": "The Childbirth of the Theotokos saved the pious youths in the furnace",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_8-KATAVASIA"
+        },
+        "9": {
+          "incipit": "Let every earthborn mortal leap for joy, enlightened in spirit",
+          "corpus_key": "IRM-I_WILL_OPEN_MY_MOUTH-MATINS-CANON_ODE_9-KATAVASIA"
+        }
+      }
     }
   ]
 }

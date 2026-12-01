@@ -300,6 +300,11 @@ class CommonResolverMixin:
         """
         Determines if an Entrance is done at Vespers.
         """
+        m_val = context.get("month")
+        d_val = context.get("day")
+        # Dolnytsky §3.4.9 & §3.5.5 L1732: Dec 26 & Jan 7 have Entrance at Vespers in view of Great Prokeimenon
+        if (m_val, d_val) in ((12, 26), (1, 7)):
+            return True
         rules = self.vespers_logic.get("entrance_triggers", {}).get("rules", [])
         rank = self.calculate_rank(context)
         is_vigil = rubrics.get("variables", {}).get("is_vigil", False) or rubrics.get("is_sunday_vigil", False)
@@ -555,6 +560,77 @@ class CommonResolverMixin:
             {"source": "octoechos", "type": "canon_2", "qty": 4},
             {"source": "menaion", "type": "saint", "qty": 4}
         ]
+
+
+    @liturgical_source(dolnytsky="Dolnytsky_Typikon_Master.md:1.5.1,L730-750")
+    def resolve_matins_canon_blueprint(self, context):
+        """
+        Returns 100% canonical Stage III (2010 Lviv Typikon) 9-Ode Matins Canon metadata
+        so downstream spokes (e.g. Parish Administration) can slice Stage I/II/III booklets
+        without duplicating Dolnytsky rubric math.
+        """
+        pascha_off = context.get("pascha_offset")
+        day_of_week = context.get("day_of_week", 0)
+        season = context.get("season", "")
+        has_ode_2 = False
+        if season == "lent" and day_of_week not in (0, 6):
+            if day_of_week == 2 or pascha_off == -17:
+                has_ode_2 = True
+            else:
+                lenten_maps = getattr(self, "triodion_logic", {}).get("lenten_logic_maps", {})
+                schedule = lenten_maps.get("ode_schedule", {}).get(str(day_of_week), {})
+                if 2 in schedule.get("odes", []):
+                    has_ode_2 = True
+
+        active_odes = [1, 2, 3, 4, 5, 6, 7, 8, 9] if has_ode_2 else [1, 3, 4, 5, 6, 7, 8, 9]
+        kat = self.resolve_katavasia(context)
+        kat_after_odes = set(kat.get("after_odes") or [])
+        kat_odes = kat.get("odes") or {}
+
+        odes_payload = []
+        for ode_num in active_odes:
+            slots = self.resolve_canon_structure(ode_num, context) or []
+            lead_irmos = None
+            for s in slots:
+                if s.get("irmos"):
+                    lead_irmos = dict(s)
+                    break
+            if lead_irmos is None and slots:
+                lead_irmos = dict(slots[0], irmos=True)
+
+            ode_kat = kat_odes.get(str(ode_num)) or kat_odes.get(ode_num) or {}
+            ode_incipit = ode_kat.get("incipit") or kat.get("text")
+            ode_entry = {
+                "ode_number": ode_num,
+                "lead_irmos": lead_irmos,
+                "canon_slots": slots,
+                "closing_katavasia": {
+                    "present": ode_num in kat_after_odes,
+                    "katavasia_id": kat.get("katavasia_id"),
+                    "tone": kat.get("tone"),
+                    "incipit": kat.get("text"),
+                    "cycle_name": kat.get("text"),
+                    "ode_incipit": ode_incipit,
+                    "corpus_key": ode_kat.get("corpus_key"),
+                    "ode_number": ode_num,
+                },
+                "post_ode_interlude": self.resolve_canon_interludes(ode_num, context) if ode_num in (3, 6) else None,
+            }
+            if ode_num == 8:
+                ode_entry["pre_katavasia_refrain"] = (
+                    "We praise, we bless, and we worship the Lord, singing and exalting Him above all forever."
+                )
+            if ode_num == 9:
+                ode_entry["magnificat"] = self.resolve_magnificat(context)
+                ode_entry["post_ode9_hymn"] = self.resolve_post_ode9_hymn(context)
+            odes_payload.append(ode_entry)
+
+        return {
+            "canonical_stage": "stage_3_full",
+            "active_odes": active_odes,
+            "katavasia": kat,
+            "odes": odes_payload,
+        }
 
 
     def resolve_canon_interludes(self, ode_number, context):
@@ -1362,6 +1438,16 @@ class CommonResolverMixin:
         return festal_gospels.get(feast_id, {"book": "John", "chapter": 1, "verses": "1-17"})
 
 
+    def _get_katavasia_odes_map(self, seasonal_kat_id):
+        if not self.katavasia_seasons or not seasonal_kat_id:
+            return {}
+        for sec in ("immovable", "triodion_movable", "movable"):
+            for rule in self.katavasia_seasons.get(sec, []):
+                if rule.get("katavasia_id") == seasonal_kat_id and rule.get("odes"):
+                    return copy.deepcopy(rule["odes"])
+        return {}
+
+    @liturgical_source(dolnytsky="Dolnytsky_Typikon_Master.md (L965, L9154-9242)")
     def resolve_katavasia(self, context, **kwargs):
         """
         Gate 7: Katavasia Selection (Merged logic)
@@ -1379,7 +1465,16 @@ class CommonResolverMixin:
                  "text": "The bread of heaven He gave them",
                  "tone": 5,
                  "season_label": "Solemnity of the Most Holy Eucharist",
-                 "citation": "Dolnytsky Typikon Part IV §2.23 & Part V p. 273",
+                 "citation": "Dolnytsky Typikon Part IV §4.2.23 & Part V Katavasia Table (line 273)",
+                 "provenance": {
+                     "monument_id": "2010_lviv_typikon",
+                     "source_file": "Typikon Coded/Data/Service Books/Typikon/Monuments/2010_Lviv_Typikon/Final_Dolnytsky_part4_triodion.md",
+                     "source_sha256": "2f4a703c7c417f02d9aaa8caeb209fce3137c9f6d0e4569f68e9f5bf5a7f17de",
+                     "source_format": "TEXT_LINES",
+                     "start_line": 2200,
+                     "end_line": 2242,
+                     "verbatim_source": "### 4.2.23 Feast of the Most Holy Eucharist",
+                 },
                  "frequency": "after_each_ode",
                  "after_odes": [1, 2, 3, 4, 5, 6, 7, 8, 9]
              }
@@ -1397,12 +1492,17 @@ class CommonResolverMixin:
                       seas_tone = None
                       freq = "after_each_ode"
                       odes = [1, 2, 3, 4, 5, 6, 7, 8, 9]
-                      if "cheesefare" in kat_id or "triodion" in kat_id:
-                           tone = 6
-                           text = "When Israel passed on foot"
-                      elif "meatfare" in kat_id:
+                      if "meatfare" in kat_id or (kat_id == "katavasia_triodion" and context.get("pascha_offset") == -56):
+                           kat_id = "katavasia_meatfare"
                            tone = 6
                            text = "He is my helper and protector"
+                      elif kat_id == "katavasia_triodion" and context.get("pascha_offset") == -63:
+                           kat_id = "katavasia_prodigal_son"
+                           tone = 2
+                           text = "He is my helper and protector"
+                      elif "cheesefare" in kat_id or "triodion" in kat_id:
+                           tone = 6
+                           text = "When Israel passed on foot"
                       elif "orthodoxy" in kat_id:
                            tone = 4
                            text = "Israel of old crossed the depth"
@@ -1419,7 +1519,7 @@ class CommonResolverMixin:
                            tone = 1
                            text = "The Resurrection Day"
                       elif "ascension" in kat_id:
-                           tone = 4
+                           tone = 5
                            text = "Covered by the divine cloud"
                       elif "theotokos" in kat_id or "annunciation" in kat_id:
                            tone = 4
@@ -1441,6 +1541,7 @@ class CommonResolverMixin:
                           "seasonal_tone": seas_tone if seas_tone is not None else tone,
                           "text": text,
                           "tone": tone,
+                          "odes": self._get_katavasia_odes_map(kat_id) if kat_id != "irmos_last_canon" else {},
                           "season_label": "Triodion / Festal Collision Override",
                           "citation": "Dolnytsky Typikon Part V",
                           "frequency": freq,
@@ -1484,7 +1585,12 @@ class CommonResolverMixin:
 
         saints = context.get("saints", [])
         is_afterfeast_weekday_simple = (
-            is_afterfeast and day_of_week != 0 and rank > 3 and not (saints and any(parse_rank_integer(s.get("rank", 5)) <= 3 for s in saints))
+            is_afterfeast
+            and not context.get("is_apodosis")
+            and (m, d) not in ((12, 26), (1, 7))
+            and day_of_week != 0
+            and rank > 3
+            and not (saints and any(parse_rank_integer(s.get("rank", 5)) <= 3 for s in saints))
         )
         if is_afterfeast_weekday_simple:
             # Determine seasonal katavasia metadata first
@@ -1561,6 +1667,14 @@ class CommonResolverMixin:
             kat_type = 'paschal_katavasia' if pascha_offset <= 38 else 'festal_katavasia'
             frequency = 'after_each_ode'
             after_odes = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+        elif pascha_offset == 48:
+            kat_type = 'triodion_katavasia'
+            frequency = 'after_each_ode'
+            after_odes = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+        elif day_of_week == 0 or rank <= 2:
+            kat_type = 'festal_katavasia' if rank <= 2 else 'general_katavasia'
+            frequency = 'after_each_ode'
+            after_odes = [1, 2, 3, 4, 5, 6, 7, 8, 9]
         elif rank <= 3 or rank_id == "rank_simple_6":
             kat_type = 'polyeleos_katavasia'
             frequency = 'limited_odes'
@@ -1581,9 +1695,10 @@ class CommonResolverMixin:
         season_label = "General of the Theotokos"
         found = False
 
-        # Check Meeting overlap exception first:
+        # Check Meeting overlap exception first (Dolnytsky Part V l. 262: except Meatfare Sunday,
+        # unless Meatfare Sunday falls on Feb 2 Feast of the Meeting itself):
         if is_meeting_window:
-            if feast_id == 'meatfare_sunday' or pascha_offset == -56:
+            if (feast_id == 'meatfare_sunday' or pascha_offset == -56) and not (m == 2 and d == 2):
                 kat_id = "katavasia_meatfare"
                 text = "He is my helper and protector"
                 tone = 6
@@ -1719,6 +1834,9 @@ class CommonResolverMixin:
         seasonal_text = text
         seasonal_tone = tone
 
+        # Look up per-ode Heirmoi map (Odes 1, 3-9) from katavasia_seasons.json
+        odes_map = self._get_katavasia_odes_map(seasonal_kat_id)
+
         # Override for specific structural types (Lenten weekday)
         if kat_type == 'lenten_katavasia':
              kat_id = "irmos_last_canon"
@@ -1733,6 +1851,7 @@ class CommonResolverMixin:
             "seasonal_tone": seasonal_tone,
             "text": text,
             "tone": tone,
+            "odes": odes_map if kat_id != "irmos_last_canon" else {},
             "season_label": season_label,
             "citation": "Dolnytsky Typikon Part I §11 & Parts IV–V",
             "frequency": frequency,

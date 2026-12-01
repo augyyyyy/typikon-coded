@@ -138,7 +138,7 @@ def test_badge_readability_and_wrapping(dashboard_server):
                 assert "Unknown Case" not in context_text, f"Unresolved 'Unknown Case' found in UI context card for date {test_date}!"
                 
                 # Capture visual regression screenshots
-                screenshots_dir = os.path.join(REPO_DIR, "audit_results", "screenshots")
+                screenshots_dir = os.path.join(REPO_DIR, "reports", "reports/audit_results", "screenshots")
                 os.makedirs(screenshots_dir, exist_ok=True)
                 screenshot_path = os.path.join(screenshots_dir, f"{viewport['name']}_{test_date}.png")
                 page.screenshot(path=screenshot_path)
@@ -291,7 +291,7 @@ def test_stress_data_rendering(dashboard_server):
         page.wait_for_selector(".context-row", timeout=15000)
         
         # Capture a screenshot of the stress layout
-        screenshots_dir = os.path.join(REPO_DIR, "audit_results", "screenshots")
+        screenshots_dir = os.path.join(REPO_DIR, "reports", "reports/audit_results", "screenshots")
         os.makedirs(screenshots_dir, exist_ok=True)
         page.screenshot(path=os.path.join(screenshots_dir, "Mobile_Stress_Test.png"))
         print("[Test UI] Saved Mobile stress test screenshot", flush=True)

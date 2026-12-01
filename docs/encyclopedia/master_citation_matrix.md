@@ -5,11 +5,11 @@
 
 ## 📊 Summary Statistics
 
-- **Total JSON Source References**: 428
-- **Resolved JSON Citations**: 428
+- **Total JSON Source References**: 444
+- **Resolved JSON Citations**: 444
 - **Unresolved JSON Citations**: 0
-- **Total Decorated Python Methods**: 50
-- **Resolved Python Citations**: 50
+- **Total Decorated Python Methods**: 51
+- **Resolved Python Citations**: 51
 - **Unresolved Python Citations**: 0
 
 ## 🐍 Python Engine Resolvers & Decoded Source Text
@@ -17,7 +17,7 @@
 This section details the verbatim source text backing the core algorithmic resolvers in the Python engine.
 
 ### Method: `resolve_deacon_role`
-- **Defined in**: [ceremonial.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/ceremonial.py#L1227) (`engine/resolvers/ceremonial.py:L1227`)
+- **Defined in**: [ceremonial.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/ceremonial.py#L1283) (`engine/resolvers/ceremonial.py:L1283`)
 - **Citations**:
   - `ordo`: `Ordo_Celebrationis_1996_CLEAN.md:L315-419,§29-§49`
 
@@ -63,7 +63,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_concelebration_roles`
-- **Defined in**: [ceremonial.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/ceremonial.py#L1442) (`engine/resolvers/ceremonial.py:L1442`)
+- **Defined in**: [ceremonial.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/ceremonial.py#L1498) (`engine/resolvers/ceremonial.py:L1498`)
 - **Citations**:
   - `ordo`: `Ordo_Celebrationis_1996_CLEAN.md:L420-431,§50-§53`
 
@@ -86,7 +86,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_vespers_censing_sequence`
-- **Defined in**: [ceremonial.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/ceremonial.py#L1644) (`engine/resolvers/ceremonial.py:L1644`)
+- **Defined in**: [ceremonial.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/ceremonial.py#L1700) (`engine/resolvers/ceremonial.py:L1700`)
 - **Citations**:
   - `ordo`: `Ordo_Celebrationis_1996_CLEAN.md:L330-405,§33,§39,§45`
 
@@ -132,7 +132,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_litya_procession`
-- **Defined in**: [ceremonial.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/ceremonial.py#L1699) (`engine/resolvers/ceremonial.py:L1699`)
+- **Defined in**: [ceremonial.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/ceremonial.py#L1755) (`engine/resolvers/ceremonial.py:L1755`)
 - **Citations**:
   - `ordo`: `Ordo_Celebrationis_1996_CLEAN.md:L456-480,§59,§61`
 
@@ -168,7 +168,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_polyeleos_movement`
-- **Defined in**: [ceremonial.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/ceremonial.py#L1738) (`engine/resolvers/ceremonial.py:L1738`)
+- **Defined in**: [ceremonial.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/ceremonial.py#L1794) (`engine/resolvers/ceremonial.py:L1794`)
 - **Citations**:
   - `ordo`: `Ordo_Celebrationis_1996_CLEAN.md:L587-595,§76`
 
@@ -188,7 +188,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_matins_gospel_censing`
-- **Defined in**: [ceremonial.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/ceremonial.py#L1754) (`engine/resolvers/ceremonial.py:L1754`)
+- **Defined in**: [ceremonial.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/ceremonial.py#L1810) (`engine/resolvers/ceremonial.py:L1810`)
 - **Citations**:
   - `ordo`: `Ordo_Celebrationis_1996_CLEAN.md:L618-630,§79`
 
@@ -212,7 +212,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_proskomedia_vessels`
-- **Defined in**: [ceremonial.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/ceremonial.py#L1774) (`engine/resolvers/ceremonial.py:L1774`)
+- **Defined in**: [ceremonial.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/ceremonial.py#L1830) (`engine/resolvers/ceremonial.py:L1830`)
 - **Citations**:
   - `ordo`: `Ordo_Celebrationis_1996_CLEAN.md:L862-880,§115`
 
@@ -242,7 +242,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_liturgy_entrances`
-- **Defined in**: [ceremonial.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/ceremonial.py#L1785) (`engine/resolvers/ceremonial.py:L1785`)
+- **Defined in**: [ceremonial.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/ceremonial.py#L1841) (`engine/resolvers/ceremonial.py:L1841`)
 - **Citations**:
   - `ordo`: `Ordo_Celebrationis_1996_CLEAN.md:L940-1030,§122,§129`
 
@@ -288,7 +288,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_presanctified_censing`
-- **Defined in**: [ceremonial.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/ceremonial.py#L1817) (`engine/resolvers/ceremonial.py:L1817`)
+- **Defined in**: [ceremonial.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/ceremonial.py#L1873) (`engine/resolvers/ceremonial.py:L1873`)
 - **Citations**:
   - `ordo`: `Ordo_Celebrationis_1996_CLEAN.md:L1713-1730,§235`
 
@@ -317,7 +317,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_hierarchical_ceremonial`
-- **Defined in**: [ceremonial.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/ceremonial.py#L1847) (`engine/resolvers/ceremonial.py:L1847`)
+- **Defined in**: [ceremonial.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/ceremonial.py#L1903) (`engine/resolvers/ceremonial.py:L1903`)
 - **Citations**:
   - `ordo`: `Ordo_Celebrationis_1996_CLEAN.md:L677-735,§87-§96`
 
@@ -363,7 +363,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_censing_sequence`
-- **Defined in**: [ceremonial.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/ceremonial.py#L1873) (`engine/resolvers/ceremonial.py:L1873`)
+- **Defined in**: [ceremonial.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/ceremonial.py#L1935) (`engine/resolvers/ceremonial.py:L1935`)
 - **Citations**:
   - `ordo`: `Ordo_Celebrationis_1996_CLEAN.md:L330-405,L1713-1730,§33,§39,§45,§235`
 
@@ -430,8 +430,67 @@ This section details the verbatim source text backing the core algorithmic resol
 
 ---
 
+### Method: `resolve_katavasia`
+- **Defined in**: [common.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/common.py#L1366) (`engine/resolvers/common.py:L1366`)
+- **Citations**:
+  - `dolnytsky`: `Dolnytsky_Typikon_Master.md (L965, L9154-9242)`
+
+#### Source: `Dolnytsky_Typikon_Master.md:L965-973`
+```text
+  965:    * *Katavasia:* The designated seasonal Katavasia (Heirmos of the first canon of the feast[^58]) after every ode.
+  966:    * *After the 3rd Ode:* Kontakion and Ikos of the Saint (if appointed), and the Sessional Hymn of the saint.
+  967:    * *After the 6th Ode:* Resurrectional Kontakion and Ikos.
+  968:    * *At the 8th Ode:* Before the Katavasia, the refrain *"We praise, we bless, we worship the Lord..."* is sung in the tone of the Katavasia.
+  969:    * *At the 9th Ode:* *“My soul magnifies the Lord”* with the refrain *“More honorable than the Cherubim”*.
+  970:    * *After the 9th Ode:* *“Holy is the Lord our God”* (3) in the tone of the Sunday Prokimenon, followed by the Sunday Exaposteilarion (Hymn of Light) corresponding to the Sunday Gospel; **Glory:** Exaposteilarion of the saint (if appointed), **Both now:** Sunday Theotokion of the Exaposteilarion[^59].
+  971:    * *If two saints occur:* Two canons from the *Octoechos* on 6 (Resurrection with Heirmos on 4, Theotokos on 2), and two from the *Menaion* on 8 (first saint on 4, second on 4). Katavasia after every ode. After the 3rd Ode: Kontakion and Ikos of both saints (if appointed), Sessional Hymn of the first saint without Theotokion; **Glory:** of the second saint, **Both now:** his Theotokion[^60]. After the 6th Ode: Resurrectional Kontakion and Ikos. After the 9th Ode: Sunday Exaposteilarion, Exaposteilarion of the first saint; **Glory:** of the second, **Both now:** Sunday Theotokion[^61].
+  972:    * *If a saint on 6 occurs:* Resurrection Canon with Heirmos on 4, Cross-Resurrection on 2, Theotokos on 2, and of the saint on 6[^62].
+  973: 8. **Praises (Lauds):** 8 Sunday stichera from the *Octoechos* of the current tone; **Glory:** appointed Gospel Sticheron (one of eleven); **Both now:** *“Most Blessed Art Thou”* from the *Horologion*.
+```
+
+#### Source: `Dolnytsky_Typikon_Master.md:L9154-9242`
+```text
+ 9154: ### 4.2.23 Feast of the Most Holy Eucharist
+ 9155: 
+ 9156: Transferred to the second Sunday after the Descent.
+ 9157: 
+ 9158: This feast lasts eight days: from Thursday after the Sunday of All Saints to the next [Thursday], on which it is leavetaken. But since, according to our custom, it is transferred from Thursday to the following Sunday, the Synod of Lviv orders to sing the service of this feast on Sunday, with All-Night Vigil, exactly as given in the *Triodion* on Thursday of the feast itself, according to the general rubric of a feast of the Lord of the first rank, without the Sunday [service]; and on the days preceding and following this Sunday, to sing it according to the general rubric in the middle of a feast of the Lord. Besides this, the Synod orders that the procession with the Holy Mysteries take place on the Sunday itself, after the Prayer behind the Ambo, as usual, that is from the church to four altars, erected outside the church and equally distant from one another. Where this would be impossible, it will be sufficient to begin the procession from the altar in the church and, having gone around the church three times, to end this rite on the same altar in the church with the blessing with the Holy Mysteries. Regarding the four readings of the Gospel, which are usually sung at each of the four altars, the Synod orders to choose those in which there is mention of the Most Holy Mysteries, according to the rubric prescribed for this feast[^661].
+ 9159: 
+ 9160: After this two rubrics must be given: 1. How on this feast the Exposition of the Holy Mysteries takes place; 2. How the procession with the Holy Mysteries takes place.
+ 9161: 
+ 9162: RUBRIC I
+ 9163: 
+ 9164: ON THE EXPOSITION OF THE HOLY MYSTERIES
+ 9165: 
+ 9166: ##### At the Divine Liturgy
+ 9167: 
+ 9168: The Priest, on one of the days preceding the feast, let him consecrate at the Liturgy two Lambs: one let him consume at Communion, and the other let him place in the tabernacle and keep until the day of the feast. All this let him do according to the rubric given for Great Thursday here, on page 385, in the note. On the day of the feast itself, after the Proskomedia, immediately before the beginning of the Divine Liturgy, after the censing of everything as usual by deacons (or by the Priest himself), the exposition of the Holy Mysteries takes place in the following way: the first deacon (who is on the right of the Priest) places the Gospel on the right side of the holy table, unlocks the artophorion and, having bowed low to the Holy Mysteries, takes from the artophorion the pyx, all bend their knees, and he places it on the folded antimension; if there be a monstrance, then he unlocks the pyx, takes from it the Lamb, not touching it with his fingers, but holding by the stand on which it lies, places it into the groove of the monstrance, locks it well, then places the pyx into the artophorion, bows before it and, having locked the artophorion, places the monstrance, turned with face side to the people, on the antimension and steps aside a little to the right side. The Priest puts incense into the censer, blesses it, saying: "Blessed is our God", and censes with both hands the Holy Mysteries three times, bowing His head at each censing. Then, having taken upon Himself with the help of the second deacon the omophorion, approaches the holy table and, having bowed low, with the help of the first Deacon takes with both hands with the omophorion the monstrance and, having turned it with the reverse side to himself, turns his right side to the people and sings solemnly and majestically the beginning of the first strophe: "O saving Victim", and all people continue to sing the same strophe. And again the Priest – the beginning of the second strophe: "To the One God in Trinity", and all sing the rest. The Priest signs the people crosswise with the Holy Mysteries, then goes in a semicircle from the southern side to the northern and, having returned by the northern to the altar, places the monstrance on the antimension, having turned it with the help of the Deacon with face side to the people. Then, having stepped aside a little to the left, descends before the steps of the altar so as not to turn his back to the Holy Mysteries, kneels and, having put aside the omophorion and having censed again three times the Holy Mysteries, as at the beginning, waits, kneeling, until the Deacon, having approached the middle of the altar and bowed low, places the Holy Mysteries on the tabernacle. Then the Priest, having ascended the steps, begins the Liturgy from "Blessed is the Kingdom", "O Heavenly King" and the rest. During the Liturgy the sacred ministers never turn their backs to the Holy Mysteries, as our Sluzhebnyky prescribe: "When (the Priest), according to the ritual prescriptions, has to turn to the people, he should not turn from the middle of the altar, so as not to turn his back to the Body of Christ, but, having bowed low and stepped aside a little to the left side, from this side turns to the people and, having turned again to the altar, bows low to the Body of Christ, and then, when the Priest has to make a full turn, as at 'Always, now and ever', when he turns with the Holy Mysteries, then he does not make a full turn, so as not to turn his back to the Body of Christ"[^662]. Let us add also that when the Priest or deacon goes out before the iconostasis for censing, he does not cense from the middle, nor turns his back to the Holy Mysteries, but stands a little on the side, the Priest – from the side of the Theotokos, and the deacons: one – from the side of the Savior, and the other – of the Theotokos.
+ 9169: 
+ 9170: > **Notes** 
+ 9171: 
+ 9172: 1. If there be no monstrance, then the Holy Mysteries are exposed in the pyx
+ 9173: 
+ 9174: 2. After the cleansing of the chalice the Priest does not place the Gospel on the antimension, since after the Prayer behind the Ambo the Holy Mysteries will have to be placed on the altar
+ 9175: 
+ 9176: 3. If there be no deacons, then the Priest does all this himself
+ 9177: 
+ 9178: RUBRIC II
+ 9179: 
+ 9180: ON THE PROCESSION WITH THE HOLY MYSTERIES AFTER THE PRAYER BEHIND THE AMBO
+ 9181: 
+ 9182: After the conclusion of the Prayer behind the Ambo the sacred ministers stand before the steps of the altar, and the first deacon ascends the steps and, having bowed low, takes down the Holy Mysteries from the tabernacle, places on the folded antimension and steps aside a little to his side. All kneel, and the Priest, having censed three times the Holy Mysteries and having taken upon himself the omophorion, ascends the steps, with the help of the Deacon takes with both hands the Holy Mysteries, turns to the people, as at the beginning of the Liturgy, and, having begun the troparion "Bread transubstantiated" or some other pious hymn, preceded by two deacons with censers, enters under the canopy and proceeds to the church doors to the sounds of bells and the procession from the church to the first altar begins, and the Choir and people continue to sing the troparion or something else. The order of the procession is such. In front goes the cross-bearer between two candle-bearers, then banner- and icon-bearers, then four girls with icons, after them the church brotherhood, two by two, with candles, choirs and all the clergy, two by two, with candles, according to their dignity: the nearest priests – in phelonia, and others – in epitrachelia, the last – the main priest with the Holy Mysteries, preceded by two deacons, who from the sides unceasingly cense, and candle-bearers surrounding the canopy. When the procession arrives at the first altar and stops near it, all the clergy divides into two wings, the canopy is placed opposite the altar, and the Priest with the Holy Mysteries ascends to the altar and, with the help of the Deacon, places the Holy Mysteries on the folded antimension; then, having bent his knees, censes them three times and, having risen, steps aside a little to the left and turns to the people. Then the Gospel-bearers approach the Priest, the Priest opens the Gospel at the place of the 1st reading, and the first Deacon exclaims: "And that we may be accounted worthy" etc., choir responds "Lord, have mercy" (3), priest sings: "Peace be to all"; second deacon: "Wisdom, Aright. Let us listen" etc., priest: "The Reading from the Holy Gospel according to (Name)" and, when the first Deacon exclaims: "Let us attend", the Priest reads the first Gospel (Matthew, Section 108. 17-30). After the conclusion of the reading he kisses its beginning and, having bent his knees before the Holy Mysteries, sings (if there is a custom) with other sacred ministers the first member of the supplicatory song *“Holy God”* three times and all people – the same three times. Then, having again censed the Holy Mysteries three times and risen, bows low, takes the Holy Mysteries with both hands and, having turned to the right to the people blesses them crosswise once (bishop – three times), saying quietly: "Save, O God, Thy people and bless Thine inheritance", and so, to the singing of the festal troparion or other hymn, the Priest enters under the canopy and the procession moves to the second altar, from it – to the third, then – to the fourth, and at each everything takes place exactly as at the first, only the members of the supplicatory song and the readings of the Gospels are changed, of which the second will be from Mark, Section 64.12-26; the third – from Luke, Section 108.7-22; the fourth – from John, Section 23.48-58. If there be several priests, they read the Gospels alternately. After this the procession returns to the church and the Priest, having placed the Holy Mysteries on the altar, kneels, censes them three times, rises and, having taken the Holy Mysteries and turned to the people, sings solemnly and majestically the verse of the Ambrosian hymn: "Save Thy people, O Lord" (3), and the people repeat the first and second time the same, and when the Priest sings it the third time and finishes with the words "and bless Thine inheritance" blessing the people once, then the people sing the further verses of this hymn, and the Priest, having turned with the northern side to the altar and placed the Holy Mysteries on it, descends before the steps, puts aside the omophorion, kneels and censes them three times. Then the right deacon approaches the Holy Mysteries, bows low, takes from the tabernacle the pyx and, having taken the Lamb from the monstrance, places it with the stand into the pyx, and places it into the tabernacle and, having again bowed, locks the tabernacle and places the Gospel on the antimension. If there be no deacon, then the Priest himself does all this. Then all rise, and the Choir sings "Blessed be the name of the Lord" and the rest of the Liturgy, as usual.
+ 9183: 
+ 9184: > **Notes** 
+ 9185: 
+ 9186: 4. In case it is impossible to have four altars, see what the Synod of Lviv prescribes here, on page 448
+ 9187: 
+ 9188: 5. The Lamb placed in the tabernacle, let the Priest consume on the next day at the Liturgy together with the other, consecrated at this Liturgy: first – the consecrated, and then – the presanctified
+```
+
+---
+
 ### Method: `resolve_canon_ode_troparion`
-- **Defined in**: [common.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/common.py#L1730) (`engine/resolvers/common.py:L1730`)
+- **Defined in**: [common.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/common.py#L1985) (`engine/resolvers/common.py:L1985`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:1.5.1,L717-748`
 
@@ -474,7 +533,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `check_day_range`
-- **Defined in**: [compline.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/compline.py#L448) (`engine/resolvers/compline.py:L448`)
+- **Defined in**: [compline.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/compline.py#L482) (`engine/resolvers/compline.py:L482`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:4.1.7,L7354-7539`
 
@@ -520,7 +579,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_royal_psalms`
-- **Defined in**: [hours.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/hours.py#L385) (`engine/resolvers/hours.py:L385`)
+- **Defined in**: [hours.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/hours.py#L446) (`engine/resolvers/hours.py:L446`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:3.4.7,L2789-2866`
 
@@ -566,7 +625,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_royal_stichera`
-- **Defined in**: [hours.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/hours.py#L408) (`engine/resolvers/hours.py:L408`)
+- **Defined in**: [hours.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/hours.py#L469) (`engine/resolvers/hours.py:L469`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:3.4.7,L2789-2866`
 
@@ -612,7 +671,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_royal_readings`
-- **Defined in**: [hours.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/hours.py#L428) (`engine/resolvers/hours.py:L428`)
+- **Defined in**: [hours.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/hours.py#L489) (`engine/resolvers/hours.py:L489`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:3.4.7,L2789-2866`
 
@@ -658,7 +717,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_royal_troparia`
-- **Defined in**: [hours.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/hours.py#L447) (`engine/resolvers/hours.py:L447`)
+- **Defined in**: [hours.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/hours.py#L508) (`engine/resolvers/hours.py:L508`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:3.4.7,L2789-2866`
 
@@ -704,7 +763,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_royal_kontakion`
-- **Defined in**: [hours.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/hours.py#L456) (`engine/resolvers/hours.py:L456`)
+- **Defined in**: [hours.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/hours.py#L517) (`engine/resolvers/hours.py:L517`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:3.4.7,L2789-2866`
 
@@ -750,7 +809,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `check_royal_hours_trigger`
-- **Defined in**: [hours.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/hours.py#L655) (`engine/resolvers/hours.py:L655`)
+- **Defined in**: [hours.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/hours.py#L716) (`engine/resolvers/hours.py:L716`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:3.4.6,L2759-2788`
 
@@ -791,7 +850,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_typika_kontakia`
-- **Defined in**: [hours.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/hours.py#L789) (`engine/resolvers/hours.py:L789`)
+- **Defined in**: [hours.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/hours.py#L853) (`engine/resolvers/hours.py:L853`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:3.4.7,L2789-2866`
 
@@ -837,7 +896,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `check_service_continuity`
-- **Defined in**: [hours.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/hours.py#L799) (`engine/resolvers/hours.py:L799`)
+- **Defined in**: [hours.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/hours.py#L863) (`engine/resolvers/hours.py:L863`)
 - **Citations**:
   - `ordo`: `Ordo_Celebrationis_1996_CLEAN.md:L465-472,§60`
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:1.2.1,L262-299`
@@ -896,7 +955,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_presanctified_transfer`
-- **Defined in**: [lenten.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/lenten.py#L580) (`engine/resolvers/lenten.py:L580`)
+- **Defined in**: [lenten.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/lenten.py#L580) (`engine/resolvers/lenten.py:L580`)
 - **Citations**:
   - `ordo`: `Ordo_Celebrationis_1996_CLEAN.md:L1678-1712,§226`
 
@@ -942,7 +1001,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_trisagion_type`
-- **Defined in**: [liturgy.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/liturgy.py#L595) (`engine/resolvers/liturgy.py:L595`)
+- **Defined in**: [liturgy.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/liturgy.py#L676) (`engine/resolvers/liturgy.py:L676`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:2.20,L1767-1774`
 
@@ -961,7 +1020,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_basil_megalynarion`
-- **Defined in**: [liturgy.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/liturgy.py#L788) (`engine/resolvers/liturgy.py:L788`)
+- **Defined in**: [liturgy.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/liturgy.py#L893) (`engine/resolvers/liturgy.py:L893`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:L11661-11720`
 
@@ -1007,7 +1066,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_communion_hymn`
-- **Defined in**: [liturgy.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/liturgy.py#L834) (`engine/resolvers/liturgy.py:L834`)
+- **Defined in**: [liturgy.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/liturgy.py#L944) (`engine/resolvers/liturgy.py:L944`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:2.5,L1211-1216`
 
@@ -1024,7 +1083,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_post_communion_hymn`
-- **Defined in**: [liturgy.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/liturgy.py#L1144) (`engine/resolvers/liturgy.py:L1144`)
+- **Defined in**: [liturgy.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/liturgy.py#L1295) (`engine/resolvers/liturgy.py:L1295`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:2.2,L1053-1068`
 
@@ -1051,7 +1110,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_vesperal_liturgy_readings`
-- **Defined in**: [liturgy.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/liturgy.py#L1237) (`engine/resolvers/liturgy.py:L1237`)
+- **Defined in**: [liturgy.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/liturgy.py#L1420) (`engine/resolvers/liturgy.py:L1420`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:3.4.6,L2759-2788`
 
@@ -1092,7 +1151,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_liturgy_readings`
-- **Defined in**: [liturgy.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/liturgy.py#L1351) (`engine/resolvers/liturgy.py:L1351`)
+- **Defined in**: [liturgy.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/liturgy.py#L1534) (`engine/resolvers/liturgy.py:L1534`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:2.5,L1211-1216`
 
@@ -1109,7 +1168,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_reading_ot`
-- **Defined in**: [liturgy.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/liturgy.py#L2295) (`engine/resolvers/liturgy.py:L2295`)
+- **Defined in**: [liturgy.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/liturgy.py#L2590) (`engine/resolvers/liturgy.py:L2590`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:1.2.1,L370-385`
 
@@ -1136,7 +1195,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_reading_epistle`
-- **Defined in**: [liturgy.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/liturgy.py#L2317) (`engine/resolvers/liturgy.py:L2317`)
+- **Defined in**: [liturgy.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/liturgy.py#L2612) (`engine/resolvers/liturgy.py:L2612`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:1.2.1,L370-385`
 
@@ -1163,7 +1222,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_reading_gospel`
-- **Defined in**: [liturgy.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/liturgy.py#L2345) (`engine/resolvers/liturgy.py:L2345`)
+- **Defined in**: [liturgy.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/liturgy.py#L2640) (`engine/resolvers/liturgy.py:L2640`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:1.2.1,L370-385`
 
@@ -1190,7 +1249,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_beatitudes`
-- **Defined in**: [liturgy.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/liturgy.py#L2375) (`engine/resolvers/liturgy.py:L2375`)
+- **Defined in**: [liturgy.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/liturgy.py#L2670) (`engine/resolvers/liturgy.py:L2670`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:2.2,L1053-1068`
 
@@ -1217,7 +1276,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_liturgy_alleluia`
-- **Defined in**: [liturgy.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/liturgy.py#L2449) (`engine/resolvers/liturgy.py:L2449`)
+- **Defined in**: [liturgy.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/liturgy.py#L2753) (`engine/resolvers/liturgy.py:L2753`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:2.5,L1211-1216`
 
@@ -1234,7 +1293,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_service_type`
-- **Defined in**: [matins.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/matins.py#L2290) (`engine/resolvers/matins.py:L2290`)
+- **Defined in**: [matins.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/matins.py#L2543) (`engine/resolvers/matins.py:L2543`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:1.1,L244-255`
 
@@ -1257,7 +1316,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_god_is_lord_tone`
-- **Defined in**: [matins.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/matins.py#L2298) (`engine/resolvers/matins.py:L2298`)
+- **Defined in**: [matins.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/matins.py#L2551) (`engine/resolvers/matins.py:L2551`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:1.5.1,L683-693`
 
@@ -1279,7 +1338,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `calculate_canon_ratios`
-- **Defined in**: [matins.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/matins.py#L2309) (`engine/resolvers/matins.py:L2309`)
+- **Defined in**: [matins.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/matins.py#L2562) (`engine/resolvers/matins.py:L2562`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:2.2,L717-748,L1025-1047`
 
@@ -1349,7 +1408,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_canon_combination`
-- **Defined in**: [matins.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/matins.py#L2347) (`engine/resolvers/matins.py:L2347`)
+- **Defined in**: [matins.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/matins.py#L2600) (`engine/resolvers/matins.py:L2600`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:2.2,L717-748,L1025-1047`
 
@@ -1419,7 +1478,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `get_katavasia`
-- **Defined in**: [matins.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/matins.py#L2356) (`engine/resolvers/matins.py:L2356`)
+- **Defined in**: [matins.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/matins.py#L2609) (`engine/resolvers/matins.py:L2609`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:2.3,L735-738,L1097-1116`
 
@@ -1458,7 +1517,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `get_eothinon_exapostilarion`
-- **Defined in**: [matins.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/matins.py#L2371) (`engine/resolvers/matins.py:L2371`)
+- **Defined in**: [matins.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/matins.py#L2624) (`engine/resolvers/matins.py:L2624`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:1.5.1,L744-755`
 
@@ -1481,7 +1540,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_praises`
-- **Defined in**: [matins.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/matins.py#L2382) (`engine/resolvers/matins.py:L2382`)
+- **Defined in**: [matins.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/matins.py#L2635) (`engine/resolvers/matins.py:L2635`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:1.5.1,L744-755`
 
@@ -1504,7 +1563,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `get_eothinon_doxastikon`
-- **Defined in**: [matins.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/matins.py#L2390) (`engine/resolvers/matins.py:L2390`)
+- **Defined in**: [matins.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/matins.py#L2643) (`engine/resolvers/matins.py:L2643`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:1.5.1,L749-769`
 
@@ -1536,7 +1595,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_doxology`
-- **Defined in**: [matins.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/matins.py#L2401) (`engine/resolvers/matins.py:L2401`)
+- **Defined in**: [matins.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/matins.py#L2654) (`engine/resolvers/matins.py:L2654`)
 - **Citations**:
   - `ordo`: `Ordo_Celebrationis_1996_CLEAN.md:L698-705,§92`
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:1.5.1,L755-765`
@@ -1571,7 +1630,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_dismissal`
-- **Defined in**: [matins.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/matins.py#L2410) (`engine/resolvers/matins.py:L2410`)
+- **Defined in**: [matins.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/matins.py#L2663) (`engine/resolvers/matins.py:L2663`)
 - **Citations**:
   - `ordo`: `Ordo_Celebrationis_1996_CLEAN.md:L641-645,§83-§84`
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:1.2.2,L515-543`
@@ -1621,7 +1680,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_dismissal_troparion`
-- **Defined in**: [matins.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/matins.py#L2418) (`engine/resolvers/matins.py:L2418`)
+- **Defined in**: [matins.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/matins.py#L2671) (`engine/resolvers/matins.py:L2671`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:1.2.2,L515-543`
 
@@ -1661,7 +1720,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_12_passion_gospels`
-- **Defined in**: [matins.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/matins.py#L2427) (`engine/resolvers/matins.py:L2427`)
+- **Defined in**: [matins.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/matins.py#L2680) (`engine/resolvers/matins.py:L2680`)
 - **Citations**:
   - `ordo`: `Ordo_Celebrationis_1996_CLEAN.md:L618-630,§79`
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:4.2.5,L8232-8300`
@@ -1725,7 +1784,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `check_service_type`
-- **Defined in**: [matins.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/matins.py#L2448) (`engine/resolvers/matins.py:L2448`)
+- **Defined in**: [matins.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/matins.py#L2701) (`engine/resolvers/matins.py:L2701`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:1.2.1,L260-299`
 
@@ -1771,7 +1830,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_psalm_50_intercession`
-- **Defined in**: [matins.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/matins.py#L2485) (`engine/resolvers/matins.py:L2485`)
+- **Defined in**: [matins.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/matins.py#L2738) (`engine/resolvers/matins.py:L2738`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:1.5.1,L711-716,4.1.9,L7574-7615`
 
@@ -1827,7 +1886,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_artoklasia`
-- **Defined in**: [vespers.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/vespers.py#L588) (`engine/resolvers/vespers.py:L588`)
+- **Defined in**: [vespers.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/vespers.py#L627) (`engine/resolvers/vespers.py:L627`)
 - **Citations**:
   - `ordo`: `Ordo_Celebrationis_1996_CLEAN.md:L491-505,§63`
 
@@ -1853,7 +1912,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_passion_vespers_readings`
-- **Defined in**: [vespers.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/vespers.py#L1770) (`engine/resolvers/vespers.py:L1770`)
+- **Defined in**: [vespers.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/vespers.py#L1819) (`engine/resolvers/vespers.py:L1819`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:4.1.1,L6961-7018`
 
@@ -1899,7 +1958,7 @@ This section details the verbatim source text backing the core algorithmic resol
 ---
 
 ### Method: `resolve_daily_kathisma`
-- **Defined in**: [vespers.py](file:///C:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/vespers.py#L1828) (`engine/resolvers/vespers.py:L1828`)
+- **Defined in**: [vespers.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/vespers.py#L1877) (`engine/resolvers/vespers.py:L1877`)
 - **Citations**:
   - `dolnytsky`: `Dolnytsky_Typikon_Master.md:1.2.1,L300-339`
 
@@ -1940,6 +1999,35 @@ This section details the verbatim source text backing the core algorithmic resol
   332: > **Deacons:** "Bless, Master, the censer."
   333: 
   334: *...and the Priest blesses the censer with the words:*
+```
+
+---
+
+### Method: `resolve_matins_canon_blueprint`
+- **Defined in**: [common.py](file:///C:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/engine/resolvers/common.py#L561) (`engine/resolvers/common.py:L561`)
+- **Citations**:
+  - `dolnytsky`: `Dolnytsky_Typikon_Master.md:1.5.1,L730-750`
+
+#### Source: `Dolnytsky_Typikon_Master.md:L730-750`
+```text
+  730:   * *Saint:* "[Title and Name], pray to God for us."
+  731:   * *For the Departed:* "Give rest, O Lord, to the soul[s] of Thy departed servant[s]."
+  732:   * *Before the penultimate troparion of the last canon:* "**Glory:**"
+  733:   * *Before the final Theotokion:* "**Both now:**"
+  734: 
+  735: * **Katavasias:**
+  736:   * Sung after each ode, according to the season (or the general Marian Katavasia "I shall open my mouth")[^32].
+  737:   * *At the 8th Ode:* Preceded by the refrain: "We praise, we bless, we worship the Lord, praising and magnifying Him unto all ages."
+  738: 
+  739: * **The 9th Ode (Magnificat):**
+  740:   * Introduced by the Deacon/Priest:
+  741:     > **Deacon:** "The Theotokos and Mother of the Light let us magnify in songs."[^34]
+  742:   * The Song of the Theotokos ("My soul magnifies the Lord") with the refrain *“More honorable than the Cherubim”* is sung, while the Deacon censes the altar and temple. (On Great Feasts of the Lord and Theotokos, proper festal refrains are sung instead of the Magnificat).
+  743: 
+  744: * **Hymnography after Odes 3, 6, and 9:**
+  745:   * *After the 3rd Ode:* Small Litany, followed by the **Sessional Hymn** of the Saint / Feast (on a Polyeleos or six-troparia Saint, the Sessional Hymn and Exaposteilarion are taken twice[^35], then Both now: his Theotokion; if the Saint has two Sessional Hymns, the second is taken with the refrain Glory, then Both now: his Theotokion[^36]).
+  746:   * *After the 6th Ode:* Small Litany, followed by the **Kontakion and Ikos** (Resurrectional or Festal)[^37].
+  747:   * *After the 9th Ode:* Small Litany. On Sundays: "Holy is the Lord our God" (3), followed by the appointed **Exaposteilarion (Hymn of Light)**[^38].
 ```
 
 ---
@@ -2485,43 +2573,44 @@ This section catalogs how individual service slots in the JSON databases map to 
 
 | JSON Path | Citation Target | Source Excerpt |
 | :--- | :--- | :--- |
-| `logic_map.apodosis_pascha.source_ref` | `Dolnytsky_Typikon_Master.md:4.2.16.2` | **Dolnytsky_Typikon_Master.md:4.2.16.2 (L8890-8920)**:<br>L8890: ### 4.2.16 Sunday of the Man Born Blind |
+| `logic_map.apodosis_pascha.source_ref` | `Dolnytsky_Typikon_Master.md:4.2.16` | **Dolnytsky_Typikon_Master.md:4.2.16 (L8890-8920)**:<br>L8890: ### 4.2.16 Sunday of the Man Born Blind |
 | `logic_map.ascension.source_ref` | `Dolnytsky_Typikon_Master.md:4.2.17` | **Dolnytsky_Typikon_Master.md:4.2.17 (L8948-8953)**:<br>L8948: ### 4.2.17 Ascension of the Lord |
 | `logic_map.cheesefare_week_general.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.5` | **Dolnytsky_Typikon_Master.md:4.1.5 (L7099-7129)**:<br>L7099: ### 4.1.5 Cheesefare Week |
-| `logic_map.co_suffering_theotokos.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.1.3` | **Dolnytsky_Typikon_Master.md:4.1.1.3 (L6961-6991)**:<br>L6961: ### 4.1.1 Sunday of the Publican and Pharisee |
-| `logic_map.feast_of_eucharist.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.1.3` | **Dolnytsky_Typikon_Master.md:4.1.1.3 (L6961-6991)**:<br>L6961: ### 4.1.1 Sunday of the Publican and Pharisee |
+| `logic_map.co_suffering_theotokos.source_ref` | `Dolnytsky_Typikon_Master.md:4.2.24` | **Dolnytsky_Typikon_Master.md:4.2.24 (L9200-9225)**:<br>L9200: ### 4.2.24 Feast of the Co-suffering of the Most Holy Theotokos |
+| `logic_map.feast_of_eucharist.source_ref` | `Dolnytsky_Typikon_Master.md:4.2.23` | **Dolnytsky_Typikon_Master.md:4.2.23 (L9154-9184)**:<br>L9154: ### 4.2.23 Feast of the Most Holy Eucharist |
 | `logic_map.great_lent_clean_week.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.7` | **Dolnytsky_Typikon_Master.md:4.1.7 (L7354-7384)**:<br>L7354: ### 4.1.7 Beginning of Great Lent |
 | `logic_map.holy_monday_tuesday_wednesday.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.16` | **Dolnytsky_Typikon_Master.md:4.1.16 (L7851-7858)**:<br>L7851: ### 4.1.16 Fourth Sunday of Great Lent |
 | `logic_map.lent_general_weekday.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.7` | **Dolnytsky_Typikon_Master.md:4.1.7 (L7354-7384)**:<br>L7354: ### 4.1.7 Beginning of Great Lent |
 | `logic_map.lent_wednesday_friday_presanctified.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.7.3` | **Dolnytsky_Typikon_Master.md:4.1.7.3 (L7354-7384)**:<br>L7354: ### 4.1.7 Beginning of Great Lent |
 | `logic_map.mid_pentecost.source_ref` | `Dolnytsky_Typikon_Master.md:4.2.13` | **Dolnytsky_Typikon_Master.md:4.2.13 (L8706-8736)**:<br>L8706: ### 4.2.13 Sunday of the Paralytic |
-| `logic_map.monday_holy_spirit.source_ref` | `Dolnytsky_Typikon_Master.md:4.2.24` | **Dolnytsky_Typikon_Master.md:4.2.24 (L9200-9225)**:<br>L9200: ### 4.2.24 Feast of the Co-suffering of the Most Holy Theotokos |
-| `logic_map.pentecost.source_ref` | `Dolnytsky_Typikon_Master.md:4.2.23` | **Dolnytsky_Typikon_Master.md:4.2.23 (L9154-9184)**:<br>L9154: ### 4.2.23 Feast of the Most Holy Eucharist |
+| `logic_map.monday_holy_spirit.source_ref` | `Dolnytsky_Typikon_Master.md:4.2.21` | **Dolnytsky_Typikon_Master.md:4.2.21 (L9094-9124)**:<br>L9094: ### 4.2.21 Sunday of All Saints |
+| `logic_map.pentecost.source_ref` | `Dolnytsky_Typikon_Master.md:4.2.20` | **Dolnytsky_Typikon_Master.md:4.2.20 (L9030-9060)**:<br>L9030: ### 4.2.20 Monday of the Holy Spirit |
 | `logic_map.pentecostarion_general_weekday.source_ref` | `Dolnytsky_Typikon_Master.md:4.2.9` | **Dolnytsky_Typikon_Master.md:4.2.9 (L8530-8555)**:<br>L8530: ### 4.2.9 On the Day of Resurrection in the Evening |
-| `logic_map.saturday_akathist.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.12.3` | **Dolnytsky_Typikon_Master.md:4.1.12.3 (L7676-7706)**:<br>L7676: ### 4.1.12 Saturday of the Second Week of Great Lent |
+| `logic_map.saturday_akathist.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.17` | **Dolnytsky_Typikon_Master.md:4.1.17 (L7859-7889)**:<br>L7859: ### 4.1.17 Monday, Tuesday, Wednesday and Friday of the Fifth Week of Great Lent |
 | `logic_map.saturday_lazarus.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.14` | **Dolnytsky_Typikon_Master.md:4.1.14 (L7769-7799)**:<br>L7769: ### 4.1.14 Third Week of Great Lent |
 | `logic_map.saturday_lent_1.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.8` | **Dolnytsky_Typikon_Master.md:4.1.8 (L7540-7570)**:<br>L7540: ### 4.1.8 Vespers on Wednesday and Friday with Presanctified |
-| `logic_map.saturday_lent_2_3_4.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.9.2` | **Dolnytsky_Typikon_Master.md:4.1.9.2 (L7574-7604)**:<br>L7574: ### 4.1.9 First Saturday of Great Lent |
+| `logic_map.saturday_lent_2_3_4.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.12` | **Dolnytsky_Typikon_Master.md:4.1.12 (L7676-7706)**:<br>L7676: ### 4.1.12 Saturday of the Second Week of Great Lent |
 | `logic_map.saturday_meatfare.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.3` | **Dolnytsky_Typikon_Master.md:4.1.3 (L7025-7055)**:<br>L7025: ### 4.1.3 Meatfare, or Soul Saturday |
-| `logic_map.saturday_soul_pentecost.source_ref` | `Dolnytsky_Typikon_Master.md:4.2.22` | **Dolnytsky_Typikon_Master.md:4.2.22 (L9146-9153)**:<br>L9146: ### 4.2.22 Beginning of the Fast of the Saints Chief Apostles Peter and Paul |
-| `logic_map.sunday_all_saints.source_ref` | `Dolnytsky_Typikon_Master.md:4.2.26` | **Dolnytsky_Typikon_Master.md:4.2.26 (L7969-7999)**:<br>L7969: ## 4.2 Flower Triodion (Pentecostarion) |
-| `logic_map.sunday_blind_man.source_ref` | `Dolnytsky_Typikon_Master.md:4.2.16.1` | **Dolnytsky_Typikon_Master.md:4.2.16.1 (L8890-8920)**:<br>L8890: ### 4.2.16 Sunday of the Man Born Blind |
+| `logic_map.saturday_soul_pentecost.source_ref` | `Dolnytsky_Typikon_Master.md:4.2.19` | **Dolnytsky_Typikon_Master.md:4.2.19 (L9018-9029)**:<br>L9018: ### 4.2.19 Sunday of Pentecost |
+| `logic_map.sunday_2_of_lent.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.13` | **Dolnytsky_Typikon_Master.md:4.1.13 (L7735-7765)**:<br>L7735: ### 4.1.13 Second Sunday of Great Lent |
+| `logic_map.sunday_4_of_lent.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.16` | **Dolnytsky_Typikon_Master.md:4.1.16 (L7851-7858)**:<br>L7851: ### 4.1.16 Fourth Sunday of Great Lent |
+| `logic_map.sunday_5_of_lent.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.18` | **Dolnytsky_Typikon_Master.md:4.1.18 (L7957-7962)**:<br>L7957: ### 4.1.18 Fifth Sunday of Great Lent |
+| `logic_map.sunday_all_saints.source_ref` | `Dolnytsky_Typikon_Master.md:4.2.22` | **Dolnytsky_Typikon_Master.md:4.2.22 (L9146-9153)**:<br>L9146: ### 4.2.22 Beginning of the Fast of the Saints Chief Apostles Peter and Paul |
+| `logic_map.sunday_blind_man.source_ref` | `Dolnytsky_Typikon_Master.md:4.2.16` | **Dolnytsky_Typikon_Master.md:4.2.16 (L8890-8920)**:<br>L8890: ### 4.2.16 Sunday of the Man Born Blind |
 | `logic_map.sunday_cheesefare.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.6` | **Dolnytsky_Typikon_Master.md:4.1.6 (L7314-7344)**:<br>L7314: ### 4.1.6 Cheesefare Sunday |
 | `logic_map.sunday_fathers_1st_council.source_ref` | `Dolnytsky_Typikon_Master.md:4.2.18` | **Dolnytsky_Typikon_Master.md:4.2.18 (L8954-8984)**:<br>L8954: ### 4.2.18 Sunday of the Holy Fathers of the First Nicaean Council |
-| `logic_map.sunday_lent_1.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.8.2` | **Dolnytsky_Typikon_Master.md:4.1.8.2 (L7540-7570)**:<br>L7540: ### 4.1.8 Vespers on Wednesday and Friday with Presanctified |
-| `logic_map.sunday_lent_2.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.9.3` | **Dolnytsky_Typikon_Master.md:4.1.9.3 (L7574-7604)**:<br>L7574: ### 4.1.9 First Saturday of Great Lent |
-| `logic_map.sunday_lent_3.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.10` | **Dolnytsky_Typikon_Master.md:4.1.10 (L7616-7646)**:<br>L7616: ### 4.1.10 First Sunday of Great Lent |
-| `logic_map.sunday_lent_4.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.11.2` | **Dolnytsky_Typikon_Master.md:4.1.11.2 (L7668-7675)**:<br>L7668: ### 4.1.11 Monday, Tuesday, Wednesday, Thursday and Friday of the Second Week of Great Lent |
-| `logic_map.sunday_lent_5.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.13` | **Dolnytsky_Typikon_Master.md:4.1.13 (L7735-7765)**:<br>L7735: ### 4.1.13 Second Sunday of Great Lent |
+| `logic_map.sunday_lent_1.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.9` | **Dolnytsky_Typikon_Master.md:4.1.9 (L7574-7604)**:<br>L7574: ### 4.1.9 First Saturday of Great Lent |
+| `logic_map.sunday_lent_3.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.14` | **Dolnytsky_Typikon_Master.md:4.1.14 (L7769-7799)**:<br>L7769: ### 4.1.14 Third Week of Great Lent |
 | `logic_map.sunday_meatfare.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.4` | **Dolnytsky_Typikon_Master.md:4.1.4 (L7093-7098)**:<br>L7093: ### 4.1.4 Meatfare Sunday |
-| `logic_map.sunday_myrrhbearers.source_ref` | `Dolnytsky_Typikon_Master.md:4.2.10.2` | **Dolnytsky_Typikon_Master.md:4.2.10.2 (L8556-8586)**:<br>L8556: ### 4.2.10 General Rubric for All Days of Bright Week |
+| `logic_map.sunday_myrrhbearers.source_ref` | `Dolnytsky_Typikon_Master.md:4.2.10` | **Dolnytsky_Typikon_Master.md:4.2.10 (L8556-8586)**:<br>L8556: ### 4.2.10 General Rubric for All Days of Bright Week |
+| `logic_map.sunday_octave_eucharist.source_ref` | `Dolnytsky_Typikon_Master.md:4.2.23` | **Dolnytsky_Typikon_Master.md:4.2.23 (L9154-9184)**:<br>L9154: ### 4.2.23 Feast of the Most Holy Eucharist |
 | `logic_map.sunday_palm.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.15` | **Dolnytsky_Typikon_Master.md:4.1.15 (L7847-7850)**:<br>L7847: ### 4.1.15 Fourth Saturday of Great Lent |
-| `logic_map.sunday_paralytic.source_ref` | `Dolnytsky_Typikon_Master.md:4.2.12.4` | **Dolnytsky_Typikon_Master.md:4.2.12.4 (L8642-8672)**:<br>L8642: ### 4.2.12 Sunday of the Myrrh-Bearing Women |
+| `logic_map.sunday_paralytic.source_ref` | `Dolnytsky_Typikon_Master.md:4.2.12` | **Dolnytsky_Typikon_Master.md:4.2.12 (L8642-8672)**:<br>L8642: ### 4.2.12 Sunday of the Myrrh-Bearing Women |
 | `logic_map.sunday_prodigal_son.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.2` | **Dolnytsky_Typikon_Master.md:4.1.2 (L7019-7024)**:<br>L7019: ### 4.1.2 Sunday of the Prodigal Son |
 | `logic_map.sunday_publican_pharisee.source_ref` | `Dolnytsky_Typikon_Master.md:4.1` | **Dolnytsky_Typikon_Master.md:4.1 (L6959-6960)**:<br>L6959: ## 4.1 Lenten Triodion |
-| `logic_map.sunday_samaritan.source_ref` | `Dolnytsky_Typikon_Master.md:4.2.14.1` | **Dolnytsky_Typikon_Master.md:4.2.14.1 (L8764-8794)**:<br>L8764: ### 4.2.14 Mid-Pentecost |
+| `logic_map.sunday_samaritan.source_ref` | `Dolnytsky_Typikon_Master.md:4.2.15` | **Dolnytsky_Typikon_Master.md:4.2.15 (L8828-8858)**:<br>L8828: ### 4.2.15 Sunday of the Samaritan Woman |
 | `logic_map.sunday_thomas.source_ref` | `Dolnytsky_Typikon_Master.md:4.2.8` | **Dolnytsky_Typikon_Master.md:4.2.8 (L8446-8476)**:<br>L8446: ### 4.2.8 Resurrection Matins |
-| `logic_map.thursday_great_canon.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.12` | **Dolnytsky_Typikon_Master.md:4.1.12 (L7676-7706)**:<br>L7676: ### 4.1.12 Saturday of the Second Week of Great Lent |
+| `logic_map.thursday_great_canon.source_ref` | `Dolnytsky_Typikon_Master.md:4.1.17` | **Dolnytsky_Typikon_Master.md:4.1.17 (L7859-7889)**:<br>L7859: ### 4.1.17 Monday, Tuesday, Wednesday and Friday of the Fifth Week of Great Lent |
 
 ---
 
@@ -2617,6 +2706,21 @@ This section catalogs how individual service slots in the JSON databases map to 
 
 | JSON Path | Citation Target | Source Excerpt |
 | :--- | :--- | :--- |
+| `collisions.02-01.rules[0].rubric.source_ref` | `Dolnytsky_Typikon_Master.md:3.6.1.I` | **Dolnytsky_Typikon_Master.md:3.6.1 (L3852-3882)**:<br>L3852: ### 3.6.1 February: Forefeast of the Meeting of the Lord |
+| `collisions.02-01.rules[1].rubric.source_ref` | `Dolnytsky_Typikon_Master.md:3.6.1.I` | **Dolnytsky_Typikon_Master.md:3.6.1 (L3852-3882)**:<br>L3852: ### 3.6.1 February: Forefeast of the Meeting of the Lord |
+| `collisions.02-01.rules[2].rubric.source_ref` | `Dolnytsky_Typikon_Master.md:3.6.1.I` | **Dolnytsky_Typikon_Master.md:3.6.1 (L3852-3882)**:<br>L3852: ### 3.6.1 February: Forefeast of the Meeting of the Lord |
+| `collisions.02-01.rules[3].rubric.source_ref` | `Dolnytsky_Typikon_Master.md:3.6.1.I` | **Dolnytsky_Typikon_Master.md:3.6.1 (L3852-3882)**:<br>L3852: ### 3.6.1 February: Forefeast of the Meeting of the Lord |
+| `collisions.02-01.rules[4].rubric.source_ref` | `Dolnytsky_Typikon_Master.md:3.6.1.II` | **Dolnytsky_Typikon_Master.md:3.6.1 (L3852-3882)**:<br>L3852: ### 3.6.1 February: Forefeast of the Meeting of the Lord |
+| `collisions.02-01.rules[5].rubric.source_ref` | `Dolnytsky_Typikon_Master.md:3.6.1.III` | **Dolnytsky_Typikon_Master.md:3.6.1 (L3852-3882)**:<br>L3852: ### 3.6.1 February: Forefeast of the Meeting of the Lord |
+| `collisions.02-01.rules[6].rubric.source_ref` | `Dolnytsky_Typikon_Master.md:3.6.1.IV` | **Dolnytsky_Typikon_Master.md:3.6.1 (L3852-3882)**:<br>L3852: ### 3.6.1 February: Forefeast of the Meeting of the Lord |
+| `collisions.02-01.rules[7].rubric.source_ref` | `Dolnytsky_Typikon_Master.md:3.6.1.V` | **Dolnytsky_Typikon_Master.md:3.6.1 (L3852-3882)**:<br>L3852: ### 3.6.1 February: Forefeast of the Meeting of the Lord |
+| `collisions.02-08.rules[0].rubric.source_ref` | `Dolnytsky_Typikon_Master.md:3.6.3.I` | **Dolnytsky_Typikon_Master.md:3.6.3 (L4127-4157)**:<br>L4127: ### 3.6.3 – 8 February: Afterfeast of the Meeting |
+| `collisions.02-08.rules[1].rubric.source_ref` | `Dolnytsky_Typikon_Master.md:3.6.3.I` | **Dolnytsky_Typikon_Master.md:3.6.3 (L4127-4157)**:<br>L4127: ### 3.6.3 – 8 February: Afterfeast of the Meeting |
+| `collisions.02-08.rules[2].rubric.source_ref` | `Dolnytsky_Typikon_Master.md:3.6.3.I` | **Dolnytsky_Typikon_Master.md:3.6.3 (L4127-4157)**:<br>L4127: ### 3.6.3 – 8 February: Afterfeast of the Meeting |
+| `collisions.02-08.rules[3].rubric.source_ref` | `Dolnytsky_Typikon_Master.md:3.6.3.II` | **Dolnytsky_Typikon_Master.md:3.6.3 (L4127-4157)**:<br>L4127: ### 3.6.3 – 8 February: Afterfeast of the Meeting |
+| `collisions.02-08.rules[4].rubric.source_ref` | `Dolnytsky_Typikon_Master.md:3.6.3.III` | **Dolnytsky_Typikon_Master.md:3.6.3 (L4127-4157)**:<br>L4127: ### 3.6.3 – 8 February: Afterfeast of the Meeting |
+| `collisions.02-08.rules[5].rubric.source_ref` | `Dolnytsky_Typikon_Master.md:3.6.3.IV` | **Dolnytsky_Typikon_Master.md:3.6.3 (L4127-4157)**:<br>L4127: ### 3.6.3 – 8 February: Afterfeast of the Meeting |
+| `collisions.02-08.rules[6].rubric.source_ref` | `Dolnytsky_Typikon_Master.md:3.6.3.V` | **Dolnytsky_Typikon_Master.md:3.6.3 (L4127-4157)**:<br>L4127: ### 3.6.3 – 8 February: Afterfeast of the Meeting |
 | `collisions.06-11.rules[0].rubric.source_ref` | `Dolnytsky_Typikon_Master.md:3.10.1.10` | **Dolnytsky_Typikon_Master.md:3.10.1.10 (L6586-6616)**:<br>L6586: ### 3.10.1 June: Holy Apostles Bartholomew and Barnabas |
 | `floating_collisions.saturday_after_exaltation.rubric.source_ref` | `Dolnytsky Part III (Menaion): Saturday after the Exaltation` | **Dolnytsky_Typikon_Master.md:Part I (L237-262)**:<br>L237: # PART I: GENERAL VIEW OF THE DIVINE SERVICES |
 | `floating_collisions.saturday_after_nativity.rubric.source_ref` | `Dolnytsky Part III (Menaion): Saturday after the Nativity of Christ (Dec 26-31)` | **Dolnytsky_Typikon_Master.md:Part I (L237-262)**:<br>L237: # PART I: GENERAL VIEW OF THE DIVINE SERVICES |

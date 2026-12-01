@@ -104,7 +104,7 @@ class ServiceBookCompiler:
             line_text = self.ordo_lines[line_no - 1]
             if not re.match(rf"^#####\s+{para}\.\s+", line_text):
                 raise ValueError(
-                    f"Station {st_num} Ordo §{para} mismatch at line {line_no}: {line_text[:60]}"
+                    f"Station {st_num} Ordo §{para} mismatch at line {line_no}: {line_text.strip()}"
                 )
 
         d_range = station.get("dolnytsky_line_range", [])

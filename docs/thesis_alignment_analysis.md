@@ -10,7 +10,7 @@ Automating the Byzantine Typikon represents a classic problem in knowledge engin
 
 *ABT-2011* proposed representing the Typikon as a rule-based expert system utilizing constraint satisfaction. **Typikon Coded** implements these concepts in a modern, production-grade Python environment, separating the service structures (fixed skeletons) from the rubrical decision-making logic and the linguistic proper assets. 
 
-This document analyzes the alignment between the algorithmic models proposed in *ABT-2011* and their concrete realization in the **Typikon Coded** codebase, validated by the master alignment suite in [test_master_alignment.py](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/tests/test_master_alignment.py).
+This document analyzes the alignment between the algorithmic models proposed in *ABT-2011* and their concrete realization in the **Typikon Coded** codebase, validated by the master alignment suite in [test_master_alignment.py](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/tests/test_master_alignment.py).
 
 ---
 
@@ -52,8 +52,8 @@ The core rubrical equations of *ABT-2011* are implemented and validated via auto
 *   **Troparia**: Resurrection $\rightarrow$ Temple $\rightarrow$ Saint.
 *   **Kontakia**: Resurrection $\rightarrow$ Temple $\rightarrow$ Glory to Saint $\rightarrow$ Both Now to Steadfast Protectress (Theotokion).
 
-**Engine Implementation ([resolve_liturgy_hymns](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/liturgy.py))**:
-Validated in [test_L_master_temple_stack_sunday_saint](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/tests/test_master_alignment.py#L10), the engine compiles exactly these 7 components in the precise order specified:
+**Engine Implementation ([resolve_liturgy_hymns](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/liturgy.py))**:
+Validated in [test_L_master_temple_stack_sunday_saint](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/tests/test_master_alignment.py#L10), the engine compiles exactly these 7 components in the precise order specified:
 1. `resurrection_tone` (Troparion)
 2. `temple` (Troparion)
 3. `menaion_saint` (Troparion)
@@ -71,24 +71,24 @@ Validated in [test_L_master_temple_stack_sunday_saint](file:///c:/Users/augus/On
 *   **Weekday**: "Who art wondrous in the Saints..."
 *   **Great Feast**: Feast-specific verse.
 
-**Engine Implementation ([resolve_isodikon](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/liturgy.py))**:
-Validated in [test_L_isodikon_logic](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/tests/test_master_alignment.py#L28), the engine dynamically yields the correct refrain string by checking the context rank and calendar date.
+**Engine Implementation ([resolve_isodikon](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/liturgy.py))**:
+Validated in [test_L_isodikon_logic](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/tests/test_master_alignment.py#L28), the engine dynamically yields the correct refrain string by checking the context rank and calendar date.
 
 ---
 
 ### 4.3. Anaphora Type Selection
 *ABT-2011* specifies the rules for selecting the Liturgical Anaphora (St. John Chrysostom vs. St. Basil the Great). St. Basil's Liturgy is selected on Lenten Sundays (1-5), Christmas Eve, Theophany Eve, St. Basil's Feast (Jan 1), Holy Thursday, and Holy Saturday.
 
-**Engine Implementation ([resolve_anaphora_type](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/liturgy.py))**:
-Validated in [test_L_anaphora_basil](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/tests/test_master_alignment.py#L45), the engine resolves the proper Liturgy variant, mapping Lenten Sundays to the Basil Anaphora, and ordinary days to Chrysostom.
+**Engine Implementation ([resolve_anaphora_type](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/liturgy.py))**:
+Validated in [test_L_anaphora_basil](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/tests/test_master_alignment.py#L45), the engine resolves the proper Liturgy variant, mapping Lenten Sundays to the Basil Anaphora, and ordinary days to Chrysostom.
 
 ---
 
 ### 4.4. Koinonikon Stack (Communion Hymns)
 When multiple celebrations coincide (e.g., Sunday + Polyeleos Saint), *ABT-2011* outlines that Communion Hymns must stack rather than overwrite each other.
 
-**Engine Implementation ([resolve_koinonikon_stack](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/liturgy.py))**:
-Validated in [test_L_koinonikon_stack](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/tests/test_master_alignment.py#L59), the engine stacks the Sunday Koinonikon ("Praise the Lord from the heavens...") and the Saint's Koinonikon ("In everlasting remembrance...") in hierarchical sequence.
+**Engine Implementation ([resolve_koinonikon_stack](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/liturgy.py))**:
+Validated in [test_L_koinonikon_stack](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/tests/test_master_alignment.py#L59), the engine stacks the Sunday Koinonikon ("Praise the Lord from the heavens...") and the Saint's Koinonikon ("In everlasting remembrance...") in hierarchical sequence.
 
 ---
 
@@ -102,8 +102,8 @@ The composition of the Canon at Matins is the most mathematically demanding port
 *   Saint of the Day: 4 Troparia
 *   *Total*: 12 Troparia
 
-**Engine Implementation ([resolve_canon_ratio](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/common.py))**:
-Validated in [test_M_canon_ratio](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/tests/test_master_alignment.py#L73), the engine dynamically calculates the ratio parameters according to the feast rank, returning the exact `4 / 2 / 2 / 4` partition.
+**Engine Implementation ([resolve_canon_ratio](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/common.py))**:
+Validated in [test_M_canon_ratio](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/tests/test_master_alignment.py#L73), the engine dynamically calculates the ratio parameters according to the feast rank, returning the exact `4 / 2 / 2 / 4` partition.
 
 ---
 
@@ -115,8 +115,8 @@ The Praises (*Chvalite*) at the end of Matins are dynamically compiled by dividi
 *   Saint of the Day: 4 Stichera
 *   *Total*: 8 Stichera
 
-**Engine Implementation ([resolve_matins_praises_ratio](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/matins.py))**:
-Validated in [test_M_praises_ratio](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/tests/test_master_alignment.py#L86), the engine splits the praises slots into the correct `4 / 4` ratio.
+**Engine Implementation ([resolve_matins_praises_ratio](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/matins.py))**:
+Validated in [test_M_praises_ratio](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/tests/test_master_alignment.py#L86), the engine splits the praises slots into the correct `4 / 4` ratio.
 
 ---
 

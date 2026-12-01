@@ -61,7 +61,7 @@ The troparia sung during the blessing of the loaves:
 ---
 
 ## 4. Code Mapping and Variables
-- The Litya/Artoklasia resolver is implemented in `resolve_litya_artoklasia(context)` in [vespers.py](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/vespers.py).
+- The Litya/Artoklasia resolver is implemented in `resolve_litya_artoklasia(context)` in [vespers.py](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/vespers.py).
 
 ## 5. Authority & Citations
 - **Procession to Narthex and Censing:** *Authority: Dolnytsky Part I, Lines 44-45*

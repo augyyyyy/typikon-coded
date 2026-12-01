@@ -34,6 +34,16 @@ else:
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from engine.genome_bridge import (  # noqa: E402
+    ALL_VALID_DOT_BOOKS,
+    is_process_epoch_tainted,
+    is_valid_v11_dot,
+    load_json_bom_safe,
+)
+
 DATA_DIR = REPO_ROOT / "Data"
 INBOX_DIR = DATA_DIR / "Inbox"
 DATABASES_DIR = DATA_DIR / "databases"
@@ -51,6 +61,7 @@ CANONICAL_BOOK_PREFIXES_13: tuple[str, ...] = (
     "lit", "hor", "trb", "psa", "aka", "syn",
 )
 _CANONICAL_BOOK_PREFIXES_13_SET: frozenset[str] = frozenset(CANONICAL_BOOK_PREFIXES_13)
+_ALL_VALID_DOT_BOOKS_SET: frozenset[str] = frozenset(ALL_VALID_DOT_BOOKS) | _CANONICAL_BOOK_PREFIXES_13_SET
 _HUB_ALIAS_CACHE: dict[tuple[str, float], tuple[dict[str, str], dict[str, str], dict[str, list[str]]]] = {}
 
 TYPIKON_MONUMENT_FOLDERS: tuple[str, ...] = (
@@ -145,13 +156,15 @@ def remove_empty_dirs(root_dir: Path) -> None:
 
 
 def normalize_ugcc_terms(text: str) -> str:
-    """Apply UGCC terminology remediation for Irmos -> Heirmos and Koinonikon -> Communion Hymn."""
+    """Apply UGCC Royal Doors terminology normalization: Heirmos -> Irmos and Koinonikon -> Communion Hymn."""
     if not isinstance(text, str):
         return text
     text = re.sub(r"\bKoinonikon\b", "Communion Hymn", text)
     text = re.sub(r"\bkoinonikon\b", "communion hymn", text)
-    text = re.sub(r"\bIrmos\b", "Heirmos", text)
-    text = re.sub(r"\birmos\b", "heirmos", text)
+    text = re.sub(r"\bHeirmoi\b", "Irmoi", text)
+    text = re.sub(r"\bheirmoi\b", "irmoi", text)
+    text = re.sub(r"\bHeirmos\b", "Irmos", text)
+    text = re.sub(r"\bheirmos\b", "irmos", text)
     return text
 
 

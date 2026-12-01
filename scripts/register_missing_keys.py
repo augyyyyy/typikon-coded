@@ -1,8 +1,9 @@
+from pathlib import Path
 import json
 import os
 
-REGISTRY_PATH = r"c:\Users\augus\PycharmProjects\MyFirstGui\json_db\00_master_key_registry.json"
-JSON_DB_PATH = r"c:\Users\augus\PycharmProjects\MyFirstGui\json_db\stamford"
+REGISTRY_PATH = str(Path(__file__).resolve().parent.parent / "json_db" / "00_master_key_registry.json")
+JSON_DB_PATH = str(Path(__file__).resolve().parent.parent / "json_db" / "stamford")
 
 def register_missing():
     with open(REGISTRY_PATH, 'r', encoding='utf-8') as f:

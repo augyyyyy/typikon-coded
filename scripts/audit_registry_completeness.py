@@ -4,7 +4,7 @@ import json
 REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTRY_PATH = os.path.join(REPO_DIR, "json_db", "00_master_key_registry.json")
 DB_DIR = os.path.join(REPO_DIR, "json_db", "stamford")
-OUTPUT_MD_PATH = os.path.join(REPO_DIR, "audit_results", "completeness_report.md")
+OUTPUT_MD_PATH = os.path.join(REPO_DIR, "reports", "reports/audit_results", "completeness_report.md")
 
 def check_is_stub(value):
     if value is None:

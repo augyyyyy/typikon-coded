@@ -60,8 +60,8 @@ $$\text{Beatitudes} = [\{\text{book: "menaion", location: "ode\_3", count: 4}\},
 ---
 
 ## 4. Code Mapping and Variables
-- Typika resolver: `resolve_typika_beatitudes(context)` in [hours.py](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/hours.py).
-- Liturgy resolver: `resolve_beatitudes(context)` in [liturgy.py](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/liturgy.py).
+- Typika resolver: `resolve_typika_beatitudes(context)` in [hours.py](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/hours.py).
+- Liturgy resolver: `resolve_beatitudes(context)` in [liturgy.py](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/liturgy.py).
 
 ## 5. Authority & Citations
 - **Sunday Beatitudes:** *Authority: Dolnytsky Part II, Line 121*

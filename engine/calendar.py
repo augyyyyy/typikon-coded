@@ -183,8 +183,17 @@ class CalendarMixin:
             day = ((h + l - 7 * m + 114) % 31) + 1
             return date(year, month, day)
 
+    def _get_menologion_date(self, target_date):
+        """Convert civil Gregorian date to Menologion (month, day) date for Old Julian."""
+        if getattr(self, "calendar_source", "ugcc_official") == "julian":
+            y = target_date.year
+            julian_offset = (y // 100) - (y // 400) - 2
+            return target_date - timedelta(days=julian_offset)
+        return target_date
+
     def get_liturgical_context(self, target_date):
         year = target_date.year
+        menologion_date = self._get_menologion_date(target_date)
         
         # Almanac fast-path check
         almanac = self._get_almanac(year)
@@ -193,7 +202,7 @@ class CalendarMixin:
             if date_str in almanac.get("days", {}):
                 day_context = copy.deepcopy(almanac["days"][date_str])
                 day_context["_almanac_used"] = True
-                if self.temple_feast_date and self.temple_feast_date == (target_date.month, target_date.day):
+                if self.temple_feast_date and self.temple_feast_date == (menologion_date.month, menologion_date.day):
                     day_context["is_temple_feast"] = True
                     day_context["temple_type"] = getattr(self, "temple_type", "saint")
                     if getattr(self, "temple_patron", None):
@@ -201,7 +210,9 @@ class CalendarMixin:
                 self._enrich_classification_fields(day_context)
                 self._attach_parish_customizer(day_context)
                 day_context["recension"] = self.version_id
-                day_context["specific_menaion_sunday"] = self.get_specific_menaion_sunday(target_date)
+                day_context["specific_menaion_sunday"] = self.get_specific_menaion_sunday(
+                    menologion_date, day_context.get("pascha_offset")
+                )
                 return day_context
 
         pascha = self.calculate_pascha(year)
@@ -214,13 +225,13 @@ class CalendarMixin:
         elif 0 <= delta <= 56:
             season_id = "pentecostarion"
         is_temple_feast = bool(
-            self.temple_feast_date and self.temple_feast_date == (target_date.month, target_date.day))
+            self.temple_feast_date and self.temple_feast_date == (menologion_date.month, menologion_date.day))
         
         # Menaion Key Synthesis
-        menaion_key = f"menaion.{target_date.month:02d}{target_date.day:02d}"
+        menaion_key = f"menaion.{menologion_date.month:02d}{menologion_date.day:02d}"
             
         # [NEW] Dolnytsky Calendar API Logic
-        dolnytsky_data = self._lookup_dolnytsky_calendar(target_date, delta)
+        dolnytsky_data = self._lookup_dolnytsky_calendar(menologion_date, delta)
         
         # Derived Season (Legacy/Compat)
         season = "ordinary"
@@ -245,8 +256,8 @@ class CalendarMixin:
              else:
                  season = "pascha" if delta < 39 else "ordinary"
         elif season_id == "octoechos":
-             # Check for Christmas / Theophany seasons
-             m, d = target_date.month, target_date.day
+             # Check for Christmas / Theophany seasons (uses Menologion date)
+             m, d = menologion_date.month, menologion_date.day
              if (m == 11 and d >= 15) or (m == 12 and d <= 24):
                  season = "Nativity_Fast"
              elif (m == 12 and d >= 25) or (m == 1 and d <= 4):
@@ -346,11 +357,18 @@ class CalendarMixin:
         if weekday == 0:
             rank = 4  # Sunday with no special saint = Rank 4
 
+        floating_comms = self.get_floating_menaion_commemorations(menologion_date, weekday, delta)
+        specific_sun = self.get_specific_menaion_sunday(menologion_date, delta)
+
         context = {
             "date": target_date.isoformat(), 
+            "civil_date": target_date.isoformat(),
+            "menologion_date": menologion_date.isoformat(),
             "year": year, 
-            "month": target_date.month, 
-            "day": target_date.day,
+            "month": menologion_date.month, 
+            "day": menologion_date.day,
+            "civil_month": target_date.month,
+            "civil_day": target_date.day,
             "day_of_week": weekday, 
             "pascha_offset": delta,
             "triodion_period": triodion_period, 
@@ -364,8 +382,9 @@ class CalendarMixin:
             "is_temple_feast": is_temple_feast,
             "temple_type": getattr(self, "temple_type", "saint"),
             "temple_patron": getattr(self, "temple_patron", None),
-            "is_after_lucan_jump": self.is_after_lucan_jump(target_date),
-            "specific_menaion_sunday": self.get_specific_menaion_sunday(target_date),
+            "is_after_lucan_jump": self.is_after_lucan_jump(menologion_date),
+            "specific_menaion_sunday": specific_sun,
+            "floating_commemorations": floating_comms,
             "menaion_key": menaion_key,
             "triodion_week": (delta + 48) // 7 + 1 if -70 <= delta <= -1 else 1,
             "weeks_after_pentecost": (delta - 49) // 7 + 1 if delta >= 49 else None,
@@ -384,6 +403,29 @@ class CalendarMixin:
         
         # Merge Dolnytsky Data
         context.update(dolnytsky_data)
+        if floating_comms:
+            labels = {
+                "saturday_before_exaltation": "Saturday before Exaltation",
+                "sunday_before_exaltation": "Sunday before Exaltation",
+                "saturday_after_exaltation": "Saturday after Exaltation",
+                "sunday_after_exaltation": "Sunday after Exaltation",
+                "saturday_demetrius_souls": "Demetrius Soul Saturday",
+                "saturday_before_nativity": "Saturday before Nativity",
+                "sunday_before_nativity": "Sunday before Nativity",
+                "saturday_after_nativity": "Saturday after Nativity",
+                "sunday_after_nativity": "Sunday after Nativity",
+                "saturday_before_theophany": "Saturday before Theophany",
+                "sunday_before_theophany": "Sunday before Theophany",
+                "saturday_after_theophany": "Saturday after Theophany",
+                "sunday_after_theophany": "Sunday after Theophany",
+                "sunday_zacchaeus": "Sunday of Zacchaeus",
+            }
+            existing_comm = context.get("dolnytsky_commemoration") or ""
+            extra_labels = [labels[c] for c in floating_comms if c in labels and labels[c].lower() not in existing_comm.lower()]
+            if extra_labels:
+                context["dolnytsky_commemoration"] = (
+                    f"{existing_comm}; {'; '.join(extra_labels)}" if existing_comm else "; ".join(extra_labels)
+                )
         
         # [NEW] Phase 13: Late Service Logic (Civil Day Overlap)
         # Determine if there is an evening service *on this civil day* (e.g. Presanctified on Friday evening)
@@ -583,6 +625,73 @@ class CalendarMixin:
             context["is_forefeast"] = True
         if period == "apodosis" or context.get("is_apodosis"):
             context["is_apodosis"] = True
+
+        # 5. Dolnytsky Part III §3.6.3 (ll. 2426-2448) Meeting Afterfeast/Apodosis Window (Feb 3-9)
+        is_meeting_afterfeast = False
+        if m == 2 and d is not None and 3 <= d <= 9 and pascha_offset is not None:
+            apod_off = self._get_meeting_apodosis_offset(pascha_offset, m, d) if hasattr(self, "_get_meeting_apodosis_offset") else None
+            if apod_off is not None:
+                if pascha_offset < apod_off:
+                    is_meeting_afterfeast = True
+                elif pascha_offset == apod_off and d < 9:
+                    context["is_apodosis"] = True
+                    context["period"] = "apodosis"
+                elif pascha_offset > apod_off:
+                    context["is_apodosis"] = False
+                    context["is_afterfeast"] = False
+                    context["is_fore_or_afterfeast"] = False
+                    context["period"] = ""
+                    context.pop("feast_level", None)
+                    context.pop("linked_feast", None)
+                    for title_k in ("dolnytsky_title", "dolnytsky_commemoration", "title"):
+                        t_val = context.get(title_k)
+                        if isinstance(t_val, str) and "apodosis" in t_val.lower():
+                            cleaned_t = re.sub(
+                                r"\s*;?\s*Apodosis\s+of\s+the\s+Meeting(?:\s+of\s+the\s+Lord)?",
+                                "",
+                                t_val,
+                                flags=re.IGNORECASE,
+                            ).strip(" ;.")
+                            context[title_k] = cleaned_t
+                    if isinstance(context.get("saints"), list):
+                        context["saints"] = [
+                            s for s in context["saints"]
+                            if "apodosis" not in str(s.get("name", "")).lower()
+                            and "apodosis" not in str(s.get("id", "")).lower()
+                        ]
+                    if context.get("dolnytsky_rank") == "GT_DOX":
+                        context["dolnytsky_rank"] = "SIMPLE"
+                        context["dolnytsky_rank_code"] = "[4 TR]"
+                        context["rank"] = 5
+                    if -48 <= pascha_offset <= -1:
+                        context["season"] = "lent"
+                    elif -70 <= pascha_offset <= -49:
+                        context["season"] = "pre_lent"
+        context["is_meeting_afterfeast"] = is_meeting_afterfeast
+
+        # 6. POL-PAS-04 4-Season Congregational Ordinary Rotation
+        # Season IV (Nov 15 - Feb 2 inclusive) holds through Candlemas even if Triodion starts in Jan.
+        if m is not None and d is not None and (
+            (m == 11 and d >= 15) or m == 12 or m == 1 or (m == 2 and d <= 2)
+        ):
+            ord_idx = 4
+            ord_id = "season_4_winter_nativity_theophany"
+            ord_label = "Winter Ordinary (Nativity Fast to Candlemas, Nov 15 – Feb 2)"
+        elif pascha_offset is not None and -70 <= pascha_offset <= -1:
+            ord_idx = 1
+            ord_id = "season_1_triodion_lent"
+            ord_label = "Triodion & Great Lent Penitential Plainchant"
+        elif pascha_offset is not None and 0 <= pascha_offset <= 56:
+            ord_idx = 2
+            ord_id = "season_2_pentecostarion_paschaltide"
+            ord_label = "Pentecostarion / Paschaltide (Pascha to All Saints)"
+        else:
+            ord_idx = 3
+            ord_id = "season_3_post_pentecost_octoechos"
+            ord_label = "Standard Ordinary (1905 Lviv / Obikhod)"
+        context["ordinary_season_index"] = ord_idx
+        context["ordinary_season_id"] = ord_id
+        context["ordinary_season_label"] = ord_label
 
 
     def _lookup_dolnytsky_calendar(self, target_date, delta):
@@ -1384,7 +1493,55 @@ class CalendarMixin:
 
         return 1  # fallback
 
-    def get_specific_menaion_sunday(self, target_date):
+    def get_floating_menaion_commemorations(self, menologion_date, day_of_week, pascha_offset=None):
+        """Return canonical floating Saturday/Sunday commemoration IDs."""
+        if isinstance(menologion_date, str):
+            menologion_date = date.fromisoformat(menologion_date)
+        m, d = menologion_date.month, menologion_date.day
+        comms = []
+        if m == 9 and 7 <= d <= 13:
+            if day_of_week == 6:
+                comms.append("saturday_before_exaltation")
+            elif day_of_week == 0:
+                comms.append("sunday_before_exaltation")
+        elif m == 9 and 15 <= d <= 21:
+            if day_of_week == 6:
+                comms.append("saturday_after_exaltation")
+            elif day_of_week == 0:
+                comms.append("sunday_after_exaltation")
+        elif m == 10 and 11 <= d <= 17 and day_of_week == 0:
+            comms.append("sunday_fathers_seventh_council")
+        elif m == 10 and 19 <= d <= 25 and day_of_week == 6:
+            comms.append("saturday_demetrius_souls")
+        elif m == 7 and 13 <= d <= 19 and day_of_week == 0:
+            comms.append("sunday_fathers_six_councils")
+        elif m == 12 and 11 <= d <= 17 and day_of_week == 0:
+            comms.append("sunday_forefathers")
+        elif m == 12 and 18 <= d <= 24:
+            if day_of_week == 6:
+                comms.append("saturday_before_nativity")
+            elif day_of_week == 0:
+                comms.append("sunday_before_nativity")
+        elif m == 12 and 26 <= d <= 31:
+            if day_of_week == 6:
+                comms.append("saturday_after_nativity")
+            elif day_of_week == 0:
+                comms.append("sunday_after_nativity")
+        elif m == 1 and 1 <= d <= 5:
+            if day_of_week == 6:
+                comms.append("saturday_before_theophany")
+            elif day_of_week == 0:
+                comms.append("sunday_before_theophany")
+        elif m == 1 and 7 <= d <= 13:
+            if day_of_week == 6:
+                comms.append("saturday_after_theophany")
+            elif day_of_week == 0:
+                comms.append("sunday_after_theophany")
+        if day_of_week == 0 and pascha_offset == -77:
+            comms.append("sunday_zacchaeus")
+        return comms
+
+    def get_specific_menaion_sunday(self, target_date, pascha_offset=None):
         """
         Identifies if target_date is one of the 10 Specific Menaion Sundays (a through I)
         per Dolnytsky Typikon Part V lines 1098–1109:
@@ -1483,12 +1640,25 @@ class CalendarMixin:
             }
         # I) Sunday after Theophany (January 7–13)
         if m == 1 and 7 <= d <= 13:
-            return {
+            res = {
                 "letter": "I",
                 "code": "I",
                 "id": "sunday_after_theophany",
                 "name": "Sunday after Theophany",
                 "citation": "Dolnytsky Typikon Part V line 1109"
+            }
+            if pascha_offset == -77:
+                res["joined_triodion_id"] = "sunday_zacchaeus"
+                res["joined_triodion_name"] = "Sunday of Zacchaeus"
+            return res
+
+        if pascha_offset == -77:
+            return {
+                "letter": "Z",
+                "code": "Z",
+                "id": "sunday_zacchaeus",
+                "name": "Sunday of Zacchaeus",
+                "citation": "Dolnytsky Typikon Part III §3.4 Intro & fn. 290"
             }
 
         return None

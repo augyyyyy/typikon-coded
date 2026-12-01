@@ -239,8 +239,8 @@ def main():
     stats = generate_report(function_calls, function_defs)
     
     # Save detailed report to file
-    report_path = "audit_results/function_coverage_report.txt"
-    os.makedirs("audit_results", exist_ok=True)
+    report_path = "reports/audit_results/function_coverage_report.txt"
+    os.makedirs("reports/audit_results", exist_ok=True)
     
     with open(report_path, 'w', encoding='utf-8') as f:
         f.write("FUNCTION COVERAGE AUDIT REPORT\n")

@@ -704,7 +704,7 @@
         "title": "Analyze these conversations to see the project directory ...",
         "mtime": "2026-05-18T15:42:58.761050",
         "line_count": 104,
-        "snippet": "# Analyze these conversations to see the project directory ...\n**Conversation ID**: `2a00f9c4-9f24-4bde-9cbe-bc0f95d658e2`  \n**Date**: 2026-05-18 18:44:54  \n\n---\n\n### 👤 User\n\n<USER_REQUEST>\nAnalyze these conversations to see the project directory change C:\\Users\\augus\\OneDrive\\Documents\\Google Antig"
+        "snippet": "# Analyze these conversations to see the project directory ...\n**Conversation ID**: `2a00f9c4-9f24-4bde-9cbe-bc0f95d658e2`  \n**Date**: 2026-05-18 18:44:54  \n\n---\n\n### 👤 User\n\n<USER_REQUEST>\nAnalyze these conversations to see the project directory change C:\\Users\\augus\\Documents\\Google Antig"
       },
       {
         "source": "markdown_chat_export",
@@ -973,7 +973,7 @@
         "mtime": "2026-05-31T12:31:44.374645",
         "total_steps": 3,
         "tool_call_count": 1,
-        "initial_prompt": "<USER_REQUEST>\nClean the Lenten Triodion Part 3.\nInput File: C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\LENTEN",
+        "initial_prompt": "<USER_REQUEST>\nClean the Lenten Triodion Part 3.\nInput File: C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\LENTEN",
         "prompt_count": 1
       },
       {
@@ -1036,7 +1036,7 @@
         "mtime": "2026-06-05T21:37:13.403405",
         "total_steps": 44,
         "tool_call_count": 21,
-        "initial_prompt": "<USER_REQUEST>\nPlease clean chunks chunk_001.txt through chunk_009.txt of the HOROLOGION book.\nSource directory: C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Servic",
+        "initial_prompt": "<USER_REQUEST>\nPlease clean chunks chunk_001.txt through chunk_009.txt of the HOROLOGION book.\nSource directory: C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Servic",
         "prompt_count": 1
       },
       {
@@ -1054,7 +1054,7 @@
         "mtime": "2026-06-08T11:38:01.358408",
         "total_steps": 60,
         "tool_call_count": 28,
-        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0014.txt to raw_chunk_0026.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
+        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0014.txt to raw_chunk_0026.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
         "prompt_count": 1
       },
       {
@@ -1099,7 +1099,7 @@
         "mtime": "2026-05-31T01:03:33.950972",
         "total_steps": 14,
         "tool_call_count": 6,
-        "initial_prompt": "<USER_REQUEST>\nClean Tone 1 of the Octoechos.\nInput File: C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\OCTOECHOS",
+        "initial_prompt": "<USER_REQUEST>\nClean Tone 1 of the Octoechos.\nInput File: C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\OCTOECHOS",
         "prompt_count": 1
       },
       {
@@ -1108,7 +1108,7 @@
         "mtime": "2026-06-17T15:32:48.067056",
         "total_steps": 218,
         "tool_call_count": 91,
-        "initial_prompt": "<USER_REQUEST>\nRead .cursorrules and all ai agent brain orchestration control files anew. Read c:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Conversation_History\\Artifacts\\8ce00637_onb",
+        "initial_prompt": "<USER_REQUEST>\nRead .cursorrules and all ai agent brain orchestration control files anew. Read c:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Conversation_History\\Artifacts\\8ce00637_onb",
         "prompt_count": 12
       },
       {
@@ -1117,7 +1117,7 @@
         "mtime": "2026-06-08T11:31:32.657540",
         "total_steps": 60,
         "tool_call_count": 29,
-        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0076.txt to raw_chunk_0089.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
+        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0076.txt to raw_chunk_0089.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
         "prompt_count": 1
       },
       {
@@ -1180,7 +1180,7 @@
         "mtime": "2026-06-05T21:41:17.708303",
         "total_steps": 28,
         "tool_call_count": 13,
-        "initial_prompt": "<USER_REQUEST>\nPlease clean chunks chunk_001.txt through chunk_006.txt of the TROPARIA CALENDAR THEOTOKIA book.\nSource directory: C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon",
+        "initial_prompt": "<USER_REQUEST>\nPlease clean chunks chunk_001.txt through chunk_006.txt of the TROPARIA CALENDAR THEOTOKIA book.\nSource directory: C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon",
         "prompt_count": 1
       },
       {
@@ -1225,7 +1225,7 @@
         "mtime": "2026-06-05T21:35:36.706462",
         "total_steps": 56,
         "tool_call_count": 27,
-        "initial_prompt": "<USER_REQUEST>\nPlease clean chunks chunk_001.txt through chunk_013.txt of the LENTEN_TRIODION book.\nSource directory: C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\S",
+        "initial_prompt": "<USER_REQUEST>\nPlease clean chunks chunk_001.txt through chunk_013.txt of the LENTEN_TRIODION book.\nSource directory: C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\S",
         "prompt_count": 1
       },
       {
@@ -1234,7 +1234,7 @@
         "mtime": "2026-06-23T15:43:17.694001",
         "total_steps": 24,
         "tool_call_count": 18,
-        "initial_prompt": "<USER_REQUEST>\nThoroughly audit the PCRA/Appeal project at c:\\Users\\augus\\OneDrive\\Documents\\Appeal for ALL AI agent control files. Look for:\n\n1. `.agents/` directory - especially `AGENTS.md` and any",
+        "initial_prompt": "<USER_REQUEST>\nThoroughly audit the PCRA/Appeal project at c:\\Users\\augus\\Documents\\Appeal for ALL AI agent control files. Look for:\n\n1. `.agents/` directory - especially `AGENTS.md` and any",
         "prompt_count": 1
       },
       {
@@ -1288,7 +1288,7 @@
         "mtime": "2026-06-08T11:30:32.920752",
         "total_steps": 32,
         "tool_call_count": 15,
-        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0202.txt to raw_chunk_0208.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
+        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0202.txt to raw_chunk_0208.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
         "prompt_count": 1
       },
       {
@@ -1297,7 +1297,7 @@
         "mtime": "2026-06-13T21:19:01.939593",
         "total_steps": 893,
         "tool_call_count": 413,
-        "initial_prompt": "<USER_REQUEST>\nWing 5: UI, Output & API (generated_digests/)\n\nread .cursorrules and all brain agent ai orchestration control files and c:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Con",
+        "initial_prompt": "<USER_REQUEST>\nWing 5: UI, Output & API (generated_digests/)\n\nread .cursorrules and all brain agent ai orchestration control files and c:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Con",
         "prompt_count": 20
       },
       {
@@ -1342,7 +1342,7 @@
         "mtime": "2026-06-06T00:10:10.406009",
         "total_steps": 675,
         "tool_call_count": 227,
-        "initial_prompt": "<USER_REQUEST>\nread C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Parish Administration\\.ai\r\n\nThis will be another wing 2 chat, focusing on the importing and the digitization of the St",
+        "initial_prompt": "<USER_REQUEST>\nread C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Parish Administration\\.ai\r\n\nThis will be another wing 2 chat, focusing on the importing and the digitization of the St",
         "prompt_count": 34
       },
       {
@@ -1540,7 +1540,7 @@
         "mtime": "2026-06-08T11:38:08.602718",
         "total_steps": 58,
         "tool_call_count": 28,
-        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0052.txt to raw_chunk_0063.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
+        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0052.txt to raw_chunk_0063.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
         "prompt_count": 1
       },
       {
@@ -1594,7 +1594,7 @@
         "mtime": "2026-06-23T15:44:34.292692",
         "total_steps": 8,
         "tool_call_count": 6,
-        "initial_prompt": "<USER_REQUEST>\nRead the following files in FULL and report back their complete contents. These are the existing Typikon Coded AI brain files:\n\n1. c:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\P",
+        "initial_prompt": "<USER_REQUEST>\nRead the following files in FULL and report back their complete contents. These are the existing Typikon Coded AI brain files:\n\n1. c:\\Users\\augus\\Documents\\Google Antigravity\\P",
         "prompt_count": 1
       },
       {
@@ -1720,7 +1720,7 @@
         "mtime": "2026-06-23T15:44:33.536951",
         "total_steps": 8,
         "tool_call_count": 6,
-        "initial_prompt": "<USER_REQUEST>\nRead the following files in FULL and report back their complete contents:\n\n1. c:\\Users\\augus\\OneDrive\\Documents\\Appeal\\.agents\\skills\\legal_citation_verifier\\SKILL.md\n2. c:\\Users\\augus\\",
+        "initial_prompt": "<USER_REQUEST>\nRead the following files in FULL and report back their complete contents:\n\n1. c:\\Users\\augus\\Documents\\Appeal\\.agents\\skills\\legal_citation_verifier\\SKILL.md\n2. c:\\Users\\augus\\",
         "prompt_count": 1
       },
       {
@@ -1729,7 +1729,7 @@
         "mtime": "2026-06-08T11:37:54.852705",
         "total_steps": 56,
         "tool_call_count": 27,
-        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0040.txt to raw_chunk_0051.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
+        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0040.txt to raw_chunk_0051.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
         "prompt_count": 1
       },
       {
@@ -1783,7 +1783,7 @@
         "mtime": "2026-06-12T12:33:32.521447",
         "total_steps": 40,
         "tool_call_count": 30,
-        "initial_prompt": "<USER_REQUEST>\nResearch the MEI (Music Encoding Initiative) encoding pipeline within the Kyivan Musicology project. Specifically:\n\n1. Read the file `c:\\Users\\augus\\OneDrive\\Documents\\Google Antigravit",
+        "initial_prompt": "<USER_REQUEST>\nResearch the MEI (Music Encoding Initiative) encoding pipeline within the Kyivan Musicology project. Specifically:\n\n1. Read the file `c:\\Users\\augus\\Documents\\Google Antigravit",
         "prompt_count": 1
       },
       {
@@ -1864,7 +1864,7 @@
         "mtime": "2026-06-05T08:58:06.958456",
         "total_steps": 19,
         "tool_call_count": 15,
-        "initial_prompt": "<USER_REQUEST>\nI need to understand the service structure JSON files in `c:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/json_db/`. \n\nFor each `01*_struct_*.json` file:\n1.",
+        "initial_prompt": "<USER_REQUEST>\nI need to understand the service structure JSON files in `c:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/json_db/`. \n\nFor each `01*_struct_*.json` file:\n1.",
         "prompt_count": 1
       },
       {
@@ -1972,7 +1972,7 @@
         "mtime": "2026-06-08T11:31:24.149823",
         "total_steps": 60,
         "tool_call_count": 29,
-        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0090.txt to raw_chunk_0103.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
+        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0090.txt to raw_chunk_0103.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
         "prompt_count": 1
       },
       {
@@ -2089,7 +2089,7 @@
         "mtime": "2026-06-23T15:43:40.016510",
         "total_steps": 46,
         "tool_call_count": 40,
-        "initial_prompt": "<USER_REQUEST>\nAnalyze the overall structure and purpose of the Typikon Coded project at c:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded. I need to understand:\n\n1. What is",
+        "initial_prompt": "<USER_REQUEST>\nAnalyze the overall structure and purpose of the Typikon Coded project at c:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded. I need to understand:\n\n1. What is",
         "prompt_count": 1
       },
       {
@@ -2197,7 +2197,7 @@
         "mtime": "2026-06-08T11:31:40.529430",
         "total_steps": 62,
         "tool_call_count": 30,
-        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0188.txt to raw_chunk_0201.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
+        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0188.txt to raw_chunk_0201.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
         "prompt_count": 1
       },
       {
@@ -2215,7 +2215,7 @@
         "mtime": "2026-08-01T16:45:45.458902",
         "total_steps": 59,
         "tool_call_count": 28,
-        "initial_prompt": "<USER_REQUEST>\nSearch the project directory c:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Festal Propers Comparisons for all references to translation sources, publishers, translators,",
+        "initial_prompt": "<USER_REQUEST>\nSearch the project directory c:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Festal Propers Comparisons for all references to translation sources, publishers, translators,",
         "prompt_count": 1
       },
       {
@@ -2224,7 +2224,7 @@
         "mtime": "2026-06-16T22:59:20.063274",
         "total_steps": 7584,
         "tool_call_count": 3623,
-        "initial_prompt": "<USER_REQUEST>\nWing 5: UI, Output & API (Booklet View)\r\n\r\nread .cursorrules and all brain agent ai orchestration control files and c:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Convers",
+        "initial_prompt": "<USER_REQUEST>\nWing 5: UI, Output & API (Booklet View)\r\n\r\nread .cursorrules and all brain agent ai orchestration control files and c:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Convers",
         "prompt_count": 75
       },
       {
@@ -2350,7 +2350,7 @@
         "mtime": "2026-07-10T21:06:53.895818",
         "total_steps": 1504,
         "tool_call_count": 698,
-        "initial_prompt": "<USER_REQUEST>\nAcademic fortification\n\nread .cursorrules and all ai agent brain orchestration control files.\n\nFind C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Pre-Update & AI Stiudio",
+        "initial_prompt": "<USER_REQUEST>\nAcademic fortification\n\nread .cursorrules and all ai agent brain orchestration control files.\n\nFind C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Pre-Update & AI Stiudio",
         "prompt_count": 35
       },
       {
@@ -2449,7 +2449,7 @@
         "mtime": "2026-06-05T21:30:18.135377",
         "total_steps": 68,
         "tool_call_count": 49,
-        "initial_prompt": "<USER_REQUEST>\nPlease clean chunks chunk_001.txt through chunk_023.txt of the OCTOECHOS book.\nSource directory: C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service",
+        "initial_prompt": "<USER_REQUEST>\nPlease clean chunks chunk_001.txt through chunk_023.txt of the OCTOECHOS book.\nSource directory: C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service",
         "prompt_count": 1
       },
       {
@@ -2512,7 +2512,7 @@
         "mtime": "2026-07-10T22:40:26.062853",
         "total_steps": 126,
         "tool_call_count": 56,
-        "initial_prompt": "<USER_REQUEST>\nWhy does this file look so unreadable? C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Typikon\\Dolnytsky_Typikon_Master.md\n</USER_REQUEST>",
+        "initial_prompt": "<USER_REQUEST>\nWhy does this file look so unreadable? C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Typikon\\Dolnytsky_Typikon_Master.md\n</USER_REQUEST>",
         "prompt_count": 4
       },
       {
@@ -2566,7 +2566,7 @@
         "mtime": "2026-06-08T11:34:00.478675",
         "total_steps": 68,
         "tool_call_count": 33,
-        "initial_prompt": "<USER_REQUEST>\nPlease translate Shevchuk chunks from raw_chunk_0001.txt to raw_chunk_0010.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Kyivan Musi",
+        "initial_prompt": "<USER_REQUEST>\nPlease translate Shevchuk chunks from raw_chunk_0001.txt to raw_chunk_0010.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Kyivan Musi",
         "prompt_count": 1
       },
       {
@@ -2593,7 +2593,7 @@
         "mtime": "2026-06-05T21:17:42.014619",
         "total_steps": 84,
         "tool_call_count": 41,
-        "initial_prompt": "<USER_REQUEST>\nPlease clean chunks chunk_001.txt through chunk_020.txt of the FLORAL_TRIODION book.\nSource directory: C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\S",
+        "initial_prompt": "<USER_REQUEST>\nPlease clean chunks chunk_001.txt through chunk_020.txt of the FLORAL_TRIODION book.\nSource directory: C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\S",
         "prompt_count": 1
       },
       {
@@ -2701,7 +2701,7 @@
         "mtime": "2026-06-05T21:20:15.456669",
         "total_steps": 94,
         "tool_call_count": 46,
-        "initial_prompt": "<USER_REQUEST>\nPlease clean chunks chunk_021.txt through chunk_042.txt of the FLORAL_TRIODION book.\nSource directory: C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\S",
+        "initial_prompt": "<USER_REQUEST>\nPlease clean chunks chunk_021.txt through chunk_042.txt of the FLORAL_TRIODION book.\nSource directory: C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\S",
         "prompt_count": 1
       },
       {
@@ -2737,7 +2737,7 @@
         "mtime": "2026-06-05T21:10:16.265703",
         "total_steps": 30,
         "tool_call_count": 14,
-        "initial_prompt": "<USER_REQUEST>\nPlease clean the 6 chunks of the JERUSALEM MATINS SUPPLEMENTAL book.\nSource directory: C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Rec",
+        "initial_prompt": "<USER_REQUEST>\nPlease clean the 6 chunks of the JERUSALEM MATINS SUPPLEMENTAL book.\nSource directory: C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Rec",
         "prompt_count": 1
       },
       {
@@ -2764,7 +2764,7 @@
         "mtime": "2026-06-08T11:32:08.672439",
         "total_steps": 62,
         "tool_call_count": 30,
-        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0118.txt to raw_chunk_0131.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
+        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0118.txt to raw_chunk_0131.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
         "prompt_count": 1
       },
       {
@@ -2782,7 +2782,7 @@
         "mtime": "2026-06-04T17:10:26.539689",
         "total_steps": 144,
         "tool_call_count": 122,
-        "initial_prompt": "<USER_REQUEST>\nPerform a complete forensic audit of every directory and file in the Typikon Coded project at c:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded. Do not skip an",
+        "initial_prompt": "<USER_REQUEST>\nPerform a complete forensic audit of every directory and file in the Typikon Coded project at c:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded. Do not skip an",
         "prompt_count": 1
       },
       {
@@ -2836,7 +2836,7 @@
         "mtime": "2026-06-05T21:36:52.577978",
         "total_steps": 40,
         "tool_call_count": 19,
-        "initial_prompt": "<USER_REQUEST>\nPlease clean chunks chunk_010.txt through chunk_018.txt of the HOROLOGION book.\nSource directory: C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Servic",
+        "initial_prompt": "<USER_REQUEST>\nPlease clean chunks chunk_010.txt through chunk_018.txt of the HOROLOGION book.\nSource directory: C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Servic",
         "prompt_count": 1
       },
       {
@@ -2881,7 +2881,7 @@
         "mtime": "2026-06-05T19:49:07.253910",
         "total_steps": 11,
         "tool_call_count": 9,
-        "initial_prompt": "<USER_REQUEST>\nRead ALL of the following brain control files in full and return their complete contents:\n\n1. c:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\.agent\\brain\\MA",
+        "initial_prompt": "<USER_REQUEST>\nRead ALL of the following brain control files in full and return their complete contents:\n\n1. c:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\.agent\\brain\\MA",
         "prompt_count": 1
       },
       {
@@ -2953,7 +2953,7 @@
         "mtime": "2026-06-05T21:09:31.841936",
         "total_steps": 50,
         "tool_call_count": 24,
-        "initial_prompt": "<USER_REQUEST>\nPlease clean the following chunk:\nSource: C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Chunks\\APP",
+        "initial_prompt": "<USER_REQUEST>\nPlease clean the following chunk:\nSource: C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Chunks\\APP",
         "prompt_count": 1
       },
       {
@@ -3097,7 +3097,7 @@
         "mtime": "2026-06-08T11:31:52.870342",
         "total_steps": 60,
         "tool_call_count": 29,
-        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0146.txt to raw_chunk_0159.txt.\nUniversal path to raw chunks is: `C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Kyivan M",
+        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0146.txt to raw_chunk_0159.txt.\nUniversal path to raw chunks is: `C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Kyivan M",
         "prompt_count": 1
       },
       {
@@ -3124,7 +3124,7 @@
         "mtime": "2026-06-13T18:52:48.142871",
         "total_steps": 1760,
         "tool_call_count": 683,
-        "initial_prompt": "<USER_REQUEST>\n\n\nread C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Parish Administration\\.ai\n\n\n\nThis will be another Wing 2 chat, where we will be working on converting the stamford d",
+        "initial_prompt": "<USER_REQUEST>\n\n\nread C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Parish Administration\\.ai\n\n\n\nThis will be another Wing 2 chat, where we will be working on converting the stamford d",
         "prompt_count": 64
       },
       {
@@ -3187,7 +3187,7 @@
         "mtime": "2026-06-08T11:37:46.587026",
         "total_steps": 56,
         "tool_call_count": 27,
-        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0027.txt to raw_chunk_0039.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
+        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0027.txt to raw_chunk_0039.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
         "prompt_count": 1
       },
       {
@@ -3214,7 +3214,7 @@
         "mtime": "2026-06-05T21:34:03.775185",
         "total_steps": 100,
         "tool_call_count": 49,
-        "initial_prompt": "<USER_REQUEST>\nPlease clean chunks chunk_023.txt through chunk_044.txt of the MENAION book.\nSource directory: C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service B",
+        "initial_prompt": "<USER_REQUEST>\nPlease clean chunks chunk_023.txt through chunk_044.txt of the MENAION book.\nSource directory: C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service B",
         "prompt_count": 1
       },
       {
@@ -3286,7 +3286,7 @@
         "mtime": "2026-06-08T11:37:43.948305",
         "total_steps": 58,
         "tool_call_count": 28,
-        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0001.txt to raw_chunk_0013.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
+        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0001.txt to raw_chunk_0013.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
         "prompt_count": 1
       },
       {
@@ -3295,7 +3295,7 @@
         "mtime": "2026-05-31T00:59:27.600490",
         "total_steps": 4,
         "tool_call_count": 1,
-        "initial_prompt": "<USER_REQUEST>\nYour task is to fully clean Tone 1 of the Octoechos using your LLM capabilities (Gemini 3.1 Pro High).\n1. Read `C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Cod",
+        "initial_prompt": "<USER_REQUEST>\nYour task is to fully clean Tone 1 of the Octoechos using your LLM capabilities (Gemini 3.1 Pro High).\n1. Read `C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Cod",
         "prompt_count": 1
       },
       {
@@ -3322,7 +3322,7 @@
         "mtime": "2026-06-05T11:35:29.215445",
         "total_steps": 49,
         "tool_call_count": 33,
-        "initial_prompt": "<USER_REQUEST>\nI need a COMPLETE inventory of every `resolve_` method defined in the engine package. Search all files in `c:/Users/augus/OneDrive/Documents/Google Antigravity/Projects/Typikon Coded/en",
+        "initial_prompt": "<USER_REQUEST>\nI need a COMPLETE inventory of every `resolve_` method defined in the engine package. Search all files in `c:/Users/augus/Documents/Google Antigravity/Projects/Typikon Coded/en",
         "prompt_count": 1
       },
       {
@@ -3331,7 +3331,7 @@
         "mtime": "2026-06-13T18:45:28.126127",
         "total_steps": 182,
         "tool_call_count": 77,
-        "initial_prompt": "<USER_REQUEST>\nRead .cursorrules and all agent ai brain orchestration control files.\n\nWhat is this file? \"C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books",
+        "initial_prompt": "<USER_REQUEST>\nRead .cursorrules and all agent ai brain orchestration control files.\n\nWhat is this file? \"C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books",
         "prompt_count": 11
       },
       {
@@ -3439,7 +3439,7 @@
         "mtime": "2026-05-31T01:06:13.391481",
         "total_steps": 14,
         "tool_call_count": 6,
-        "initial_prompt": "<USER_REQUEST>\nClean Tone 5 of the Octoechos.\nInput File: C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\OCTOECHOS",
+        "initial_prompt": "<USER_REQUEST>\nClean Tone 5 of the Octoechos.\nInput File: C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\OCTOECHOS",
         "prompt_count": 1
       },
       {
@@ -3502,7 +3502,7 @@
         "mtime": "2026-05-31T01:08:03.232611",
         "total_steps": 12,
         "tool_call_count": 5,
-        "initial_prompt": "<USER_REQUEST>\nClean Tone 8 of the Octoechos.\nInput File: C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\OCTOECHOS",
+        "initial_prompt": "<USER_REQUEST>\nClean Tone 8 of the Octoechos.\nInput File: C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\OCTOECHOS",
         "prompt_count": 1
       },
       {
@@ -3538,7 +3538,7 @@
         "mtime": "2026-05-31T12:31:42.865361",
         "total_steps": 3,
         "tool_call_count": 1,
-        "initial_prompt": "<USER_REQUEST>\nClean the Lenten Triodion Part 1.\nInput File: C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\LENTEN",
+        "initial_prompt": "<USER_REQUEST>\nClean the Lenten Triodion Part 1.\nInput File: C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\LENTEN",
         "prompt_count": 1
       },
       {
@@ -3556,7 +3556,7 @@
         "mtime": "2026-06-05T22:23:49.496710",
         "total_steps": 1525,
         "tool_call_count": 565,
-        "initial_prompt": "<USER_REQUEST>\nread C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Parish Administration\\.ai\n\nThis will be another Wing 2 chat, where we will be working on the Binder of Booklets. The f",
+        "initial_prompt": "<USER_REQUEST>\nread C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Parish Administration\\.ai\n\nThis will be another Wing 2 chat, where we will be working on the Binder of Booklets. The f",
         "prompt_count": 54
       },
       {
@@ -3601,7 +3601,7 @@
         "mtime": "2026-06-05T21:11:37.489702",
         "total_steps": 50,
         "tool_call_count": 24,
-        "initial_prompt": "<USER_REQUEST>\nPlease clean the 9 chunks of the TROPARIA MENAION book.\nSource directory: C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamf",
+        "initial_prompt": "<USER_REQUEST>\nPlease clean the 9 chunks of the TROPARIA MENAION book.\nSource directory: C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamf",
         "prompt_count": 1
       },
       {
@@ -3619,7 +3619,7 @@
         "mtime": "2026-06-05T21:15:09.109834",
         "total_steps": 115,
         "tool_call_count": 49,
-        "initial_prompt": "<USER_REQUEST>\nPlease clean the 42 chunks of the FLORAL_TRIODION book.\nSource directory: C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamf",
+        "initial_prompt": "<USER_REQUEST>\nPlease clean the 42 chunks of the FLORAL_TRIODION book.\nSource directory: C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamf",
         "prompt_count": 1
       },
       {
@@ -3772,7 +3772,7 @@
         "mtime": "2026-06-08T11:32:22.563835",
         "total_steps": 64,
         "tool_call_count": 31,
-        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0160.txt to raw_chunk_0173.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
+        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0160.txt to raw_chunk_0173.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
         "prompt_count": 1
       },
       {
@@ -3790,7 +3790,7 @@
         "mtime": "2026-05-31T01:04:14.366514",
         "total_steps": 12,
         "tool_call_count": 5,
-        "initial_prompt": "<USER_REQUEST>\nClean Tone 2 of the Octoechos.\nInput File: C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\OCTOECHOS",
+        "initial_prompt": "<USER_REQUEST>\nClean Tone 2 of the Octoechos.\nInput File: C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\OCTOECHOS",
         "prompt_count": 1
       },
       {
@@ -3808,7 +3808,7 @@
         "mtime": "2026-05-31T01:07:23.970132",
         "total_steps": 12,
         "tool_call_count": 5,
-        "initial_prompt": "<USER_REQUEST>\nClean Tone 7 of the Octoechos.\nInput File: C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\OCTOECHOS",
+        "initial_prompt": "<USER_REQUEST>\nClean Tone 7 of the Octoechos.\nInput File: C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\OCTOECHOS",
         "prompt_count": 1
       },
       {
@@ -3826,7 +3826,7 @@
         "mtime": "2026-06-05T21:33:58.075459",
         "total_steps": 94,
         "tool_call_count": 46,
-        "initial_prompt": "<USER_REQUEST>\nPlease clean chunks chunk_045.txt through chunk_065.txt of the MENAION book.\nSource directory: C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service B",
+        "initial_prompt": "<USER_REQUEST>\nPlease clean chunks chunk_045.txt through chunk_065.txt of the MENAION book.\nSource directory: C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service B",
         "prompt_count": 1
       },
       {
@@ -3916,7 +3916,7 @@
         "mtime": "2026-06-08T11:31:45.816675",
         "total_steps": 70,
         "tool_call_count": 34,
-        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0104.txt to raw_chunk_0117.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
+        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0104.txt to raw_chunk_0117.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
         "prompt_count": 1
       },
       {
@@ -3961,7 +3961,7 @@
         "mtime": "2026-08-01T16:20:38.601786",
         "total_steps": 11,
         "tool_call_count": 4,
-        "initial_prompt": "<USER_REQUEST>\nRead the following files and return their full contents:\n1. c:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Festal Propers Comparisons\\.agents\\references\\project_facts.md",
+        "initial_prompt": "<USER_REQUEST>\nRead the following files and return their full contents:\n1. c:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Festal Propers Comparisons\\.agents\\references\\project_facts.md",
         "prompt_count": 1
       },
       {
@@ -4051,7 +4051,7 @@
         "mtime": "2026-06-08T11:42:12.734167",
         "total_steps": 57,
         "tool_call_count": 22,
-        "initial_prompt": "<USER_REQUEST>\nOnboarding. Read all the agent control files anew. Report on your situational awareness.\n\nHow can this file be used for this project? \"C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravi",
+        "initial_prompt": "<USER_REQUEST>\nOnboarding. Read all the agent control files anew. Report on your situational awareness.\n\nHow can this file be used for this project? \"C:\\Users\\augus\\Documents\\Google Antigravi",
         "prompt_count": 4
       },
       {
@@ -4105,7 +4105,7 @@
         "mtime": "2026-05-31T12:31:43.986984",
         "total_steps": 3,
         "tool_call_count": 1,
-        "initial_prompt": "<USER_REQUEST>\nClean the Resurrection Gospels.\nInput File: C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\RESURREC",
+        "initial_prompt": "<USER_REQUEST>\nClean the Resurrection Gospels.\nInput File: C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\RESURREC",
         "prompt_count": 1
       },
       {
@@ -4141,7 +4141,7 @@
         "mtime": "2026-06-05T21:31:12.063795",
         "total_steps": 72,
         "tool_call_count": 47,
-        "initial_prompt": "<USER_REQUEST>\nPlease clean chunks chunk_024.txt through chunk_046.txt of the OCTOECHOS book.\nSource directory: C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service",
+        "initial_prompt": "<USER_REQUEST>\nPlease clean chunks chunk_024.txt through chunk_046.txt of the OCTOECHOS book.\nSource directory: C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service",
         "prompt_count": 1
       },
       {
@@ -4267,7 +4267,7 @@
         "mtime": "2026-05-31T01:06:48.971016",
         "total_steps": 10,
         "tool_call_count": 4,
-        "initial_prompt": "<USER_REQUEST>\nClean Tone 6 of the Octoechos.\nInput File: C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\OCTOECHOS",
+        "initial_prompt": "<USER_REQUEST>\nClean Tone 6 of the Octoechos.\nInput File: C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\OCTOECHOS",
         "prompt_count": 1
       },
       {
@@ -4303,7 +4303,7 @@
         "mtime": "2026-06-13T22:10:18.171929",
         "total_steps": 753,
         "tool_call_count": 334,
-        "initial_prompt": "<USER_REQUEST>\nWing 5: UI, Output & API (cantor_dashboard/)\n\nread .cursorrules and all brain agent ai orchestration control files and c:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Conv",
+        "initial_prompt": "<USER_REQUEST>\nWing 5: UI, Output & API (cantor_dashboard/)\n\nread .cursorrules and all brain agent ai orchestration control files and c:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Conv",
         "prompt_count": 20
       },
       {
@@ -4438,7 +4438,7 @@
         "mtime": "2026-06-23T15:43:43.060130",
         "total_steps": 40,
         "tool_call_count": 33,
-        "initial_prompt": "<USER_REQUEST>\nThoroughly audit the Typikon Coded project at c:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded for ALL existing AI agent control files. Look for:\n\n1. `.cursor",
+        "initial_prompt": "<USER_REQUEST>\nThoroughly audit the Typikon Coded project at c:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded for ALL existing AI agent control files. Look for:\n\n1. `.cursor",
         "prompt_count": 1
       },
       {
@@ -4483,7 +4483,7 @@
         "mtime": "2026-08-01T16:21:02.624933",
         "total_steps": 35,
         "tool_call_count": 16,
-        "initial_prompt": "<USER_REQUEST>\nSearch the project directory c:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Festal Propers Comparisons for any JSON databases or text files containing the Dogmatikon of T",
+        "initial_prompt": "<USER_REQUEST>\nSearch the project directory c:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Festal Propers Comparisons for any JSON databases or text files containing the Dogmatikon of T",
         "prompt_count": 1
       },
       {
@@ -4564,7 +4564,7 @@
         "mtime": "2026-05-31T01:05:30.311242",
         "total_steps": 10,
         "tool_call_count": 4,
-        "initial_prompt": "<USER_REQUEST>\nClean Tone 4 of the Octoechos.\nInput File: C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\OCTOECHOS",
+        "initial_prompt": "<USER_REQUEST>\nClean Tone 4 of the Octoechos.\nInput File: C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\OCTOECHOS",
         "prompt_count": 1
       },
       {
@@ -4573,7 +4573,7 @@
         "mtime": "2026-05-31T01:04:39.869620",
         "total_steps": 14,
         "tool_call_count": 6,
-        "initial_prompt": "<USER_REQUEST>\nClean Tone 3 of the Octoechos.\nInput File: C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\OCTOECHOS",
+        "initial_prompt": "<USER_REQUEST>\nClean Tone 3 of the Octoechos.\nInput File: C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\OCTOECHOS",
         "prompt_count": 1
       },
       {
@@ -4807,7 +4807,7 @@
         "mtime": "2026-06-12T12:32:49.249638",
         "total_steps": 109,
         "tool_call_count": 102,
-        "initial_prompt": "<USER_REQUEST>\nI need you to comprehensively research the Parish Administration project and its choir/music materials. Specifically:\n\n1. List the full contents of `c:\\Users\\augus\\OneDrive\\Documents\\Go",
+        "initial_prompt": "<USER_REQUEST>\nI need you to comprehensively research the Parish Administration project and its choir/music materials. Specifically:\n\n1. List the full contents of `c:\\Users\\augus\\Documents\\Go",
         "prompt_count": 1
       },
       {
@@ -4816,7 +4816,7 @@
         "mtime": "2026-06-08T11:33:39.518495",
         "total_steps": 54,
         "tool_call_count": 23,
-        "initial_prompt": "<USER_REQUEST>\nPlease translate Shevchuk chunks from raw_chunk_0011.txt to raw_chunk_0020.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Kyivan Musi",
+        "initial_prompt": "<USER_REQUEST>\nPlease translate Shevchuk chunks from raw_chunk_0011.txt to raw_chunk_0020.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Kyivan Musi",
         "prompt_count": 1
       },
       {
@@ -4852,7 +4852,7 @@
         "mtime": "2026-06-05T21:34:00.208093",
         "total_steps": 92,
         "tool_call_count": 45,
-        "initial_prompt": "<USER_REQUEST>\nPlease clean chunks chunk_001.txt through chunk_022.txt of the MENAION book.\nSource directory: C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service B",
+        "initial_prompt": "<USER_REQUEST>\nPlease clean chunks chunk_001.txt through chunk_022.txt of the MENAION book.\nSource directory: C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service B",
         "prompt_count": 1
       },
       {
@@ -4915,7 +4915,7 @@
         "mtime": "2026-05-31T12:31:48.145230",
         "total_steps": 5,
         "tool_call_count": 2,
-        "initial_prompt": "<USER_REQUEST>\nClean the Lenten Triodion Part 2.\nInput File: C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\LENTEN",
+        "initial_prompt": "<USER_REQUEST>\nClean the Lenten Triodion Part 2.\nInput File: C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\LENTEN",
         "prompt_count": 1
       },
       {
@@ -4951,7 +4951,7 @@
         "mtime": "2026-06-05T21:39:06.796871",
         "total_steps": 50,
         "tool_call_count": 24,
-        "initial_prompt": "<USER_REQUEST>\nPlease clean chunks chunk_001.txt through chunk_011.txt of the COMMON OF THE SAINTS book.\nSource directory: C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\D",
+        "initial_prompt": "<USER_REQUEST>\nPlease clean chunks chunk_001.txt through chunk_011.txt of the COMMON OF THE SAINTS book.\nSource directory: C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\D",
         "prompt_count": 1
       },
       {
@@ -5068,7 +5068,7 @@
         "mtime": "2026-06-05T21:40:11.853333",
         "total_steps": 12,
         "tool_call_count": 5,
-        "initial_prompt": "<USER_REQUEST>\nPlease clean chunks chunk_001.txt through chunk_002.txt of the RESURRECTION GOSPELS, EXAPOSTILARIA AND GOSPEL STICHERA book.\nSource directory: C:\\Users\\augus\\OneDrive\\Documents\\Google A",
+        "initial_prompt": "<USER_REQUEST>\nPlease clean chunks chunk_001.txt through chunk_002.txt of the RESURRECTION GOSPELS, EXAPOSTILARIA AND GOSPEL STICHERA book.\nSource directory: C:\\Users\\augus\\Documents\\Google A",
         "prompt_count": 1
       },
       {
@@ -5095,7 +5095,7 @@
         "mtime": "2026-06-08T11:32:01.928801",
         "total_steps": 66,
         "tool_call_count": 32,
-        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0174.txt to raw_chunk_0187.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
+        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0174.txt to raw_chunk_0187.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
         "prompt_count": 1
       },
       {
@@ -5113,7 +5113,7 @@
         "mtime": "2026-06-08T11:37:23.879967",
         "total_steps": 52,
         "tool_call_count": 25,
-        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0064.txt to raw_chunk_0075.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
+        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0064.txt to raw_chunk_0075.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
         "prompt_count": 1
       },
       {
@@ -5239,7 +5239,7 @@
         "mtime": "2026-06-08T11:31:45.974742",
         "total_steps": 64,
         "tool_call_count": 31,
-        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0132.txt to raw_chunk_0145.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\OneDrive\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
+        "initial_prompt": "<USER_REQUEST>\nPlease translate Monograph chunks from raw_chunk_0132.txt to raw_chunk_0145.txt.\nThe raw chunks are located in: `C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Kyivan Mus",
         "prompt_count": 1
       },
       {

@@ -61,7 +61,7 @@ For dates prior to the current year's Pascha ($d_{\text{pascha}} < 0$), the Tone
 
 ## 4. Code Mapping
 - Tones are calculated in `engine/calendar.py` during context construction.
-- The weekly tone calculations are verified by tests in [test_resolvers.py](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/tests/test_resolvers.py).
+- The weekly tone calculations are verified by tests in [test_resolvers.py](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/tests/test_resolvers.py).
 
 ## 5. Authority & Citations
 - **Tone Cycle Rotation:** *Authority: Dolnytsky Part II, Line 217; Line 952 (Footnote 99)*

@@ -3,7 +3,7 @@
   "project_name": "Typikon Coded",
   "spoke_uuid": "44e7dbeb",
   "role": "Stage 4 Central Liturgical Logic Hub & Cross-Spoke Event Bus",
-  "updated_at": "2026-11-27T04:14:56.455350+00:00",
+  "updated_at": "2026-11-30T17:12:58.074312+00:00",
   "canonical_deliverables": [
     {
       "id": "HUB-ENGINE-CORE",
@@ -67,8 +67,8 @@
     {
       "id": "HUB-REPORT-CHAT-RETIREMENT-69B392CE",
       "path": "reports/CHAT_RETIREMENT_HANDOFF_69b392ce.md",
-      "size_bytes": 8613,
-      "sha256": "046f148fb0553bdaa8519e1be672149273d5684d348ca544a96b2857bcd57d50",
+      "size_bytes": 8672,
+      "sha256": "e79a6ab8af107b7b3e27de6a23661ec5424e362f65a9ab8aec524cb1f45bc614",
       "description": "Archival Chat Retirement Handoff Report (Session 69b392ce)"
     },
     {
@@ -81,8 +81,8 @@
     {
       "id": "HUB-REPORT-CHAT-RETIREMENT-A7287EB8",
       "path": "reports/CHAT_RETIREMENT_HANDOFF_a7287eb8.md",
-      "size_bytes": 9006,
-      "sha256": "a792278854290b048e5120e812cd3d8f363aee71bd82036c8bc2a96d7fa00901",
+      "size_bytes": 9070,
+      "sha256": "6d40ba2fcbe63eb10225e9f13f6c5bb60349c29d5158c96a6419fc91e721f83a",
       "description": "Archival Chat Retirement Handoff Report (Session a7287eb8)"
     },
     {
@@ -95,8 +95,8 @@
     {
       "id": "HUB-REPORT-CHAT-RETIREMENT-86CB6360",
       "path": "reports/CHAT_RETIREMENT_HANDOFF_86cb6360.md",
-      "size_bytes": 5528,
-      "sha256": "c7ca407802efff1ed7ea33dbe0bc17a23ea819b6b3257314d30195981bb114de",
+      "size_bytes": 5565,
+      "sha256": "9248cb2fd76ed1994404fae116dea127debc115268ce0d703e26263980b19baa",
       "description": "Archival Chat Retirement Handoff Report (Session 86cb6360 — Stamford Short Typikon Matins & Daily Vespers Fidelity)"
     },
     {
@@ -105,6 +105,13 @@
       "size_bytes": 1949,
       "sha256": "816946e97d71958baae59ea5c31db324617b038383fa3e1954206d04c898d393",
       "description": "Index of CHRONICLE.md, active manifest-pinned reports, and reports/archive_cold/ split"
+    },
+    {
+      "id": "HUB-REPORT-UGCC-2026-2027-NATIVITY-THEOPHANY-26DAY",
+      "path": "reports/UGCC_2026_2027_NATIVITY_THEOPHANY_FULL_26DAY_SCHEDULE.md",
+      "size_bytes": 101851,
+      "sha256": "239a1d2c9ec09b48047637384c69a144f341e17d767e3cabc91cb55cceeba96c",
+      "description": "Complete 26-day (Dec 20, 2026 - Jan 14, 2027) maximal UGCC parish liturgical schedule across both Paschalions with Ordo/Dolnytsky citations and Stage 2 gap appendix"
     }
   ]
 }

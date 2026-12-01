@@ -72,5 +72,5 @@ During the Phase 3 Audit, two major gaps were identified in the engine's impleme
 ---
 
 ## 5. Code Mapping
-- Prokeimenon resolution for Vespers is handled by `resolve_vespers_readings_logic(context)` in [vespers.py](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/vespers.py).
-- Prokeimenon resolution for Liturgy is handled by `resolve_liturgy_readings(context)` in [liturgy.py](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/liturgy.py).
+- Prokeimenon resolution for Vespers is handled by `resolve_vespers_readings_logic(context)` in [vespers.py](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/vespers.py).
+- Prokeimenon resolution for Liturgy is handled by `resolve_liturgy_readings(context)` in [liturgy.py](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/liturgy.py).

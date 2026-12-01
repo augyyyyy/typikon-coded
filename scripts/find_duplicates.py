@@ -1,7 +1,8 @@
+from pathlib import Path
 import re
 from collections import defaultdict
 
-file_path = r"c:\Users\augus\PycharmProjects\MyFirstGui\json_db\stamford\text_horologion.json"
+file_path = str(Path(__file__).resolve().parent.parent / "json_db" / "stamford" / "text_horologion.json")
 
 def find_duplicates():
     key_pattern = re.compile(r'^\s*"([^"]+)":\s*\{')

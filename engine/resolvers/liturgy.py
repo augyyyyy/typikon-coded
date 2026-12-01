@@ -176,13 +176,17 @@ class LiturgyMixin:
     def resolve_liturgy_extensions(self, context):
         """
         Resolves post-liturgy extensions (e.g. Blessing of Water, Kneeling Prayers).
+        Citation: Dolnytsky §3.5.4 L1722 (Great Sanctification of Water on BOTH Jan 5 and Jan 6).
         """
         extensions = []
-        
-        # Theophany Eve (Jan 5)
-        if context.get("date", "").endswith("-01-05"):
+        m_val = context.get("month")
+        d_val = context.get("day")
+        if m_val is not None and d_val is not None:
+            if (int(m_val), int(d_val)) in ((1, 5), (1, 6)):
+                extensions.append("great_sanctification_water")
+        elif context.get("date", "").endswith(("-01-05", "-01-06")):
             extensions.append("great_sanctification_water")
-            
+
         return extensions
 
 
@@ -225,6 +229,11 @@ class LiturgyMixin:
         date_str = context.get("date", "")
         season = context.get("season_id", "")
         
+        if rubrics and isinstance(rubrics, dict):
+            explicit_lt = rubrics.get("overrides", {}).get("liturgy_type") or rubrics.get("variables", {}).get("liturgy_type")
+            if explicit_lt:
+                return {"type": explicit_lt, "citation": "Resolved rubrics liturgy_type"}
+
         # Check Triodion-specific overrides first
         triodion_case = self.resolve_general_case(context)
         if triodion_case:
@@ -235,10 +244,19 @@ class LiturgyMixin:
                     "citation": f"Triodion case: {triodion_case.get('title', 'unknown')}"
                 }
         
-        # Fixed Basil dates (by civil date)
-        mmdd = ""
-        if len(date_str) >= 10:
-            mmdd = date_str[5:10]  # "MM-DD"
+        # Fixed Basil / Aliturgical dates (by Menologion month/day first, fallback civil MM-DD)
+        m_int = context.get("month")
+        d_int = context.get("day")
+        if m_int and d_int:
+            mmdd = f"{int(m_int):02d}-{int(d_int):02d}"
+        else:
+            mmdd = date_str[5:10] if len(date_str) >= 10 else ""
+
+        if day_of_week == 5 and mmdd in ("12-22", "12-23", "01-03", "01-04"):
+            return {
+                "type": "structure_suppressed",
+                "citation": "Dolnytsky §3.4.6 L1004 — Aliturgical Friday when Royal Hours are transferred from weekend Eve",
+            }
         
         basil_dates = ["01-01", "12-24", "01-05"]  # Jan 1, Nativity Eve, Theophany Eve
         if mmdd in basil_dates:
@@ -518,6 +536,23 @@ class LiturgyMixin:
         )
 
         if is_sunday and is_fore_after and is_real_calendar_context:
+            joined_zacchaeus = (
+                context.get("joined_triodion_id") == "sunday_zacchaeus"
+                or (context.get("specific_menaion_sunday") or {}).get("joined_triodion_id") == "sunday_zacchaeus"
+                or (rubrics and rubrics.get("variables", {}).get("joined_triodion_id") == "sunday_zacchaeus")
+            )
+            if joined_zacchaeus:
+                # Dolnytsky §3.5.7.III L1865: Resurrectional Troparion and of the Feast;
+                # Glory: Kontakion of the Publican (Zacchaeus); Both now: Kontakion of the Feast
+                return {
+                    "type": "hymn_stack",
+                    "components": [
+                        {"type": "troparion", "source": "resurrection_tone"},
+                        {"type": "troparion", "source": "feast"},
+                        {"type": "kontakion", "source": "zacchaeus_publican", "ref_key": "triodion.zacchaeus.kontakion", "glory": True},
+                        {"type": "kontakion", "source": "feast", "both_now": True},
+                    ],
+                }
             has_sunday_liturgy_saint = bool(
                 actual_saints and (
                     rank_numeric <= 3
@@ -2300,28 +2335,131 @@ class LiturgyMixin:
             })
             return _hydrate_all_readings(result)
         
+        # Floating Menaion Saturdays & Sundays (Dolnytsky §§3.4.11-3.4.13, 3.5.1-3.5.2, 3.5.6-3.5.7)
+        floating_comms = list(context.get("floating_commemorations") or [])
+        spec_sun = context.get("specific_menaion_sunday") or {}
+        if spec_sun.get("id") and spec_sun["id"] not in floating_comms:
+            floating_comms.append(spec_sun["id"])
+        joined_zac = (
+            context.get("joined_triodion_id") == "sunday_zacchaeus"
+            or spec_sun.get("joined_triodion_id") == "sunday_zacchaeus"
+            or (rubrics and rubrics.get("variables", {}).get("joined_triodion_id") == "sunday_zacchaeus")
+            or ("sunday_after_theophany" in floating_comms and "sunday_zacchaeus" in floating_comms)
+        )
+        floating_sunday_pericopes = {
+            "sunday_forefathers": ("Colossians 3:4–11", "Luke 14:16–24"),
+            "sunday_before_nativity": ("Hebrews 11:9–10, 17–23, 32–40", "Matthew 1:1–25"),
+            "sunday_after_nativity": ("Galatians 1:11–19", "Matthew 2:13–23"),
+            "sunday_before_theophany": ("2 Timothy 4:5–8", "Mark 1:1–8"),
+            "sunday_after_theophany": ("Ephesians 4:7–13", "Matthew 4:12–17"),
+            "sunday_zacchaeus": ("1 Timothy 4:9–15", "Luke 19:1–10"),
+        }
+        floating_saturday_pericopes = {
+            "saturday_before_nativity": ("Galatians 3:8–12", "Luke 13:18–29"),
+            "saturday_after_nativity": ("1 Timothy 6:11–16", "Matthew 12:15–21"),
+            "saturday_before_theophany": ("1 Timothy 3:14–4:5", "Matthew 3:1–11"),
+            "saturday_after_theophany": ("Ephesians 6:10–17", "Matthew 4:1–11"),
+        }
+        if day_of_week == 0 and not is_great_feast:
+            matched_f_sun = next((fc for fc in floating_comms if fc in floating_sunday_pericopes), None)
+            if matched_f_sun == "sunday_after_theophany":
+                # Dolnytsky §3.5.7: Prokeimenon & Alleluia of Sunday after Theophany
+                sun_ep, sun_gosp = floating_sunday_pericopes["sunday_after_theophany"]
+                readings_out = [{
+                    "prokeimenon": {
+                        "source": "menaion",
+                        "tone": 1,
+                        "text": "Let Your mercy, O Lord, be upon us, as we have hoped in You.",
+                        "verse": "Rejoice in the Lord, O you righteous; praise is becoming to the upright.",
+                        "ref_key": "menaion.sunday_after_theophany.prokeimenon",
+                    },
+                    "epistle": {"source": "menaion", "text": sun_ep, "ref_key": "ephesians_4_7_13"},
+                    "alleluia": {
+                        "source": "menaion",
+                        "tone": 5,
+                        "verses": [
+                            "I will sing of Your mercies, O Lord, forever; with my mouth I will proclaim Your truth from generation to generation.",
+                            "For You have said: Mercy will be built up forever; Your truth will be prepared in the heavens.",
+                        ],
+                        "ref_key": "menaion.sunday_after_theophany.alleluia",
+                    },
+                    "gospel": {"source": "menaion", "text": sun_gosp, "ref_key": "matthew_4_12_17"},
+                }]
+                if month == 1 and day_val == 7:
+                    # Dolnytsky §3.5.7.II: Sunday after Theophany on Jan 7 (Synaxis of Forerunner)
+                    readings_out.append({
+                        "prokeimenon": {"source": "menaion", "tone": 7, "text": "The righteous man shall rejoice in the Lord, and shall hope in Him.", "ref_key": "menaion.jan_07.prokeimenon"},
+                        "epistle": {"source": "menaion", "text": "Acts 19:1–8", "ref_key": "acts_19_1_8"},
+                        "alleluia": {"source": "menaion", "tone": 4, "verses": ["The righteous man shall flourish like a palm tree, and grow like a cedar in Lebanon."], "ref_key": "menaion.jan_07.alleluia"},
+                        "gospel": {"source": "menaion", "text": "John 1:29–34", "ref_key": "john_1_29_34"},
+                    })
+                if joined_zac:
+                    # Dolnytsky §3.5.7.III L1867: Sunday after Theophany + Sunday of Zacchaeus (Publican)
+                    zac_ep, zac_gosp = floating_sunday_pericopes["sunday_zacchaeus"]
+                    readings_out.append({
+                        "epistle": {"source": "apostol", "text": zac_ep, "ref_key": "1_timothy_4_9_15"},
+                        "gospel": {"source": "evangelion", "text": zac_gosp, "ref_key": "luke_19_1_10"},
+                    })
+                return _hydrate_all_readings({"type": "liturgy_readings", "readings": readings_out})
+            elif matched_f_sun:
+                f_ep, f_gosp = floating_sunday_pericopes[matched_f_sun]
+                moveable_cycle = dict(moveable_cycle)
+                moveable_cycle["epistle_text_override"] = f_ep
+                moveable_cycle["gospel_text_override"] = f_gosp
+        elif day_of_week == 6 and not is_great_feast:
+            matched_f_sat = next((fc for fc in floating_comms if fc in floating_saturday_pericopes), None)
+            if matched_f_sat:
+                sat_ep, sat_gosp = floating_saturday_pericopes[matched_f_sat]
+                sat_readings = [{
+                    "prokeimenon": {
+                        "source": "feast" if (context.get("is_afterfeast") or context.get("is_apodosis")) else "horologion",
+                        "ref_key": f"menaion.{feast_id}.prokeimenon" if (context.get("is_afterfeast") and feast_id) else "horologion.prokeimenon.day_6",
+                    },
+                    "epistle": {"source": "menaion", "text": sat_ep, "ref_key": matched_f_sat + ".epistle"},
+                    "alleluia": {
+                        "source": "feast" if (context.get("is_afterfeast") or context.get("is_apodosis")) else "horologion",
+                        "ref_key": f"menaion.{feast_id}.alleluia" if (context.get("is_afterfeast") and feast_id) else "horologion.alleluia.day_6",
+                    },
+                    "gospel": {"source": "menaion", "text": sat_gosp, "ref_key": matched_f_sat + ".gospel"},
+                }]
+                if month == 1 and day_val == 7:
+                    # Dolnytsky §3.5.6.II: Saturday after Theophany on Jan 7 (Synaxis of Forerunner)
+                    sat_readings.append({
+                        "prokeimenon": {"source": "menaion", "tone": 7, "text": "The righteous man shall rejoice in the Lord, and shall hope in Him.", "ref_key": "menaion.jan_07.prokeimenon"},
+                        "epistle": {"source": "menaion", "text": "Acts 19:1–8", "ref_key": "acts_19_1_8"},
+                        "alleluia": {"source": "menaion", "tone": 4, "verses": ["The righteous man shall flourish like a palm tree, and grow like a cedar in Lebanon."], "ref_key": "menaion.jan_07.alleluia"},
+                        "gospel": {"source": "menaion", "text": "John 1:29–34", "ref_key": "john_1_29_34"},
+                    })
+                return _hydrate_all_readings({"type": "liturgy_readings", "readings": sat_readings})
+
         # SUNDAY: Resurrectional readings + Saint readings if [GT DOX], [POL], or [VIGIL]
         if day_of_week == 0:
             # Primary: Octoechos readings
+            ep_entry = {
+                "source": "apostol",
+                "ref_key": moveable_cycle.get("epistle", "apostol.sunday"),
+            }
+            if moveable_cycle.get("epistle_text_override"):
+                ep_entry["text"] = moveable_cycle["epistle_text_override"]
+            gosp_entry = {
+                "source": "evangelion",
+                "ref_key": moveable_cycle.get("gospel", "evangelion.sunday"),
+            }
+            if moveable_cycle.get("gospel_text_override"):
+                gosp_entry["text"] = moveable_cycle["gospel_text_override"]
             result["readings"].append({
                 "prokeimenon": {
                     "source": "octoechos",
                     "tone": tone,
                     "ref_key": f"octoechos.prokeimenon.tone_{tone}"
                 },
-                "epistle": {
-                    "source": "apostol",
-                    "ref_key": moveable_cycle.get("epistle", "apostol.sunday")
-                },
+                "epistle": ep_entry,
                 "alleluia": {
                     "source": "octoechos",
                     "tone": tone,
                     "ref_key": f"octoechos.alleluia.tone_{tone}"
                 },
-                "gospel": {
-                    "source": "evangelion",
-                    "ref_key": moveable_cycle.get("gospel", "evangelion.sunday")
-                }
+                "gospel": gosp_entry
             })
             
             # Secondary: Saint of the day (if [GT DOX], [POL], [VIGIL]) or explicit normalized_readings

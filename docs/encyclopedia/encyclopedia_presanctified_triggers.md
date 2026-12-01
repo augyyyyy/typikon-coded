@@ -64,7 +64,7 @@ $$\text{Is\_Presanctified} = \text{is\_lent} \land (R > 3) \land \left( (d \in \
 ---
 
 ## 4. Code Mapping and Variables
-- The trigger is resolved by `check_presanctified_trigger(context)` in [lenten.py](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon Coded/engine/resolvers/lenten.py).
+- The trigger is resolved by `check_presanctified_trigger(context)` in [lenten.py](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon Coded/engine/resolvers/lenten.py).
 
 ## 5. Authority & Citations
 - **Wednesdays & Fridays in Great Lent:** *Authority: Dolnytsky Part III, Line 2322; Part IV, Line 381; Line 449*

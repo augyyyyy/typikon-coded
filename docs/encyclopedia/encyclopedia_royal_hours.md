@@ -60,7 +60,7 @@ $$\text{Is\_Royal\_Hours} = \text{True} \quad \text{if } \text{is\_paramony} = \
 ---
 
 ## 4. Code Mapping and Variables
-- The trigger logic is implemented in `check_royal_hours_trigger(context)` in [hours.py](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/hours.py).
+- The trigger logic is implemented in `check_royal_hours_trigger(context)` in [hours.py](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/hours.py).
 
 ## 5. Authority & Citations
 - **Eve of Nativity/Theophany:** *Authority: Dolnytsky Part III, Line 760*

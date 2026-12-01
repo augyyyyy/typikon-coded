@@ -1095,7 +1095,12 @@ class LentenMixin:
                         (isinstance(menaion_rank_val, str) and menaion_rank_val.startswith("rank_polyeleos")) or
                         (not rank_code and rank == 4))
         
-        is_vigil_or_great = (rank <= 3 and not is_polyeleos)
+        is_vigil_or_great = (
+            rank == 1
+            and context.get("feast_level") in ("lord", "theotokos")
+            and not context.get("is_afterfeast")
+            and not context.get("is_apodosis")
+        )
         
         if is_vigil_or_great: 
             return False 
@@ -1110,11 +1115,18 @@ class LentenMixin:
                 return True
                 
             # Rule 3: Polyeleos Feast on a Weekday (e.g. 40 Martyrs, John the Baptist)
-            if (is_polyeleos or "40 Martyrs" in context.get("title", "")) and day in [1, 2, 3, 4, 5]:
+            # Excluded on Clean Week fast days (-48..-44) and when saint is transferred away (Dolnytsky §3.6)
+            is_clean_week_fast = pascha_off is not None and -48 <= pascha_off <= -44
+            if (
+                not context.get("is_transferred_away")
+                and not is_clean_week_fast
+                and (is_polyeleos or "40 Martyrs" in context.get("title", ""))
+                and day in [1, 2, 3, 4, 5]
+            ):
                  return True
                  
-            # Rule 4: Apodosis of the Annunciation (offset -10)
-            if context.get("pascha_offset") == -10 and day in [1, 2, 3, 4, 5]:
+            # Rule 4: Apodosis of the Annunciation (Mar 26, Dolnytsky §3.7)
+            if int(context.get("month", 0) or 0) == 3 and int(context.get("day", 0) or 0) == 26 and day in [1, 2, 3, 4, 5]:
                 return True
 
             # Rule 5: Thursday of the Great Canon (offset -17, Dolnytsky §4.1.18:7902)

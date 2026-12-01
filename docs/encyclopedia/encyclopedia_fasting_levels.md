@@ -69,7 +69,7 @@ If a feast falls on a standard fast day (Wednesday or Friday):
 ---
 
 ## 5. Code Mapping
-- Fasting rules are resolved by `resolve_fasting_rule(context, rubrics)` in [ceremonial.py](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon Coded/engine/resolvers/ceremonial.py).
+- Fasting rules are resolved by `resolve_fasting_rule(context, rubrics)` in [ceremonial.py](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon Coded/engine/resolvers/ceremonial.py).
 
 ## 6. Authority & Citations
 - **Cheesefare Week Rules:** *Authority: Dolnytsky Part IV, Line 49; Line 183*

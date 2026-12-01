@@ -85,7 +85,7 @@ class FootnoteResolverMixin:
                 continue
 
             comp_triggers = triggers.get("components", [])
-            if comp_triggers and include_academic:
+            if comp_triggers and (include_academic or entry.get("category") != "historical_apparatus"):
                 if "censing_initial" in comp_triggers and service_name in ("Vespers", "Great Vespers", "Matins"):
                     matched = True
                 if "liturgy_antiphons" in comp_triggers and service_name in ("Liturgy", "DivineLiturgy"):

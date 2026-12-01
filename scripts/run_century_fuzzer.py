@@ -35,7 +35,7 @@ def run_fuzzer(start_year, end_year):
     start_time = time.time()
     
     # Ensure audit_results dir exists
-    audit_dir = os.path.join(base_dir, "audit_results")
+    audit_dir = os.path.join(base_dir, "reports", "reports/audit_results")
     os.makedirs(audit_dir, exist_ok=True)
     report_file = os.path.join(audit_dir, f"century_fuzz_report_{start_year}_{end_year}.txt")
     

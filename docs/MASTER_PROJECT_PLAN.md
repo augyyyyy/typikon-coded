@@ -137,7 +137,7 @@ The engine implements Dolnytsky's core axiom: **The Rank of the Day determines t
 *   **Phase 1**: Fix Matins logic contradictions and precision.
 *   **Phase 2**: Gate-by-Gate verification of Graduals, Canon Math, and Katavasia.
 *   **Phase 3**: Integration of master layouts (`MATINS.txt`) and separate hooks for service types.
-*   **[Phase-by-Phase Timeline](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/.agents/references/project_facts.md)**: The active master facts and deployment timeline.
+*   **[Phase-by-Phase Timeline](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/.agents/skills/compliance_gate/references/project_facts.md)**: The active master facts and deployment timeline.
 *   **[Historical Logic Audit](matins_logic_audit.md)**: How we resolved the initially complex Matins structures.
  
 ## 2. Technical Feature Specification (The "What")

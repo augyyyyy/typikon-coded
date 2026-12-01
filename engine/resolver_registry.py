@@ -281,7 +281,15 @@ class ResolverRegistry:
             "resolve_proskomedia_vessels",
             "resolve_liturgy_entrances",
             "resolve_presanctified_transfer",
-            "resolve_presanctified_censing"
+            "resolve_presanctified_censing",
+            "resolve_monument_ceremonial_rubrics",
+            "resolve_ceremonial_actor_realia_state",
+            "resolve_vespers_ceremonial",
+            "resolve_matins_ceremonial",
+            "resolve_liturgy_ceremonial",
+            "resolve_presanctified_ceremonial",
+            "resolve_compline_ceremonial",
+            "resolve_hours_ceremonial"
         }
         if actual_name in common_allowed:
             return True

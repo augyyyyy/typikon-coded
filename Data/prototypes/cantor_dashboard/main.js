@@ -20,12 +20,12 @@ document.addEventListener("DOMContentLoaded", () => {
         // Overrides settings state
         paschalion: localStorage.getItem("cantor-opt-paschalion") || "gregorian",
         version: (() => {
-            const v = localStorage.getItem("cantor-opt-version") || "stamford_2014";
-            return v === "lviv" ? "stamford_2014" : v;
+            const v = localStorage.getItem("cantor-opt-version") || "royal_doors";
+            return v === "lviv" ? "royal_doors" : v;
         })(),
         splitRecensions: localStorage.getItem("cantor-opt-split-recension") === "true",
-        ordinariesRecension: localStorage.getItem("cantor-opt-ordinaries-recension") || "stamford_2014",
-        propersRecension: localStorage.getItem("cantor-opt-propers-recension") || "stamford_2014",
+        ordinariesRecension: localStorage.getItem("cantor-opt-ordinaries-recension") || "royal_doors",
+        propersRecension: localStorage.getItem("cantor-opt-propers-recension") || "royal_doors",
         strictCorpusMode: localStorage.getItem("cantor-opt-strict-corpus") === "true",
         calendarSource: localStorage.getItem("cantor-opt-calendar-source") || "default",
         templeFeast: localStorage.getItem("cantor-opt-temple-feast") || "",

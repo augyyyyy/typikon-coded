@@ -13,7 +13,7 @@ Triggers when editing, adding, or auditing JSON database files in `json_db/`, `D
 2. Confirm zero hardcoded absolute paths (`C:\` or `E:\`) appear inside JSON attributes.
 3. Run schema validation:
    ```powershell
-   $env:PYTHONPATH="." ; .venv\Scripts\python.exe -m pytest tests/validate_schemas.py --verbose
+   $env:PYTHONPATH="." ; .venv\Scripts\python.exe -m pytest tests/infra/validate_schemas.py --verbose
    ```
 4. Run the dual-recension database linter (`stamford`, `royal_doors`, or `both`):
    ```powershell
@@ -21,7 +21,7 @@ Triggers when editing, adding, or auditing JSON database files in `json_db/`, `D
    ```
 
 ## Verification Checklist
-- Confirm `53/53` active database files pass `jsonschema` checks with `0` errors.
+- Confirm active schema-covered database files pass `jsonschema` checks with `0` errors (`schema_valid`).
 - Confirm both `reports/audit_results/stamford_lint_report.json` and `reports/audit_results/royal_doors_lint_report.json` refresh cleanly.
 
 ## Error Handling

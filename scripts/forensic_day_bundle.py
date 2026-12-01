@@ -200,8 +200,8 @@ def resolve_standard_format_number(context: dict, general_case: dict, dolnytsky_
 
 
 def extract_canonical_format_row(format_num: int) -> str:
-    """Extract the matching Format row from .agents/references/canonical_maximalist_digest_standard.md."""
-    std_path = PROJECT_ROOT / ".agents" / "references" / "canonical_maximalist_digest_standard.md"
+    """Extract the matching Format row from .agents/skills/digest_validator/references/canonical_maximalist_digest_standard.md."""
+    std_path = PROJECT_ROOT / ".agents" / "skills" / "digest_validator" / "references" / "canonical_maximalist_digest_standard.md"
     if not std_path.exists() or not format_num:
         return ""
     fmt_tag = f"**FORMAT {int(format_num):02d}**"
@@ -521,7 +521,7 @@ def extract_dolnytsky_part2_and_part3(target_date: date, general_case_id: str, d
     return result
 
 
-COHORT_STATE_PATH = PROJECT_ROOT / "audit_results" / "forensic_ledger" / "cohort_state.json"
+COHORT_STATE_PATH = PROJECT_ROOT / "reports" / "reports/audit_results" / "forensic_ledger" / "cohort_state.json"
 
 
 def load_cohort_state() -> dict:
@@ -783,7 +783,7 @@ def generate_forensic_bundle(target_date: date, save_to_disk: bool = True) -> di
     }
 
     if save_to_disk:
-        ledger_dir = PROJECT_ROOT / "audit_results" / "forensic_ledger"
+        ledger_dir = PROJECT_ROOT / "reports" / "reports/audit_results" / "forensic_ledger"
         ledger_dir.mkdir(parents=True, exist_ok=True)
         json_path = ledger_dir / f"{target_date.isoformat()}_bundle.json"
         md_path = ledger_dir / f"{target_date.isoformat()}_bundle.md"
@@ -933,8 +933,8 @@ if __name__ == "__main__":
         target = date.fromisoformat(args.date)
         bundle = generate_forensic_bundle(target, save_to_disk=True)
         print(f"Generated Forensic Bundle for {target.isoformat()}:")
-        print(f"  - Markdown: audit_results/forensic_ledger/{target.isoformat()}_bundle.md")
-        print(f"  - JSON:     audit_results/forensic_ledger/{target.isoformat()}_bundle.json")
+        print(f"  - Markdown: reports/audit_results/forensic_ledger/{target.isoformat()}_bundle.md")
+        print(f"  - JSON:     reports/audit_results/forensic_ledger/{target.isoformat()}_bundle.json")
         print(f"  - Gate Failures: {len(bundle['multi_gate_failures'])}")
         print(f"  - Pre-Screen Warnings: {len(bundle['formatter_warnings'])}")
         for w in bundle["formatter_warnings"]:

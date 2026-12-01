@@ -10161,5 +10161,873 @@
     "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_osm_1766_pochaiv_print.json",
     "sha256": "4fbb47474e87d61bf758b719729971c5dcbceaf8955a0e1c6ad570c1c72c99c9",
     "timestamp": "2026-11-27T01:44:53.527575+00:00"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/audit_matins_logic.py",
+    "dest": "tests/_archive_legacy/audit_matins_logic.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/debug_keys.py",
+    "dest": "tests/_archive_legacy/debug_keys.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/debug_offset.py",
+    "dest": "tests/_archive_legacy/debug_offset.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_20_paradigms_canonical.py",
+    "dest": "tests/_archive_legacy/test_20_paradigms_canonical.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_20_paradigms_service_types.py",
+    "dest": "tests/_archive_legacy/test_20_paradigms_service_types.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_advanced_collisions.py",
+    "dest": "tests/_archive_legacy/test_advanced_collisions.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_advanced_logic_suite.py",
+    "dest": "tests/_archive_legacy/test_advanced_logic_suite.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_all_days_compliance.py",
+    "dest": "tests/_archive_legacy/test_all_days_compliance.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_all_night_vigil.py",
+    "dest": "tests/_archive_legacy/test_all_night_vigil.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_annual_almanac_consistency.py",
+    "dest": "tests/_archive_legacy/test_annual_almanac_consistency.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_anti_pattern_ast.py",
+    "dest": "tests/infra/test_anti_pattern_ast.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 infra consolidation"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_atomic_corpus_integration.py",
+    "dest": "tests/infra/test_atomic_corpus_integration.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 infra consolidation"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_auditor_case_coverage.py",
+    "dest": "tests/_archive_legacy/test_auditor_case_coverage.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_auditor_failure.py",
+    "dest": "tests/_archive_legacy/test_auditor_failure.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_booklet_hydration_and_lenten_readings.py",
+    "dest": "tests/_archive_legacy/test_booklet_hydration_and_lenten_readings.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_booklet_rendering.py",
+    "dest": "tests/_archive_legacy/test_booklet_rendering.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_calendar_recensions.py",
+    "dest": "tests/_archive_legacy/test_calendar_recensions.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_canon_logic.py",
+    "dest": "tests/_archive_legacy/test_canon_logic.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_canonical_audit_truth.py",
+    "dest": "tests/_archive_legacy/test_canonical_audit_truth.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_canonical_constraints.py",
+    "dest": "tests/_archive_legacy/test_canonical_constraints.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_canonical_landmarks.py",
+    "dest": "tests/_archive_legacy/test_canonical_landmarks.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_canonical_semantic_truth.py",
+    "dest": "tests/_archive_legacy/test_canonical_semantic_truth.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_cantor_signals.py",
+    "dest": "tests/_archive_legacy/test_cantor_signals.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_center_panel_recension_hotswap.py",
+    "dest": "tests/_archive_legacy/test_center_panel_recension_hotswap.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_citations.py",
+    "dest": "tests/_archive_legacy/test_citations.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_collision_correctness.py",
+    "dest": "tests/_archive_legacy/test_collision_correctness.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_compline_extreme.py",
+    "dest": "tests/_archive_legacy/test_compline_extreme.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_computus_fuzzing.py",
+    "dest": "tests/_archive_legacy/test_computus_fuzzing.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_deep_logic.py",
+    "dest": "tests/_archive_legacy/test_deep_logic.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_dismissal_resolution.py",
+    "dest": "tests/_archive_legacy/test_dismissal_resolution.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_dolnytsky_case_14_afterfeast.py",
+    "dest": "tests/_archive_legacy/test_dolnytsky_case_14_afterfeast.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_fixed_movable_collisions.py",
+    "dest": "tests/_archive_legacy/test_fixed_movable_collisions.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_full_year_digest_lint.py",
+    "dest": "tests/_archive_legacy/test_full_year_digest_lint.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_fuzz_general_dates.py",
+    "dest": "tests/_archive_legacy/test_fuzz_general_dates.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_gate_2.py",
+    "dest": "tests/_archive_legacy/test_gate_2.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_general_cases.py",
+    "dest": "tests/_archive_legacy/test_general_cases.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_gold_standard_truth.py",
+    "dest": "tests/_archive_legacy/test_gold_standard_truth.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_gospel_selection.py",
+    "dest": "tests/_archive_legacy/test_gospel_selection.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_harness_adversarial.py",
+    "dest": "tests/_archive_legacy/test_harness_adversarial.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_horologion_core.py",
+    "dest": "tests/_archive_legacy/test_horologion_core.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_horologion_key_migration.py",
+    "dest": "tests/_archive_legacy/test_horologion_key_migration.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_hours_extreme.py",
+    "dest": "tests/_archive_legacy/test_hours_extreme.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_inbox_gatekeeper.py",
+    "dest": "tests/infra/test_inbox_gatekeeper.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 infra consolidation"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_integration_registry.py",
+    "dest": "tests/_archive_legacy/test_integration_registry.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_issue1_doxology.py",
+    "dest": "tests/_archive_legacy/test_issue1_doxology.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_issue3_stichera_none.py",
+    "dest": "tests/_archive_legacy/test_issue3_stichera_none.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_issue4_aposticha.py",
+    "dest": "tests/_archive_legacy/test_issue4_aposticha.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_june_2026_audit_regression.py",
+    "dest": "tests/_archive_legacy/test_june_2026_audit_regression.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_katavasia_per_ode_cycles.py",
+    "dest": "tests/_archive_legacy/test_katavasia_per_ode_cycles.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_left_panel_context.py",
+    "dest": "tests/_archive_legacy/test_left_panel_context.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_lenten_canons.py",
+    "dest": "tests/_archive_legacy/test_lenten_canons.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_lenten_matins.py",
+    "dest": "tests/_archive_legacy/test_lenten_matins.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_litany_resolution.py",
+    "dest": "tests/_archive_legacy/test_litany_resolution.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_liturgical_continuity.py",
+    "dest": "tests/_archive_legacy/test_liturgical_continuity.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_liturgical_semantic_consistency.py",
+    "dest": "tests/_archive_legacy/test_liturgical_semantic_consistency.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_liturgy_extreme.py",
+    "dest": "tests/_archive_legacy/test_liturgy_extreme.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_liturgy_suite.py",
+    "dest": "tests/_archive_legacy/test_liturgy_suite.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_master_alignment.py",
+    "dest": "tests/_archive_legacy/test_master_alignment.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_mathematical_limits.py",
+    "dest": "tests/_archive_legacy/test_mathematical_limits.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_matins_full_integration.py",
+    "dest": "tests/_archive_legacy/test_matins_full_integration.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_matins_gates_3a_3b_4a_4b.py",
+    "dest": "tests/_archive_legacy/test_matins_gates_3a_3b_4a_4b.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_matins_gates_5_6_10_11_12.py",
+    "dest": "tests/_archive_legacy/test_matins_gates_5_6_10_11_12.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_matins_gates_7_8.py",
+    "dest": "tests/_archive_legacy/test_matins_gates_7_8.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_matins_gold_standard.py",
+    "dest": "tests/_archive_legacy/test_matins_gold_standard.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_matins_stress_2_saints.py",
+    "dest": "tests/_archive_legacy/test_matins_stress_2_saints.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_matins_suite.py",
+    "dest": "tests/_archive_legacy/test_matins_suite.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_menaion_service_types.py",
+    "dest": "tests/_archive_legacy/test_menaion_service_types.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_menologion_canonical_signs.py",
+    "dest": "tests/_archive_legacy/test_menologion_canonical_signs.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_midnight_extreme.py",
+    "dest": "tests/_archive_legacy/test_midnight_extreme.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_monument_atomic_corpus_and_ceremonial_index.py",
+    "dest": "tests/infra/test_monument_atomic_corpus_and_ceremonial_index.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 infra consolidation"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_musical_mode_coherence.py",
+    "dest": "tests/_archive_legacy/test_musical_mode_coherence.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_musicology_ingestion.py",
+    "dest": "tests/infra/test_musicology_ingestion.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 infra consolidation"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_new_data_ingestion.py",
+    "dest": "tests/infra/test_new_data_ingestion.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 infra consolidation"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_ordo_ceremonial_ministerial.py",
+    "dest": "tests/_archive_legacy/test_ordo_ceremonial_ministerial.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_ordo_remaining_choreography.py",
+    "dest": "tests/_archive_legacy/test_ordo_remaining_choreography.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_ordo_vespers_choreography.py",
+    "dest": "tests/_archive_legacy/test_ordo_vespers_choreography.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_ordo_wing2_compliance.py",
+    "dest": "tests/_archive_legacy/test_ordo_wing2_compliance.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_paradigm_coverage_365.py",
+    "dest": "tests/_archive_legacy/test_paradigm_coverage_365.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_phase5_canonical_katavasia_lucan.py",
+    "dest": "tests/_archive_legacy/test_phase5_canonical_katavasia_lucan.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_pol_pas_katavasia_and_canon_blueprint.py",
+    "dest": "tests/_archive_legacy/test_pol_pas_katavasia_and_canon_blueprint.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_presanctified.py",
+    "dest": "tests/_archive_legacy/test_presanctified.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_prokeimenon_precedence.py",
+    "dest": "tests/_archive_legacy/test_prokeimenon_precedence.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_quick_reference_format.py",
+    "dest": "tests/_archive_legacy/test_quick_reference_format.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_recension_lookup_and_ceremonial.py",
+    "dest": "tests/_archive_legacy/test_recension_lookup_and_ceremonial.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_recensions.py",
+    "dest": "tests/_archive_legacy/test_recensions.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_regional_chant.py",
+    "dest": "tests/_archive_legacy/test_regional_chant.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_register_seasonal_katavasia_odes.py",
+    "dest": "tests/_archive_legacy/test_register_seasonal_katavasia_odes.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_renderer_st_sergius.py",
+    "dest": "tests/_archive_legacy/test_renderer_st_sergius.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_resolver_outputs_compliance.py",
+    "dest": "tests/_archive_legacy/test_resolver_outputs_compliance.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_resolvers.py",
+    "dest": "tests/_archive_legacy/test_resolvers.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_royal_hours.py",
+    "dest": "tests/_archive_legacy/test_royal_hours.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_scripture_citations.py",
+    "dest": "tests/_archive_legacy/test_scripture_citations.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_semantic_linting.py",
+    "dest": "tests/_archive_legacy/test_semantic_linting.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_server_endpoints.py",
+    "dest": "tests/_archive_legacy/test_server_endpoints.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_service_book_compilation_and_audit.py",
+    "dest": "tests/_archive_legacy/test_service_book_compilation_and_audit.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_service_booklet_schema.py",
+    "dest": "tests/_archive_legacy/test_service_booklet_schema.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_service_day_multi_audit.py",
+    "dest": "tests/_archive_legacy/test_service_day_multi_audit.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_service_structures_canonical_invariants.py",
+    "dest": "tests/infra/test_service_structures_canonical_invariants.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 infra consolidation"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_service_structures_migration.py",
+    "dest": "tests/infra/test_service_structures_migration.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 infra consolidation"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_source_grounding.py",
+    "dest": "tests/_archive_legacy/test_source_grounding.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_stamford_short_typikon.py",
+    "dest": "tests/infra/test_stamford_short_typikon.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 infra consolidation"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_structural_recensions.py",
+    "dest": "tests/_archive_legacy/test_structural_recensions.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_synodal_footnotes.py",
+    "dest": "tests/infra/test_synodal_footnotes.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 infra consolidation"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_systemic_dolnytsky_architecture.py",
+    "dest": "tests/_archive_legacy/test_systemic_dolnytsky_architecture.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_temple_collision_matrix.py",
+    "dest": "tests/_archive_legacy/test_temple_collision_matrix.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_temple_little_entrance.py",
+    "dest": "tests/_archive_legacy/test_temple_little_entrance.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_temple_service_types.py",
+    "dest": "tests/_archive_legacy/test_temple_service_types.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_triodion_service_types.py",
+    "dest": "tests/_archive_legacy/test_triodion_service_types.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_trisagion_correctness.py",
+    "dest": "tests/_archive_legacy/test_trisagion_correctness.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_typikon_logic.py",
+    "dest": "tests/_archive_legacy/test_typikon_logic.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_ui_classification.py",
+    "dest": "tests/_archive_legacy/test_ui_classification.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_vesperal_liturgy.py",
+    "dest": "tests/_archive_legacy/test_vesperal_liturgy.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/test_vespers_variants.py",
+    "dest": "tests/_archive_legacy/test_vespers_variants.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/validate_schemas.py",
+    "dest": "tests/infra/validate_schemas.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 infra consolidation"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/verify_semantics.py",
+    "dest": "tests/_archive_legacy/verify_semantics.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "tests/verify_sliding_window.py",
+    "dest": "tests/_archive_legacy/verify_sliding_window.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy test quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "scripts/generate_365_days_audit.py",
+    "dest": "scripts/archived_pipelines/generate_365_days_audit.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy audit script quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "scripts/run_canonical_correctness_auditor.py",
+    "dest": "scripts/archived_pipelines/run_canonical_correctness_auditor.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy audit script quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "scripts/audit_canonical_truth_pipeline.py",
+    "dest": "scripts/archived_pipelines/audit_canonical_truth_pipeline.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy audit script quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "scripts/service_day_multi_auditor.py",
+    "dest": "scripts/archived_pipelines/service_day_multi_auditor.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy audit script quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "scripts/run_liturgical_audit_pipeline.py",
+    "dest": "scripts/archived_pipelines/run_liturgical_audit_pipeline.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy audit script quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "scripts/audit_all_days_heuristics.py",
+    "dest": "scripts/archived_pipelines/audit_all_days_heuristics.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy audit script quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "scripts/audit_35_paschal_keys.py",
+    "dest": "scripts/archived_pipelines/audit_35_paschal_keys.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy audit script quarantine"
+  },
+  {
+    "action_type": "file_move",
+    "src": "scripts/audit_temple_collisions.py",
+    "dest": "scripts/archived_pipelines/audit_temple_collisions.py",
+    "timestamp": "2026-11-28T06:24:29.089862+00:00",
+    "reason": "Wave-1 legacy audit script quarantine"
   }
 ]

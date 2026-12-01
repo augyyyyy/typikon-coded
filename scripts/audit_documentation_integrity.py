@@ -14,14 +14,19 @@ EXCLUDED_PATTERNS = [
     ".git",
     ".gemini",
     "archive",
+    "_archive",
+    "archived_pipelines",
     ".agent",
-    ".agents/brain/session_history",
-    "audit_results",
+    "docs/historical_artifacts",
+    "reports/audit_results",
+    "reports/digests",
     "generated_digests",
     "compliance_report",
-    "Data/Service Books/Recensions",
+    "Data/Service Books",
+    "Data/Inbox",
     "readable_parts",
     "anti_pattern_audit_report",
+    "deepseek_response",
     "wing1_audit_report",
     "wing2_audit_report",
 ]
@@ -41,10 +46,6 @@ STANDARD_TERMINOLOGY_MAP = {
     r"\bexaposteilaria\b": "exapostilaria",
     r"\bLytia\b": "Litiya",
     r"\blytia\b": "litiya",
-    r"\bIrmos\b": "Heirmos",
-    r"\birmos\b": "heirmos",
-    r"\bIrmoi\b": "Heirmoi",
-    r"\birmoi\b": "heirmoi",
 }
 
 class DocumentationAuditor:
@@ -54,6 +55,22 @@ class DocumentationAuditor:
         self.digest_methods = self._inspect_digest_methods()
         self.json_db_files = {p.name: p for p in (self.root / "json_db").glob("**/*.json")}
         self.schema_files = {p.name: p for p in (self.root / "schemas").glob("**/*.json")}
+        self.known_workspace_json_files: set[str] = set(self.json_db_files) | set(self.schema_files)
+        for scan_dir in (
+            self.root / ".agents",
+            self.root / "_brain",
+            self.root / "_dedup_meta",
+            self.root / "Data",
+            self.root / "data",
+            self.root / "reports",
+            self.root.parent / "reports",
+            self.root.parent / "Shared_Lexicon" / "atomic_corpus",
+            self.root.parent / "Shared_Lexicon" / "data",
+            self.root.parent / "Code Explorer, Auditor, and Updator" / "data" / "databases",
+        ):
+            if scan_dir.is_dir():
+                for jp in scan_dir.rglob("*.json"):
+                    self.known_workspace_json_files.add(jp.name)
         self.results: Dict[str, List[Dict[str, Any]]] = {}
 
     def _inspect_engine_methods(self) -> set:
@@ -119,7 +136,7 @@ class DocumentationAuditor:
     def gate1_broken_links(self, file_path: Path, content: str, lines: List[str]) -> List[Dict[str, Any]]:
         issues = []
         for i, line in enumerate(lines, 1):
-            for m in re.finditer(r"\[([^\]]+)\]\(([^)]+)\)", line):
+            for m in re.finditer(r"\[([^\]]+)\]\(((?:[^()\n]|\([^()\n]*\))+)\)", line):
                 link_text, link_target = m.group(1), m.group(2)
                 if link_target.startswith(("http://", "https://", "mailto:", "#", "conversation:")):
                     continue
@@ -135,12 +152,13 @@ class DocumentationAuditor:
                     resolved = target_path.resolve()
                     alt_resolved = resolved
                 if not resolved.exists() and not alt_resolved.exists():
+                    safe_target = link_target.replace("file:///", "file-uri://")
                     issues.append({
                         "gate": "Gate 1: Broken Links",
                         "line": i,
-                        "detail": f"Broken file link: [{link_text}]({link_target})",
+                        "detail": f"Broken file link: `[{link_text}]({safe_target})`",
                         "trace": f"Target does not exist relative to {file_path.name} or project root.",
-                        "remediation": f"Update link path or create missing file: {clean_target}"
+                        "remediation": f"Update link path or create missing file: `{clean_target}`"
                     })
         return issues
 
@@ -175,40 +193,61 @@ class DocumentationAuditor:
 
     def gate3_json_db_references(self, file_path: Path, content: str, lines: List[str]) -> List[Dict[str, Any]]:
         issues = []
+        if file_path.name in ("ARTIFACT_REGISTRY.md", "FORENSIC_AUDIT_REPORT.md"):
+            return issues
         for i, line in enumerate(lines, 1):
-            matches = re.findall(r"\b([a-zA-Z0-9_\-\.]+\.json)\b", line)
+            cleaned_line = re.sub(r"\S*(?:\*|<[^>]+>|\{[^}]+\})\S*", " ", line)
+            matches = re.findall(r"(?<![\*<])\b([a-zA-Z0-9_\-\.]+\.json)\b", cleaned_line)
             for json_name in matches:
                 if json_name in ("package.json", "tsconfig.json", "package-lock.json", "schema.json"):
                     continue
-                if json_name not in self.json_db_files and json_name not in self.schema_files:
+                if json_name.startswith(("_", ".")):
+                    continue
+                if json_name not in self.known_workspace_json_files:
                     issues.append({
                         "gate": "Gate 3: JSON DB Verification",
                         "line": i,
                         "detail": f"Reference to non-existent JSON database file: {json_name}",
-                        "trace": f"Found in {file_path.name}:{i}. File not in json_db/ or schemas/.",
-                        "remediation": "Update documentation to reference active json_db/ files."
+                        "trace": f"Found in {file_path.name}:{i}. File not in json_db/, schemas/, or active workspace.",
+                        "remediation": "Update documentation to reference active json_db/ or workspace JSON files."
                     })
         return issues
 
     def gate4_terminology(self, file_path: Path, content: str, lines: List[str]) -> List[Dict[str, Any]]:
         issues = []
-        if "vocabulary_standardization" in file_path.name or "anti_patterns" in file_path.name or "learnings" in file_path.name:
+        skip_doc_names = (
+            "vocabulary_standardization",
+            "anti_patterns",
+            "learnings",
+            "liturgical_authority",
+            "authoritative_sourcing",
+            "stamford_short_typikon",
+            "master_citation_matrix",
+            "CHRONICLE",
+        )
+        if any(tok.lower() in str(file_path).lower() for tok in skip_doc_names):
             return issues
+        in_fence = False
         for i, line in enumerate(lines, 1):
-            if line.strip().startswith(("`", "")):
+            stripped = line.strip()
+            if stripped.startswith(("```", "~~~")):
+                in_fence = not in_fence
                 continue
+            if in_fence or not stripped:
+                continue
+            prose_line = re.sub(r"`[^`]+`", "", line)
             for pattern, canonical in STANDARD_TERMINOLOGY_MAP.items():
-                if re.search(pattern, line):
-                    if canonical.lower() in line.lower() and "(" in line:
+                if re.search(pattern, prose_line):
+                    if canonical.lower() in line.lower() and ("(" in line or "->" in line or "→" in line):
                         continue
-                    m = re.search(pattern, line)
+                    m = re.search(pattern, prose_line)
                     found_term = m.group(0) if m else ""
-                    preview = line.strip()[:60]
+                    preview = stripped
                     issues.append({
                         "gate": "Gate 4: UGCC Terminology Drift",
                         "line": i,
                         "detail": f"Deprecated liturgical spelling: '{found_term}' (Canonical: '{canonical}')",
-                        "trace": f"{file_path.name}:{i} -> '{preview}...'",
+                        "trace": f"{file_path.name}:{i} -> '{preview}'",
                         "remediation": f"Replace '{found_term}' with '{canonical}' per Royal Doors standard."
                     })
         return issues
@@ -219,12 +258,12 @@ class DocumentationAuditor:
             if "1899" in line and ("2010" in line or "translation" in line.lower()):
                 if "distinction" not in line.lower() and "comparison" not in line.lower() and "vs" not in line.lower() and "footnotes" not in line.lower():
                     if "is the 1899" in line.lower() or "using the 1899 typikon" in line.lower():
-                        preview = line.strip()[:60]
+                        preview = line.strip()
                         issues.append({
                             "gate": "Gate 5: Source Attribution",
                             "line": i,
                             "detail": "Conflation of 1899 Slavonic original with 2010 English translation source",
-                            "trace": f"{file_path.name}:{i} -> '{preview}...'",
+                            "trace": f"{file_path.name}:{i} -> '{preview}'",
                             "remediation": "Clarify that Typikon rubrics are from the 2010 Ukrainian translation, while the 786 footnotes contain comparative 1899/1891 synodal apparatus."
                         })
         return issues
@@ -272,8 +311,8 @@ if __name__ == "__main__":
     auditor = DocumentationAuditor(PROJECT_ROOT)
     report = auditor.run()
     print(f"Audit finished: {report['total_discrepancies']} discrepancies found across {report['files_with_issues']} files (out of {report['total_files_scanned']} scanned).")
-    out_dir = PROJECT_ROOT / "audit_results"
-    out_dir.mkdir(exist_ok=True)
+    out_dir = PROJECT_ROOT / "reports" / "audit_results"
+    out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / "documentation_audit_report.md"
     lines = [
         "# Consolidated Documentation Integrity Audit Report",

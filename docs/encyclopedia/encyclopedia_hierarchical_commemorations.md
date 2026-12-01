@@ -56,8 +56,8 @@ If the Apostolic See of Rome is vacant (`sede_vacante_pope` = True), the Pope is
 ---
 
 ## 4. Code Mapping and Variables
-- Hierarchy resolution is performed by `resolve_litany_hierarchy(context)` in [common.py](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon Coded/engine/resolvers/common.py).
-- Text formatting and variable substitution are handled in `resolve_litany_universal(context, litany_type)` in [common.py](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon Coded/engine/resolvers/common.py).
+- Hierarchy resolution is performed by `resolve_litany_hierarchy(context)` in [common.py](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon Coded/engine/resolvers/common.py).
+- Text formatting and variable substitution are handled in `resolve_litany_universal(context, litany_type)` in [common.py](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon Coded/engine/resolvers/common.py).
 
 ## 5. Authority & Citations
 - **Standard Commemoration Stack / Litany Petition Conjoining:** *Authority: Ordo Celebrationis Lines 2251, 2334*

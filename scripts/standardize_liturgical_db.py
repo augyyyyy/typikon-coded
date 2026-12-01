@@ -15,7 +15,7 @@ TARGET_DIR = os.path.join(
 DRIFT_MAP_PATH = os.path.join(
     REPO_DIR, "json_db", "propers_comparisons", "royaldoors_daily_drift_mapping.json"
 )
-AUDIT_DIR = os.path.join(REPO_DIR, "audit_results")
+AUDIT_DIR = os.path.join(REPO_DIR, "reports", "audit_results")
 
 # Ensure directories exist
 os.makedirs(TARGET_DIR, exist_ok=True)

@@ -51,8 +51,8 @@ $$\text{Is\_Lenten\_Saint\_Transferred}(R, weekday, d_{\text{pascha}}) = \text{T
 ---
 
 ## 4. Code Mapping
-- Saint transfers are resolved by `resolve_saint_transfer(context, rubrics)` in [rubrics.py](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/rubrics.py).
-- St. George's Bright Monday lookback and Annunciation overrides are handled in `_resolve_rubrics_logic(context)` in [rubrics.py](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/rubrics.py).
+- Saint transfers are resolved by `resolve_saint_transfer(context, rubrics)` in [rubrics.py](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/rubrics.py).
+- St. George's Bright Monday lookback and Annunciation overrides are handled in `_resolve_rubrics_logic(context)` in [rubrics.py](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/rubrics.py).
 
 ## 5. Authority & Citations
 - **Feast Transfer Rules:** *Authority: Dolnytsky Part III, Lines 296, 306, 315, 360, 414, 1464, 1517, 1523*

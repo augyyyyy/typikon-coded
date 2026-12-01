@@ -20,7 +20,7 @@ Liturgical priority is resolved by weighing the day's coordinates across multipl
 
 ### The Collision Resolution Algorithm
 When multiple liturgical events fall on the same calendar day (e.g., a Sunday overlapping with a Polyeleos Saint during an Afterfeast), the engine executes the following logic:
-1.  **Identify the Paradigm**: Scan the triggers in [02a_logic_general.json](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/json_db/02a_logic_general.json) to isolate the base case.
+1.  **Identify the Paradigm**: Scan the triggers in [02a_logic_general.json](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/json_db/02a_logic_general.json) to isolate the base case.
 2.  **Evaluate Override Tables**: Query `02k_logic_collisions.json` to see if a specific date or period-based override exists.
 3.  **Calculate Ratios**: Distribute Stichera, Canon Odes, and Praises using the paradigm's `logic_switch` tables (which adjust counts depending on whether 1 or 2 saints are present).
 4.  **Determine Liturgy Variable Merges**: Merge Troparia and Kontakia into the Little Entrance, resolving priorities between the Resurrection, the Feast/Afterfeast, and the Saint.
@@ -191,7 +191,7 @@ When multiple liturgical events fall on the same calendar day (e.g., a Sunday ov
 ---
 
 ### Group F: The Triodion Moveable Cycle (Lent & Holy Week)
-Defined in [02c_logic_triodion.json](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/json_db/02c_logic_triodion.json).
+Defined in [02c_logic_triodion.json](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/json_db/02c_logic_triodion.json).
 
 #### Pre-Lenten Sundays
 *   **Sunday of the Publican and Pharisee** (offset -70): 7 Resurrection + 3 Triodion stichera at Vespers. Matins Praises contain 4 Triodion stichera.
@@ -224,7 +224,7 @@ Defined in [02c_logic_triodion.json](file:///c:/Users/augus/OneDrive/Documents/G
 ---
 
 ### Group G: The Pentecostarion Moveable Cycle
-Defined in [02c_logic_triodion.json](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/json_db/02c_logic_triodion.json).
+Defined in [02c_logic_triodion.json](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/json_db/02c_logic_triodion.json).
 
 #### Pascha and Bright Week
 *   **Pascha (Resurrection Sunday)** (offset 0): Absolute liturgical supremacy. Services are entirely Paschal (Bright Matins, Paschal Hours, Paschal Vespers).
@@ -257,7 +257,7 @@ Moveable feasts unique to the Ruthenian Recension, mandated by the Lviv Synod an
 ### A. The Lenten Canon Merger Algorithm
 During Great Lent (`season_id == "lent"`), the weekly cycle uses a unique canon structure. Instead of running full odes, weekdays use a dynamic merger of the **Triodion** (which has only 3 odes per day, hence *Tri-odion*) and the **Menaion** (which contains a standard 8-ode canon).
 
-The engine executes this in [resolve_canon_structure](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/common.py#L408) by applying the weekday index shifts:
+The engine executes this in [resolve_canon_structure](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/common.py#L408) by applying the weekday index shifts:
 *   **Mondays**: Triodion supplies Odes 1, 8, and 9. The Menaion canon is evaluated and inserted only for Odes 3, 4, 5, 6, and 7.
 *   **Tuesdays**: Triodion supplies Odes 2, 8, and 9. Menaion canon is taken for Odes 1, 3, 4, 5, 6, and 7.
 *   **Wednesdays**: Triodion supplies Odes 3, 8, and 9.
@@ -303,19 +303,19 @@ The engine builds the final Dismissal (*Otpušt*) dynamically based on the resol
 4.  **Liturgy Writer**: Appends St. John Chrysostom, St. Basil the Great, or St. Gregory Dialogos depending on the active Liturgy type.
 
 ### D. Katavasia Seasonal Selector Matrix
-The engine resolves which Katavasia (heirmos of the seasonal canon) to sing at Matins using the logic defined in [02e_logic_katavasia.json](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/json_db/02e_logic_katavasia.json) and [katavasia_seasons.json](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/json_db/katavasia_seasons.json):
+The engine resolves which Katavasia (heirmos of the seasonal canon) to sing at Matins using the logic defined in [02e_logic_katavasia.json](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/json_db/02e_logic_katavasia.json) and [katavasia_seasons.json](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/json_db/katavasia_seasons.json):
 1.  **Daily Matins Rule**: For daily (non-Great) Matins, Katavasia is restricted to Odes 3, 6, 8, and 9 and is taken from the heirmos of the last canon, not the season.
 2.  **Immovable Ranges**: The year is split into 10 seasonal blocks (e.g., Nov 21 - Dec 31: "Christ is born"; Jan 1 - Jan 14: "The depths").
 3.  **Movable Ranges**: Overrides for the Pentecostarion period (Pascha to All Saints) map specific offsets to movable Katavasiae (e.g., Pascha to Thomas Sunday: "The Resurrection Day"; Ascension: "To the Savior").
 
 ### E. Temple/Patronal Override Logic
-Defined in [02d_logic_temple.json](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/json_db/02d_logic_temple.json), the engine executes complex patronal overrides when the parish's patron feast is celebrated:
+Defined in [02d_logic_temple.json](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/json_db/02d_logic_temple.json), the engine executes complex patronal overrides when the parish's patron feast is celebrated:
 *   **General Rules (G1–G6)**: A Temple Feast forces an All-Night Vigil rank even if the saint is daily. On Sundays, the Temple's Matins Gospel and Prokeimenon take precedence over the Resurrection.
 *   **Specific Cases (1–31)**: Dictates exact stichera, canon, and Liturgy variables for every potential collision throughout the year (e.g., Case 3: Temple on Pre-Lenten Sundays; Case 10: Temple on Lenten Sundays; Case 18: Transfers during Holy Week/Pascha).
 *   **Eucharistic Procession**: Triggers the Ruthenian custom of carrying the Eucharist around the church at the end of Liturgy.
 
 ### F. Collision Logic and Precedence Rules
-The engine handles fixed dates falling on movable days (Double Feasts) via rules in [02k_logic_collisions.json](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/json_db/02k_logic_collisions.json):
+The engine handles fixed dates falling on movable days (Double Feasts) via rules in [02k_logic_collisions.json](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/json_db/02k_logic_collisions.json):
 *   **Annunciation (03-25)**: Evaluates complex overlaps. If it falls on a Lenten weekday, Saturday, Sunday, Thursday of the Great Canon (transfers the canon), Lazarus Saturday, Palm Sunday, Holy Week days (includes Great Friday Vesperal Liturgy), Pascha (Kyrio-Pascha), or Bright Week.
 *   **St. George (04-23)**: Automatically resolves transfer to Bright Monday if St. George falls on Great Friday, Great Saturday, or Pascha.
 *   **Forefeast/Afterfeast Collisions**: E.g., Feb 1 (Meeting Forefeast) falling on Sunday of the Prodigal Son (`02-01` rule) resolves stichera ratios, vestment colors, and Liturgy hymns accordingly.

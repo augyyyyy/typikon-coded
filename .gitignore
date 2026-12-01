@@ -167,3 +167,46 @@ Data/prototypes/cantor_dashboard/assets.zip
 /compliance_report_*.md
 wing1_audit_report.md
 wing2_audit_report.md
+
+# ----------------------------------------------------------
+# Cold Evictions, Archives, & Backups
+# ----------------------------------------------------------
+_antigravity_cold_evictions/
+archive*/
+reports/archive_cold/
+_dedup_meta/backups/
+
+# ----------------------------------------------------------
+# Heavy Archives, Media, & Databases
+# ----------------------------------------------------------
+*.zip
+*.7z
+*.rar
+*.tar.gz
+*.tgz
+*.db
+*.sqlite
+*.sqlite3
+*.parquet
+*.pkl
+*.bin
+*.wav
+*.flac
+*.mp4
+
+# ----------------------------------------------------------
+# Secrets & Environment Files
+# ----------------------------------------------------------
+.env
+.env.*
+!.env.example
+*credentials*.json
+*client_secret*
+*.pem
+*.key
+*.pfx
+
+# ----------------------------------------------------------
+# Oversized Tracked JSON (>= 25 MB)
+# ----------------------------------------------------------
+json_db/st_sergius/text_st_sergius.json

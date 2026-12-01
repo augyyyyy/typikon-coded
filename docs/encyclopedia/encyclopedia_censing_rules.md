@@ -51,7 +51,7 @@ If no deacon is present ($\text{deacons} = 0$), the Priest performs all censing 
 ---
 
 ## 4. Code Mapping
-- Censing rules are resolved by `resolve_censing_annotation(context, service_point, rubrics)` in [ceremonial.py](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/ceremonial.py).
+- Censing rules are resolved by `resolve_censing_annotation(context, service_point, rubrics)` in [ceremonial.py](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/ceremonial.py).
 
 ## 5. Authority & Citations
 - **Psalm 103 (Vesperal Censing):** *Authority: Dolnytsky Part I, Line 16*

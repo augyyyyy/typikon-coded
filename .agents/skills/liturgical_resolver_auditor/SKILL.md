@@ -15,7 +15,7 @@ Triggers when creating, modifying, or auditing `resolve_*` methods in `engine/` 
 4. Confirm `digest/` provides a matching `_format_resolve_<name>` formatter so zero active resolvers fall back to raw dict serialization.
 
 ## Verification Checklist
-- Run `pytest tests/test_source_grounding.py tests/test_all_days_compliance.py --verbose`.
+- Run `.venv\Scripts\python.exe -m pytest tests/oracle/ tests/infra/test_atomic_corpus_integration.py --verbose`.
 - Confirm `0` `GATE6-UNGROUNDED-CITATION` violations in `verify_ecosystem_integrity.py --spoke "Typikon Coded"`.
 
 ## Error Handling

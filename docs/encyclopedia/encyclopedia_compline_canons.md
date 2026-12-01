@@ -80,7 +80,7 @@ When Small Compline is served, the canon selection follows a hierarchy of feast 
 ---
 
 ## 4. Code Mapping and Variables
-- The resolver implementation resides in `resolve_compline_canon(context)` in [compline.py](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/compline.py).
+- The resolver implementation resides in `resolve_compline_canon(context)` in [compline.py](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/compline.py).
 - The `is_forefeast`, `is_afterfeast`, and `is_feast` flags should be set or derived from the liturgical paradigm (e.g., `p_feast_lord`, `p_feast_theotokos`) and the `is_forefeast`/`is_afterfeast` context fields.
 
 ## 5. Authority & Citations

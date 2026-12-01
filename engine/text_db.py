@@ -9,6 +9,15 @@ import re
 from datetime import date, timedelta
 import copy
 
+from engine.genome_bridge import (
+    ALL_VALID_DOT_BOOKS,
+    is_process_epoch_tainted,
+    is_valid_v11_dot,
+    load_json_bom_safe,
+    normalize_slavonic_stem,
+    verify_packet_untainted,
+)
+
 LEGACY_KEY_ALIASES = {
     # Vespers
     "horologion.litany_great": "horologion.vespers.great_litany",
@@ -187,6 +196,7 @@ CANONICAL_BOOK_PREFIXES_13 = (
     "lit", "hor", "trb", "psa", "aka", "syn",
 )
 _CANONICAL_BOOK_PREFIXES_13_SET = frozenset(CANONICAL_BOOK_PREFIXES_13)
+_ALL_VALID_DOT_BOOKS_SET = frozenset(ALL_VALID_DOT_BOOKS) | _CANONICAL_BOOK_PREFIXES_13_SET
 
 RECENSION_DISPLAY_LABELS = {
     "royal_doors": "Royal Doors",
@@ -871,7 +881,7 @@ class TextDBMixin:
     def _ensure_backbone_reverse_alias_map(self) -> dict:
         """
         Lazily builds and caches reverse mappings from canonical uppercase structural_id ->
-        canonical 5-segment lowercase dot coordinate (`dot_5seg`) and legacy 3-segment slot IDs
+        canonical 5-segment lowercase dot coordinate (`dot_5seg`) and legacy 2/3/4-segment Hub slot IDs
         (`legacy_3seg`) from `hub_slot_alias_index.json` in `_BACKBONE_ALIAS_CACHE`.
         """
         alias_path = os.path.join(self._get_shared_lexicon_dir(), "atomic_corpus", "hub_slot_alias_index.json")
@@ -889,13 +899,13 @@ class TextDBMixin:
                 if ":" in alias_key:
                     continue
                 parts = alias_key.split(".")
-                if len(parts) == 5 and parts[0] in _CANONICAL_BOOK_PREFIXES_13_SET and alias_key == alias_key.lower():
+                if len(parts) == 5 and parts[0] in _ALL_VALID_DOT_BOOKS_SET and alias_key == alias_key.lower():
                     dot_5seg.setdefault(canonical_sid, alias_key)
-                elif len(parts) == 3 and alias_key == alias_key.lower():
+                elif len(parts) in (2, 3, 4) and alias_key == alias_key.lower():
                     legacy_3seg.setdefault(canonical_sid, []).append(alias_key)
             for sid_k, leg_list in legacy_3seg.items():
                 if len(leg_list) > 1:
-                    leg_list.sort()
+                    leg_list.sort(key=lambda x: (0 if len(x.split(".")) == 3 else 1, x))
             _BACKBONE_ALIAS_CACHE[rev_cache_key] = {
                 "dot_5seg": dot_5seg,
                 "legacy_3seg": legacy_3seg,
@@ -953,7 +963,7 @@ class TextDBMixin:
         if not dot_5seg and "." in raw:
             raw_low = raw.lower()
             parts = raw_low.split(".")
-            if len(parts) == 5 and parts[0] in _CANONICAL_BOOK_PREFIXES_13_SET and raw_low in backbone_aliases:
+            if len(parts) == 5 and parts[0] in _ALL_VALID_DOT_BOOKS_SET and raw_low in backbone_aliases:
                 dot_5seg = raw_low
 
         legacy_3segs = list(legacy_3seg_map.get(canonical_sid, [])) if canonical_sid else []
@@ -963,7 +973,7 @@ class TextDBMixin:
             book_prefix = dot_5seg.split(".", 1)[0]
         elif canonical_sid and "-" in canonical_sid:
             p0 = canonical_sid.split("-", 1)[0].lower()
-            if p0 in _CANONICAL_BOOK_PREFIXES_13_SET:
+            if p0 in _ALL_VALID_DOT_BOOKS_SET:
                 book_prefix = p0
 
         return {
@@ -1339,6 +1349,8 @@ class TextDBMixin:
             presanctified_cherubic_indices: list = []
 
             for idx_u, u in enumerate(units):
+                if is_process_epoch_tainted(u.get("epoch")):
+                    continue
                 uid = u.get("uid")
                 if uid:
                     uid_to_index[uid] = idx_u
@@ -1454,9 +1466,11 @@ class TextDBMixin:
         }
         is_presanctified_cherubic = (query in presanctified_keys) or (canon_q in presanctified_keys)
 
-        # 1. Resolve canonical 5-segment structural_id (without hijacking get_text's Royal Doors aliases)
+        # 1. Resolve canonical 5-segment structural_id (consulting Witness Cube + Hub aliases + Backbone 00)
         resolved_sid = None
         valid_bb_sids = None
+        cube_by_coord = cube.get("by_coordinate") or {}
+
         if hasattr(self, "atomic_corpus_db") and self.atomic_corpus_db:
             for cand_q in expanded_cands:
                 if cand_q in self.atomic_corpus_db:
@@ -1498,6 +1512,11 @@ class TextDBMixin:
                     break
         if not resolved_sid and backbone_sid:
             resolved_sid = backbone_sid
+        if not resolved_sid:
+            for cand_q in expanded_cands:
+                if cand_q in cube_by_coord:
+                    resolved_sid = cand_q
+                    break
         if is_presanctified_cherubic and not resolved_sid:
             resolved_sid = "LIT-CHERUBIC_HYMN_PRESANCTIFIED-GENERAL-GENERAL-1"
 
@@ -1593,6 +1612,8 @@ class TextDBMixin:
         }
         if resolved_sid in curated_backbone_pairs and not matched_indices:
             _add_indices(slot_idx_map.get(curated_backbone_pairs[resolved_sid], []))
+        if resolved_sid == "OCT-T1-SAT_VESPERS-CURATED-DOGMATIKON" and not matched_indices:
+            _add_indices(slot_idx_map.get("OCT-T1-SAT_VESPERS-DOGMATIKON-1", []))
 
         # If entry_rec has attesting irm_* witnesses in recension_witnesses and matched_indices is still empty,
         # pull shard collation witness_stack UIDs lazily so curated Shard 01..04 slots expose their collated Stage-1A scans
@@ -1617,6 +1638,8 @@ class TextDBMixin:
         stage1a_witnesses: list[dict] = []
         for ix in matched_indices:
             u = units_all[ix]
+            if is_process_epoch_tainted(u.get("epoch")):
+                continue
             if u.get("dup") and not include_duplicate_scans:
                 duplicate_scans_collapsed += 1
                 continue
@@ -1877,7 +1900,7 @@ class TextDBMixin:
         if in_prop:
             return "propers"
 
-        if tid.startswith(("horologion.", "liturgikon.", "ORD.", "HOR.", "LIT.", "components.")):
+        if tid.startswith(("horologion.", "liturgikon.", "ORD.", "HOR.", "LIT.", "components.", "hor.", "lit.", "trb.", "psa.", "typ.")):
             return "ordinaries"
         return "propers"
 
@@ -2293,6 +2316,21 @@ class TextDBMixin:
                     ref_cite = f" ({nums[0]}:{nums[1]})"
                 elif len(nums) == 1:
                     ref_cite = f" {nums[0]}"
+                elif len(nums) >= 5:
+                    ch = nums[0]
+                    v_list = [int(x) for x in nums[1:]]
+                    # Format contiguous ranges vs separate clauses cleanly
+                    # e.g. [10, 7, 3, 13, 16] -> 10:7; 3:13-16 vs [8, 22, 23, 27, 30] -> 8:22-23, 27-30
+                    if len(nums) == 5 and int(nums[2]) < int(nums[1]):
+                        ref_cite = f" ({nums[0]}:{nums[1]}; {nums[2]}:{nums[3]}–{nums[4]})"
+                    elif len(v_list) % 2 == 0 and all(v_list[i] <= v_list[i + 1] for i in range(0, len(v_list), 2)):
+                        segs = [
+                            f"{v_list[i]}–{v_list[i + 1]}" if v_list[i] != v_list[i + 1] else f"{v_list[i]}"
+                            for i in range(0, len(v_list), 2)
+                        ]
+                        ref_cite = f" ({ch}:{', '.join(segs)})"
+                    else:
+                        ref_cite = f" ({ch}:{', '.join(nums[1:])})"
                 elif rest:
                     ref_cite = f" ({rest.replace('_', ' ').title()})"
                 else:
@@ -2711,8 +2749,27 @@ class TextDBMixin:
                 if not item:
                     item = compile_sequential_text(custom_overlay, text_id, "Custom Overlay")
 
-        # 0. Primary Active Recension Lookup (including symbolic key expansion if needed)
+        # 0. Primary Active Recension Lookup (including symbolic key expansion & 5-seg dot round-trip if needed)
         candidate_keys = [text_id] + self._expand_symbolic_slot_key(text_id, context)
+        if isinstance(text_id, str) and "." in text_id:
+            dot_parts = text_id.strip().lower().split(".")
+            if len(dot_parts) == 5 and dot_parts[0] in _ALL_VALID_DOT_BOOKS_SET:
+                bi = self.resolve_slot_alias_bidirectional(text_id)
+                for leg_k in bi.get("legacy_3seg_ids") or []:
+                    if leg_k not in candidate_keys:
+                        candidate_keys.append(leg_k)
+                if dot_parts[0] == "men" and re.match(r"^\d{4}$", dot_parts[1]):
+                    mmdd = dot_parts[1]
+                    mm_dd = f"{mmdd[:2]}_{mmdd[2:]}"
+                    sec_slot = f"{dot_parts[3]}_{dot_parts[4]}" if dot_parts[4].isdigit() else dot_parts[3]
+                    for m_cand in (
+                        f"menaion.{mmdd}.{dot_parts[2]}.{sec_slot}",
+                        f"menaion.{mm_dd}.{dot_parts[2]}.{sec_slot}",
+                        f"menaion.{mmdd}.{sec_slot}",
+                        f"menaion.{mm_dd}.{sec_slot}",
+                    ):
+                        if m_cand not in candidate_keys:
+                            candidate_keys.append(m_cand)
         resolved_recension = None
 
         if not item:
@@ -2968,6 +3025,18 @@ class TextDBMixin:
         if m_wk_dy:
             book_part, item_part, wk, dy = m_wk_dy.groups()
             return f"{book_part.replace('_', ' ').title()} {item_part.replace('_', ' ').title()} (Week {wk}, Day {dy})"
+
+        dot_parts = key.strip().lower().split(".")
+        if len(dot_parts) == 5 and dot_parts[0] in _ALL_VALID_DOT_BOOKS_SET:
+            book_labels = {
+                "men": "Menaion", "oct": "Octoechos", "pen": "Pentecostarion", "typ": "Typikon",
+                "tri": "Triodion", "gmen": "General Menaion", "irm": "Irmologion", "lit": "Liturgicon",
+                "hor": "Horologion", "trb": "Trebnyk", "psa": "Psalter", "aka": "Akathist",
+                "syn": "Synaxarion", "lex": "Lexicon", "paralit": "Paraliturgical", "pedag": "Pedagogical",
+            }
+            bk = book_labels.get(dot_parts[0], dot_parts[0].upper())
+            rest = " ".join(p.replace("_", " ").title() for p in dot_parts[1:])
+            return f"{bk} {rest}"
 
         raw_base = key.split(".")[-1].lower()
         base = re.sub(r'_\d+$', '', raw_base)

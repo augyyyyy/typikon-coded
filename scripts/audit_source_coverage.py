@@ -140,8 +140,8 @@ def main():
     if missing_dolnytsky:
         print(f"  Sample Missing Section IDs:       {missing_dolnytsky[:15]}...")
 
-    # Write results to audit_results/
-    os.makedirs("audit_results", exist_ok=True)
+    # Write results to reports/audit_results/
+    os.makedirs("reports/audit_results", exist_ok=True)
     report = {
         "ordo": {
             "total_paragraphs": len(ordo_total),
@@ -156,9 +156,9 @@ def main():
             "missing": missing_dolnytsky
         }
     }
-    with open("audit_results/coverage_report.json", "w", encoding="utf-8") as f:
+    with open("reports/audit_results/coverage_report.json", "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)
-    print(f"\n[OK] Coverage Report saved to audit_results/coverage_report.json")
+    print(f"\n[OK] Coverage Report saved to reports/audit_results/coverage_report.json")
 
 if __name__ == "__main__":
     main()

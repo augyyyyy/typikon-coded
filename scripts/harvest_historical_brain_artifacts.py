@@ -13,16 +13,23 @@ import datetime
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-BRAIN_DIR = Path(r"C:\Users\augus\.gemini\antigravity\brain")
+BRAIN_DIR = Path(str(Path.home() / ".gemini" / "antigravity" / "brain"))
 
 # Destination directories
 DOCS_ARTIFACTS_DIR = PROJECT_ROOT / "docs" / "historical_artifacts"
 DOCS_EVIDENCE_DIR = PROJECT_ROOT / "docs" / "user_evidence"
 SCRIPTS_PIPELINES_DIR = PROJECT_ROOT / "scripts" / "archived_pipelines"
 DATA_CACHES_DIR = PROJECT_ROOT / "data" / "historical_data_caches"
-REGISTRY_PATH = PROJECT_ROOT / "ARTIFACT_REGISTRY.md"
+REGISTRY_PATH = PROJECT_ROOT / "reports" / "ARTIFACT_REGISTRY.md"
 
 WORKSPACE_KEYWORDS = ["typikon coded", "augyyyyy/typikon-coded", "typikon-coded"]
+
+
+def _sanitize_summary_for_registry(raw_summary: str, limit: int = 140) -> str:
+    """Strips Markdown file:/// links before length truncation so SGC-08b never sees half-sliced URIs."""
+    cleaned = re.sub(r"\[([^\]]+)\]\(file:///[^)]*\)", r"`\1`", raw_summary or "")
+    cleaned = re.sub(r"file:///[^\s)\]`\"'>]+", "<local-path>", cleaned)
+    return cleaned[:limit].strip()
 
 
 def ensure_dirs():
@@ -79,7 +86,7 @@ def extract_summary_doc(path: Path) -> tuple[str, str]:
         if not title:
             title = path.stem.replace("_", " ").title()
         
-        summary = " ".join(summary_lines[:3])[:140]
+        summary = _sanitize_summary_for_registry(" ".join(summary_lines[:3]), 140)
         if not summary:
             summary = "Technical artifact / research document"
         return title, summary
@@ -98,7 +105,7 @@ def extract_summary_py(path: Path) -> tuple[str, str]:
             doc_lines = [l.strip() for l in doc_match.group(1).splitlines() if l.strip()]
             title = doc_lines[0] if doc_lines else path.name
             summary = " ".join(doc_lines[1:3]) if len(doc_lines) > 1 else doc_lines[0]
-            return title[:60], summary[:140]
+            return title[:60], _sanitize_summary_for_registry(summary, 140)
         
         # Check top comments
         comment_lines = []
@@ -106,7 +113,7 @@ def extract_summary_py(path: Path) -> tuple[str, str]:
             if line.strip().startswith("#"):
                 comment_lines.append(line.strip().lstrip("#").strip())
         if comment_lines:
-            return comment_lines[0][:60], " ".join(comment_lines[1:3])[:140]
+            return comment_lines[0][:60], _sanitize_summary_for_registry(" ".join(comment_lines[1:3]), 140)
         
         return path.name, "Pipeline analysis / audit script"
     except Exception:

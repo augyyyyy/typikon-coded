@@ -36,14 +36,53 @@ class ComplineMixin:
         """
         offset = context.get("pascha_offset", None)
         day_of_week = context.get("day_of_week", 0)
-        
-        is_lenten = (offset is not None and -48 <= offset <= -8 and 
-                     day_of_week in (1, 2, 3, 4))  # Mon-Thu evenings
-        
-        if not is_lenten:
+        m_val = context.get("month", 0)
+        d_val = context.get("day", 0)
+        c_type = (
+            (rubrics and (rubrics.get("overrides", {}).get("compline_type") or rubrics.get("variables", {}).get("compline_type")))
+            or context.get("compline_type")
+            or ""
+        )
+
+        # Case 1: All-Night Vigil with Great Compline & Litiya (Dolnytsky §1.3.3 & §3.4.8 L1170-1182)
+        if c_type == "great_compline_vigil" or (m_val, d_val) in ((12, 25), (1, 6)):
+            return {
+                "is_great_compline": True,
+                "variant": "vigil_with_litiya",
+                "has_litiya": True,
+                "structure": {
+                    "part_1": {
+                        "psalms": [4, 6, 12, 24, 30, 90],
+                        "god_is_with_us": "solemn_festal_melody",
+                        "troparion": "festal_troparion",
+                        "note": "Part 1: Psalms + 'God is with us' + Troparion of the Feast",
+                    },
+                    "part_2": {
+                        "psalms": [50, 101],
+                        "prayer_of_manasseh": "horologion.prayer_of_manasseh",
+                        "kontakion": "festal_kontakion",
+                        "note": "Part 2: Psalms 50 & 101 + Prayer of Manasseh + Kontakion of the Feast",
+                    },
+                    "part_3": {
+                        "psalms": [69, 142],
+                        "doxology": {"type": "great_sung", "note": "Great Doxology (sung), followed immediately by Litiya and Blessing of Loaves"},
+                        "canon": None,
+                        "litiya_follows": True,
+                        "note": "Part 3: Psalms 69 & 142 + Great Doxology + Litiya + Aposticha + Blessing of Loaves",
+                    },
+                },
+                "prayer_st_ephrem": {"included": False},
+                "citation": "Dolnytsky §1.3.3 & §3.4.8 L1170-1182 — All-Night Vigil with Great Compline and Litiya",
+            }
+
+        is_cheesefare_gc = offset in (-54, -52)  # Cheesefare Tue/Thu (for Wed/Fri)
+        is_holy_week_gc = offset in (-6, -5)     # Great Mon/Tue
+        is_lenten = (offset is not None and -48 <= offset <= -9 and day_of_week in (1, 2, 3, 4, 5))
+
+        if not (is_lenten or is_cheesefare_gc or is_holy_week_gc or c_type in ("great_compline", "great_compline_lenten")):
             return {"is_great_compline": False}
-        
-        lent_week = ((offset + 48) // 7) + 1
+
+        lent_week = (((offset + 48) // 7) + 1) if (offset is not None and -48 <= offset <= -9) else None
         
         # Determine canon for Great Compline
         canon_config = None
@@ -117,6 +156,20 @@ class ComplineMixin:
            - Standard Weekday: Day Troparion + Temple + God of Fathers
            - Standard Friday: Standard logic (no "God of Fathers" special handling needed usually, but check rubrics)
         """
+        c_type = (
+            (rubrics and (rubrics.get("overrides", {}).get("compline_type") or rubrics.get("variables", {}).get("compline_type")))
+            or context.get("compline_type")
+            or ""
+        )
+        if c_type == "great_compline_vigil":
+            return {
+                "type": "troparia_stack",
+                "components": [
+                    {"type": "festal_troparion", "ref_key": "trop_feast"},
+                    {"type": "festal_kontakion", "ref_key": "kont_feast"},
+                ],
+                "citation": "Dolnytsky §3.4.8 L1178 — Troparion and Kontakion of the Feast at Great Compline Vigil",
+            }
         v_type = (rubrics and rubrics.get("variables", {}).get("vespers_type")) or context.get("vespers_type")
         if context.get("is_vigil") or v_type == "great_vespers_vigil":
             return {"type": "suppressed", "reason": "Compline omitted due to All-Night Vigil", "components": []}
@@ -358,14 +411,19 @@ class ComplineMixin:
                     "note": "Canon on the Crucifixion of the Lord and the Lamentation of the Theotokos by Symeon the Logothete"
                 }
 
-        # 1. Forefeasts of Nativity & Theophany (Dolnytsky Part III, line 496)
+        # 1. Dec 20 – Jan 14 Window (Dolnytsky §3.4.6 L992 & §3.5.5 L1750):
+        # From Dec 20 to Jan 14 inclusive, the Octoechos Canon to the Theotokos is NEVER taken.
+        m_val = context.get("month", 0)
+        d_val = context.get("day", 0)
+        in_dec20_jan14 = (m_val == 12 and d_val >= 20) or (m_val == 1 and 1 <= d_val <= 14)
         is_nativity_theophany_forefeast = (
-            context.get("is_forefeast") and (
-                context.get("feast_id") in ("nativity", "theophany") or
-                context.get("primary_feast_id") in ("nativity", "theophany") or
-                (context.get("month") == 12 and context.get("day", 0) >= 20) or
-                (context.get("month") == 1 and 2 <= context.get("day", 0) <= 5) or
-                ("nativity" in str(context.get("title", "")).lower() or "theophany" in str(context.get("title", "")).lower())
+            (m_val == 12 and 20 <= d_val <= 24)
+            or (m_val == 1 and 2 <= d_val <= 5)
+            or (
+                context.get("is_forefeast") and (
+                    context.get("feast_id") in ("nativity", "theophany") or
+                    context.get("primary_feast_id") in ("nativity", "theophany")
+                )
             )
         )
         if is_nativity_theophany_forefeast:
@@ -374,7 +432,17 @@ class ComplineMixin:
                 "subject": "canon_forefeast",
                 "book": "menaion",
                 "source": "canon_forefeast",
-                "note": "Canon of the Forefeast from the Menaion"
+                "octoechos_theotokos_suppressed": True,
+                "note": "Canon of the Forefeast from the Menaion (Octoechos Theotokos Canon omitted, Dolnytsky §3.4.6 L992)",
+            }
+        if in_dec20_jan14:
+            return {
+                "type": "suppressed",
+                "subject": "none",
+                "book": "none",
+                "source": "none",
+                "octoechos_theotokos_suppressed": True,
+                "note": "Octoechos Canon to the Theotokos is omitted from Dec 20 to Jan 14 (Dolnytsky §3.4.6 L992 & §3.5.5 L1750)",
             }
 
         # 2. General Forefeasts and Afterfeasts (Dolnytsky Part II, Case 9 line 279, Case 14 line 410)

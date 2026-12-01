@@ -1,8 +1,9 @@
+from pathlib import Path
 import json
 import os
 import re
 
-DB_DIR = r"c:\Users\augus\PycharmProjects\MyFirstGui\json_db"
+DB_DIR = str(Path(__file__).resolve().parent.parent / "json_db")
 HOROLOGION_PATH = os.path.join(DB_DIR, "stamford", "text_horologion.json")
 REGISTRY_PATH = os.path.join(DB_DIR, "00_master_key_registry.json")
 

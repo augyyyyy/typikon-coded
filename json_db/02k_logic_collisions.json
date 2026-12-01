@@ -91,7 +91,7 @@
           "rubric": {
             "vespers_param": "10 Stichera: 3 Res, 3 Cross, 4 Feast.",
             "matins_canon": "Res 4, Cross 4, Feast 6. Katavasia of Feast.",
-            "liturgy_type": "Basl",
+            "liturgy_type": "Basil",
             "notes": "Cross Veneration takes precedence at Doxology.",
             "variables": {
               "vespers_stichera_distribution": {
@@ -1015,39 +1015,88 @@
               "suppress_saints": true,
               "hours_troparia": {
                 "mode": "standard",
-                "components": ["trop_resurrection", "glory", "trop_feast"]
+                "components": [
+                  "trop_resurrection",
+                  "glory",
+                  "trop_feast"
+                ]
               },
-              "hours_kontakion": {"1": "feast", "3": "triodion", "6": "feast", "9": "triodion"},
+              "hours_kontakion": {
+                "1": "feast",
+                "3": "triodion",
+                "6": "feast",
+                "9": "triodion"
+              },
               "vespers_stichera_distribution": {
                 "total_count": 10,
                 "distribution": [
-                  {"source": "octoechos", "type": "resurrection", "qty": 4},
-                  {"source": "triodion", "qty": 3},
-                  {"source": "menaion", "type": "forefeast", "qty": 3}
+                  {
+                    "source": "octoechos",
+                    "type": "resurrection",
+                    "qty": 4
+                  },
+                  {
+                    "source": "triodion",
+                    "qty": 3
+                  },
+                  {
+                    "source": "menaion",
+                    "type": "forefeast",
+                    "qty": 3
+                  }
                 ],
                 "glory": "triodion.doxasticon",
                 "both_now": "dogmatikon_current_tone"
               },
               "aposticha_distribution": {
                 "total_count": 4,
-                "distribution": [{"source": "octoechos", "type": "resurrection", "qty": 4}],
+                "distribution": [
+                  {
+                    "source": "octoechos",
+                    "type": "resurrection",
+                    "qty": 4
+                  }
+                ],
                 "glory": "triodion.doxasticon",
                 "both_now": "menaion.forefeast.doxasticon"
               },
               "matins_canon_distribution": {
                 "distribution": [
-                  {"source": "octoechos", "type": "resurrection", "qty": 4, "irmos": true},
-                  {"source": "octoechos", "type": "theotokos", "qty": 2},
-                  {"source": "menaion", "type": "forefeast", "qty": 4},
-                  {"source": "triodion", "qty": 4}
+                  {
+                    "source": "octoechos",
+                    "type": "resurrection",
+                    "qty": 4,
+                    "irmos": true
+                  },
+                  {
+                    "source": "octoechos",
+                    "type": "theotokos",
+                    "qty": 2
+                  },
+                  {
+                    "source": "menaion",
+                    "type": "forefeast",
+                    "qty": 4
+                  },
+                  {
+                    "source": "triodion",
+                    "qty": 4
+                  }
                 ],
                 "katavasia": "katavasia_meeting"
               },
               "praises_distribution": {
                 "total_count": 8,
                 "distribution": [
-                  {"source": "octoechos", "type": "resurrection", "qty": 5},
-                  {"source": "triodion", "qty": 3}
+                  {
+                    "source": "octoechos",
+                    "type": "resurrection",
+                    "qty": 5
+                  },
+                  {
+                    "source": "triodion",
+                    "qty": 3
+                  }
                 ],
                 "glory": "triodion.doxasticon",
                 "both_now": "most_blessed_art_thou"
@@ -1242,26 +1291,56 @@
               "vespers_stichera_distribution": {
                 "total_count": 10,
                 "distribution": [
-                  {"source": "octoechos", "type": "resurrection", "qty": 3},
-                  {"source": "triodion", "qty": 4},
-                  {"source": "menaion", "type": "forefeast", "qty": 3}
+                  {
+                    "source": "octoechos",
+                    "type": "resurrection",
+                    "qty": 3
+                  },
+                  {
+                    "source": "triodion",
+                    "qty": 4
+                  },
+                  {
+                    "source": "menaion",
+                    "type": "forefeast",
+                    "qty": 3
+                  }
                 ],
                 "glory": "triodion.doxasticon",
                 "both_now": "dogmatikon_current_tone"
               },
               "matins_canon_distribution": {
                 "distribution": [
-                  {"source": "octoechos", "type": "resurrection", "qty": 4, "irmos": true},
-                  {"source": "menaion", "type": "forefeast", "qty": 4},
-                  {"source": "triodion", "qty": 6}
+                  {
+                    "source": "octoechos",
+                    "type": "resurrection",
+                    "qty": 4,
+                    "irmos": true
+                  },
+                  {
+                    "source": "menaion",
+                    "type": "forefeast",
+                    "qty": 4
+                  },
+                  {
+                    "source": "triodion",
+                    "qty": 6
+                  }
                 ],
                 "katavasia": "katavasia_meatfare"
               },
               "praises_distribution": {
                 "total_count": 8,
                 "distribution": [
-                  {"source": "octoechos", "type": "resurrection", "qty": 4},
-                  {"source": "triodion", "qty": 4}
+                  {
+                    "source": "octoechos",
+                    "type": "resurrection",
+                    "qty": 4
+                  },
+                  {
+                    "source": "triodion",
+                    "qty": 4
+                  }
                 ],
                 "glory": "triodion.doxasticon",
                 "both_now": "most_blessed_art_thou"
@@ -1286,27 +1365,61 @@
               "vespers_stichera_distribution": {
                 "total_count": 10,
                 "distribution": [
-                  {"source": "octoechos", "type": "resurrection", "qty": 4},
-                  {"source": "triodion", "qty": 3},
-                  {"source": "menaion", "type": "forefeast", "qty": 3}
+                  {
+                    "source": "octoechos",
+                    "type": "resurrection",
+                    "qty": 4
+                  },
+                  {
+                    "source": "triodion",
+                    "qty": 3
+                  },
+                  {
+                    "source": "menaion",
+                    "type": "forefeast",
+                    "qty": 3
+                  }
                 ],
                 "glory": "triodion.doxasticon",
                 "both_now": "dogmatikon_current_tone"
               },
               "matins_canon_distribution": {
                 "distribution": [
-                  {"source": "octoechos", "type": "resurrection", "qty": 4, "irmos": true},
-                  {"source": "octoechos", "type": "theotokos", "qty": 2},
-                  {"source": "menaion", "type": "forefeast", "qty": 4},
-                  {"source": "triodion", "qty": 4}
+                  {
+                    "source": "octoechos",
+                    "type": "resurrection",
+                    "qty": 4,
+                    "irmos": true
+                  },
+                  {
+                    "source": "octoechos",
+                    "type": "theotokos",
+                    "qty": 2
+                  },
+                  {
+                    "source": "menaion",
+                    "type": "forefeast",
+                    "qty": 4
+                  },
+                  {
+                    "source": "triodion",
+                    "qty": 4
+                  }
                 ],
                 "katavasia": "katavasia_meeting"
               },
               "praises_distribution": {
                 "total_count": 8,
                 "distribution": [
-                  {"source": "octoechos", "type": "resurrection", "qty": 5},
-                  {"source": "triodion", "qty": 3}
+                  {
+                    "source": "octoechos",
+                    "type": "resurrection",
+                    "qty": 5
+                  },
+                  {
+                    "source": "triodion",
+                    "qty": 3
+                  }
                 ],
                 "glory": "triodion.doxasticon",
                 "both_now": "most_blessed_art_thou"
@@ -1344,8 +1457,16 @@
               "vespers_stichera_distribution": {
                 "total_count": 6,
                 "distribution": [
-                  {"source": "menaion", "type": "forefeast", "qty": 3},
-                  {"source": "menaion", "type": "saint", "qty": 3}
+                  {
+                    "source": "menaion",
+                    "type": "forefeast",
+                    "qty": 3
+                  },
+                  {
+                    "source": "menaion",
+                    "type": "saint",
+                    "qty": 3
+                  }
                 ]
               }
             }
@@ -1381,21 +1502,42 @@
               "vespers_stichera_distribution": {
                 "total_count": 6,
                 "distribution": [
-                  {"source": "menaion", "type": "forefeast", "qty": 3},
-                  {"source": "triodion", "type": "fathers", "qty": 3}
+                  {
+                    "source": "menaion",
+                    "type": "forefeast",
+                    "qty": 3
+                  },
+                  {
+                    "source": "triodion",
+                    "type": "fathers",
+                    "qty": 3
+                  }
                 ]
               },
               "matins_canon_distribution": {
                 "distribution": [
-                  {"source": "menaion", "type": "forefeast", "qty": 6, "irmos": true},
-                  {"source": "triodion", "type": "fathers", "qty": 8}
+                  {
+                    "source": "menaion",
+                    "type": "forefeast",
+                    "qty": 6,
+                    "irmos": true
+                  },
+                  {
+                    "source": "triodion",
+                    "type": "fathers",
+                    "qty": 8
+                  }
                 ],
                 "katavasia": "katavasia_triodion"
               },
               "praises_distribution": {
                 "total_count": 4,
                 "distribution": [
-                  {"source": "triodion", "type": "fathers", "qty": 4}
+                  {
+                    "source": "triodion",
+                    "type": "fathers",
+                    "qty": 4
+                  }
                 ],
                 "glory": "triodion.fathers.doxasticon",
                 "both_now": "menaion.forefeast.doxasticon"
@@ -1424,124 +1566,14 @@
               "vespers_stichera_distribution": {
                 "total_count": 10,
                 "distribution": [
-                  {"source": "octoechos", "type": "resurrection", "qty": 4},
-                  {"source": "triodion", "qty": 3},
-                  {"source": "menaion", "type": "feast", "qty": 3}
-                ],
-                "glory": "triodion.doxasticon",
-                "both_now": "dogmatikon_current_tone"
-              },
-              "matins_canon_distribution": {
-                "distribution": [
-                  {"source": "octoechos", "type": "resurrection", "qty": 4, "irmos": true},
-                  {"source": "octoechos", "type": "theotokos", "qty": 2},
-                  {"source": "triodion", "qty": 4},
-                  {"source": "menaion", "type": "feast", "qty": 4}
-                ],
-                "katavasia": "katavasia_meeting"
-              },
-              "praises_distribution": {
-                "total_count": 8,
-                "distribution": [
-                  {"source": "octoechos", "type": "resurrection", "qty": 5},
-                  {"source": "triodion", "qty": 3}
-                ],
-                "glory": "triodion.doxasticon",
-                "both_now": "most_blessed_art_thou"
-              }
-            }
-          }
-        },
-        {
-          "movable_cycle": "Triodion",
-          "movable_day": "Sunday_Prodigal_Son",
-          "rubric": {
-            "source_ref": "Dolnytsky_Typikon_Master.md:3.6.3.I",
-            "vespers_param": "10 Stichera: 4 Res, 3 Triodion, 3 Feast.",
-            "matins_canon": "Res 4, Theotokos 2, Triodion 4, Feast 4. Katavasia of the Meeting.",
-            "liturgy_type": "Chrysostom",
-            "variables": {
-              "feast_id": "meeting",
-              "is_afterfeast": true,
-              "is_fore_or_afterfeast": true,
-              "suppress_saints": true,
-              "matins_polyeleos_add": "psalm_136_waters_of_babylon",
-              "vespers_stichera_distribution": {
-                "total_count": 10,
-                "distribution": [
-                  {"source": "octoechos", "type": "resurrection", "qty": 4},
-                  {"source": "triodion", "qty": 3},
-                  {"source": "menaion", "type": "feast", "qty": 3}
-                ],
-                "glory": "triodion.doxasticon",
-                "both_now": "dogmatikon_current_tone"
-              },
-              "matins_canon_distribution": {
-                "distribution": [
-                  {"source": "octoechos", "type": "resurrection", "qty": 4, "irmos": true},
-                  {"source": "octoechos", "type": "theotokos", "qty": 2},
-                  {"source": "triodion", "qty": 4},
-                  {"source": "menaion", "type": "feast", "qty": 4}
-                ],
-                "katavasia": "katavasia_meeting"
-              },
-              "praises_distribution": {
-                "total_count": 8,
-                "distribution": [
-                  {"source": "octoechos", "type": "resurrection", "qty": 5},
-                  {"source": "triodion", "qty": 3}
-                ],
-                "glory": "triodion.doxasticon",
-                "both_now": "most_blessed_art_thou"
-              }
-            }
-          }
-        },
-        {
-          "movable_cycle": "Triodion",
-          "movable_day": "Sunday_Meatfare",
-          "rubric": {
-            "source_ref": "Dolnytsky_Typikon_Master.md:3.6.3.I",
-            "vespers_param": "10 Stichera: 3 Res, 4 Triodion, 3 Feast.",
-            "matins_canon": "Res 4, Theotokos 2, Triodion 4, Feast 4. Katavasia of the Meeting.",
-            "liturgy_type": "Chrysostom",
-            "variables": {
-              "title": "AFTERFEAST OF THE ENCOUNTER & SUNDAY OF THE LAST JUDGEMENT",
-              "feast_id": "meeting",
-              "is_afterfeast": true,
-              "is_fore_or_afterfeast": true,
-              "suppress_saints": true,
-              "matins_polyeleos_add": "psalm_136_waters_of_babylon",
-              "hours_troparia": {
-                "mode": "standard",
-                "components": [
-                  "trop_resurrection",
-                  "glory",
-                  "trop_feast"
-                ]
-              },
-              "hours_kontakion": {
-                "1": "triodion",
-                "3": "feast",
-                "6": "triodion",
-                "9": "feast"
-              },
-              "vestment_color": {
-                "color": "gold",
-                "alt": "blue_for_the_feast",
-                "citation": "Dolnytsky: Bright gold or blue for feast"
-              },
-              "vespers_stichera_distribution": {
-                "total_count": 10,
-                "distribution": [
                   {
                     "source": "octoechos",
                     "type": "resurrection",
-                    "qty": 3
+                    "qty": 4
                   },
                   {
                     "source": "triodion",
-                    "qty": 4
+                    "qty": 3
                   },
                   {
                     "source": "menaion",
@@ -1578,6 +1610,175 @@
                 "katavasia": "katavasia_meeting"
               },
               "praises_distribution": {
+                "total_count": 8,
+                "distribution": [
+                  {
+                    "source": "octoechos",
+                    "type": "resurrection",
+                    "qty": 5
+                  },
+                  {
+                    "source": "triodion",
+                    "qty": 3
+                  }
+                ],
+                "glory": "triodion.doxasticon",
+                "both_now": "most_blessed_art_thou"
+              }
+            }
+          }
+        },
+        {
+          "movable_cycle": "Triodion",
+          "movable_day": "Sunday_Prodigal_Son",
+          "rubric": {
+            "source_ref": "Dolnytsky_Typikon_Master.md:3.6.3.I",
+            "vespers_param": "10 Stichera: 4 Res, 3 Triodion, 3 Feast.",
+            "matins_canon": "Res 4, Theotokos 2, Triodion 4, Feast 4. Katavasia of the Meeting.",
+            "liturgy_type": "Chrysostom",
+            "variables": {
+              "feast_id": "meeting",
+              "is_afterfeast": true,
+              "is_fore_or_afterfeast": true,
+              "suppress_saints": true,
+              "matins_polyeleos_add": "psalm_136_waters_of_babylon",
+              "vespers_stichera_distribution": {
+                "total_count": 10,
+                "distribution": [
+                  {
+                    "source": "octoechos",
+                    "type": "resurrection",
+                    "qty": 4
+                  },
+                  {
+                    "source": "triodion",
+                    "qty": 3
+                  },
+                  {
+                    "source": "menaion",
+                    "type": "feast",
+                    "qty": 3
+                  }
+                ],
+                "glory": "triodion.doxasticon",
+                "both_now": "dogmatikon_current_tone"
+              },
+              "matins_canon_distribution": {
+                "distribution": [
+                  {
+                    "source": "octoechos",
+                    "type": "resurrection",
+                    "qty": 4,
+                    "irmos": true
+                  },
+                  {
+                    "source": "octoechos",
+                    "type": "theotokos",
+                    "qty": 2
+                  },
+                  {
+                    "source": "triodion",
+                    "qty": 4
+                  },
+                  {
+                    "source": "menaion",
+                    "type": "feast",
+                    "qty": 4
+                  }
+                ],
+                "katavasia": "katavasia_meeting"
+              },
+              "praises_distribution": {
+                "total_count": 8,
+                "distribution": [
+                  {
+                    "source": "octoechos",
+                    "type": "resurrection",
+                    "qty": 5
+                  },
+                  {
+                    "source": "triodion",
+                    "qty": 3
+                  }
+                ],
+                "glory": "triodion.doxasticon",
+                "both_now": "most_blessed_art_thou"
+              }
+            }
+          }
+        },
+        {
+          "movable_cycle": "Triodion",
+          "movable_day": "Sunday_Meatfare",
+          "rubric": {
+            "source_ref": "Dolnytsky_Typikon_Master.md:3.6.3 (Post-Apodosis)",
+            "vespers_param": "10 Stichera: 6 Res, 4 Triodion.",
+            "matins_canon": "Res 4, Cross-Res 2, Theotokos 2, Triodion 6. Katavasia of Meatfare (Tone VI).",
+            "liturgy_type": "Chrysostom",
+            "variables": {
+              "title": "SUNDAY OF THE LAST JUDGEMENT (MEATFARE)",
+              "is_afterfeast": false,
+              "is_fore_or_afterfeast": false,
+              "suppress_saints": true,
+              "matins_polyeleos_add": "psalm_136_waters_of_babylon",
+              "hours_troparia": {
+                "mode": "standard",
+                "components": [
+                  "trop_resurrection"
+                ]
+              },
+              "hours_kontakion": {
+                "1": "triodion",
+                "3": "triodion",
+                "6": "triodion",
+                "9": "triodion"
+              },
+              "vestment_color": {
+                "color": "gold",
+                "citation": "Dolnytsky: Sunday of the Last Judgement"
+              },
+              "vespers_stichera_distribution": {
+                "total_count": 10,
+                "distribution": [
+                  {
+                    "source": "octoechos",
+                    "type": "resurrection",
+                    "qty": 6
+                  },
+                  {
+                    "source": "triodion",
+                    "qty": 4
+                  }
+                ],
+                "glory": "triodion.doxasticon",
+                "both_now": "dogmatikon_current_tone"
+              },
+              "matins_canon_distribution": {
+                "distribution": [
+                  {
+                    "source": "octoechos",
+                    "type": "resurrection",
+                    "qty": 4,
+                    "irmos": true
+                  },
+                  {
+                    "source": "octoechos",
+                    "type": "cross_res",
+                    "qty": 2
+                  },
+                  {
+                    "source": "octoechos",
+                    "type": "theotokos",
+                    "qty": 2
+                  },
+                  {
+                    "source": "triodion",
+                    "qty": 6
+                  }
+                ],
+                "katavasia": "katavasia_meatfare"
+              },
+              "praises_distribution": {
                 "total_count": 9,
                 "distribution": [
                   {
@@ -1598,16 +1799,11 @@
                 "distribution": [
                   {
                     "source": "octoechos",
-                    "qty": 4
+                    "qty": 6
                   },
                   {
                     "source": "triodion",
-                    "qty": 4
-                  },
-                  {
-                    "source": "menaion",
-                    "type": "feast",
-                    "qty": 4
+                    "qty": 6
                   }
                 ]
               },
@@ -1735,23 +1931,44 @@
               "vespers_stichera_distribution": {
                 "total_count": 6,
                 "distribution": [
-                  {"source": "menaion", "type": "feast", "qty": 3},
-                  {"source": "triodion", "type": "fathers", "qty": 3}
+                  {
+                    "source": "menaion",
+                    "type": "feast",
+                    "qty": 3
+                  },
+                  {
+                    "source": "triodion",
+                    "type": "fathers",
+                    "qty": 3
+                  }
                 ],
                 "glory": "triodion.fathers.doxasticon",
                 "both_now": "menaion.feast.doxasticon"
               },
               "matins_canon_distribution": {
                 "distribution": [
-                  {"source": "menaion", "type": "feast", "qty": 6, "irmos": true},
-                  {"source": "triodion", "type": "fathers", "qty": 8}
+                  {
+                    "source": "menaion",
+                    "type": "feast",
+                    "qty": 6,
+                    "irmos": true
+                  },
+                  {
+                    "source": "triodion",
+                    "type": "fathers",
+                    "qty": 8
+                  }
                 ],
                 "katavasia": "irmos_last_canon"
               },
               "praises_distribution": {
                 "total_count": 4,
                 "distribution": [
-                  {"source": "triodion", "type": "fathers", "qty": 4}
+                  {
+                    "source": "triodion",
+                    "type": "fathers",
+                    "qty": 4
+                  }
                 ],
                 "glory": "triodion.fathers.doxasticon",
                 "both_now": "menaion.feast.doxasticon"
@@ -3137,6 +3354,41 @@
           }
         }
       ]
+    },
+    "06-24": {
+      "feast_name": "Nativity of St. John the Baptist",
+      "rules": [
+        {
+          "movable_cycle": "Pentecostarion",
+          "movable_day": "Feast_Eucharist",
+          "rubric": {
+            "vespers_param": "10 Stichera: 5 Feast of Eucharist, 5 Nativity of St. John the Baptist.",
+            "matins_canon": "Eucharist 6, Nativity of St. John the Baptist 8.",
+            "liturgy_type": "Chrysostom",
+            "notes": "Dolnytsky Part V: When Most Holy Eucharist (+60) coincides with Nativity of St. John the Baptist (June 24).",
+            "variables": {
+              "vespers_stichera_distribution": {
+                "total_count": 10,
+                "distribution": [
+                  {
+                    "source": "pentecostarion",
+                    "type": "feast",
+                    "qty": 5
+                  },
+                  {
+                    "source": "menaion",
+                    "type": "saint",
+                    "qty": 5
+                  }
+                ],
+                "glory": "feast_doxastikon",
+                "both_now": "feast_theotokion"
+              },
+              "liturgy_type": "liturgy_chrysostom"
+            }
+          }
+        }
+      ]
     }
   },
   "floating_collisions": {
@@ -3251,7 +3503,8 @@
         "source_ref": "Dolnytsky Part III (Menaion): Sunday of the Forefathers (Dec 11-17)",
         "notes": "Dolnytsky Part III: Second Sunday before the Nativity of Christ.",
         "variables": {
-          "rank": "rank_polyeleos",
+          "rank": "rank_simple",
+          "has_polyeleos": false,
           "liturgy_readings": {
             "prokeimenon": {
               "tone": 8,
@@ -3304,7 +3557,8 @@
         "source_ref": "Dolnytsky Part III (Menaion): Sunday of the Holy Fathers (Dec 18-24)",
         "notes": "Dolnytsky Part III: Sunday immediately before the Nativity of Christ.",
         "variables": {
-          "rank": "rank_polyeleos",
+          "rank": "rank_simple",
+          "has_polyeleos": false,
           "liturgy_readings": {
             "prokeimenon": {
               "tone": 8,
@@ -3357,7 +3611,8 @@
         "source_ref": "Dolnytsky Part III (Menaion): Sunday after the Nativity (Dec 26-31)",
         "notes": "Dolnytsky Part III: Commemoration of King David, Joseph the Betrothed, and James the Brother of the Lord.",
         "variables": {
-          "rank": "rank_polyeleos",
+          "rank": "rank_simple",
+          "has_polyeleos": false,
           "liturgy_readings": {
             "prokeimenon": {
               "tone": 4,
@@ -3384,7 +3639,8 @@
         "source_ref": "Dolnytsky Part III (Menaion): Synaxis on Monday Dec 26 with Holy Kinsmen",
         "notes": "Dolnytsky Part III: When Dec 26 is Monday, Kinsmen service transferred to Monday.",
         "variables": {
-          "rank": "rank_polyeleos",
+          "rank": "rank_simple",
+          "has_polyeleos": false,
           "liturgy_readings": {
             "prokeimenon": {
               "tone": 4,

@@ -148,10 +148,23 @@ class VespersFormatterMixin:
             context.get("dolnytsky_rank") in ["forefeast", "afterfeast", "apodosis"]
         )
         rank_val = context.get("rank") or context.get("variables", {}).get("rank")
+        is_lord_or_theotokos_feast = bool(
+            context.get("feast_level") in ("lord", "theotokos")
+            or context.get("dolnytsky_rank") in ("LORD", "THEOTOKOS", "MOG")
+            or context.get("dolnytsky_rank_code") in ("[LORD]", "[MOG]")
+            or rank_val in (1, "rank_vigil_lord", "rank_vigil_theotokos")
+        )
+        suppress_oct = bool(
+            context.get("suppress_octoechos")
+            or context.get("variables", {}).get("suppress_octoechos")
+        )
         is_poly_or_vigil_saint = bool(
-            rank_val in ("rank_polyeleos", "rank_vigil", "rank_vigil_saint", 2, 3)
-            or context.get("has_polyeleos")
-            or context.get("variables", {}).get("has_polyeleos")
+            not is_lord_or_theotokos_feast
+            and (
+                rank_val in ("rank_polyeleos", "rank_vigil", "rank_vigil_saint", 2, 3)
+                or context.get("has_polyeleos")
+                or context.get("variables", {}).get("has_polyeleos")
+            )
         )
         has_saint_dox = bool(
             glory_val
@@ -159,16 +172,16 @@ class VespersFormatterMixin:
             and "if appointed" not in str(glory_val).lower()
             and "if_appointed" not in str(glory_val).lower()
         )
-        if is_weekday_stich and not is_fore_after_stich and not is_poly_or_vigil_saint and context.get("saints") and str(both_now_val) in ("octoechos.theotokion_daily", "theotokion_daily", "stavrotheotokion", "theotokion", "menaion.theotokion"):
+        if is_weekday_stich and not is_fore_after_stich and not is_lord_or_theotokos_feast and not is_poly_or_vigil_saint and context.get("saints") and str(both_now_val) in ("octoechos.theotokion_daily", "theotokion_daily", "stavrotheotokion", "theotokion", "menaion.theotokion"):
             if has_saint_dox:
                 both_now_human = "Theotokion from the Octoechos in the tone of the Doxastikon"
             elif context.get("day_of_week") in (3, 5):
                 both_now_human = "Stavrotheotokion from the Menaion"
             else:
                 both_now_human = "Theotokion from the Menaion"
-        elif 0 < context.get("day_of_week", 0) <= 6 and not is_fore_after_stich and context.get("is_small_vespers") and "theotokion" in both_now_human.lower():
+        elif 0 < context.get("day_of_week", 0) <= 6 and not is_fore_after_stich and not is_lord_or_theotokos_feast and context.get("is_small_vespers") and "theotokion" in both_now_human.lower():
             both_now_human = "Theotokion from the Octoechos in the tone of the Doxastikon"
-        elif 0 < context.get("day_of_week", 0) <= 6 and not is_fore_after_stich and is_poly_or_vigil_saint and ("dogmatikon" in both_now_human.lower() or "theotokion" in both_now_human.lower()):
+        elif 0 < context.get("day_of_week", 0) <= 6 and not is_fore_after_stich and not is_lord_or_theotokos_feast and not suppress_oct and is_poly_or_vigil_saint and ("dogmatikon" in both_now_human.lower() or "theotokion" in both_now_human.lower()):
             is_vigil_saint = rank_val in ("rank_vigil", "rank_vigil_saint", 2) or context.get("dolnytsky_rank_code") == "[VIGIL]"
             tone_rom = self._roman_tone(context.get("tone", 1)) if hasattr(self, "_roman_tone") else context.get("tone", 1)
             if is_vigil_saint:
@@ -395,6 +408,12 @@ class VespersFormatterMixin:
                         parts.append(f"the Troparion {ref}{saint_t_suffix}")
                     else:
                         parts.append(f"the Troparion of the {ref}{saint_t_suffix}")
+        # Deduplicate single-feast Dismissal Troparia (e.g. "the Troparion of the Nativity; Glory, Both now: Troparion of the Nativity")
+        if len(parts) == 2 and parts[1].lower().startswith("glory, both now:"):
+            first_norm = re.sub(r'^the\s+', '', parts[0].strip(), flags=re.IGNORECASE).lower()
+            second_norm = re.sub(r'^glory,\s*both\s*now:\s*(?:the\s+)?', '', parts[1].strip(), flags=re.IGNORECASE).lower()
+            if first_norm == second_norm:
+                parts = [f"{parts[0]} (thrice at All-Night Vigil, or once at Vespers)"]
         return "**At the Dismissal Troparia:** We sing " + "; ".join(parts) + "."
 
 
@@ -444,4 +463,26 @@ class VespersFormatterMixin:
             f"  - Epistle: {epistle}\n"
             f"  - Gospel: {gospel} (from {sources})"
         )
+
+
+    def _format_resolve_litya_content(self, res, context):
+        if not isinstance(res, dict) or not res.get("included"):
+            return ""
+        fname = self._get_feast_display_name(context, form="short")
+        stich_parts = []
+        for s in res.get("stichera", []):
+            qty = s.get("qty", "all")
+            typ = str(s.get("type", ""))
+            if "feast" in typ:
+                stich_parts.append(f"{qty} Idiomela Stichera of {fname}")
+            else:
+                sname = self._get_saint_display_name(context, 0, form="short")
+                stich_parts.append(f"{qty} Stichera of {sname}")
+        joined = ", and ".join(stich_parts) if stich_parts else f"Idiomela Stichera of {fname}"
+        return f"**At the Litiya:** Procession to the narthex; we sing {joined}; Glory, Both now: Doxastikon of {fname}."
+
+
+    def _format_resolve_litiya_stichera(self, res, context):
+        return self._format_resolve_litya_content(res, context)
+
 

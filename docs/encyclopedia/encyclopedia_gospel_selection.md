@@ -65,7 +65,7 @@ If a Great Feast of the Lord (Rank 1, e.g., Pentecost, Nativity, Theophany, Tran
 
 ## 6. Code Mapping
 - Eothinon calculations are performed in `engine/calendar.py` via `calculate_eothinon_gospel(context)`.
-- Gospel pericope lookup for Matins is resolved in `resolve_matins_gospel(context)` in [matins.py](file:///c:/Users/augus/OneDrive/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/matins.py).
+- Gospel pericope lookup for Matins is resolved in `resolve_matins_gospel(context)` in [matins.py](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/engine/resolvers/matins.py).
 
 ## 7. Authority & Citations
 - **Lucan Jump, Sundays Before/After, and Eothina Cycle:** *Authority: Dolnytsky Part III, Lines 460-506*

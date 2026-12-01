@@ -11,8 +11,8 @@
     "gemini-4-argon",
     "gemini-4-hydrogen"
   ],
-  "subagent_dispatch_model": "flash",
+  "subagent_dispatch_model": "inherit",
   "enforce_pre_invocation_pin": false,
   "third_party_models_banned": true,
-  "updated_at_utc": "2026-11-27T04:13:00Z"
+  "updated_at_utc": "2026-11-30T16:47:05.935880+00:00"
 }

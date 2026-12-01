@@ -154,17 +154,28 @@ class CeremonialMixin:
         # Nov 15 to Dec 24 inclusive
         is_nativity_fast = (month == 11 and day >= 15) or (month == 12 and day <= 24)
         if is_nativity_fast:
+            # Strict Forefeast of Nativity (Dec 20–23): no fish even on Sat/Sun or Polyeleos
+            if month == 12 and 20 <= day <= 23:
+                if day_of_week in (6, 0):
+                    return {"type": "oil_and_wine", "note": "Forefeast of Nativity: Wine and oil permitted on Saturday and Sunday (no fish)",
+                            "citation": "Dolnytsky §3.3.1 & Appendix — Forefeast of Nativity (Dec 20–23)"}
+                if day_of_week in (2, 4):
+                    return {"type": "oil_and_wine", "note": "Forefeast of Nativity: Oil and wine permitted (abstinence from meat, dairy, and fish)",
+                            "citation": "Dolnytsky §3.3.1 & Appendix — Forefeast of Nativity (Dec 20–23)"}
+                return {"type": "fast_day", "note": "Forefeast of Nativity: Strict abstinence from meat, dairy, fish, wine, and oil",
+                        "citation": "Dolnytsky §3.3.1 & Appendix — Forefeast of Nativity (Dec 20–23)"}
+
             has_poly = (
                 context.get("has_polyeleos")
                 or context.get("variables", {}).get("has_polyeleos")
                 or "POL" in rank_code
                 or "POLUELEOS" in rank_code
             )
-            # Great Feasts (Rank 1/2), Vigils (Rank 3), Polyeleos or Afterfeasts -> Fish permitted (or wine/oil on Wed/Fri)
+            # Great Feasts (Rank 1/2), Vigils (Rank 3), Polyeleos or Afterfeasts (e.g. Nov 22–25 Entrance) -> Fish permitted
             if rank_val <= 3 or any(r in rank_code for r in ("LORD", "THEOTOKOS", "MOG", "VIGIL")) or has_poly:
                 return {"type": "fish_permitted", "note": "Nativity Fast: Fish, wine, and oil permitted for the feast",
                         "citation": "Dolnytsky §3.3.1 Lines 2240–2250 & Appendix"}
-            elif (context.get("is_afterfeast") or context.get("is_fore_or_afterfeast")):
+            elif context.get("is_afterfeast") or context.get("is_apodosis"):
                 return {"type": "fish_permitted" if day_of_week not in (3, 5) else "oil_and_wine", 
                         "note": "Nativity Fast: Fish, wine, and oil permitted (afterfeast)" if day_of_week not in (3, 5) else "Nativity Fast: Wine and oil permitted (afterfeast)",
                         "citation": "Dolnytsky §3.3.1 Lines 2240–2250 & Appendix"}
@@ -191,7 +202,7 @@ class CeremonialMixin:
             elif rank_val == 4 or "POL" in rank_code or "POLUELEOS" in rank_code:
                 return {"type": "oil_and_wine", "note": "Oil and wine permitted for the feast",
                         "citation": "Dolnytsky Appendix — Festal relaxation"}
-            elif (context.get("is_afterfeast") or context.get("is_fore_or_afterfeast")) and context.get("season") != "Eucharist":
+            elif (context.get("is_afterfeast") or context.get("is_apodosis")) and context.get("season") != "Eucharist":
                 return {"type": "oil_and_wine", "note": "Oil and wine permitted (afterfeast relaxation)",
                         "citation": "Dolnytsky Appendix — Afterfeast relaxation"}
             else:
@@ -290,9 +301,37 @@ class CeremonialMixin:
                     "citation": "Synod of Lviv — Feasts of the Lord, white"}
         
         
-        # 9.2. Nativity season (post-feast) override: Dec 25-31
-        # Placed here to override Synaxis of Theotokos (Dec 26) on weekdays
-        if context.get("season") in ["Nativity", "Christmas"]:
+        # 9.1. Paramony Eves (Dec 24, Jan 5) & Transferred Royal Hours Fridays (Dolnytsky §3.4.7 L1022)
+        m_int = int(context.get("month") or 0)
+        d_int = int(context.get("day") or 0)
+        if (m_int, d_int) in ((12, 24), (1, 5)) and day_of_week in (1, 2, 3, 4, 5):
+            return {
+                "color": "purple",
+                "alt": "white_for_vesperal_liturgy",
+                "citation": "Dolnytsky §3.4.7 L1022 — Violet vestments for Royal Hours in view of the fast; bright white/gold for Vesperal Liturgy",
+            }
+        if day_of_week == 5 and m_int == 12 and d_int in (22, 23):
+            return {
+                "color": "purple",
+                "alt": "dark_purple",
+                "citation": "Dolnytsky §3.4.7 L1022 — Violet vestments for transferred Royal Hours of Nativity in view of the fast",
+            }
+        if day_of_week == 5 and m_int == 1 and d_int in (3, 4):
+            return {
+                "color": "white",
+                "alt": "gold",
+                "citation": "Dolnytsky §3.4.7 L1022 — Bright vestments when Royal Hours before Theophany are transferred back to fast-free Friday",
+            }
+        if offset is not None and -48 <= offset <= -9 and day_of_week in (1, 2, 3, 4, 5) and (m_int, d_int) not in ((2, 2), (3, 25)):
+            return {
+                "color": "purple",
+                "alt": "dark_purple",
+                "citation": "Dolnytsky IV:234 — Dark/violet vestments on Great Lent weekdays",
+            }
+
+        # 9.2. Nativity season (post-feast) override: Dec 25-Jan 4
+        # Placed here to override Synaxis of Theotokos (Dec 26) on weekdays, never Dec 20-24 Forefeast
+        if context.get("season") in ["Nativity", "Christmas"] and ((m_int == 12 and d_int >= 25) or (m_int == 1 and d_int <= 4)):
             if day_of_week != 0:
                 return {"color": "white", "alt": "gold",
                         "citation": "Dolnytsky I — Nativity season, white/gold"}
@@ -1910,18 +1949,24 @@ class CeremonialMixin:
             return {"is_hierarchical": False, "note": "Hierarchical choreography not loaded"}
             
         is_hier = context.get("is_hierarchical", False)
+        state_machine = self.resolve_ceremonial_actor_realia_state(
+            {**(context or {}), "is_hierarchical": is_hier},
+            service_type=(context or {}).get("service_type", "liturgy")
+        )
         if moment and moment in hier_data:
             return {
                 "is_hierarchical": is_hier,
                 "moment": moment,
                 "ordo_ref": "§19f, §28, Archieratikon",
-                "instruction": hier_data[moment]
+                "instruction": hier_data[moment],
+                "monument_state_machine": state_machine
             }
         
         return {
             "is_hierarchical": is_hier,
             "ordo_ref": "§19f, §28, Archieratikon",
-            "choreography": {k: v for k, v in hier_data.items() if not k.startswith("_")}
+            "choreography": {k: v for k, v in hier_data.items() if not k.startswith("_")},
+            "monument_state_machine": state_machine
         }
 
 
@@ -1951,5 +1996,665 @@ class CeremonialMixin:
             "sequence": pat_data.get("sequence", []),
             "used_at": pat_data.get("used_at", [])
         }
+
+    # --- Phase 22: 10-Monument Ceremonial State Machine (7 Typikon/Synodal + 3 Wave 3 Euchological/Horologion) ---
+
+    _CEREMONIAL_MONUMENT_AUTHORITY_ORDER = (
+        "2010_lviv_typikon",
+        "1899_dolnytsky_typikon",
+        "1891_lviv_synod",
+        "1901_mikita_typikon",
+        "1852_doskovsky_typikon",
+        "1888_violakis_typikon",
+        "1910_skaballanovich_typikon",
+        "1491_krakow_fiol_horologion",
+        "1604_striatyn_balaban_liturgikon",
+        "1606_striatyn_balaban_trebnyk",
+    )
+
+    _NORMATIVE_CEREMONIAL_MONUMENTS = (
+        "2010_lviv_typikon",
+        "1899_dolnytsky_typikon",
+        "1891_lviv_synod",
+    )
+
+    _MONUMENT_LABEL_ALIASES = {
+        "2010_lviv_typikon": "2010_lviv_typikon",
+        "2010 lviv": "2010_lviv_typikon",
+        "2010 lviv typikon": "2010_lviv_typikon",
+        "lviv 2010": "2010_lviv_typikon",
+        "1899_dolnytsky_typikon": "1899_dolnytsky_typikon",
+        "1899 dolnytsky": "1899_dolnytsky_typikon",
+        "1899 dolnytsky typikon": "1899_dolnytsky_typikon",
+        "dolnytsky": "1899_dolnytsky_typikon",
+        "1901_mikita_typikon": "1901_mikita_typikon",
+        "1901 mikita": "1901_mikita_typikon",
+        "1901 mikita typikon": "1901_mikita_typikon",
+        "mikita": "1901_mikita_typikon",
+        "1852_doskovsky_typikon": "1852_doskovsky_typikon",
+        "1852 doskovsky": "1852_doskovsky_typikon",
+        "1852 doskovsky typikon": "1852_doskovsky_typikon",
+        "doskovsky": "1852_doskovsky_typikon",
+        "1888_violakis_typikon": "1888_violakis_typikon",
+        "1888 violakis": "1888_violakis_typikon",
+        "1888 violakis typikon": "1888_violakis_typikon",
+        "violakis": "1888_violakis_typikon",
+        "1910_skaballanovich_typikon": "1910_skaballanovich_typikon",
+        "1910 skaballanovich": "1910_skaballanovich_typikon",
+        "1910 skaballanovich typikon": "1910_skaballanovich_typikon",
+        "skaballanovich": "1910_skaballanovich_typikon",
+        "1891_lviv_synod": "1891_lviv_synod",
+        "1891 lviv synod": "1891_lviv_synod",
+        "lviv synod": "1891_lviv_synod",
+        "1491_krakow_fiol_horologion": "1491_krakow_fiol_horologion",
+        "1491 fiol horologion": "1491_krakow_fiol_horologion",
+        "fiol horologion": "1491_krakow_fiol_horologion",
+        "1604_striatyn_balaban_liturgikon": "1604_striatyn_balaban_liturgikon",
+        "1604 striatyn liturgikon": "1604_striatyn_balaban_liturgikon",
+        "striatyn liturgikon": "1604_striatyn_balaban_liturgikon",
+        "1606_striatyn_balaban_trebnyk": "1606_striatyn_balaban_trebnyk",
+        "1606 striatyn trebnyk": "1606_striatyn_balaban_trebnyk",
+        "striatyn trebnyk": "1606_striatyn_balaban_trebnyk",
+    }
+
+    _CONDITION_CATEGORY_ALIASES = {
+        "general_conditional": "general_rubrical_condition",
+        "general_rubrical_condition": "general_rubrical_condition",
+        "sunday_or_resurrection": "sunday_saturday_or_weekday_cycle",
+        "sunday_saturday_or_weekday_cycle": "sunday_saturday_or_weekday_cycle",
+        "paschal_or_pentecost": "paschal_or_pentecostarion_season",
+        "paschal_or_pentecostarion_season": "paschal_or_pentecostarion_season",
+        "lenten_or_fast": "lenten_or_fasting_regime",
+        "lenten_or_fasting_regime": "lenten_or_fasting_regime",
+        "feast_or_rank": "festal_rank_or_vigil_escalation",
+        "festal_rank_or_vigil_escalation": "festal_rank_or_vigil_escalation",
+        "hierarchical_or_clergy": "clergy_or_hierarchical_availability",
+        "clergy_or_hierarchical_availability": "clergy_or_hierarchical_availability",
+        "sacramental_cautela": "sacramental_or_euchological_cautela",
+        "sacramental_or_euchological_cautela": "sacramental_or_euchological_cautela",
+    }
+
+    def _get_condition_category_corpus_ids(self, cond_idx, category_key):
+        if not category_key:
+            return []
+        by_cat = cond_idx.get("by_category_corpus_ids", {})
+        if category_key in by_cat:
+            return by_cat[category_key]
+        mapped = self._CONDITION_CATEGORY_ALIASES.get(str(category_key).strip().lower())
+        if mapped and mapped in by_cat:
+            return by_cat[mapped]
+        return []
+
+    def _normalize_ceremonial_monument_id(self, monument_id):
+        if not monument_id:
+            return None
+        key = str(monument_id).strip().lower()
+        return self._MONUMENT_LABEL_ALIASES.get(key, str(monument_id).strip())
+
+    def get_ceremonial_monument_index(self):
+        """
+        Returns the precomputed 10-monument Ceremonial State Machine index
+        from Data/databases/json_db/02l_monument_ceremonial_index.json.
+        """
+        idx = getattr(self, "monument_ceremonial_index", None)
+        if not idx and hasattr(self, "_load_json"):
+            idx = self._load_json("json_db/02l_monument_ceremonial_index.json")
+            self.monument_ceremonial_index = idx
+        if not idx:
+            return {}
+        if "summary" not in idx and "totals" in idx:
+            idx["summary"] = idx["totals"]
+        sm = idx.get("ceremonial_state_machine", {})
+        if sm and "by_monument" not in sm:
+            target_monuments = sm.get("target_monuments", {})
+            cond_idx = sm.get("conditional_rubrics_index", {})
+            actors_idx = sm.get("actors_index", {})
+            realia_idx = sm.get("realia_index", {})
+            by_mon = {}
+            for mid, tmeta in target_monuments.items():
+                is_wave3 = mid in (
+                    "1491_krakow_fiol_horologion",
+                    "1604_striatyn_balaban_liturgikon",
+                    "1606_striatyn_balaban_trebnyk",
+                )
+                mon_actors = {
+                    act: adata.get("by_monument_corpus_ids", {}).get(mid, [])
+                    for act, adata in actors_idx.items()
+                    if mid in adata.get("by_monument_corpus_ids", {})
+                }
+                mon_realia = {
+                    rl: rdata.get("by_monument_corpus_ids", {}).get(mid, [])
+                    for rl, rdata in realia_idx.items()
+                    if mid in rdata.get("by_monument_corpus_ids", {})
+                }
+                by_mon[mid] = {
+                    **tmeta,
+                    "group": "wave3_euchological_horologion" if is_wave3 else "typikon_synodal",
+                    "rubric_or_statute_count": tmeta.get("rubric_or_statute_units", 0),
+                    "is_conditional_count": tmeta.get("is_conditional_units", 0),
+                    "is_conditional_ids": cond_idx.get("by_monument_corpus_ids", {}).get(mid, []),
+                    "actors_index": mon_actors,
+                    "realia_index": mon_realia,
+                }
+            sm["by_monument"] = by_mon
+        return idx
+
+    def resolve_monument_ceremonial_rubrics(
+        self,
+        context=None,
+        *,
+        monument_id=None,
+        is_conditional=None,
+        actor=None,
+        realia=None,
+        unit_subtype=None,
+        condition_category=None,
+        hydrate_units=False,
+        limit=None
+    ):
+        """
+        Queries RUBRIC_OR_STATUTE units indexed across the 10 pre-indexed Ceremonial
+        State Machine monuments (7 Typikon/Synodal + 3 Euchological/Horologion) or any
+        explicitly requested monument across all 41 registered monuments.
+
+        Filters by:
+          - monument_id (single monument ID/label or iterable)
+          - is_conditional (bool: euchological_and_rubrical_metadata.is_conditional)
+          - actor (str or iterable of actors_referenced)
+          - realia (str or iterable of realia_referenced)
+          - unit_subtype (e.g. COLLISION_MARKIAN_RULE, NOMOCANON_CANON_OR_DEGREE,
+                          SACRAMENTAL_CAUTELA, PASCHAL_ODE_EKTENIA_EXCLAMATION, GENERAL_RUBRIC)
+          - condition_category (sunday_or_resurrection / sunday_saturday_or_weekday_cycle,
+                                paschal_or_pentecost / paschal_or_pentecostarion_season,
+                                lenten_or_fast / lenten_or_fasting_regime,
+                                feast_or_rank / festal_rank_or_vigil_escalation,
+                                hierarchical_or_clergy / clergy_or_hierarchical_availability,
+                                sacramental_cautela / sacramental_or_euchological_cautela,
+                                general_conditional / general_rubrical_condition)
+        """
+        idx = self.get_ceremonial_monument_index()
+        sm = idx.get("ceremonial_state_machine", {})
+        by_monument = sm.get("by_monument", {})
+        reg_monuments = idx.get("monument_registry", {})
+        cond_idx = sm.get("conditional_rubrics_index", {})
+        cond_records_by_cid = {
+            r["corpus_id"]: r for r in cond_idx.get("records", []) if r.get("corpus_id")
+        }
+
+        if monument_id is None:
+            target_mids = [m for m in self._CEREMONIAL_MONUMENT_AUTHORITY_ORDER if m in by_monument]
+        elif isinstance(monument_id, (list, tuple, set)):
+            norm_list = [self._normalize_ceremonial_monument_id(m) for m in monument_id]
+            ordered = [m for m in self._CEREMONIAL_MONUMENT_AUTHORITY_ORDER if m in norm_list and m in by_monument]
+            extras = [m for m in norm_list if m not in ordered and (m in by_monument or m in reg_monuments)]
+            target_mids = ordered + extras
+        else:
+            norm_m = self._normalize_ceremonial_monument_id(monument_id)
+            target_mids = [norm_m] if (norm_m in by_monument or norm_m in reg_monuments) else []
+
+        actor_filter = None
+        if actor is not None:
+            actor_filter = {actor} if isinstance(actor, str) else set(actor)
+
+        realia_filter = None
+        if realia is not None:
+            realia_filter = {realia} if isinstance(realia, str) else set(realia)
+
+        subtype_filter = None
+        if unit_subtype is not None:
+            subtype_filter = {unit_subtype} if isinstance(unit_subtype, str) else set(unit_subtype)
+
+        matched_records = []
+        by_monument_counts = {}
+        normative_matches = []
+        comparative_matches = []
+
+        for mid in target_mids:
+            mdata = by_monument.get(mid, {})
+            label = mdata.get("label") or reg_monuments.get(mid, {}).get("monument_title") or mid
+            is_norm = mid in self._NORMATIVE_CEREMONIAL_MONUMENTS
+
+            # Fast path when querying conditional rubrics on pre-indexed target monuments without needing full corpus scan
+            if mid in by_monument and is_conditional is True and subtype_filter is None:
+                cids = list(mdata.get("is_conditional_ids", []))
+                if condition_category is not None:
+                    cat_set = set(self._get_condition_category_corpus_ids(cond_idx, condition_category))
+                    cids = [c for c in cids if c in cat_set]
+                if actor_filter is not None:
+                    act_idx = mdata.get("actors_index", {})
+                    act_set = set()
+                    for a_name in actor_filter:
+                        act_set.update(act_idx.get(a_name, []))
+                    cids = [c for c in cids if c in act_set]
+                if realia_filter is not None:
+                    real_idx = mdata.get("realia_index", {})
+                    real_set = set()
+                    for r_name in realia_filter:
+                        real_set.update(real_idx.get(r_name, []))
+                    cids = [c for c in cids if c in real_set]
+
+                by_monument_counts[mid] = len(cids)
+                for cid in cids:
+                    base_rec = dict(cond_records_by_cid.get(cid, {"corpus_id": cid, "monument_id": mid}))
+                    base_rec["is_conditional"] = True
+                    base_rec["monument_id"] = mid
+                    base_rec["monument_label"] = label
+                    base_rec["authority_tier"] = "normative" if is_norm else "comparative"
+                    if hydrate_units and hasattr(self, "get_monument_atomic_unit"):
+                        full_u = self.get_monument_atomic_unit(cid, monument_id=mid)
+                        if full_u:
+                            base_rec["atomic_unit"] = full_u
+                    matched_records.append(base_rec)
+                    if is_norm:
+                        normative_matches.append(cid)
+                    else:
+                        comparative_matches.append(cid)
+                continue
+
+            # General path via multi-indexed atomic corpus query
+            raw_units = self.query_monument_atomic_units(
+                monument_id=mid,
+                unit_class="RUBRIC_OR_STATUTE",
+                is_conditional=is_conditional,
+            )
+            cat_set = (
+                set(self._get_condition_category_corpus_ids(cond_idx, condition_category))
+                if (condition_category is not None and mid in by_monument)
+                else None
+            )
+            mon_matches = []
+            for u in raw_units:
+                cid = u.get("corpus_id")
+                if cat_set is not None and cid not in cat_set:
+                    continue
+                em = u.get("euchological_and_rubrical_metadata") or {}
+                u_actors = em.get("actors_referenced") or []
+                u_realia = em.get("realia_referenced") or []
+                u_sub = u.get("unit_subtype")
+                u_raw_sub = u.get("raw_unit_subtype")
+                if actor_filter is not None and not any(a in u_actors for a in actor_filter):
+                    continue
+                if realia_filter is not None and not any(r in u_realia for r in realia_filter):
+                    continue
+                if subtype_filter is not None and (u_sub not in subtype_filter and u_raw_sub not in subtype_filter):
+                    continue
+
+                rec = {
+                    "corpus_id": cid,
+                    "monument_id": mid,
+                    "monument_label": label,
+                    "authority_tier": "normative" if is_norm else "comparative",
+                    "unit_subtype": u_sub,
+                    "is_conditional": bool(em.get("is_conditional")),
+                    "actors_referenced": u_actors,
+                    "realia_referenced": u_realia,
+                    "rite": em.get("rite"),
+                    "structural_slot": em.get("structural_slot"),
+                    "lxx_or_biblical_ref": em.get("lxx_or_biblical_ref"),
+                    "english_excerpt": (u.get("english_text") or "")[:240],
+                }
+                if hydrate_units:
+                    rec["atomic_unit"] = u
+                mon_matches.append(rec)
+                if is_norm:
+                    normative_matches.append(cid)
+                else:
+                    comparative_matches.append(cid)
+
+            by_monument_counts[mid] = len(mon_matches)
+            matched_records.extend(mon_matches)
+
+        total_matches = len(matched_records)
+        if limit is not None and limit >= 0:
+            matched_records = matched_records[:limit]
+
+        return {
+            "query": {
+                "monument_id": monument_id,
+                "is_conditional": is_conditional,
+                "actor": actor,
+                "realia": realia,
+                "unit_subtype": unit_subtype,
+                "condition_category": condition_category,
+            },
+            "total_matches": total_matches,
+            "by_monument_counts": by_monument_counts,
+            "normative_count": len(normative_matches),
+            "comparative_count": len(comparative_matches),
+            "normative_sample_ids": normative_matches[:25],
+            "comparative_sample_ids": comparative_matches[:25],
+            "units": matched_records,
+        }
+
+    def resolve_ceremonial_actor_realia_state(
+        self,
+        context=None,
+        service_type="liturgy",
+        *,
+        include_comparative_monuments=True
+    ):
+        """
+        Evaluates the 10-monument Ceremonial State Machine for a given service_type
+        and liturgical context, resolving active actors_referenced, realia_referenced,
+        and is_conditional rubrical triggers across the 7 Typikon/Synodal monuments and
+        3 Wave 3 Euchological/Horologion monuments.
+        """
+        ctx = context or {}
+        idx = self.get_ceremonial_monument_index()
+        sm = idx.get("ceremonial_state_machine", {})
+        by_monument = sm.get("by_monument", {})
+        cond_idx = sm.get("conditional_rubrics_index", {})
+
+        norm_service = str(service_type or "liturgy").lower()
+        if norm_service in ("daily_vespers", "great_vespers", "vigil", "great_vespers_vigil"):
+            norm_service = "vespers"
+        elif norm_service in ("orthros", "daily_matins", "sunday_matins", "festal_matins", "bridegroom_matins", "passion_matins", "tomb_matins", "bright_matins"):
+            norm_service = "matins"
+        elif norm_service in ("divine_liturgy", "liturgy_chrysostom", "liturgy_basil", "vesperal_liturgy"):
+            norm_service = "liturgy"
+        elif norm_service in ("presanctified_liturgy", "liturgy_presanctified"):
+            norm_service = "presanctified"
+        elif norm_service in ("small_compline", "great_compline"):
+            norm_service = "compline"
+        elif norm_service in ("first_hour", "third_hour", "sixth_hour", "ninth_hour", "royal_hours", "typika"):
+            norm_service = "hours"
+        elif norm_service in ("trebnyk", "mysteries", "baptism", "confession", "euchelaion"):
+            norm_service = "sacraments"
+
+        profiles = (
+            self.ceremonial_logic
+            .get("monument_ceremonial_state_machine", {})
+            .get("service_profiles", {})
+        )
+        svc_profile = profiles.get(norm_service, profiles.get("liturgy", {}))
+
+        deacon_count = ctx.get("deacon_count", 1)
+        is_hierarchical = bool(ctx.get("is_hierarchical", False))
+        concelebrating = bool(ctx.get("concelebrating", False))
+        day_of_week = ctx.get("day_of_week", 0)
+        offset = ctx.get("pascha_offset")
+        is_sunday = day_of_week == 0 or bool(ctx.get("is_sunday_vigil"))
+        is_paschal = offset is not None and 0 <= offset <= 49
+        is_lent = (
+            ctx.get("season") in ("lent", "triodion")
+            or bool(ctx.get("is_lent"))
+            or (offset is not None and -48 <= offset <= -1)
+        )
+        rank_val = ctx.get("rank", 5)
+        try:
+            from engine.utils.type_utils import parse_rank_integer
+            rank_val = parse_rank_integer(rank_val)
+        except Exception:
+            rank_val = 5
+
+        is_festal = (
+            rank_val <= 4
+            or bool(ctx.get("is_vigil"))
+            or bool(ctx.get("is_sunday_vigil"))
+            or bool(ctx.get("has_polyeleos"))
+            or bool(ctx.get("has_litiya"))
+            or ctx.get("feast_level") in ("lord", "theotokos")
+        )
+
+        # 1. Active Condition Categories
+        active_conditions = ["general_conditional"]
+        if is_sunday:
+            active_conditions.append("sunday_or_resurrection")
+        if is_paschal:
+            active_conditions.append("paschal_or_pentecost")
+        if is_lent or norm_service == "presanctified":
+            active_conditions.append("lenten_or_fast")
+        if is_festal:
+            active_conditions.append("feast_or_rank")
+        if is_hierarchical or concelebrating or deacon_count != 1:
+            active_conditions.append("hierarchical_or_clergy")
+        if norm_service in ("liturgy", "presanctified", "sacraments"):
+            active_conditions.append("sacramental_cautela")
+
+        # 2. Active Actors for Service + Context
+        active_actors = list(svc_profile.get("core_actors", ["Priest", "Deacon", "Choir", "Reader", "People"]))
+        if deacon_count == 0 and "Deacon" in active_actors:
+            active_actors.remove("Deacon")
+        if is_hierarchical:
+            for h_act in ("Bishop", "Hierarch"):
+                if h_act not in active_actors:
+                    active_actors.append(h_act)
+        if ctx.get("monastic_mode") or norm_service in ("compline", "hours", "matins", "vespers"):
+            for m_act in ("Superior", "Ecclesiarch", "Canonarch"):
+                if m_act in svc_profile.get("optional_actors", []) and m_act not in active_actors:
+                    active_actors.append(m_act)
+        if norm_service in ("liturgy", "presanctified", "sacraments"):
+            for s_act in ("Catechumen", "Penitent", "Sponsor"):
+                if s_act in svc_profile.get("optional_actors", []) or norm_service == "sacraments":
+                    if s_act not in active_actors:
+                        active_actors.append(s_act)
+
+        # 3. Active Realia for Service + Context
+        active_realia = list(svc_profile.get("core_realia", ["Epitrachelion", "Cross", "Sluzhebnik"]))
+        if deacon_count == 0:
+            for d_real in ("Sticharion", "Orarion"):
+                if d_real in active_realia:
+                    active_realia.remove(d_real)
+        if is_hierarchical:
+            for h_real in ("Mitre", "Polystavrion"):
+                if h_real not in active_realia:
+                    active_realia.append(h_real)
+        if is_festal and norm_service == "vespers":
+            for v_real in ("Gospel", "Litiya", "Artos", "Tetrapod"):
+                if v_real not in active_realia:
+                    active_realia.append(v_real)
+        if offset in (-2, -1) and norm_service in ("vespers", "matins"):
+            if "Plashchanytsia" not in active_realia:
+                active_realia.append("Plashchanytsia")
+        if is_lent and "Kolyvo" in svc_profile.get("conditional_realia", []):
+            if "Kolyvo" not in active_realia:
+                active_realia.append("Kolyvo")
+
+        target_mids = (
+            list(self._CEREMONIAL_MONUMENT_AUTHORITY_ORDER)
+            if include_comparative_monuments
+            else list(self._NORMATIVE_CEREMONIAL_MONUMENTS)
+        )
+
+        actors_state = {}
+        for act in active_actors:
+            per_mon = {}
+            total_u = 0
+            sample_ids = []
+            for mid in target_mids:
+                m_cids = by_monument.get(mid, {}).get("actors_index", {}).get(act, [])
+                if m_cids:
+                    per_mon[mid] = len(m_cids)
+                    total_u += len(m_cids)
+                    if len(sample_ids) < 10:
+                        sample_ids.extend(m_cids[: max(1, 10 - len(sample_ids))])
+            actors_state[act] = {
+                "total_indexed_units": total_u,
+                "by_monument_counts": per_mon,
+                "sample_corpus_ids": sample_ids[:10],
+            }
+
+        realia_state = {}
+        for rl in active_realia:
+            per_mon = {}
+            total_u = 0
+            sample_ids = []
+            for mid in target_mids:
+                m_cids = by_monument.get(mid, {}).get("realia_index", {}).get(rl, [])
+                if m_cids:
+                    per_mon[mid] = len(m_cids)
+                    total_u += len(m_cids)
+                    if len(sample_ids) < 10:
+                        sample_ids.extend(m_cids[: max(1, 10 - len(sample_ids))])
+            realia_state[rl] = {
+                "total_indexed_units": total_u,
+                "by_monument_counts": per_mon,
+                "sample_corpus_ids": sample_ids[:10],
+            }
+
+        by_monument_summary = {}
+        normative_conditional_ids = []
+        total_conditional_units = 0
+
+        for mid in target_mids:
+            mdata = by_monument.get(mid, {})
+            if not mdata:
+                continue
+            cond_ids = mdata.get("is_conditional_ids", [])
+            total_conditional_units += len(cond_ids)
+            if mid in self._NORMATIVE_CEREMONIAL_MONUMENTS:
+                normative_conditional_ids.extend(cond_ids[:15])
+
+            mon_cond_set = set(cond_ids)
+            active_cat_counts = {
+                cat: len(mon_cond_set & set(self._get_condition_category_corpus_ids(cond_idx, cat)))
+                for cat in active_conditions
+            }
+            by_monument_summary[mid] = {
+                "label": mdata.get("label", mid),
+                "group": mdata.get("group", ""),
+                "authority_tier": "normative" if mid in self._NORMATIVE_CEREMONIAL_MONUMENTS else "comparative",
+                "rubric_or_statute_count": mdata.get("rubric_or_statute_count", 0),
+                "is_conditional_count": mdata.get("is_conditional_count", 0),
+                "active_condition_category_counts": active_cat_counts,
+                "actors_counts": {a: len(mdata.get("actors_index", {}).get(a, [])) for a in active_actors if a in mdata.get("actors_index", {})},
+                "realia_counts": {r: len(mdata.get("realia_index", {}).get(r, [])) for r in active_realia if r in mdata.get("realia_index", {})},
+            }
+
+        special_subtypes = idx.get("special_subtypes_index", {})
+
+        return {
+            "service_type": norm_service,
+            "authority_hierarchy": list(self._CEREMONIAL_MONUMENT_AUTHORITY_ORDER),
+            "monuments_indexed_count": len(by_monument_summary),
+            "active_condition_categories": active_conditions,
+            "total_conditional_rubric_units": total_conditional_units,
+            "normative_conditional_sample_ids": normative_conditional_ids[:25],
+            "active_actors": active_actors,
+            "actors_referenced_state": actors_state,
+            "active_realia": active_realia,
+            "realia_referenced_state": realia_state,
+            "special_subtypes_summary": {
+                "COLLISION_MARKIAN_RULE": len(special_subtypes.get("COLLISION_MARKIAN_RULE", [])),
+                "NOMOCANON_CANON_OR_DEGREE": len(special_subtypes.get("NOMOCANON_CANON_OR_DEGREE", [])),
+                "SACRAMENTAL_CAUTELA": len(special_subtypes.get("SACRAMENTAL_CAUTELA", [])),
+                "PASCHAL_ODE_EKTENIA_EXCLAMATION": len(special_subtypes.get("PASCHAL_ODE_EKTENIA_EXCLAMATION", [])),
+            },
+            "by_monument": by_monument_summary,
+        }
+
+    def resolve_vespers_ceremonial(self, context, rubrics=None):
+        """
+        Ordo §29–§73 + 10-Monument Ceremonial State Machine:
+        Aggregates Vespers / Vigil physical choreography and monument state machine metadata.
+        """
+        ctx = context or {}
+        is_vigil = bool(ctx.get("is_vigil") or ctx.get("is_sunday_vigil"))
+        svc_key = "vespers_with_vigil" if is_vigil else "vespers_without_vigil"
+        vest_svc = "vigil_vespers" if is_vigil else "daily_vespers_matins"
+        return {
+            "service": "vespers",
+            "is_vigil": is_vigil,
+            "clergy_variant": self.resolve_clergy_variant(ctx, service="vigil" if is_vigil else "vespers", rubrics=rubrics),
+            "door_state": self.resolve_door_state(ctx, service=svc_key, rubrics=rubrics),
+            "curtain_state": self.resolve_curtain_state(ctx, service="vespers", rubrics=rubrics),
+            "side_door_state": self.resolve_side_door_state(ctx, service="vespers", rubrics=rubrics),
+            "vestment_set": self.resolve_vestment_set(ctx, service=vest_svc, clergy_type="priest", rubrics=rubrics),
+            "vestment_color": self.resolve_vestment_color(ctx, rubrics=rubrics),
+            "deacon_role": self.resolve_deacon_role(ctx, service="vespers", rubrics=rubrics),
+            "concelebration_roles": self.resolve_concelebration_roles(ctx, service="vespers", rubrics=rubrics),
+            "prostrations_rule": self.resolve_prostrations_rule(ctx),
+            "monument_state_machine": self.resolve_ceremonial_actor_realia_state(ctx, service_type="vespers"),
+        }
+
+    def resolve_matins_ceremonial(self, context, rubrics=None):
+        """
+        Ordo §74–§96 + 10-Monument Ceremonial State Machine:
+        Aggregates Matins (Orthros) physical choreography and monument state machine metadata.
+        """
+        ctx = context or {}
+        return {
+            "service": "matins",
+            "clergy_variant": self.resolve_clergy_variant(ctx, service="orthros", rubrics=rubrics),
+            "door_state": self.resolve_door_state(ctx, service="orthros", rubrics=rubrics),
+            "curtain_state": self.resolve_curtain_state(ctx, service="orthros", rubrics=rubrics),
+            "side_door_state": self.resolve_side_door_state(ctx, service="orthros", rubrics=rubrics),
+            "vestment_set": self.resolve_vestment_set(ctx, service="daily_vespers_matins", clergy_type="priest", rubrics=rubrics),
+            "vestment_color": self.resolve_vestment_color(ctx, rubrics=rubrics),
+            "deacon_role": self.resolve_deacon_role(ctx, service="orthros", rubrics=rubrics),
+            "concelebration_roles": self.resolve_concelebration_roles(ctx, service="orthros", rubrics=rubrics),
+            "prostrations_rule": self.resolve_prostrations_rule(ctx),
+            "monument_state_machine": self.resolve_ceremonial_actor_realia_state(ctx, service_type="matins"),
+        }
+
+    def resolve_liturgy_ceremonial(self, context, rubrics=None):
+        """
+        Ordo §97–§215 + 10-Monument Ceremonial State Machine:
+        Aggregates Divine Liturgy physical choreography and monument state machine metadata.
+        """
+        ctx = context or {}
+        return {
+            "service": "liturgy",
+            "clergy_variant": self.resolve_clergy_variant(ctx, service="liturgy", rubrics=rubrics),
+            "door_state": self.resolve_door_state(ctx, service="divine_liturgy", rubrics=rubrics),
+            "curtain_state": self.resolve_curtain_state(ctx, service="divine_liturgy", rubrics=rubrics),
+            "side_door_state": self.resolve_side_door_state(ctx, service="divine_liturgy", rubrics=rubrics),
+            "vestment_set": self.resolve_vestment_set(ctx, service="divine_liturgy_full", clergy_type="priest", rubrics=rubrics),
+            "vestment_color": self.resolve_vestment_color(ctx, rubrics=rubrics),
+            "deacon_role": self.resolve_deacon_role(ctx, service="liturgy", rubrics=rubrics),
+            "concelebration_roles": self.resolve_concelebration_roles(ctx, service="liturgy", rubrics=rubrics),
+            "prostrations_rule": self.resolve_prostrations_rule(ctx),
+            "monument_state_machine": self.resolve_ceremonial_actor_realia_state(ctx, service_type="liturgy"),
+        }
+
+    def resolve_presanctified_ceremonial(self, context, rubrics=None):
+        """
+        Ordo §216–§261 + 10-Monument Ceremonial State Machine:
+        Aggregates Liturgy of the Presanctified Gifts physical choreography and monument state machine metadata.
+        """
+        ctx = {**(context or {}), "is_presanctified": True}
+        return {
+            "service": "presanctified",
+            "clergy_variant": self.resolve_clergy_variant(ctx, service="presanctified", rubrics=rubrics),
+            "door_state": self.resolve_door_state(ctx, service="presanctified", rubrics=rubrics),
+            "curtain_state": self.resolve_curtain_state(ctx, service="presanctified", rubrics=rubrics),
+            "side_door_state": self.resolve_side_door_state(ctx, service="presanctified", rubrics=rubrics),
+            "vestment_set": self.resolve_vestment_set(ctx, service="divine_liturgy_full", clergy_type="priest", rubrics=rubrics),
+            "vestment_color": self.resolve_vestment_color(ctx, rubrics=rubrics),
+            "deacon_role": self.resolve_deacon_role(ctx, service="presanctified", rubrics=rubrics),
+            "concelebration_roles": self.resolve_concelebration_roles(ctx, service="presanctified", rubrics=rubrics),
+            "prostrations_rule": self.resolve_prostrations_rule(ctx),
+            "monument_state_machine": self.resolve_ceremonial_actor_realia_state(ctx, service_type="presanctified"),
+        }
+
+    def resolve_compline_ceremonial(self, context, rubrics=None):
+        """
+        Aggregates Compline physical choreography and 10-Monument Ceremonial State Machine metadata.
+        """
+        ctx = context or {}
+        return {
+            "service": "compline",
+            "side_door_state": self.resolve_side_door_state(ctx, service="compline", rubrics=rubrics),
+            "vestment_set": self.resolve_vestment_set(ctx, service="daily_vespers_matins", clergy_type="priest", rubrics=rubrics),
+            "vestment_color": self.resolve_vestment_color(ctx, rubrics=rubrics),
+            "prostrations_rule": self.resolve_prostrations_rule(ctx),
+            "monument_state_machine": self.resolve_ceremonial_actor_realia_state(ctx, service_type="compline"),
+        }
+
+    def resolve_hours_ceremonial(self, context, rubrics=None):
+        """
+        Aggregates Hours / Typika physical choreography and 10-Monument Ceremonial State Machine metadata.
+        """
+        ctx = context or {}
+        return {
+            "service": "hours",
+            "side_door_state": self.resolve_side_door_state(ctx, service="hours", rubrics=rubrics),
+            "vestment_set": self.resolve_vestment_set(ctx, service="daily_vespers_matins", clergy_type="priest", rubrics=rubrics),
+            "vestment_color": self.resolve_vestment_color(ctx, rubrics=rubrics),
+            "prostrations_rule": self.resolve_prostrations_rule(ctx),
+            "meshchorie_active": self.check_meshchorie_trigger(ctx),
+            "monument_state_machine": self.resolve_ceremonial_actor_realia_state(ctx, service_type="hours"),
+        }
+
 
 

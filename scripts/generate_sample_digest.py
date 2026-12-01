@@ -1,3 +1,4 @@
+from pathlib import Path
 import datetime
 import sys
 import os
@@ -17,7 +18,7 @@ print(f"DEBUG: Offset = {ctx.get('pascha_offset')} | Title = {ctx.get('dolnytsky
 
 digest_content = engine.generate_typikon_digest(ctx, rubrics)
 
-output_path = r"C:\Users\augus\.gemini\antigravity\brain\243b4432-f958-42d4-a6b0-fb445529ce4d\sample_typikon_digest.md"
+output_path = str(Path.home() / ".gemini" / "antigravity" / "brain") + r"\243b4432-f958-42d4-a6b0-fb445529ce4d\sample_typikon_digest.md"
 
 with open(output_path, "w", encoding="utf-8") as f:
     feast_title = rubrics.get('title') or ctx.get('dolnytsky_title') or 'Unknown'
