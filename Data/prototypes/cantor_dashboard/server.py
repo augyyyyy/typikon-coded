@@ -47,7 +47,10 @@ CANTOR_DASHBOARD_DIR = os.path.dirname(os.path.abspath(__file__))
 curr = CANTOR_DASHBOARD_DIR
 REPO_DIR = curr
 for _ in range(5):
-    if os.path.exists(os.path.join(curr, "engine")) and os.path.exists(os.path.join(curr, ".agents")):
+    if os.path.exists(os.path.join(curr, "engine")) and (
+        os.path.exists(os.path.join(curr, "json_db"))
+        or os.path.exists(os.path.join(curr, ".agents"))
+    ):
         REPO_DIR = curr
         break
     curr = os.path.dirname(curr)
