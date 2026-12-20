@@ -11,18 +11,22 @@ class ResolverRegistry:
     def build_registry(self):
         """
         Dynamically scans all service structure JSON files to compile
-        the list of allowed logic resolvers for each structure ID.
+        the list of allowed logic resolvers for each structure ID,
+        splitting colliding structure_* IDs by their source structure file.
         """
-        struct_files = glob.glob(os.path.join(self.base_dir, "json_db", "01*_struct_*.json"))
-        
+        struct_files = sorted(glob.glob(os.path.join(self.base_dir, "json_db", "01*_struct_*.json")))
+
         all_structures = {}
+        scoped_structures = {}
         for filepath in struct_files:
+            file_key = os.path.basename(filepath)
             try:
                 with open(filepath, 'r', encoding='utf-8') as f:
                     data = json.load(f)
                     structs = data.get("structures", {})
                     for sid, sdata in structs.items():
                         all_structures[sid] = sdata
+                        scoped_structures[(file_key, sid)] = sdata
             except Exception:
                 pass
 
@@ -43,25 +47,39 @@ class ResolverRegistry:
             except Exception:
                 pass
 
-        # Recursively resolve permitted functions per structure ID
-        for sid in all_structures:
-            self.registry[sid] = self._resolve_allowed_resolvers(sid, all_structures)
+        # Recursively resolve permitted functions per (file_key, structure_id) and union per structure_id
+        self.scoped_registry = {}
+        self.registry = {}
+        for (file_key, sid) in scoped_structures:
+            allowed_set = self._resolve_allowed_resolvers(
+                sid, all_structures, scoped_structures=scoped_structures, file_key=file_key
+            )
+            self.scoped_registry[(file_key, sid)] = allowed_set
+            self.registry.setdefault(sid, set()).update(allowed_set)
 
-    def _resolve_allowed_resolvers(self, sid, all_structures, visited=None):
+    def _resolve_allowed_resolvers(self, sid, all_structures, visited=None, scoped_structures=None, file_key=None):
         if visited is None:
             visited = set()
-            
-        if sid in visited:
+
+        visit_key = (file_key, sid) if (scoped_structures is not None and file_key is not None) else sid
+        if visit_key in visited:
             return set()
-        visited.add(sid)
-        
+        visited.add(visit_key)
+
         allowed = set()
-        sdata = all_structures.get(sid, {})
-        
+        if scoped_structures is not None and file_key is not None and (file_key, sid) in scoped_structures:
+            sdata = scoped_structures[(file_key, sid)]
+        else:
+            sdata = all_structures.get(sid, {})
+
         # 1. Handle inherits_from (recursive inheritance resolution)
         parent = sdata.get("inherits_from")
-        if parent and parent in all_structures:
-            allowed.update(self._resolve_allowed_resolvers(parent, all_structures, visited))
+        if parent and (parent in all_structures or (scoped_structures and file_key and (file_key, parent) in scoped_structures)):
+            allowed.update(
+                self._resolve_allowed_resolvers(
+                    parent, all_structures, visited, scoped_structures=scoped_structures, file_key=file_key
+                )
+            )
             
         # Helper to extract resolver functions
         def extract_funcs(item):
@@ -231,19 +249,28 @@ class ResolverRegistry:
             
         # 4. Recursively pull resolvers from referenced structures
         for struct_sid in struct_sids:
-            if struct_sid in all_structures:
-                allowed.update(self._resolve_allowed_resolvers(struct_sid, all_structures, visited))
+            if struct_sid in all_structures or (scoped_structures and file_key and (file_key, struct_sid) in scoped_structures):
+                allowed.update(
+                    self._resolve_allowed_resolvers(
+                        struct_sid, all_structures, visited, scoped_structures=scoped_structures, file_key=file_key
+                    )
+                )
 
         # 5. Recursively pull resolvers from linked structures
         for linked_sid in linked_sids:
-            if linked_sid in all_structures:
-                allowed.update(self._resolve_allowed_resolvers(linked_sid, all_structures, visited))
+            if linked_sid in all_structures or (scoped_structures and file_key and (file_key, linked_sid) in scoped_structures):
+                allowed.update(
+                    self._resolve_allowed_resolvers(
+                        linked_sid, all_structures, visited, scoped_structures=scoped_structures, file_key=file_key
+                    )
+                )
                 
         return allowed
 
-    def is_allowed(self, structure_id, func_name):
+    def is_allowed(self, structure_id, func_name, structure_file=None):
         """
-        Validates if func_name is legally allowed to execute under structure_id.
+        Validates if func_name is legally allowed to execute under structure_id
+        (scoped by structure_file when provided so colliding structure_* IDs stay isolated).
         """
         redirects = {
             "resolve_alleluia": "resolve_liturgy_alleluia",
@@ -252,12 +279,15 @@ class ResolverRegistry:
             "resolve_megalynaria": "resolve_angelic_council"
         }
         actual_name = redirects.get(func_name, func_name)
-        
-        # If structure is not specified or unknown, bypass check
-        if not structure_id or structure_id not in self.registry:
+
+        file_key = os.path.basename(structure_file) if structure_file else None
+        if file_key and structure_id and (file_key, structure_id) in getattr(self, "scoped_registry", {}):
+            allowed_set = self.scoped_registry[(file_key, structure_id)]
+        elif not structure_id or structure_id not in self.registry:
+            # If structure is not specified or unknown, bypass check
             return True
-            
-        allowed_set = self.registry[structure_id]
+        else:
+            allowed_set = self.registry[structure_id]
         
         # Universal helper checks and dismissals are always allowed
         common_allowed = {

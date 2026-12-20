@@ -217,6 +217,17 @@
             "luke_6_17_23"
           ],
           "communion_hymn": "righteous_memory",
+          "communion_concert_context": {
+            "sgc_06b_segregation": "paraliturgical_concertato_partesny_non_rubric",
+            "wing_b_item_id": "item_90",
+            "tryzub_prong3_id": "SCHOL-2022-90-MUSICUS_BORTNIANSKII_USLYSHAKH_NYKOLAYE",
+            "youtube_id": "Z02w2t9hPq0",
+            "title_slavonic": "Услишах, Николає, чудеса твої",
+            "title_english": "I Heard, O Nicholas, of Your Wonders",
+            "ensemble": "Musicus Bortnianskii",
+            "director": "Myron Maksymiw",
+            "provenance": "Early-18th-century Ukrainian Baroque partesny concerto from Yugoslav collections (2022)"
+          },
           "vespers_type": "great_vespers_vigil",
           "matins_type": "great_matins",
           "liturgy_type": "liturgy_chrysostom",
@@ -234,6 +245,32 @@
             ],
             "glory": "nicholas_doxastikon",
             "both_now": "theotokion"
+          },
+          "small_vespers_stichera_distribution": {
+            "total_count": 4,
+            "distribution": [
+              {
+                "source": "menaion",
+                "type": "saint",
+                "qty": 4,
+                "tone": 4,
+                "podoben": "POD.T4.YAKO_DOBLYA",
+                "podoben_incipit_slavonic": "Яко добля"
+              }
+            ],
+            "tone": 4,
+            "podoben": "POD.T4.YAKO_DOBLYA",
+            "podoben_incipit_slavonic": "Яко добля",
+            "glory": "nicholas_small_vespers_doxastikon",
+            "glory_tone": 6,
+            "glory_incipit_slavonic": "Восія якоже слнце світлая память",
+            "both_now": "nicholas_small_vespers_theotokion",
+            "both_now_incipit_slavonic": "Никтоже притікаяй к Тебі",
+            "witness_attestation": [
+              "Lviv_1651_Slozka_Anthologion (fol. 204r / Page_0218.jpg)",
+              "Lviv_1694_Brotherhood_Anthologion (fol. 209r / Page_0218.jpg)",
+              "Lviv_1738_Brotherhood_Anthologion (fols. 182v-183r / Page_0186.jpg)"
+            ]
           },
           "matins_canon_stacking": [
             "nicholas_canon_8"

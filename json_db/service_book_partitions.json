@@ -1,9 +1,9 @@
 {
   "file_metadata": {
     "title": "Ruthenian Divine Office Service Book Partition Registry",
-    "version": "1.0",
+    "version": "2.0",
     "authority": "Dolnytsky Typikon (1899/2010) Part I & II; Ordo Celebrationis (1944/1996)",
-    "description": "Defines strict canonical boundaries partitioning the 20 Dolnytsky Paradigms and divine services between Binder I (Great Ordo) and Binder II (Daily Ordo)."
+    "description": "Defines strict canonical boundaries partitioning the 20 Dolnytsky Paradigms and divine services between Binder I (Great Ordo) and Binder II (Daily Ordo). Verified against Final_Dolnytsky_part2_general_rubrics.md §§2.1-2.20."
   },
   "binders": {
     "BINDER_I_VIGIL_FESTAL": {
@@ -12,46 +12,78 @@
       "services": {
         "great_vespers": {
           "service_name": "Great Vespers (Vesperae magnae)",
-          "canonical_sources": ["Ordo Celebrationis §29–§73", "Dolnytsky Typikon Part I §§1–8"],
+          "canonical_sources": [
+            "Ordo Celebrationis §29–§73",
+            "Dolnytsky Typikon Part I §1.2",
+            "Dolnytsky Typikon Part II §§2.1, 2.4–2.8, 2.10–2.13, 2.15–2.19"
+          ],
           "authorized_paradigms": [
-            { "id": "CASE_01", "name": "Sunday with 1 Simple Saint", "stichera_count": 10, "day": "Saturday Evening" },
-            { "id": "CASE_01a", "name": "Sunday with 2 Simple Saints", "stichera_count": 10, "day": "Saturday Evening" },
-            { "id": "CASE_01_6st", "name": "Sunday with Saint on 6", "stichera_count": 10, "day": "Saturday Evening" },
-            { "id": "CASE_04", "name": "Sunday with Class III Polyeleos", "stichera_count": 10, "day": "Saturday Evening" },
-            { "id": "CASE_06", "name": "Sunday with Class II Vigil", "stichera_count": 10, "day": "Saturday Evening" },
-            { "id": "CASE_08", "name": "Sunday in Forefeast", "stichera_count": 10, "day": "Saturday Evening" },
-            { "id": "CASE_10", "name": "Class I Great Feast of the Lord", "stichera_count": 10, "day": "Eve of Feast" },
-            { "id": "CASE_11", "name": "Sunday with Feast of Theotokos (Class I)", "stichera_count": 10, "day": "Saturday Evening" },
-            { "id": "CASE_12", "name": "Weekday Feast of Theotokos (Class I)", "stichera_count": 8, "day": "Eve of Feast" },
-            { "id": "CASE_13", "name": "Sunday in Afterfeast with Simple Saint", "stichera_count": 10, "day": "Saturday Evening" },
-            { "id": "CASE_15", "name": "Sunday in Afterfeast with Polyeleos", "stichera_count": 10, "day": "Saturday Evening" },
-            { "id": "CASE_17", "name": "Sunday in Afterfeast with Vigil", "stichera_count": 10, "day": "Saturday Evening" },
-            { "id": "CASE_19", "name": "Sunday Apodosis of Feast", "stichera_count": 10, "day": "Saturday Evening" },
-            { "id": "CASE_02b", "name": "Weekday Class IV Great Doxology (with Great Vespers)", "stichera_count": 6, "day": "Weekday Evening" },
-            { "id": "CASE_05", "name": "Weekday Class III Polyeleos", "stichera_count": 8, "day": "Weekday Evening" },
-            { "id": "CASE_07", "name": "Weekday Class II Vigil", "stichera_count": 8, "day": "Weekday Evening" },
-            { "id": "CASE_16", "name": "Weekday in Afterfeast with Polyeleos", "stichera_count": 8, "day": "Weekday Evening" },
-            { "id": "CASE_18", "name": "Weekday in Afterfeast with Vigil", "stichera_count": 8, "day": "Weekday Evening" },
-            { "id": "CASE_20", "name": "Weekday Apodosis of Feast", "stichera_count": 8, "day": "Weekday Evening" }
+            { "id": "CASE_01", "name": "Sunday with 1 Simple Saint", "stichera_count": 10, "stichera_count_allowed": [10], "day": "Saturday Evening", "dolnytsky_ref": "Part II §2.1 (L51-L69)" },
+            { "id": "CASE_01a", "name": "Sunday with 2 Simple Saints", "stichera_count": 10, "stichera_count_allowed": [10], "day": "Saturday Evening", "dolnytsky_ref": "Part II §2.1 (L55-L65)" },
+            { "id": "CASE_01_6st", "name": "Sunday with Saint on 6", "stichera_count": 10, "stichera_count_allowed": [10], "day": "Saturday Evening", "dolnytsky_ref": "Part II §2.1 (L57-L65)" },
+            { "id": "CASE_04", "name": "Sunday with Class III Polyeleos", "stichera_count": 10, "stichera_count_allowed": [10], "day": "Saturday Evening", "dolnytsky_ref": "Part II §2.4 (L261-L275)" },
+            { "id": "CASE_05", "name": "Weekday Class III Polyeleos", "stichera_count": 8, "stichera_count_allowed": [6, 8], "day": "Weekday Evening", "dolnytsky_ref": "Part II §2.5 (L306-L317)" },
+            { "id": "CASE_06", "name": "Sunday with Class II Vigil", "stichera_count": 10, "stichera_count_allowed": [10], "day": "Saturday Evening", "dolnytsky_ref": "Part II §2.6 (L349-L366)" },
+            { "id": "CASE_07", "name": "Weekday Class II Vigil", "stichera_count": 8, "stichera_count_allowed": [8], "day": "Weekday Evening", "dolnytsky_ref": "Part II §2.7 (L382-L397)" },
+            { "id": "CASE_08", "name": "Sunday in Forefeast", "stichera_count": 10, "stichera_count_allowed": [10], "day": "Saturday Evening", "dolnytsky_ref": "Part II §2.8 (L407-L420)" },
+            { "id": "CASE_10", "name": "Class I Great Feast of the Lord", "stichera_count": 8, "stichera_count_allowed": [8], "day": "Eve of Feast", "dolnytsky_ref": "Part II §2.10 (L500-L517)" },
+            { "id": "CASE_11", "name": "Sunday with Feast of Theotokos (Class I)", "stichera_count": 10, "stichera_count_allowed": [10], "day": "Saturday Evening", "dolnytsky_ref": "Part II §2.11 (L547-L566)" },
+            { "id": "CASE_12", "name": "Weekday Feast of Theotokos (Class I)", "stichera_count": 8, "stichera_count_allowed": [8], "day": "Eve of Feast", "dolnytsky_ref": "Part II §2.12 (L594-L610)" },
+            { "id": "CASE_13", "name": "Sunday in Afterfeast with Simple Saint", "stichera_count": 10, "stichera_count_allowed": [10], "day": "Saturday Evening", "dolnytsky_ref": "Part II §2.13 (L612-L626)" },
+            { "id": "CASE_15", "name": "Sunday in Afterfeast with Polyeleos", "stichera_count": 10, "stichera_count_allowed": [10], "day": "Saturday Evening", "dolnytsky_ref": "Part II §2.15 (L703-L716)" },
+            { "id": "CASE_16", "name": "Weekday in Afterfeast with Polyeleos", "stichera_count": 8, "stichera_count_allowed": [8], "day": "Weekday Evening", "dolnytsky_ref": "Part II §2.16 (L746-L758)" },
+            { "id": "CASE_17", "name": "Sunday in Afterfeast with Vigil", "stichera_count": 10, "stichera_count_allowed": [10], "day": "Saturday Evening", "dolnytsky_ref": "Part II §2.17 (L789-L805)" },
+            { "id": "CASE_18", "name": "Weekday in Afterfeast with Vigil", "stichera_count": 8, "stichera_count_allowed": [8], "day": "Weekday Evening", "dolnytsky_ref": "Part II §2.18 (L807-L823)" },
+            { "id": "CASE_19", "name": "Sunday Apodosis of Feast", "stichera_count": 10, "stichera_count_allowed": [10], "day": "Saturday Evening", "dolnytsky_ref": "Part II §2.19 (L825-L840)" }
           ],
           "prohibited_paradigms": [
-            { "id": "CASE_02", "reason": "Weekday with 1 Simple Saint is strictly Daily Vespers (Binder II)" },
-            { "id": "CASE_02a", "reason": "Weekday with 2 Simple Saints is strictly Daily Vespers (Binder II)" },
-            { "id": "CASE_03", "reason": "Friday Evening for Saturday with Simple Saint is strictly Daily Vespers (Binder II)" },
-            { "id": "CASE_03a", "reason": "Friday Evening for Saturday with 2 Simple Saints is strictly Daily Vespers (Binder II)" },
-            { "id": "CASE_09", "reason": "Weekday in Forefeast is strictly Daily Vespers (Binder II)" },
-            { "id": "CASE_14", "reason": "Weekday in Afterfeast with Simple Saint is strictly Daily Vespers (Binder II)" }
+            { "id": "CASE_02", "reason": "Weekday with 1 Simple Saint is strictly Daily Vespers (Binder II, Dolnytsky Part II §2.2 L135)" },
+            { "id": "CASE_02a", "reason": "Weekday with 2 Simple Saints is strictly Daily Vespers (Binder II, Dolnytsky Part II §2.2 L140)" },
+            { "id": "CASE_02b", "reason": "Weekday Saint on 6 / Great Doxology without Polyeleos is strictly Daily Vespers (Binder II, Dolnytsky Part II §2.2 L135, L141, L178)" },
+            { "id": "CASE_03", "reason": "Friday Evening for Saturday with Simple Saint is strictly Daily Vespers (Binder II, Dolnytsky Part II §2.3 L206)" },
+            { "id": "CASE_03a", "reason": "Friday Evening for Saturday with 2 Simple Saints is strictly Daily Vespers (Binder II, Dolnytsky Part II §2.3 L211)" },
+            { "id": "CASE_09", "reason": "Weekday in Forefeast is strictly Daily Vespers (Binder II, Dolnytsky Part II §2.9 L457)" },
+            { "id": "CASE_14", "reason": "Weekday in Afterfeast with Simple Saint is strictly Daily Vespers (Binder II, Dolnytsky Part II §2.14 L659)" },
+            { "id": "CASE_20", "reason": "Weekday Apodosis of a Feast is strictly Daily Vespers with 6 stichera and no Entrance (Binder II, Dolnytsky Part II §2.20 L874-L881)" }
           ],
           "stichera_invariants": {
             "saturday_evening_always_10": true,
-            "weekday_doxology_is_6": true,
-            "weekday_polyeleos_is_8": true,
-            "great_feast_lord_is_10": true
+            "weekday_doxology_prohibited_in_great_vespers": true,
+            "weekday_polyeleos_allowed": [6, 8],
+            "great_feast_lord_is_8": true,
+            "weekday_apodosis_prohibited_in_great_vespers": true
           }
         },
         "great_matins": {
           "service_name": "Great Matins (Matutinum festivum)",
-          "canonical_sources": ["Ordo Celebrationis §51–§80", "Dolnytsky Typikon Part I §§11–19"]
+          "canonical_sources": [
+            "Ordo Celebrationis §60–§80",
+            "Dolnytsky Typikon Part I §1.5",
+            "Dolnytsky Typikon Part II §§2.1, 2.4–2.8, 2.10–2.13, 2.15–2.19"
+          ],
+          "authorized_paradigms": [
+            { "id": "CASE_01", "name": "Sunday with Simple Saint", "day": "Sunday", "dolnytsky_ref": "Part II §2.1 (L80-L111)" },
+            { "id": "CASE_04", "name": "Sunday with Polyeleos Saint", "day": "Sunday", "dolnytsky_ref": "Part II §2.4 (L276-L304)" },
+            { "id": "CASE_05", "name": "Weekday with Polyeleos Saint", "day": "Weekday", "dolnytsky_ref": "Part II §2.5 (L323-L337)" },
+            { "id": "CASE_06", "name": "Sunday with Vigil Saint", "day": "Sunday", "dolnytsky_ref": "Part II §2.6 (L367-L378)" },
+            { "id": "CASE_07", "name": "Weekday with Vigil Saint", "day": "Weekday", "dolnytsky_ref": "Part II §2.7 (L398-L400)" },
+            { "id": "CASE_08", "name": "Sunday in Forefeast", "day": "Sunday", "dolnytsky_ref": "Part II §2.8" },
+            { "id": "CASE_10", "name": "Class I Great Feast of the Lord", "day": "Any", "dolnytsky_ref": "Part II §2.10 (L518-L535)" },
+            { "id": "CASE_11", "name": "Sunday with Feast of Theotokos", "day": "Sunday", "dolnytsky_ref": "Part II §2.11" },
+            { "id": "CASE_12", "name": "Weekday Feast of Theotokos", "day": "Weekday", "dolnytsky_ref": "Part II §2.12" },
+            { "id": "CASE_13", "name": "Sunday in Afterfeast with Simple Saint", "day": "Sunday", "dolnytsky_ref": "Part II §2.13" },
+            { "id": "CASE_15", "name": "Sunday in Afterfeast with Polyeleos", "day": "Sunday", "dolnytsky_ref": "Part II §2.15" },
+            { "id": "CASE_16", "name": "Weekday in Afterfeast with Polyeleos", "day": "Weekday", "dolnytsky_ref": "Part II §2.16" },
+            { "id": "CASE_17", "name": "Sunday in Afterfeast with Vigil", "day": "Sunday", "dolnytsky_ref": "Part II §2.17" },
+            { "id": "CASE_18", "name": "Weekday in Afterfeast with Vigil", "day": "Weekday", "dolnytsky_ref": "Part II §2.18" },
+            { "id": "CASE_19", "name": "Sunday Apodosis of Feast", "day": "Sunday", "dolnytsky_ref": "Part II §2.19" }
+          ],
+          "prohibited_paradigms": [
+            { "id": "CASE_02", "reason": "Weekday Simple Saint uses Daily Matins (Dolnytsky Part II §2.2 L157)" },
+            { "id": "CASE_03", "reason": "Saturday Simple Saint uses Daily Matins (Dolnytsky Part II §2.3)" },
+            { "id": "CASE_09", "reason": "Weekday Forefeast uses Daily Matins (Dolnytsky Part II §2.9)" },
+            { "id": "CASE_14", "reason": "Weekday Afterfeast with Simple Saint uses Daily Matins (Dolnytsky Part II §2.14)" }
+          ]
         },
         "great_compline": {
           "service_name": "Great Compline (Completorium magnum)",
@@ -73,14 +105,27 @@
       "services": {
         "daily_vespers": {
           "service_name": "Daily Vespers (Vesperae quotidianae)",
-          "canonical_sources": ["Ordo Celebrationis §18–§40", "Dolnytsky Typikon Part I §1–§8"],
+          "canonical_sources": [
+            "Ordo Celebrationis §29–§49",
+            "Dolnytsky Typikon Part I §1.2.2",
+            "Dolnytsky Typikon Part II §§2.2, 2.3, 2.9, 2.14, 2.20"
+          ],
           "authorized_paradigms": [
-            { "id": "CASE_02", "name": "Weekday with 1 Simple Saint", "stichera_count": 6, "day": "Weekday Evening" },
-            { "id": "CASE_02a", "name": "Weekday with 2 Simple Saints", "stichera_count": 6, "day": "Weekday Evening" },
-            { "id": "CASE_03", "name": "Friday Evening for Saturday with Simple Saint", "stichera_count": 6, "day": "Friday Evening" },
-            { "id": "CASE_03a", "name": "Friday Evening for Saturday with 2 Simple Saints", "stichera_count": 6, "day": "Friday Evening" },
-            { "id": "CASE_09", "name": "Weekday in Forefeast", "stichera_count": 6, "day": "Weekday Evening" },
-            { "id": "CASE_14", "name": "Weekday in Afterfeast with Simple Saint", "stichera_count": 6, "day": "Weekday Evening" }
+            { "id": "CASE_02", "name": "Weekday with 1 Simple Saint", "stichera_count": 6, "stichera_count_allowed": [6], "day": "Weekday Evening", "dolnytsky_ref": "Part II §2.2 (L135-L146)" },
+            { "id": "CASE_02a", "name": "Weekday with 2 Simple Saints", "stichera_count": 6, "stichera_count_allowed": [6], "day": "Weekday Evening", "dolnytsky_ref": "Part II §2.2 (L140)" },
+            { "id": "CASE_02b", "name": "Weekday Saint on 6 / Great Doxology (without Polyeleos)", "stichera_count": 6, "stichera_count_allowed": [6], "day": "Weekday Evening", "dolnytsky_ref": "Part II §2.2 (L141, L174-L178)" },
+            { "id": "CASE_03", "name": "Friday Evening for Saturday with Simple Saint", "stichera_count": 6, "stichera_count_allowed": [6], "day": "Friday Evening", "dolnytsky_ref": "Part II §2.3 (L206-L218)" },
+            { "id": "CASE_03a", "name": "Friday Evening for Saturday with 2 Simple Saints", "stichera_count": 6, "stichera_count_allowed": [6], "day": "Friday Evening", "dolnytsky_ref": "Part II §2.3 (L211)" },
+            { "id": "CASE_09", "name": "Weekday in Forefeast", "stichera_count": 6, "stichera_count_allowed": [6], "day": "Weekday Evening", "dolnytsky_ref": "Part II §2.9 (L457-L468)" },
+            { "id": "CASE_14", "name": "Weekday in Afterfeast with Simple Saint", "stichera_count": 6, "stichera_count_allowed": [6], "day": "Weekday Evening", "dolnytsky_ref": "Part II §2.14 (L659-L670)" },
+            { "id": "CASE_20", "name": "Weekday Apodosis of a Feast", "stichera_count": 6, "stichera_count_allowed": [6], "day": "Weekday Evening", "dolnytsky_ref": "Part II §2.20 (L874-L881)" }
+          ],
+          "prohibited_paradigms": [
+            { "id": "CASE_01", "reason": "Sunday Eve is Great Vespers (Binder I, Dolnytsky Part II §2.1)" },
+            { "id": "CASE_05", "reason": "Weekday Polyeleos is Great Vespers (Binder I, Dolnytsky Part II §2.5)" },
+            { "id": "CASE_07", "reason": "Weekday Vigil is Great Vespers (Binder I, Dolnytsky Part II §2.7)" },
+            { "id": "CASE_10", "reason": "Great Feast of the Lord is Great Vespers (Binder I, Dolnytsky Part II §2.10)" },
+            { "id": "CASE_12", "reason": "Weekday Feast of Theotokos is Great Vespers (Binder I, Dolnytsky Part II §2.12)" }
           ],
           "structural_invariants": {
             "has_entrance": false,
@@ -90,7 +135,14 @@
         },
         "daily_matins": {
           "service_name": "Daily Matins (Matutinum quotidianum)",
-          "canonical_sources": ["Ordo Celebrationis §51–§80", "Dolnytsky Typikon Part I §11–§19"]
+          "canonical_sources": ["Ordo Celebrationis §51–§80", "Dolnytsky Typikon Part I §1.5", "Dolnytsky Typikon Part II §§2.2, 2.3, 2.9, 2.14, 2.20"],
+          "authorized_paradigms": [
+            { "id": "CASE_02", "name": "Weekday with Simple Saint (including Saint on 6)", "day": "Weekday", "dolnytsky_ref": "Part II §2.2 (L157-L178)" },
+            { "id": "CASE_03", "name": "Saturday with Simple Saint", "day": "Saturday", "dolnytsky_ref": "Part II §2.3" },
+            { "id": "CASE_09", "name": "Weekday in Forefeast", "day": "Weekday", "dolnytsky_ref": "Part II §2.9" },
+            { "id": "CASE_14", "name": "Weekday in Afterfeast with Simple Saint", "day": "Weekday", "dolnytsky_ref": "Part II §2.14" },
+            { "id": "CASE_20", "name": "Weekday Apodosis of a Feast", "day": "Weekday", "dolnytsky_ref": "Part II §2.20 (L888-L893)" }
+          ]
         },
         "small_compline": {
           "service_name": "Small Compline (Completorium parvum)",

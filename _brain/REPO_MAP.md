@@ -3,7 +3,7 @@
 **Role**: Stage 4 Central Liturgical Logic Hub & Cross-Spoke Event Bus (2010 Lviv Typikon / Dolnytsky Recension).
 
 ## 6-Tier Layout
-1. **Tier 1 (`.agents/`, `_brain/`, `CHRONICLE.md`)**: Lean governance (`<= 250 KB` budget): `.agents/AGENTS.md` (`<= 7,000 B`), `.agents/STATE.md`, `.agents/hooks.json`, 8 `SKILL.md` routers (`<= 4,000 B` each), `_brain/EPOCH_PIN.json`, `_brain/deliverables_manifest.json`, `_brain/REPO_MAP.md`, root `CHRONICLE.md`.
+1. **Tier 1 (`.agents/`, `_brain/`, `CHRONICLE.md`)**: Lean governance (`<= 250 KB` budget): `.agents/AGENTS.md` (`<= 7,000 B`), `.agents/STATE.md`, `.agents/hooks.json`, 4 `SKILL.md` routers (`<= 4,000 B` each: `compliance_gate`, `typikon_canonical_auditor`, `typikon_pipeline_builder`, `stamford_short_typikon`), `_brain/EPOCH_PIN.json`, `_brain/deliverables_manifest.json` (`10` deliverables + `8` reports), `_brain/REPO_MAP.md`, root `CHRONICLE.md`.
 2. **Tier 2 (`_dedup_meta/`)**: `reorg_manifest.json` & atomic LIFO `rollback_reorg.py`.
 3. **Tier 3 (`Data/`)**:
    - `Data/databases/json_db/` (junction `json_db/`): Dolnytsky Parts I–V & `02l_monument_ceremonial_index.json`
@@ -19,7 +19,7 @@
 - `ruthenian_engine.py`: Deterministic 2010 Lviv Typikon CLI/API entrypoint.
 - `engine/` (22 modules, 233 `resolve_` methods): Core liturgical calendar, rubrics, `engine/text_db.py` (Shard 01–05 + Backbone + Witness Coordinate Cube read-through).
 - `digest/` (13 modules, 155 `_format_resolve_` methods): Human-readable Typikon digest formatters.
-- `scripts/compile_stamford_office.py`: Isolated 2014 Stamford Divine Office ("4. Short Typicon") sidecar compiler (`_Propers.md` & `_Full.md`).
+- `scripts/run_typikon_audit.py` & `scripts/run_typikon_pipeline.py`: Unified `--dry-run` CLIs routing 15 audit/oracle and 18 builder/ingestion scripts (`<= 2,000 B` JSON receipts).
 - `Data/prototypes/cantor_dashboard/server.py`: Interactive Cantor Dashboard HTTP server (`/api/resolve`, `/api/books`, `/api/text`, `/api/repertoires`, `/api/musicology_catalogs`, `/api/lint`, `/api/ecosystem_bridge`).
 
 ## `Data/Inbox/` Hub Contract

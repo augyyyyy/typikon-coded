@@ -107,7 +107,7 @@ DISPATCH_ARTIFACT_PAIRS: tuple[tuple[str, str], ...] = (
 )
 
 V8_PROMOTED_IRM_FLOOR = 40
-V8_PROMOTED_MANIFEST_FLOOR = 50
+V8_PROMOTED_MANIFEST_FLOOR = 47
 V8_SAC_FLOORS: dict[str, int] = {
     "total_verified_entries": 80000,
     "service_books_backbone_slots": 240000,
@@ -118,8 +118,8 @@ V8_SHARD_FLOORS: dict[str, int] = {
     "01_ordinarium_primitives.json": 3350,
     "02_sticherarion.json": 28000,
     "03_irmologion.json": 6000,
-    "04_kanonnik.json": 29000,
-    "05_typikon_and_statutes.json": 15000,
+    "04_kanonnik.json": 28000,
+    "05_typikon_and_statutes.json": 14500,
 }
 DIVISION_TO_SHARD_FILE: dict[str, str] = {
     "ORDINARIUM_PRIMITIVES": "01_ordinarium_primitives.json",

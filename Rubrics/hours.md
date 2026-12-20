@@ -1,6 +1,9 @@
 # The Minor Hours (1st, 3rd, 6th, 9th): Typikon Rubrics
 ## Derived from `01[a-d]_struct_hour_[1,3,6,9].json`, verified against Dolnytsky Part I
 
+> **Canonical Authority:** `Dolnytsky Part I §1.6`; `Dolnytsky Part II`; `Ordo §11–§17`
+
+
 > This file contains two layers:
 > - **§ Inline Rubrics** — compact instructions for placement directly into the service book at each structural node.
 > - **§ Appendix** — exhaustive, case-by-case encyclopedia entries.
@@ -14,16 +17,16 @@ These are placed directly in the Word document at the corresponding structural p
 ---
 
 ## 1. Opening
-**JSON node:** `opening_hour_1 / 3 / 6 / 9`
+**JSON node:** `opening_prayers`
 
-The priest vests in the **epitrachelion only**. The holy doors remain **closed** and the priest performs no censing.
+The priest vests in the **epitrachelion only**. The royal doors remain **closed** and the priest performs no censing.
 *The First Hour* typically follows Matins immediately; it begins with *"Come, let us worship"* without an initial blessing.
-*The 3rd, 6th, and 9th Hours* begin with the priest standing before the closed holy doors, making a small bow, and giving the blessing: *"Blessed is our God..."* followed by the introductory prayers (*"O Heavenly King,"* Trisagion, etc.) and *"Come, let us worship..."*
+*The 3rd, 6th, and 9th Hours* begin with the priest standing before the closed royal doors, making a small bow, and giving the blessing: *"Blessed is our God..."* followed by the introductory prayers (*"O Heavenly King,"* Trisagion, etc.) and *"Come, let us worship..."*
 
 ---
 
 ## 2. The Psalms of the Hour
-**JSON node:** `psalms_hour_X`
+**JSON node:** `psalms_fixed`
 
 Three psalms are read depending on the hour.
 - **1st Hour:** Psalms 5, 89, 100
@@ -61,7 +64,7 @@ Following the Theotokion, a specific short prayer is read:
 ---
 
 ## 5. The Trisagion Block
-**JSON node:** `trisagion_our_father`
+**JSON node:** `trisagion_prayers`
 
 The Trisagion is read, followed by *"Most Holy Trinity"*, and *"Our Father."*
 
@@ -76,7 +79,7 @@ A single Kontakion is read after the *"Our Father."* Unlike troparia, you may ne
 ---
 
 ## 7. The Conclusion of the Hour
-**JSON node:** `conclusion_block`
+**JSON node:** `conclusion` / `dismissal_slot`
 
 *"Lord, have mercy"* (40 times).
 *"Thou Who at every season and every hour..."*
@@ -88,7 +91,7 @@ The Priest proclaims the exclamation (*"God be bountiful to us..."*).
 ---
 
 ## 8. The Prayer of the Hour
-**JSON node:** `prayer_of_hour`
+**JSON node:** `conclusion`
 
 *(In Great Lent, the **Prayer of St. Ephrem the Syrian** is interpolated here. The priest stands in the middle of the church before the closed doors. He makes **3 great prostrations**, followed by **12 small bows**, concluding with the entire prayer again and **1 final great prostration**).*
 

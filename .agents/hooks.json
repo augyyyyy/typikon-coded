@@ -17,7 +17,7 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "write_file|edit_file|run_command|invoke_subagent|swarm|read_file",
+        "matcher": ".*",
         "hooks": [
           {
             "type": "command",

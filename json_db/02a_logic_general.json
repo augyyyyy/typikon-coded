@@ -11,7 +11,7 @@
     "//_GROUP_A": "OCTOECHOS_PERIOD (NON-FESTAL)",
     "case_01_sunday_simple_saint": {
       "id": "CASE_01",
-      "source_ref": "Dolnytsky_Typikon_Master.md:2.1.3.4",
+      "source_ref": "Dolnytsky_Typikon_Master.md:2.1",
       "triggers": {
         "day_of_week": [
           0
@@ -268,11 +268,20 @@
             "res_kontakion"
           ]
         }
+      },
+      "canonical_export_meta": {
+        "vespers_service_type": "great_vespers",
+        "stichera_count_allowed": [
+          10
+        ],
+        "dolnytsky_section": "Part II §2.1",
+        "readable_source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+        "readable_source_lines": "L51-L131"
       }
     },
     "case_02_weekday_simple_saint": {
       "id": "CASE_02",
-      "source_ref": "Dolnytsky_Typikon_Master.md:2.3.2",
+      "source_ref": "Dolnytsky_Typikon_Master.md:2.2",
       "triggers": {
         "day_of_week": [
           1,
@@ -433,11 +442,20 @@
             }
           }
         }
+      },
+      "canonical_export_meta": {
+        "vespers_service_type": "daily_vespers",
+        "stichera_count_allowed": [
+          6
+        ],
+        "dolnytsky_section": "Part II §2.2",
+        "readable_source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+        "readable_source_lines": "L133-L198"
       }
     },
     "case_03_saturday_simple_saint": {
       "id": "CASE_03",
-      "source_ref": "Dolnytsky_Typikon_Master.md:2.6.4",
+      "source_ref": "Dolnytsky_Typikon_Master.md:2.3",
       "triggers": {
         "day_of_week": [
           6
@@ -526,11 +544,20 @@
             }
           ]
         }
+      },
+      "canonical_export_meta": {
+        "vespers_service_type": "daily_vespers",
+        "stichera_count_allowed": [
+          6
+        ],
+        "dolnytsky_section": "Part II §2.3",
+        "readable_source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+        "readable_source_lines": "L201-L260"
       }
     },
     "case_04_sunday_polyeleos": {
       "id": "CASE_04",
-      "source_ref": "Dolnytsky_Typikon_Master.md:2.8.2.2",
+      "source_ref": "Dolnytsky_Typikon_Master.md:2.4",
       "triggers": {
         "day_of_week": [
           0
@@ -614,11 +641,20 @@
           "glory": "eothinon_gospel_sticheron",
           "both_now": "most_blessed_art_thou"
         }
+      },
+      "canonical_export_meta": {
+        "vespers_service_type": "great_vespers",
+        "stichera_count_allowed": [
+          10
+        ],
+        "dolnytsky_section": "Part II §2.4",
+        "readable_source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+        "readable_source_lines": "L261-L305"
       }
     },
     "case_05_weekday_polyeleos": {
       "id": "CASE_05",
-      "source_ref": "Dolnytsky_Typikon_Master.md:2.10",
+      "source_ref": "Dolnytsky_Typikon_Master.md:2.5",
       "triggers": {
         "day_of_week": [
           1,
@@ -694,11 +730,21 @@
           "glory": "saint_doxastikon",
           "both_now": "theotokion_after_doxastikon"
         }
+      },
+      "canonical_export_meta": {
+        "vespers_service_type": "great_vespers",
+        "stichera_count_allowed": [
+          6,
+          8
+        ],
+        "dolnytsky_section": "Part II §2.5",
+        "readable_source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+        "readable_source_lines": "L306-L347"
       }
     },
     "case_06_sunday_vigil": {
       "id": "CASE_06",
-      "source_ref": "Dolnytsky_Typikon_Master.md:2.11.1.7",
+      "source_ref": "Dolnytsky_Typikon_Master.md:2.6",
       "triggers": {
         "day_of_week": [
           0
@@ -728,11 +774,20 @@
           "source_ref": "Dolnytsky_Typikon_Master.md:2.13.1.4",
           "inherits": "CASE_04"
         }
+      },
+      "canonical_export_meta": {
+        "vespers_service_type": "great_vespers",
+        "stichera_count_allowed": [
+          10
+        ],
+        "dolnytsky_section": "Part II §2.6",
+        "readable_source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+        "readable_source_lines": "L349-L380"
       }
     },
     "case_07_weekday_vigil": {
       "id": "CASE_07",
-      "source_ref": "Dolnytsky_Typikon_Master.md:2.13.2",
+      "source_ref": "Dolnytsky_Typikon_Master.md:2.7",
       "triggers": {
         "day_of_week": [
           1,
@@ -763,11 +818,20 @@
           "source_ref": "Dolnytsky_Typikon_Master.md:2.14.3",
           "inherits": "CASE_05"
         }
+      },
+      "canonical_export_meta": {
+        "vespers_service_type": "great_vespers",
+        "stichera_count_allowed": [
+          8
+        ],
+        "dolnytsky_section": "Part II §2.7",
+        "readable_source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+        "readable_source_lines": "L382-L405"
       }
     },
     "special_vigil_override": {
       "id": "SPECIAL_VIGIL_OVERRIDE",
-      "source_ref": "Dolnytsky_Typikon_Master.md:2.14.4",
+      "source_ref": "Dolnytsky_Typikon_Master.md:2.7",
       "description": "Nativity and Beheading of St. John the Baptist (June 24, August 29) and Chief Apostles Peter and Paul (June 29) surpass other saints in that their canons are taken ALONE (no Theotokion canon) and their Apostle-Gospel at Liturgy is taken ALONE (no daily readings)",
       "applies_to_dates": [
         {
@@ -795,12 +859,21 @@
           "suppress_daily_readings": true,
           "note": "Apostle and Gospel of the saint only (no sequential daily readings)"
         }
+      },
+      "canonical_export_meta": {
+        "vespers_service_type": "great_vespers",
+        "stichera_count_allowed": [
+          8
+        ],
+        "dolnytsky_section": "Part II §2.7 Note",
+        "readable_source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+        "readable_source_lines": "L402-L404"
       }
     },
     "//_GROUP_B": "FOREFEASTS",
     "case_08_sunday_forefeast": {
       "id": "CASE_08",
-      "source_ref": "Dolnytsky_Typikon_Master.md:2.14.1",
+      "source_ref": "Dolnytsky_Typikon_Master.md:2.8",
       "triggers": {
         "day_of_week": [
           0
@@ -898,11 +971,20 @@
           "glory": "feast_doxastikon",
           "both_now": "most_blessed_art_thou"
         }
+      },
+      "canonical_export_meta": {
+        "vespers_service_type": "great_vespers",
+        "stichera_count_allowed": [
+          10
+        ],
+        "dolnytsky_section": "Part II §2.8",
+        "readable_source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+        "readable_source_lines": "L407-L449"
       }
     },
     "case_09_weekday_forefeast": {
       "id": "CASE_09",
-      "source_ref": "Dolnytsky_Typikon_Master.md:2.15.3",
+      "source_ref": "Dolnytsky_Typikon_Master.md:2.9",
       "triggers": {
         "day_of_week": [
           1,
@@ -1054,12 +1136,21 @@
             }
           ]
         }
+      },
+      "canonical_export_meta": {
+        "vespers_service_type": "daily_vespers",
+        "stichera_count_allowed": [
+          6
+        ],
+        "dolnytsky_section": "Part II §2.9",
+        "readable_source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+        "readable_source_lines": "L450-L499"
       }
     },
     "//_GROUP_C": "GREAT_FEASTS",
     "case_10_feast_of_lord": {
       "id": "CASE_10",
-      "source_ref": "Dolnytsky_Typikon_Master.md:2.18",
+      "source_ref": "Dolnytsky_Typikon_Master.md:2.10",
       "triggers": {
         "period": [
           "feast"
@@ -1128,11 +1219,20 @@
           "entrance_hymn": "festal_entrance",
           "trisagion": "substitution_possible_if_appointed"
         }
+      },
+      "canonical_export_meta": {
+        "vespers_service_type": "great_vespers",
+        "stichera_count_allowed": [
+          8
+        ],
+        "dolnytsky_section": "Part II §2.10",
+        "readable_source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+        "readable_source_lines": "L500-L546"
       }
     },
     "case_11_feast_of_theotokos_sunday": {
       "id": "CASE_11",
-      "source_ref": "Dolnytsky_Typikon_Master.md:2.20.3",
+      "source_ref": "Dolnytsky_Typikon_Master.md:2.11",
       "triggers": {
         "day_of_week": [
           0
@@ -1216,11 +1316,20 @@
           "glory": "feast_doxastikon",
           "both_now": "most_blessed_art_thou"
         }
+      },
+      "canonical_export_meta": {
+        "vespers_service_type": "great_vespers",
+        "stichera_count_allowed": [
+          10
+        ],
+        "dolnytsky_section": "Part II §2.11",
+        "readable_source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+        "readable_source_lines": "L547-L593"
       }
     },
     "case_12_feast_of_theotokos_weekday": {
       "id": "CASE_12",
-      "source_ref": "Dolnytsky_Typikon_Master.md:2.20.2.3",
+      "source_ref": "Dolnytsky_Typikon_Master.md:2.12",
       "triggers": {
         "day_of_week": [
           1,
@@ -1241,12 +1350,21 @@
       "variables": {
         "liturgy_antiphons": "typical_psalms_beatitudes",
         "liturgy_trisagion": "standard_trisagion"
+      },
+      "canonical_export_meta": {
+        "vespers_service_type": "great_vespers",
+        "stichera_count_allowed": [
+          8
+        ],
+        "dolnytsky_section": "Part II §2.12",
+        "readable_source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+        "readable_source_lines": "L594-L611"
       }
     },
     "//_GROUP_D": "AFTERFEASTS",
     "case_13_afterfeast_sunday_simple": {
       "id": "CASE_13",
-      "source_ref": "Dolnytsky_Typikon_Master.md:2.20.2.3",
+      "source_ref": "Dolnytsky_Typikon_Master.md:2.13",
       "triggers": {
         "day_of_week": [
           0
@@ -1362,11 +1480,20 @@
         "liturgy_readings": [
           "day_current"
         ]
+      },
+      "canonical_export_meta": {
+        "vespers_service_type": "great_vespers",
+        "stichera_count_allowed": [
+          10
+        ],
+        "dolnytsky_section": "Part II §2.13",
+        "readable_source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+        "readable_source_lines": "L612-L656"
       }
     },
     "case_14_afterfeast_weekday_simple": {
       "id": "CASE_14",
-      "source_ref": "Dolnytsky_Typikon_Master.md:2.20.2.3",
+      "source_ref": "Dolnytsky_Typikon_Master.md:2.14",
       "triggers": {
         "day_of_week": [
           1,
@@ -1518,11 +1645,20 @@
             }
           ]
         }
+      },
+      "canonical_export_meta": {
+        "vespers_service_type": "daily_vespers",
+        "stichera_count_allowed": [
+          6
+        ],
+        "dolnytsky_section": "Part II §2.14",
+        "readable_source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+        "readable_source_lines": "L657-L702"
       }
     },
     "case_15_afterfeast_sunday_polyeleos": {
       "id": "CASE_15",
-      "source_ref": "Dolnytsky_Typikon_Master.md:2.20.2.3",
+      "source_ref": "Dolnytsky_Typikon_Master.md:2.15",
       "triggers": {
         "day_of_week": [
           0
@@ -1612,11 +1748,20 @@
           "glory": "eothinon_gospel_sticheron",
           "both_now": "most_blessed_art_thou"
         }
+      },
+      "canonical_export_meta": {
+        "vespers_service_type": "great_vespers",
+        "stichera_count_allowed": [
+          10
+        ],
+        "dolnytsky_section": "Part II §2.15",
+        "readable_source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+        "readable_source_lines": "L703-L745"
       }
     },
     "case_16_afterfeast_weekday_polyeleos": {
       "id": "CASE_16",
-      "source_ref": "Dolnytsky_Typikon_Master.md:2.20.2.3",
+      "source_ref": "Dolnytsky_Typikon_Master.md:2.16",
       "triggers": {
         "day_of_week": [
           1,
@@ -1717,11 +1862,20 @@
           "glory": "saint_doxastikon",
           "both_now": "feast_theotokion"
         }
+      },
+      "canonical_export_meta": {
+        "vespers_service_type": "great_vespers",
+        "stichera_count_allowed": [
+          8
+        ],
+        "dolnytsky_section": "Part II §2.16",
+        "readable_source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+        "readable_source_lines": "L746-L788"
       }
     },
     "case_17_afterfeast_sunday_vigil": {
       "id": "CASE_17",
-      "source_ref": "Dolnytsky_Typikon_Master.md:2.20.2.3",
+      "source_ref": "Dolnytsky_Typikon_Master.md:2.17",
       "triggers": {
         "day_of_week": [
           0
@@ -1741,11 +1895,20 @@
           "source_ref": "Dolnytsky_Typikon_Master.md:2.20.2.3",
           "inherits": "CASE_15"
         }
+      },
+      "canonical_export_meta": {
+        "vespers_service_type": "great_vespers",
+        "stichera_count_allowed": [
+          10
+        ],
+        "dolnytsky_section": "Part II §2.17",
+        "readable_source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+        "readable_source_lines": "L789-L806"
       }
     },
     "case_18_afterfeast_weekday_vigil": {
       "id": "CASE_18",
-      "source_ref": "Dolnytsky_Typikon_Master.md:2.20.2.3",
+      "source_ref": "Dolnytsky_Typikon_Master.md:2.18",
       "triggers": {
         "day_of_week": [
           1,
@@ -1770,12 +1933,21 @@
           "source_ref": "Dolnytsky_Typikon_Master.md:2.20.2.3",
           "inherits": "CASE_16"
         }
+      },
+      "canonical_export_meta": {
+        "vespers_service_type": "great_vespers",
+        "stichera_count_allowed": [
+          8
+        ],
+        "dolnytsky_section": "Part II §2.18",
+        "readable_source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+        "readable_source_lines": "L807-L824"
       }
     },
     "//_GROUP_E": "APODOSIS",
     "case_19_apodosis_sunday": {
       "id": "CASE_19",
-      "source_ref": "Dolnytsky_Typikon_Master.md:2.20.2.3",
+      "source_ref": "Dolnytsky_Typikon_Master.md:2.19",
       "triggers": {
         "day_of_week": [
           0
@@ -1858,11 +2030,20 @@
           "glory": "eothinon_gospel_sticheron",
           "both_now": "most_blessed_art_thou"
         }
+      },
+      "canonical_export_meta": {
+        "vespers_service_type": "great_vespers",
+        "stichera_count_allowed": [
+          10
+        ],
+        "dolnytsky_section": "Part II §2.19",
+        "readable_source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+        "readable_source_lines": "L825-L871"
       }
     },
     "case_20_apodosis_weekday": {
       "id": "CASE_20",
-      "source_ref": "Dolnytsky_Typikon_Master.md:2.20.2.3",
+      "source_ref": "Dolnytsky_Typikon_Master.md:2.20",
       "triggers": {
         "day_of_week": [
           1,
@@ -1923,6 +2104,15 @@
           "note": "At Matins of Apodosis weekday, everything from the canon to end is exactly as on the feast. Therefore praises distribution is same as Case 10.",
           "inherits": "CASE_10"
         }
+      },
+      "canonical_export_meta": {
+        "vespers_service_type": "daily_vespers",
+        "stichera_count_allowed": [
+          6
+        ],
+        "dolnytsky_section": "Part II §2.20",
+        "readable_source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+        "readable_source_lines": "L872-L904"
       }
     }
   }

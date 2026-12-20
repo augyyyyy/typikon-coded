@@ -1061,12 +1061,44 @@ class VespersMixin:
                 "qty": dist.get("qty")
             })
             
-        return {
+        res = {
             "total_count": lc.get("total_count", 4),
             "distribution": counts,
             "glory": lc.get("glory"),
             "both_now": lc.get("both_now")
         }
+
+        sv_override = (
+            context.get("small_vespers_stichera_distribution")
+            or context.get("variables", {}).get("small_vespers_stichera_distribution")
+        )
+        weekday_vigil_def = self.small_vespers_logic.get("small_vespers_distribution", {}).get("case_07_weekday_vigil")
+        is_weekday_vigil = (
+            case_def is weekday_vigil_def
+            and context.get("day_of_week", 1) != 0
+            and not context.get("is_sunday_vigil")
+        )
+        if is_weekday_vigil and isinstance(sv_override, dict):
+            if sv_override.get("tone") is not None:
+                res["tone"] = sv_override["tone"]
+            if sv_override.get("podoben"):
+                res["podoben"] = sv_override["podoben"]
+            if sv_override.get("podoben_incipit_slavonic"):
+                res["podoben_incipit_slavonic"] = sv_override["podoben_incipit_slavonic"]
+            if sv_override.get("glory"):
+                res["glory"] = sv_override["glory"]
+            if sv_override.get("glory_tone") is not None:
+                res["glory_tone"] = sv_override["glory_tone"]
+            if sv_override.get("glory_incipit_slavonic"):
+                res["glory_incipit_slavonic"] = sv_override["glory_incipit_slavonic"]
+            if sv_override.get("both_now"):
+                res["both_now"] = sv_override["both_now"]
+            if sv_override.get("both_now_incipit_slavonic"):
+                res["both_now_incipit_slavonic"] = sv_override["both_now_incipit_slavonic"]
+            if sv_override.get("witness_attestation"):
+                res["witness_attestation"] = sv_override["witness_attestation"]
+
+        return res
 
 
     def resolve_small_vespers_aposticha(self, context):

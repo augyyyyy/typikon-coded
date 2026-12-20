@@ -1,6 +1,9 @@
 # Compline (Small and Great): Typikon Rubrics
 ## Derived from `01f_struct_compline.json` nodes, verified against Dolnytsky Parts I & IV
 
+> **Canonical Authority:** `Dolnytsky Part I §1.3`; `Dolnytsky Part II`; `Ordo §41–§45`
+
+
 > This file contains two layers:
 > - **§ Inline Rubrics** — compact instructions for placement directly into the service book at each structural node.
 > - **§ Appendix** — exhaustive, case-by-case encyclopedia entries.
@@ -16,8 +19,8 @@ These are placed directly in the Word document at the corresponding structural p
 ## 1. Opening and Psalmody
 **JSON node:** `psalms_compline`
 
-The priest vests in the **epitrachelion only**. The holy doors remain **closed**.
-The priest stands before the closed holy doors, makes a small bow, and gives the common blessing: *"Blessed is our God..."*
+The priest vests in the **epitrachelion only**. The royal doors remain **closed**.
+The priest stands before the closed royal doors, makes a small bow, and gives the common blessing: *"Blessed is our God..."*
 Following the introductory prayers (*"O Heavenly King,"* Trisagion, etc.) and *"Come, let us worship"*, Psalms 50, 69, and 142 are read. Then the Small Doxology is read. The priest performs no censing.
 
 ---
@@ -32,7 +35,7 @@ The Nicene-Constantinopolitan Creed (*"I believe in one God..."*) is read.
 ## 3. The Canon
 **JSON node:** `canon_slot`
 
-The appropriate Canon is chanted. Every Ode is read with the Heirmos on 5, without Katavasias and without Litanies.
+The appropriate Canon is chanted. Every Ode is read with the Irmos on 5, without Katavasias and without Litanies.
 - *On ordinary weekdays (Mon-Thu):* The Canon to the Theotokos from the Octoechos (current tone) is read.
 - *In a Forefeast/Afterfeast:* The Canon to the Forefeast/Feast is read instead.
 *(See Appendix for Lenten exceptions).*
@@ -63,7 +66,7 @@ Following the *"Our Father"*, the appropriate troparia are read.
 
 *"Lord, have mercy" (40 times)*.
 The final prayers of Compline are read (*"O spotless, undefiled..."* and *"And grant unto us, O Master..."*).
-The priest, standing before the closed holy doors, gives the Small Dismissal with Litany.
+The priest, standing before the closed royal doors, gives the Small Dismissal with Litany.
 
 ---
 ---
@@ -79,9 +82,9 @@ Great Compline is served during the weekdays of Great Lent and on the eves of th
 
 The priest vests in the **epitrachelion only**.
 **[If served as a Festal Vigil (Nativity/Theophany/Annunciation):]**
-The holy doors are opened. The priest/deacon performs a great censing of the entire church. Immediately after the exclamation *"Blessed is our God,"* the holy doors are **closed**. They remain closed until the Litiya at the end of the service.
+The royal doors are opened. The priest/deacon performs a great censing of the entire church. Immediately after the exclamation *"Blessed is our God,"* the royal doors are **closed**. They remain closed until the Litiya at the end of the service.
 **[If served during Great Lent:]**
-The holy doors remain **closed**. There is no censing. The priest stands before the doors and exclaims *"Blessed is our God."*
+The royal doors remain **closed**. There is no censing. The priest stands before the doors and exclaims *"Blessed is our God."*
 
 Following the introductory prayers and *"Come let us worship..."*, the six psalms of Great Compline are read (Psalms 4, 6, 12, 24, 30, and 90).
 
@@ -112,7 +115,7 @@ The Canon to the Theotokos of the current tone is read.
 After the Trisagion, the choir sings **"O Lord of Hosts, be with us"** (Tone 6 Lenten melody).
 *(If part of a Festal Vigil: The Feast Kontakion is sung instead, and the service transitions directly to the Litiya and Artoklasia).*
 
-*During Great Lent:* The **Prayer of St. Ephrem the Syrian** (*"O Lord and Master of my life..."*) is recited by the priest standing in the middle of the church before the closed holy doors. He makes **3 great prostrations**, followed by **12 small bows** (saying *"O God, cleanse me a sinner"*), concluding with the entire prayer again and **1 final great prostration**.
+*During Great Lent:* The **Prayer of St. Ephrem the Syrian** (*"O Lord and Master of my life..."*) is recited by the priest standing in the middle of the church before the closed royal doors. He makes **3 great prostrations**, followed by **12 small bows** (saying *"O God, cleanse me a sinner"*), concluding with the entire prayer again and **1 final great prostration**.
 
 The Great Compline dismissal is given.
 

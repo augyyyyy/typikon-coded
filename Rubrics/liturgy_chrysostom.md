@@ -1,6 +1,9 @@
 # Divine Liturgy of St. John Chrysostom: Typikon Rubrics
 ## Derived from `01j_struct_liturgy.json` nodes, verified against Dolnytsky Parts I & II
 
+> **Canonical Authority:** `Dolnytsky Part I §1.7`; `Ordo §81–§120`; `Liturgicon`
+
+
 > This file contains two layers:
 > - **§ Inline Rubrics** — compact instructions for placement directly into the service book at each structural node.
 > - **§ Appendix** — exhaustive, case-by-case encyclopedia entries.
@@ -23,7 +26,7 @@ The priest and deacon prepare the Holy Gifts at the proskomedia table. *On Sunda
 ## 2. The Opening
 **JSON node:** `opening_blessing`
 
-The holy doors and the curtain are opened. The deacon exclaims *"Bless, Master!"* The priest lifts the Gospel Book, makes the sign of the cross over the Antimension, and exclaims *"Blessed is the Kingdom..."*
+The royal doors and the curtain are opened. The deacon exclaims *"Bless, Master!"* The priest lifts the Gospel Book, makes the sign of the cross over the Antimension, and exclaims *"Blessed is the Kingdom..."*
 
 ---
 
@@ -43,8 +46,8 @@ The deacon stands at his usual place and intones the Small Litanies between the 
 **JSON node:** `little_entrance`
 
 The priest recites the Prayer of the Entrance silently and blesses the Entrance. 
-**Physical Choreography:** The priest and deacon, preceded by candle-bearers, exit the sanctuary via the **northern door** and proceed to the center of the solea, standing before the holy doors. 
-The deacon, elevating the Gospel Book, exclaims *"Wisdom! Stand aright!"* and they enter the sanctuary through the holy doors.
+**Physical Choreography:** The priest and deacon, preceded by candle-bearers, exit the sanctuary via the **northern door** and proceed to the center of the solea, standing before the royal doors. 
+The deacon, elevating the Gospel Book, exclaims *"Wisdom! Stand aright!"* and they enter the sanctuary through the royal doors.
 
 The Entrance Hymn *"Come let us worship..."* is sung. 
 - *On Sundays:* "...save us, O Son of God, Who art risen from the dead..."
@@ -90,7 +93,7 @@ Following the Litanies for the Catechumens and Faithful, the choir sings the Che
 
 The deacon does a full censing of the altar and church while reciting Psalm 50. The priest recites the prayer of the Cherubic Hymn silently.
 **Physical Choreography:** The Great Entrance is made. The deacon carries the diskos and the priest carries the chalice. They exit the sanctuary via the **northern door** and process to the center of the solea, standing together facing the people.
-They exclaim the prescribed commemorations for the hierarchs, state, and people, before entering through the holy doors to place the Gifts on the altar.
+They exclaim the prescribed commemorations for the hierarchs, state, and people, before entering through the royal doors to place the Gifts on the altar.
 
 ---
 
@@ -105,7 +108,7 @@ The Anaphora of St. John Chrysostom is celebrated.
 **JSON node:** `megalynarion_block`
 
 *Usually*, the choir sings the Megalynarion (Axion Estin): *"It is truly meet to bless thee, O Theotokos..."*
-*On Great Feasts (and their afterfeasts/leavetakings)*, the Heirmos of the 9th Ode of the Feast's Canon is sung instead.
+*On Great Feasts (and their afterfeasts/leavetakings)*, the Irmos of the 9th Ode of the Feast's Canon is sung instead.
 *During the Paschal season*, *"The Angel Cried..."* is sung.
 
 ---

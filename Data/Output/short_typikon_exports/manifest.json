@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "layer": "LAYER_1_TYPIKON_STRUCTURAL_LAW",
+  "owner_spoke": "Typikon Coded",
+  "schema_path": "schemas/short_typikon_export.schema.json",
+  "schema_sha256": "119de547a65f62cad35ff63bcc5a748ed8fdf982b989151a0f79ffcbb6a1a128",
+  "services": {
+    "great_vespers": {
+      "path": "Data/Output/short_typikon_exports/great_vespers.json",
+      "service_name": "Great Vespers (Vesperae magnae)",
+      "entry_count": 8,
+      "entry_ids": [
+        "SHORT_TYPIKON.GREAT_VESPERS.01",
+        "SHORT_TYPIKON.GREAT_VESPERS.02",
+        "SHORT_TYPIKON.GREAT_VESPERS.03",
+        "SHORT_TYPIKON.GREAT_VESPERS.04",
+        "SHORT_TYPIKON.GREAT_VESPERS.05",
+        "SHORT_TYPIKON.GREAT_VESPERS.06",
+        "SHORT_TYPIKON.GREAT_VESPERS.07",
+        "SHORT_TYPIKON.GREAT_VESPERS.08"
+      ],
+      "paradigm_count": 25,
+      "export_sha256": "8338717c17616772970412d437a2bb7557f95b74ea321b3313d6034c4e5951aa"
+    },
+    "daily_vespers": {
+      "path": "Data/Output/short_typikon_exports/daily_vespers.json",
+      "service_name": "Daily Vespers (Vesperae quotidianae)",
+      "entry_count": 6,
+      "entry_ids": [
+        "SHORT_TYPIKON.DAILY_VESPERS.01",
+        "SHORT_TYPIKON.DAILY_VESPERS.02",
+        "SHORT_TYPIKON.DAILY_VESPERS.03",
+        "SHORT_TYPIKON.DAILY_VESPERS.04",
+        "SHORT_TYPIKON.DAILY_VESPERS.05",
+        "SHORT_TYPIKON.DAILY_VESPERS.06"
+      ],
+      "paradigm_count": 13,
+      "export_sha256": "ad9e90314e9aa40faf1bf84af7ce6b0ba8b2d6885aa9a9b684775c6b2562f39c"
+    },
+    "great_matins": {
+      "path": "Data/Output/short_typikon_exports/great_matins.json",
+      "service_name": "Great Matins (Matutinum festivum)",
+      "entry_count": 8,
+      "entry_ids": [
+        "SHORT_TYPIKON.GREAT_MATINS.01",
+        "SHORT_TYPIKON.GREAT_MATINS.02",
+        "SHORT_TYPIKON.GREAT_MATINS.03",
+        "SHORT_TYPIKON.GREAT_MATINS.04",
+        "SHORT_TYPIKON.GREAT_MATINS.05",
+        "SHORT_TYPIKON.GREAT_MATINS.06",
+        "SHORT_TYPIKON.GREAT_MATINS.07",
+        "SHORT_TYPIKON.GREAT_MATINS.08"
+      ],
+      "paradigm_count": 19,
+      "export_sha256": "5d2533303b237c48abe75f1ba52e70da46d43e87324dad6629b98cdb88220219"
+    }
+  }
+}

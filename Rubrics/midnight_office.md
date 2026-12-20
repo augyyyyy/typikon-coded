@@ -1,6 +1,9 @@
 # Midnight Office (Mesonyktikon): Typikon Rubrics
 ## Derived from `01g_struct_midnight.json` nodes, verified against Dolnytsky Parts I & IV
 
+> **Canonical Authority:** `Dolnytsky Part I §1.4`; `Ordo §46–§50`
+
+
 > This file contains two layers:
 > - **§ Inline Rubrics** — compact instructions for placement directly into the service book at each structural node.
 > - **§ Appendix** — exhaustive, case-by-case encyclopedia entries.
@@ -16,8 +19,8 @@ These are placed directly in the Word document at the corresponding structural p
 ## 1. Opening and Psalm 50
 **JSON node:** `trisagion_prayers`, `horologion.psalm_50`
 
-The priest vests in the **epitrachelion only**. The holy doors remain **closed**.
-The priest stands before the closed holy doors, makes a small bow, and gives the common blessing: *"Blessed is our God..."*
+The priest vests in the **epitrachelion only**. The royal doors remain **closed**.
+The priest stands before the closed royal doors, makes a small bow, and gives the common blessing: *"Blessed is our God..."*
 Following the introductory prayers (*"O Heavenly King,"* Trisagion, etc.) and *"Come, let us worship"*, Psalm 50 is read. The priest performs no censing.
 
 ---
@@ -67,9 +70,9 @@ The priest reads the prayer for the departed.
 ## 6. Lenten Interpolation and Dismissal
 **JSON node:** `prayer_st_ephrem`, `dismissal`
 
-*During Great Lent (Monday through Friday):* The **Prayer of St. Ephrem the Syrian** is recited by the priest standing in the middle of the church before the closed holy doors. He makes **3 great prostrations**, followed by **12 small bows** (saying *"O God, cleanse me a sinner"*), concluding with the entire prayer again and **1 final great prostration**.
+*During Great Lent (Monday through Friday):* The **Prayer of St. Ephrem the Syrian** is recited by the priest standing in the middle of the church before the closed royal doors. He makes **3 great prostrations**, followed by **12 small bows** (saying *"O God, cleanse me a sinner"*), concluding with the entire prayer again and **1 final great prostration**.
 
-The priest, standing before the closed holy doors, gives the Small Dismissal with Litany (*"Have mercy on us, O God..."*).
+The priest, standing before the closed royal doors, gives the Small Dismissal with Litany (*"Have mercy on us, O God..."*).
 
 ---
 ---
@@ -90,7 +93,7 @@ The entire **Canon of Holy Saturday** (*"He Who closed the abyss lies dead..."*)
 During the 9th Ode of this canon, the clergy incense the Holy Shroud.
 
 ### 3. The Transfer to the Altar
-At the conclusion of the 9th Ode and the subsequent Trisagion, while the troparion *"When Thou didst descend unto death..."* is sung, the bishop/priest lifts the Holy Shroud from the tomb. It is carried into the sanctuary through the holy doors and laid upon the holy table, where it will remain until the Ascension.
+At the conclusion of the 9th Ode and the subsequent Trisagion, while the troparion *"When Thou didst descend unto death..."* is sung, the bishop/priest lifts the Holy Shroud from the tomb. It is carried into the sanctuary through the royal doors and laid upon the holy table, where it will remain until the Ascension.
 
 ### 4. Dismissal
 The dismissal of Holy Saturday is given. The clergy then immediately vest in bright vestments for the commencement of Paschal Matins.

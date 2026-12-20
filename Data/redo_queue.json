@@ -1,0 +1,3018 @@
+{
+  "schema_version": "1.0.0",
+  "campaign_id": "campaign_v11c_fleet_eviction_modular_remediation_and_vision",
+  "spoke": "Typikon Coded",
+  "pattern": "pre-sme03-*-flash-*",
+  "generated_at_utc": "2026-11-30T16:38:10.017932+00:00",
+  "quarantined_files_count": 200,
+  "redo_queue_count": 160,
+  "ticket_sync": {
+    "active_corpora": 42,
+    "tickets_synced": 84,
+    "tickets_created": 6
+  },
+  "quarantined_files": [
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1590s_lviv_mv50_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "34e04cd4bfdcc805ad8ae21e90b41d8b1bae260ae688a080d2df6328db85b424",
+      "bytes": 631,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1590s_lviv_mv50_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "0a1d605f07ed7c6c159b52d620a3dec9b637614f7d1c9da7495da05a34f7c9e2",
+      "bytes": 221861,
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1590s_lviv_mv50_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "ecde46ce5ae85cdf1a64ee2c10408b26fad7487c05c198689bd6b35c226596cc",
+      "bytes": 605157,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1598_suprasl_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "05d0cfc861833a9089b8a41b9c35a981024100630d8e6b3286428fd8f8b9f766",
+      "bytes": 628,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1598_suprasl_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "c8fa570a0b6ab681c6b79dfb9757ebc31bdc15044abfbcd1f6ce69d97b179c56",
+      "bytes": 1172360,
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1598_suprasl_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "b33078bf1790240660ead5f6f3949bdb51e27faeee74d543da31e71a3ea2c67a",
+      "bytes": 1443047,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1625q2_lviv_ba28_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "ae78904283d850a336cb506613052d0ae1cd44eb7150933010ce79a71652bb27",
+      "bytes": 635,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1625q2_lviv_ba28_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "9ad9d4415c1c457aed878e68bf609b0d3d3b11015e1c7bc6f02a6436d1963920",
+      "bytes": 126642,
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1625q2_lviv_ba28_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "3aefbf6eac81ce58ae604bfb9666f136f55142951281a936eef2d3e2760ae253",
+      "bytes": 620450,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1625q2_lviv_nd161_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "b03b77b11cee95d301f60a49e420eebd6981f720f0be1acefda225b6cc1b7d77",
+      "bytes": 638,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1625q2_lviv_nd161_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "b2595a20eb4cf631a7a93f80694f12de786670f774e870de6e3965bcf6eef418",
+      "bytes": 367024,
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1625q2_lviv_nd161_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "78d74df3b5d9ac20e291678408da123c513be52e741c5a61c26aae0c83e17068",
+      "bytes": 706728,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1625q2_minsk_091309_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "16c8a3c159fa6281e525a1513a9303a5f529729c8ba967e75b2cf8311f610112",
+      "bytes": 6742,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1625q2_minsk_091309_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "53277e03deae7b18b5064b8b4da1b8b0f7093b6604fb2f949616f5ce240552a8",
+      "bytes": 732187,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1625q2_minsk_091309_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "cbab5448883aaa10757bdec665b059b1f757e29c1c51b4e5734ff39c93d3d46c",
+      "bytes": 903964,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1625q2_razum92_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "f04ee378b6008b9beebbf9217d6935bb5ac899f32ec086fac0dc78dcfc5c77aa",
+      "bytes": 631,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1625q2_razum92_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "439f325e7b1c4d3075ae1fd077ec2700226d29f78db073741622eb5f342b1712",
+      "bytes": 810030,
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1625q2_razum92_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "2d5bd0f1fcb2add4fea9431d28900bb1f2360b92803692a896579e91d65f6c8d",
+      "bytes": 861947,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1625q2_tarasii_oidr248_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "e81f7a604dd39655c2b82a03ce4e539ab3af194bd8df10c651c98c5a7bbaaacb",
+      "bytes": 657,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1625q2_tarasii_oidr248_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "41b9826cadb6010d0bcb1e9d52139f0c0dd04092a2492ffc81589a9138aaaacf",
+      "bytes": 777375,
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1625q2_tarasii_oidr248_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "f28f7bc30bcd4da7dd2373609aa3537b79c8bdcf681a0cde427059c7d3f92f7a",
+      "bytes": 1115880,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1625q2_vanevychi_bn12054_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "80994119e0b2ace754f908261a460d6e2d390737d4e18437a537d0cf76d791ec",
+      "bytes": 659,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1625q2_vanevychi_bn12054_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "2f25706c6096aa78b6d12394656d15edba889b41c9de7da33730483c794c1039",
+      "bytes": 476804,
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1625q2_vanevychi_bn12054_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "98449a48d2d77e45d6f228c077395cf4ff486c74737f7d6a646363c9e5a4f607",
+      "bytes": 971472,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1625q2_verkhrata_bn12053_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "4b684cd1dc858a25cc8abefea50861c23ea9f24b842884db63296b794c343985",
+      "bytes": 659,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1625q2_verkhrata_bn12053_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "b6eb8393d0d8eeb39c33a3fbf412ecdd42d8d70ff9b007416930f6959a081e2a",
+      "bytes": 538802,
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1625q2_verkhrata_bn12053_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "f06de48ea6fa30d59a11f2bb1c864b264581a7784948bb5ba7362f7704387ed7",
+      "bytes": 776204,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1625q2_warsaw_bn12052_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "36af4201ace2a065021f4dce8963e3a17b9754a3251873f15f795991a887f1ae",
+      "bytes": 648,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1625q2_warsaw_bn12052_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "cae53d2f6d40288a327c947e1c66c2efb0ae44a9fd0a1737ddb5ef020b932923",
+      "bytes": 25982,
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1625q2_warsaw_bn12052_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "0d0c170c9005cc189e667c4117d6b47e307547fb771ed417b48484de70ecd0e1",
+      "bytes": 730907,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1629_lavra_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "f586f6c8b626b83f736698ca216dfd1278744c2595a0a71816f3540a7a3d20d7",
+      "bytes": 619,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1629_lavra_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "8ccaee959d6de4ae04f921edff06a11e2fb0b9edcd3908f145292795f7d8cc18",
+      "bytes": 650237,
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1629_lavra_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "8fbf04e8a8e37ec3b7db0eecb93bbffd04c1d200f3dec57fc644d8f0eb48e5bf",
+      "bytes": 1293497,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1630_bruslenovsky_bn12055_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "521158e0a3f61f4c97497378bccba05858e254ffedf150ecf8f1e8dcb6219024",
+      "bytes": 664,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1630_bruslenovsky_bn12055_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "2ef03fd62deafec5d006719f5ebbd1e2cd01131932e066dc256b08ea950e8197",
+      "bytes": 208719,
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1630_bruslenovsky_bn12055_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "17c300c3aaf8b59e48e9fcc62870b17fddfec2d6f20290d6e53bdc9c410b5ad9",
+      "bytes": 1236241,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1630s_iona_nbb283_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "0d59540b2b6d61ee28bf91b37701bf6c1bcfc3f759a66997c5726d0bac6ba0a3",
+      "bytes": 640,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1630s_iona_nbb283_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "3da0bc6c443b3c13e53664a3241c0c7587d4f843b5c56dc7c3e7c6d0e7f5d939",
+      "bytes": 1235668,
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1630s_iona_nbb283_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "351bcc710b444bb5b47eef4d4cb1a0c1d35679ef0764ce3a30a5807e4f2544e5",
+      "bytes": 1180538,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1632_lviv_ntsh330_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "98bd0682a60bd6d99f05c441fac4e2d6969026f8b0539669be6f64fda05d97ad",
+      "bytes": 638,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1632_lviv_ntsh330_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "5a66ce9f8c500aab7795ede60586528630a56467a8c8bd54da8801fd4b210c35",
+      "bytes": 165964,
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1632_lviv_ntsh330_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "5411a169c6a20b5f1db87967d38425bcfd6b4d91e24a14f5210bd9f1ac6221dc",
+      "bytes": 273115,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1639_domashiv_bn12056_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "4a17fe72b4493de13419c1203cfa0f550edf67045bb8e7ff60adb54eff1340d3",
+      "bytes": 652,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1639_domashiv_bn12056_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "221f458a50495dcf8683b08e7e15b74bf6b929d382369cad792feab05a0c4a28",
+      "bytes": 669803,
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1639_domashiv_bn12056_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "03541ca845e08dd204b73a14740384829b953900ea9fc111a4f467fa9fa36296",
+      "bytes": 611954,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1650h2_korshyliv_ntsh311_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "30bc4537b270a724f70440484d274a6463f40403a068faab1dfff111af4c4a7e",
+      "bytes": 1651,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1650h2_korshyliv_ntsh311_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "9f1fc8d5c2f3284157df743bcd4f0b0c1a58b16f8dc063f13eb2d211c3363fa1",
+      "bytes": 96712,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1650h2_korshyliv_ntsh311_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "cb788c5431ac4a9aad0c79e66f18b83940dd60e45c9c8b97a745374d44bfb10f",
+      "bytes": 83780,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1650m_lapshyn_oss3688_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "98ca44862a1ca2f3094cd7c5499d29512af5b389e87b6ca0e11fcc4dd1b6453c",
+      "bytes": 3118,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1650m_lapshyn_oss3688_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "16b4f1fba0732adc94e369b2658d5fc9e46c9277f00658e1b8399083caf92f97",
+      "bytes": 367871,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1650m_lapshyn_oss3688_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "3c6da05c3365382c4579351573ae35f56a53b24ca36e6e24b4bd37baf732897c",
+      "bytes": 342747,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1650q3_belarus_f19117_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "ec285c66342d46d9e542818332a9438c6426d346a1dd28919bc37717d058fc8e",
+      "bytes": 650,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1650q3_belarus_f19117_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "f6d608b313717ad20bb916aa28c1838c8df484de832e5bf89b0d43201297f66a",
+      "bytes": 294937,
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1650q3_belarus_f19117_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "ec763af2a6e8a8a5bf73aabcbfe674845ca443c18917d3c696814426085e0f7f",
+      "bytes": 199551,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1650q3_kyiv_rhbrazum86_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "65cfdf67bd89164f563093e57d37c35a30f8445506c8c9b4446c5189205a3bcf",
+      "bytes": 3942,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1650q3_kyiv_rhbrazum86_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "6705f9e5a38e9d1eb9caf72bc77afa286842e73ae2a97e0f914ba65217f391fd",
+      "bytes": 603967,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1650q3_kyiv_rhbrazum86_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "9323bdbbcce65cf66144fce583ea767464d4d26eef69f2de0e6e7b6613e5ddc2",
+      "bytes": 1138029,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1650q3_oparivka_bn12057i_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "b79e7bbba372509fa8cc591706389cd2be42a81951f6af342d31a64c3f9af26a",
+      "bytes": 6873,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1650q3_oparivka_bn12057i_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "3b8e005ec25244e1adfc393edc4f07e32055f36f03a5fa1cf46a894a5c3f2851",
+      "bytes": 364630,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1650q3_oparivka_bn12057i_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "a21b54614381f8f4e3be2481b42ad38ad05fe24447e3acc65a484d250ef43e89",
+      "bytes": 377323,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1650s_kyiv_kp788_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "de28273e1542e09f26caab13e202f366f619d40b12931411949645b9112d4be6",
+      "bytes": 6775,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1650s_kyiv_kp788_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "cf94e51bf5d8295ec8298da6a4ecc383eb982d021b16850d8c983d6b0ae2ecbe",
+      "bytes": 604769,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1650s_kyiv_kp788_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "8c7263a9ce80f43d6f1634676ad1cb587d4826614360bfcb9b886cab120bd767",
+      "bytes": 724885,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1650s_kyiv_lnbnd128_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "249f1dcc2daac8fb1478b0c947aae70eb8cc9ae5feab5ce3b5042fc2f7632459",
+      "bytes": 6742,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1650s_kyiv_lnbnd128_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "2458e4a5a1ae420fcc8616b2a297862eeb8842c11f8ea3af9a2284a872caa7ca",
+      "bytes": 338399,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1650s_kyiv_lnbnd128_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "d7cd6dc92b9d44a19206f08bbffd99b615631e55a7dc78738685b892a211bb5b",
+      "bytes": 237812,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1650s_manyava_nd65_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "d791bb15a68461e43532b5f9d0416511575fd64d105f6b27edee021fe3862e2a",
+      "bytes": 1363,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1650s_manyava_nd65_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "107cc762c16a8335b971aed3ac6306dc173b81137b90ec2705eaffb9d6691191",
+      "bytes": 26569,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1650s_manyava_nd65_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "cba28e80ee205a594888fe50c5509636fdce3fcad51d9af8bacdef19e530aa10",
+      "bytes": 1043458,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1654_andruzky_razum90_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "640eaa40f639b46148d71ae1a2c6dfc08b06bbf75ecc407b7b47b7b4731eb37f",
+      "bytes": 653,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1654_andruzky_razum90_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "a19cd8ebe91e426761816b595ac711e4a2d1fad67d7b088e73bc49ab655316ad",
+      "bytes": 366903,
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1654_andruzky_razum90_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "1cf3508861204f013b6df6963db7efc40f248336a16d44d2efc79cd396526e15",
+      "bytes": 1056996,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1660s_lviv_ntsh277_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "b191442a219ada547a2fb0578b2297ccc03e0218a82aecb863e52c151e7fba27",
+      "bytes": 6721,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1660s_lviv_ntsh277_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "b862c35ab3b07de1801a5ddd9f8a5cfee0cb079d4ade2e87f1050d53e3d5777f",
+      "bytes": 319006,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1660s_lviv_ntsh277_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "486d26bfdf6c1696c0501b001d8a9d7ec92b6047b47198134327744a358ff44a",
+      "bytes": 293241,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1690s_kyiv_bn12087i_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "7e5c0bee2aac88b74a527fc37472ea0279d841e856cfa16bcc32597d52a60412",
+      "bytes": 6726,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1690s_kyiv_bn12087i_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "b5a36680bf0b2458da8ca6d2abafb0dd3c92c9749c6f4779b8bc5401c728b8c4",
+      "bytes": 78207,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1690s_kyiv_bn12087i_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "fdd640c1604480a2d4190e9f174c9e74de7820cbad9bb8138221a4c3174848bc",
+      "bytes": 241123,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1690s_kyiv_bn12095_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "389259cf695e6428061aa158e89999aa9bc0bc64d4c6a3bd0593891393b2e268",
+      "bytes": 3312,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1690s_kyiv_bn12095_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "c2c0831ed4c9648df67f922ce70c75972ea10fd9804adae51dca4d829fced6cd",
+      "bytes": 125690,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1690s_kyiv_bn12095_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "4ee74c7841213b08192f9f4f78b322b3309b2525be5b1e752eb49b82bedb5964",
+      "bytes": 160343,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1690s_lviv_natsmuzeyf_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "212001c6e16a2b7c21f766009ff39efab19e2d0d1a1d47154217dddba16ce9d7",
+      "bytes": 5577,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1690s_lviv_natsmuzeyf_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "5da7707d93d1042db7d142c309e188b66ca7b730bbe1087befd12b029965ecb8",
+      "bytes": 435866,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1690s_lviv_natsmuzeyf_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "02b7a496eeb84bb6670a6b95e91eb170c4c35668c7eb43ca6d69329bb0f22667",
+      "bytes": 898695,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1697_kyiv_yas0_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "6b812691c0a98e2b036a28b2a6b99b01aea5a5af9895c8041ee5cf04a089fb56",
+      "bytes": 1111,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1697_kyiv_yas0_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "48e48f7618625a01968daa41ffcd432933f2bf5fab7e627bd03b3f07d6d1f0f5",
+      "bytes": 169929,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1697_kyiv_yas0_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "d638d2f8cde0c1012b3c76bbb4d02a91411fd890ff6c632483a19ebe32d37d2e",
+      "bytes": 243732,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1699_lviv_lnbba254_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "4c151ef0105bb2459fb5765e4b047ca8c534d490f64cd8415ecb25a48f1af135",
+      "bytes": 1372,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1699_lviv_lnbba254_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "8487da28dcc7c5481c2065671f756689bb1ef8f10156c478bd3e603a91509fa5",
+      "bytes": 370421,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1699_lviv_lnbba254_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "c7f65a05f7b5cc730a3d5b854fd0a242a5014f1ee4b7cb3e668593fcb1ace55a",
+      "bytes": 975353,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1700_lviv_first_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "cbcbb04bddab062936ff100909dc01c64b02bffa75b4f0896857b0894775e697",
+      "bytes": 654,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1700_lviv_first_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "936f7b75693fe8bdb957912ec7afba9da9a86b04c2afbb30ac2569aff29186a9",
+      "bytes": 768972,
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1700_lviv_first_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "0640ee97f4a32f56e708e49fd21e8da87839f759efb3dceab25e128eee78d2fe",
+      "bytes": 804541,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1700s_kyiv_lnbnd151_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "0cfcb37a782bf143100f0c45321c97cb9572e7495e50fe43abcaa1b9b8b171ad",
+      "bytes": 6035,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1700s_kyiv_lnbnd151_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "d5d7ed161dc4b86e1d47fdce0ca550d4b8af3e1dc0ec1bdbe2226269cc544fd2",
+      "bytes": 578351,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1700s_kyiv_lnbnd151_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "d3778f6d5f80f7271ac9da9cacd5b1cbc01ecd79eedae67b4a57a972632a39f9",
+      "bytes": 659129,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1700s_tegliv_lim92_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "2dda03a031446c7500fa4a34ebee5d4c3ea6733328cd4994b324301701cbb23c",
+      "bytes": 1057,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1700s_tegliv_lim92_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "ff7bed230c231405a35f6077bf3d935a735f300b8cde19c9313a632248ade01c",
+      "bytes": 626193,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1700s_tegliv_lim92_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "3750d18a951b355d32efad28f4fdb592fafbcfd34cdf6b55d17d26b2b07f418f",
+      "bytes": 805092,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1709_lviv_print_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "951befb7a05948434a1a9c957a80d00e8edfe866a5144c98ee3e90ad8b21d9c7",
+      "bytes": 656,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1709_lviv_print_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "04f32b27da3ad9150bb1352ba05795f4ccaa5d43fd3d1860626ddb5c66694528",
+      "bytes": 359014,
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1709_lviv_print_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "3f742bce628562938e6fb0b0d485152a3cb38aafe5e8779e220cf84244fa5a82",
+      "bytes": 1006516,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1753_kyiv_print_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "846184b3fd86afecd9af96b86fc709dc7782a1d7ca8704a3369052ae9057c060",
+      "bytes": 639,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1753_kyiv_print_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "65202203667ebc128f48939307b9f1273b1520a4c67d4c37a0e9be8210ae95ec",
+      "bytes": 170581,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1753_kyiv_print_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "a7b1773699e488c701d75e5b3c91a4501e43a2f6e64fcc551ee860b9e72740a7",
+      "bytes": 284763,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1757_lviv_print_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "5e95835adfb1559d15e7f62a8e2dd83df4cf1abaf5a2d72d47a75fce89839e05",
+      "bytes": 641,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1757_lviv_print_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "670a73be2387092c295bcc1913fe5eb077d7f8eb67d5621ae7924c46abfdd61d",
+      "bytes": 381564,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1757_lviv_print_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "bd1c7c916614275ab473adbded8eb876c82addacdafddd0867b457ea5c5738e2",
+      "bytes": 889284,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1792_pochaiv_print_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "5dc2b85db0012310b6c14cd0304d5efad88b1e75120fd0c7cec4e384f1563669",
+      "bytes": 650,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1792_pochaiv_print_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "ebe88ff7b1a95a85d264e67348135c8f37a05b6dcb00e7d04547ca733f73a0de",
+      "bytes": 1358603,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_1792_pochaiv_print_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "70df73fddce6522a1aa4b1ccc6e506a0792940170af18096afca98d2c996be43",
+      "bytes": 550511,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_c1649_mezhyhirya_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "863ea884ab371ce493892adf81a48616399fe472e3fbfb9c23bd3bd79d6d043a",
+      "bytes": 886,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_c1649_mezhyhirya_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "cfb7ea1cb8f4d1a1255539c487650278f3ee03ce7153c5756c3ebb38af9c5ae2",
+      "bytes": 446652,
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_c1649_mezhyhirya_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "a7bd7bffa86d3b1e4fa17ae0cf7cd83192d09c43b9d87c000dbaa5597a84f6dc",
+      "bytes": 1454738,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_c1649_zhyrovychi_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "5dce25bd2b6ded13f4e5a736dc5efb845840ba1e16dd40337a11d9eba923ab6e",
+      "bytes": 980,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_c1649_zhyrovychi_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "3ada195788b53ca42a68f826ea2618a2a871a3e0c32d79a3343df94b6314df14",
+      "bytes": 978228,
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/irm_c1649_zhyrovychi_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "66999ffa0712dc3c8abbc5f9459b2100807ac1c5fb638e66e938d7aef491191d",
+      "bytes": 1482646,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/lit_1893_lviv_kipriyan_concordance_delta.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "dc149abbdd19f2bc22f0e15341294456b13f5e2fea31dbcaf394e0eb66b8a9c6",
+      "bytes": 650,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/lit_1893_lviv_kipriyan_epigraphic_and_paratext_corpus.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "19c7ddb6f828c74878edc0c25e3469431e74cc6f8cb6f1c879fc6c37fda32911",
+      "bytes": 77607,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/chant_paratext/lit_1893_lviv_kipriyan_tryzub_facets.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "9a57946b06235cadd9c0505159f7fb46d856a0e221fdb1fecc5bb51f97e2bdc4",
+      "bytes": 131759,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "epoch": ""
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1590s_lviv_mv50.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "cc7cd60f61332be94e16e41a81627abc15f74dd519cc357d93d197c5b54a7cb7",
+      "bytes": 1558,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1598_suprasl.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "e6a2c06f31f861b67c6ed9640a9f1c63fbc29b9ccd9d6fcd0c8691c4dc9b8536",
+      "bytes": 1545,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1625q2_lviv_ba28.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "ff96b5fe810fecaf5fb346ec66cc9044d691be21e06484a9b13e4006df7d694b",
+      "bytes": 1564,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1625q2_lviv_nd161.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "691cee4fd2078e273987ec59999cb54a9f0dcc97dc08ab163597e888c9fd3e74",
+      "bytes": 1569,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1625q2_minsk_091309.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "ab0fbd4c01748c2cc9649672f9bbc2fe6b2f0bae6cb40cd74b14aaa5ce284e10",
+      "bytes": 1519,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1625q2_razum92.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "3d78ebf0be55a8dd98797a66fa547f097dfa2a53f6c4d7e700313bda98833df9",
+      "bytes": 1537,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1625q2_tarasii_oidr248.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "3f8a44f7e3455971e6a50c38063cfcd0ecbb9536b956de058eba1da7ce4eb0ce",
+      "bytes": 1579,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1625q2_vanevychi_bn12054.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "f4cec4e14323c777f914ba4db5b85561fe05fa6ecad592afe944e9df1be072ab",
+      "bytes": 1587,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1625q2_verkhrata_bn12053.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "6b7606d220c42cf50bf7189684b50c827eb555f695d368ab16d0895ee17d1acb",
+      "bytes": 1587,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1625q2_warsaw_bn12052.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "9b3e7a5f5ddf75f0e80fcf4dc2398e489f9219a800838eeb64aff844661d0b85",
+      "bytes": 1572,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1629_lavra.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "10bb79532fbd8bbf97d448ea924c45e8feaf30849c999be5ff9585a9f049cea3",
+      "bytes": 1536,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1630_bruslenovsky_bn12055.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "f9495b1db94bfdeceed3b145f5291203a74a041914f7412f6c23a486729b99cb",
+      "bytes": 1594,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1630s_iona_nbb283.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "ef2d4196dbfcb92eac81733adb6880370020a30efce0a3a111e7867ba379d7d2",
+      "bytes": 1571,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1632_lviv_ntsh330.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "d40068412cb5ac235a27969d74fbc123bc76e34e59096a23cb10e92d20312bb9",
+      "bytes": 1552,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1639_domashiv_bn12056.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "55233570b802fcf2404a5f3851e6cfb36372236e5f79b5ccfb3aa48feb18e8ae",
+      "bytes": 1572,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1650h2_korshyliv_ntsh311.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "98a066e9a3e464a5a1fd2aecd7070e2fd07ebcf6f09fe128be82cf1f89d07df0",
+      "bytes": 1542,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1650m_lapshyn_oss3688.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "dc777ca5ddb7b6d627bc91d9e701e6457c31a48c0e36d1ab0dca71ee0ec1d2a4",
+      "bytes": 1529,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1650q3_belarus_f19117.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "617ca8823d2fad1cfe3671d443908036fbbd85e813e977568f9963b52842348f",
+      "bytes": 1589,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1650q3_kyiv_rhbrazum86.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "27270478e50d9ecddf2145f05f809b542f39510c77758e1be8db95e4ac20ee4f",
+      "bytes": 1536,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1650q3_oparivka_bn12057i.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "bada65d219db75ba2d5cdc85893bf25c1dcf0874be68aab8a7dad8c864649c36",
+      "bytes": 1544,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1650s_kyiv_kp788.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "e60ac9b6f74bfd0059612ea25cf15e6d89a493b2687f23a1f7fb1f71c20b0347",
+      "bytes": 1504,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1650s_kyiv_lnbnd128.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "28593bae20b13146ddf8c9348e683f21bfceeda7d27c1ad657e06e7055f16d7c",
+      "bytes": 1520,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1650s_manyava_nd65.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "06a81007e2900a5b9d861931dfa94dcf2729e44c5690662944ba1e58278c9378",
+      "bytes": 1516,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1654_andruzky_razum90.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "d4af4cb89c8e753c1fdf682032ba50b741fe33c3b30b40517f3bc71f5077f743",
+      "bytes": 1592,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1660s_lviv_ntsh277.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "ec4a9c736671ce837e73f2aff2a68dc95eb0c8dfa8317d10f0af1a26364fd1f3",
+      "bytes": 1515,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1690s_kyiv_bn12087i.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "451e9c71dadfdfd40ac589204b779ac6de82d226bb2cd0de4ac898ff96ea5d0b",
+      "bytes": 1520,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1690s_kyiv_bn12095.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "a5bd354b9846f2fc4d83b4aa5f4ff87b83e9b7b7210dbe09e649212344577bec",
+      "bytes": 1515,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1690s_lviv_natsmuzeyf.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "8a20f21441189db25c426d3bac92417a34976bbfbda25b792ca049c1d8da1493",
+      "bytes": 1530,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1697_kyiv_yas0.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "af1905740c7e6c943eed218f915a2481a99c3adaa488c2f9e7c2501f35dc2e92",
+      "bytes": 1496,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1699_lviv_lnbba254.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "44385f776a189a6486d50f5e47463010c626c8445733a4f60cc461c50c6eeeda",
+      "bytes": 1517,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1700_lviv_first.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "4b69ffca17a4e93795c1222be2fd754fe1404b7e1cdf2a90d8ec05386f548782",
+      "bytes": 1561,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1700s_kyiv_lnbnd151.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "43c41f7def94dcaf1c84e59307444d0bd6258636b4b7397b5f7e68409f71f264",
+      "bytes": 1520,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1700s_tegliv_lim92.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "ef769eccb7499fa507eb3001b189e29068ab0eaf20ca990bf1ea8ae7d84ce92b",
+      "bytes": 1515,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1709_lviv_print.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "2b2fddc4c411665a1e30e32a6854d80ea218705c4c02e3359637aca18d9c5987",
+      "bytes": 1563,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1753_kyiv_print.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "793678f2b0f2463ce43d3dd6e06be67975673d85cc0d6f9ae9dd1d6c3c04ff04",
+      "bytes": 1502,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1757_lviv_print.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "10160e9174a0c3dd88786ff6ebbedf3a3f12df751e3f501bfbaaf7c241909c78",
+      "bytes": 1502,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_1792_pochaiv_print.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "85df143e8df59b2a364616846795abb33173082f63419458cc7e233e4542f0ee",
+      "bytes": 1517,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_c1649_mezhyhirya.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "0cf36e56588d9c526696a34c00c150baab2a5d1e1d452e5503aa12420453c3a7",
+      "bytes": 1549,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_irm_c1649_zhyrovychi.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "476c4530284b448b2613da0668cf6a47a002aafc73632452ac8b4c9357fce687",
+      "bytes": 1549,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_lit_1893_lviv_kipriyan.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "574cc668cef6677cac558bc9dc432be9d337046f3f8fab008f4f8b3a78ef3aa3",
+      "bytes": 1517,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1590s_lviv_mv50.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "82e4922fbf837b2e8dde433fe19b9adde7446cd2c2a4672f597e30c08d7f8079",
+      "bytes": 1542,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1598_suprasl.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "a3e24241a01139a42821d902b3c76c5444b41378c50e167d808af03140375d01",
+      "bytes": 1529,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1625q2_lviv_ba28.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "c903cbc85a2a4c9fcac7b2dfc475c3ee961480e1be7a3776192b3b0fe44b741c",
+      "bytes": 1548,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1625q2_lviv_nd161.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "82a53b5d0a49c95928aca90f5a1f1bbc4b5785780f90dea7040af207a7264b04",
+      "bytes": 1553,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1625q2_minsk_091309.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "e441e81a3b982b6af6979b94f5bf87a96e2cbcff20cdff762fee04ad01c4c8b2",
+      "bytes": 1503,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1625q2_razum92.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "82c6d7f14b7c7bf9d09fcf7c7a5b6629480cd6643a9b3eb9da962b46368a7bcf",
+      "bytes": 1521,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1625q2_tarasii_oidr248.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "e63ccd5bbd1e2dc31c21e45e229a32449161a338e4d0ae440fd512e08b7bc80e",
+      "bytes": 1563,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1625q2_vanevychi_bn12054.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "3ce1f631cfa445f78a124b9a37be1bc150622f434dbfbc799e59e6821d4429dc",
+      "bytes": 1571,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1625q2_verkhrata_bn12053.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "c2a83789fac0d23068a1608663ca62ba7b669a01299f788bf54cce4ad4131fb0",
+      "bytes": 1571,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1625q2_warsaw_bn12052.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "eae8afe2025b0e50e8d75238272e1edd0be20fe34a6cb8d49ea4b117dd16ce6c",
+      "bytes": 1556,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1629_lavra.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "7902b074cdccd1bb205b826072394e4c51d816cc0ea2522671d82f6d8f8a61ba",
+      "bytes": 1520,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1630_bruslenovsky_bn12055.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "7bde041e700320c6c9016ac7f8a88b50c14b8ff417c28bfabc134023d06f8bd8",
+      "bytes": 1578,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1630s_iona_nbb283.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "39a03df84e0aec3e7ab48964ab13fc20e44427004baf73c1ad6657384671cab2",
+      "bytes": 1555,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1632_lviv_ntsh330.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "d5eea597c3f798506788c45e227a68aa03d43a46a299a2c8bb19dd6136d198bd",
+      "bytes": 1536,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1639_domashiv_bn12056.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "82154707107b854593561eb20f9fb9bf6a18bc62d35ef4035a9eed88241f6f89",
+      "bytes": 1556,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1650h2_korshyliv_ntsh311.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "7632d67efa7536b483051f87f79d3633d39d94770148d7a61d39e003a419221f",
+      "bytes": 1526,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1650m_lapshyn_oss3688.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "c5c8e34a6e4138d511030bab50b46f3d6873b82518dfa44ef29b96bbee1e61c5",
+      "bytes": 1513,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1650q3_belarus_f19117.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "1df0285e8b566cf64ed2227df880c474dd44d94f051f59f0e9174f15fe24604b",
+      "bytes": 1573,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1650q3_kyiv_rhbrazum86.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "60edd7b138a3fe173ab1311891fa8f85f7b508d7d91521e73e7c7d0e94fbc517",
+      "bytes": 1520,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1650q3_oparivka_bn12057i.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "ad4b68bc9b8ece048f1893f2e25c68c4e806c983125733325202e74c18094676",
+      "bytes": 1528,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1650s_kyiv_kp788.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "2af6a2f20da7e5b2fd8eca839f973f01d4b62037c1d2ac7f293306356c24b748",
+      "bytes": 1488,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1650s_kyiv_lnbnd128.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "a64a7adaa6fb8c5a2cfd97bbf244915b6c26e19ee4d0f4f5e3ab7a33c0b2471d",
+      "bytes": 1504,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1650s_manyava_nd65.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "55af7b026ffb307330dcd2c0b43805297f35d27e9156ec7efe58e07bc79c53b8",
+      "bytes": 1500,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1654_andruzky_razum90.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "0c7c73d8b4b3e8d16b6f4b2f45900275ec2187efb64a321fc45669c15e7c9de3",
+      "bytes": 1576,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1660s_lviv_ntsh277.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "8f2349bf7aaf8ae0bc7674c969ac77a3e204f6263a3fe873acdbec656d8f3099",
+      "bytes": 1499,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1690s_kyiv_bn12087i.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "3bef984c9cf798ffba58aa6908084a2a76b97c5fe9dd2ee0edc104a9da47a880",
+      "bytes": 1504,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1690s_kyiv_bn12095.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "34e878b0e05d0ae172552f82caf147c4eb1723a5265964ad1c9cba049e539820",
+      "bytes": 1499,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1690s_lviv_natsmuzeyf.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "fe9c7aa8e284a7e7182cbbdecdefa2d8644fa02700526901280d98fd716fbbff",
+      "bytes": 1514,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1697_kyiv_yas0.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "dad89580d12fd0cedc3cac77ea268ca325cff12d57bfb29d43557394ca5df93b",
+      "bytes": 1480,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1699_lviv_lnbba254.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "cbc5f3f67ca4bcd3fca8390d8a2c58df9d10c16684623bc59832bbf1d69fb614",
+      "bytes": 1501,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1700_lviv_first.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "91ff1606e8992ede30bcc5677171831ccc3e9c92c25ca81c1965d9fbce85e8a6",
+      "bytes": 1545,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1700s_kyiv_lnbnd151.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "00d05cc6e18f0efc9ef4d38e6719a723fb582810b7115a0ab838ebb2cae23b45",
+      "bytes": 1504,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1700s_tegliv_lim92.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "d38c321dcbc51d0befde94fef7a83f0c88e29bc8424df4f88da93f28c8a98b41",
+      "bytes": 1499,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1709_lviv_print.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "71c26d9ef3aa9f5e892ed5b1c33237795b458958e0214bf96bfc4c0fb69c2a6c",
+      "bytes": 1547,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1753_kyiv_print.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "7b71f8bf14c585029e23e5d6169f9135e4314c8f119d09b1c8263fe3271bc17b",
+      "bytes": 1486,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1757_lviv_print.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "505d1e1d6aecdfd5c4b3645e7d9cff0545bb72515af148cd76b16ceb91bd2b5f",
+      "bytes": 1486,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_1792_pochaiv_print.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "27e8ae449beedecfd23a5cc9f445620c5a078442a68d051caf44938cd37f90ed",
+      "bytes": 1501,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_c1649_mezhyhirya.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "6c65c473526a90f4cef5ad46455d5058435b2084612df7f0b3c042a1ee1276b0",
+      "bytes": 1533,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_irm_c1649_zhyrovychi.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "9e40efaaf71e4ed44096d3d1dbbacf94794630022d477dcae3e2be47c7da76c9",
+      "bytes": 1533,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High"
+    },
+    {
+      "rel_path": "Data/Inbox/pipeline_events/chant_omr_lit_1893_lviv_kipriyan.ready.json",
+      "excised_status": "MOVED_OUTSIDE_WORKSPACE",
+      "sha256": "ffb50a45b099e2e57fbd2040652b809a6a9ecc86883db21afc2d86665356ae33",
+      "bytes": 1501,
+      "reason": "ORPHAN_TICKET_FOR_EVICTED_CORPUS",
+      "epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium"
+    }
+  ],
+  "redo_queue": [
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1590s_lviv_mv50",
+      "file": "Data/Inbox/chant_paratext/irm_1590s_lviv_mv50_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1590s_lviv_mv50",
+      "file": "Data/Inbox/chant_paratext/irm_1590s_lviv_mv50_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High",
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1590s_lviv_mv50",
+      "file": "Data/Inbox/chant_paratext/irm_1590s_lviv_mv50_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1598_suprasl",
+      "file": "Data/Inbox/chant_paratext/irm_1598_suprasl_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1598_suprasl",
+      "file": "Data/Inbox/chant_paratext/irm_1598_suprasl_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High",
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1598_suprasl",
+      "file": "Data/Inbox/chant_paratext/irm_1598_suprasl_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1625q2_lviv_ba28",
+      "file": "Data/Inbox/chant_paratext/irm_1625q2_lviv_ba28_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1625q2_lviv_ba28",
+      "file": "Data/Inbox/chant_paratext/irm_1625q2_lviv_ba28_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High",
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1625q2_lviv_ba28",
+      "file": "Data/Inbox/chant_paratext/irm_1625q2_lviv_ba28_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1625q2_lviv_nd161",
+      "file": "Data/Inbox/chant_paratext/irm_1625q2_lviv_nd161_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1625q2_lviv_nd161",
+      "file": "Data/Inbox/chant_paratext/irm_1625q2_lviv_nd161_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High",
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1625q2_lviv_nd161",
+      "file": "Data/Inbox/chant_paratext/irm_1625q2_lviv_nd161_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1625q2_minsk_091309",
+      "file": "Data/Inbox/chant_paratext/irm_1625q2_minsk_091309_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1625q2_minsk_091309",
+      "file": "Data/Inbox/chant_paratext/irm_1625q2_minsk_091309_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium",
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1625q2_minsk_091309",
+      "file": "Data/Inbox/chant_paratext/irm_1625q2_minsk_091309_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1625q2_razum92",
+      "file": "Data/Inbox/chant_paratext/irm_1625q2_razum92_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1625q2_razum92",
+      "file": "Data/Inbox/chant_paratext/irm_1625q2_razum92_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High",
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1625q2_razum92",
+      "file": "Data/Inbox/chant_paratext/irm_1625q2_razum92_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1625q2_tarasii_oidr248",
+      "file": "Data/Inbox/chant_paratext/irm_1625q2_tarasii_oidr248_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1625q2_tarasii_oidr248",
+      "file": "Data/Inbox/chant_paratext/irm_1625q2_tarasii_oidr248_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High",
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1625q2_tarasii_oidr248",
+      "file": "Data/Inbox/chant_paratext/irm_1625q2_tarasii_oidr248_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1625q2_vanevychi_bn12054",
+      "file": "Data/Inbox/chant_paratext/irm_1625q2_vanevychi_bn12054_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1625q2_vanevychi_bn12054",
+      "file": "Data/Inbox/chant_paratext/irm_1625q2_vanevychi_bn12054_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High",
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1625q2_vanevychi_bn12054",
+      "file": "Data/Inbox/chant_paratext/irm_1625q2_vanevychi_bn12054_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1625q2_verkhrata_bn12053",
+      "file": "Data/Inbox/chant_paratext/irm_1625q2_verkhrata_bn12053_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1625q2_verkhrata_bn12053",
+      "file": "Data/Inbox/chant_paratext/irm_1625q2_verkhrata_bn12053_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High",
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1625q2_verkhrata_bn12053",
+      "file": "Data/Inbox/chant_paratext/irm_1625q2_verkhrata_bn12053_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1625q2_warsaw_bn12052",
+      "file": "Data/Inbox/chant_paratext/irm_1625q2_warsaw_bn12052_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1625q2_warsaw_bn12052",
+      "file": "Data/Inbox/chant_paratext/irm_1625q2_warsaw_bn12052_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High",
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1625q2_warsaw_bn12052",
+      "file": "Data/Inbox/chant_paratext/irm_1625q2_warsaw_bn12052_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1629_lavra",
+      "file": "Data/Inbox/chant_paratext/irm_1629_lavra_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1629_lavra",
+      "file": "Data/Inbox/chant_paratext/irm_1629_lavra_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High",
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1629_lavra",
+      "file": "Data/Inbox/chant_paratext/irm_1629_lavra_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1630_bruslenovsky_bn12055",
+      "file": "Data/Inbox/chant_paratext/irm_1630_bruslenovsky_bn12055_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1630_bruslenovsky_bn12055",
+      "file": "Data/Inbox/chant_paratext/irm_1630_bruslenovsky_bn12055_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High",
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1630_bruslenovsky_bn12055",
+      "file": "Data/Inbox/chant_paratext/irm_1630_bruslenovsky_bn12055_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1630s_iona_nbb283",
+      "file": "Data/Inbox/chant_paratext/irm_1630s_iona_nbb283_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1630s_iona_nbb283",
+      "file": "Data/Inbox/chant_paratext/irm_1630s_iona_nbb283_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High",
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1630s_iona_nbb283",
+      "file": "Data/Inbox/chant_paratext/irm_1630s_iona_nbb283_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1632_lviv_ntsh330",
+      "file": "Data/Inbox/chant_paratext/irm_1632_lviv_ntsh330_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1632_lviv_ntsh330",
+      "file": "Data/Inbox/chant_paratext/irm_1632_lviv_ntsh330_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High",
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1632_lviv_ntsh330",
+      "file": "Data/Inbox/chant_paratext/irm_1632_lviv_ntsh330_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1639_domashiv_bn12056",
+      "file": "Data/Inbox/chant_paratext/irm_1639_domashiv_bn12056_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1639_domashiv_bn12056",
+      "file": "Data/Inbox/chant_paratext/irm_1639_domashiv_bn12056_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High",
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1639_domashiv_bn12056",
+      "file": "Data/Inbox/chant_paratext/irm_1639_domashiv_bn12056_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1650h2_korshyliv_ntsh311",
+      "file": "Data/Inbox/chant_paratext/irm_1650h2_korshyliv_ntsh311_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1650h2_korshyliv_ntsh311",
+      "file": "Data/Inbox/chant_paratext/irm_1650h2_korshyliv_ntsh311_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium",
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1650h2_korshyliv_ntsh311",
+      "file": "Data/Inbox/chant_paratext/irm_1650h2_korshyliv_ntsh311_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1650m_lapshyn_oss3688",
+      "file": "Data/Inbox/chant_paratext/irm_1650m_lapshyn_oss3688_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1650m_lapshyn_oss3688",
+      "file": "Data/Inbox/chant_paratext/irm_1650m_lapshyn_oss3688_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium",
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1650m_lapshyn_oss3688",
+      "file": "Data/Inbox/chant_paratext/irm_1650m_lapshyn_oss3688_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1650q3_belarus_f19117",
+      "file": "Data/Inbox/chant_paratext/irm_1650q3_belarus_f19117_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1650q3_belarus_f19117",
+      "file": "Data/Inbox/chant_paratext/irm_1650q3_belarus_f19117_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High",
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1650q3_belarus_f19117",
+      "file": "Data/Inbox/chant_paratext/irm_1650q3_belarus_f19117_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1650q3_kyiv_rhbrazum86",
+      "file": "Data/Inbox/chant_paratext/irm_1650q3_kyiv_rhbrazum86_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1650q3_kyiv_rhbrazum86",
+      "file": "Data/Inbox/chant_paratext/irm_1650q3_kyiv_rhbrazum86_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium",
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1650q3_kyiv_rhbrazum86",
+      "file": "Data/Inbox/chant_paratext/irm_1650q3_kyiv_rhbrazum86_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1650q3_oparivka_bn12057i",
+      "file": "Data/Inbox/chant_paratext/irm_1650q3_oparivka_bn12057i_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1650q3_oparivka_bn12057i",
+      "file": "Data/Inbox/chant_paratext/irm_1650q3_oparivka_bn12057i_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium",
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1650q3_oparivka_bn12057i",
+      "file": "Data/Inbox/chant_paratext/irm_1650q3_oparivka_bn12057i_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1650s_kyiv_kp788",
+      "file": "Data/Inbox/chant_paratext/irm_1650s_kyiv_kp788_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1650s_kyiv_kp788",
+      "file": "Data/Inbox/chant_paratext/irm_1650s_kyiv_kp788_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium",
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1650s_kyiv_kp788",
+      "file": "Data/Inbox/chant_paratext/irm_1650s_kyiv_kp788_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1650s_kyiv_lnbnd128",
+      "file": "Data/Inbox/chant_paratext/irm_1650s_kyiv_lnbnd128_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1650s_kyiv_lnbnd128",
+      "file": "Data/Inbox/chant_paratext/irm_1650s_kyiv_lnbnd128_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium",
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1650s_kyiv_lnbnd128",
+      "file": "Data/Inbox/chant_paratext/irm_1650s_kyiv_lnbnd128_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1650s_manyava_nd65",
+      "file": "Data/Inbox/chant_paratext/irm_1650s_manyava_nd65_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1650s_manyava_nd65",
+      "file": "Data/Inbox/chant_paratext/irm_1650s_manyava_nd65_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium",
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1650s_manyava_nd65",
+      "file": "Data/Inbox/chant_paratext/irm_1650s_manyava_nd65_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1654_andruzky_razum90",
+      "file": "Data/Inbox/chant_paratext/irm_1654_andruzky_razum90_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1654_andruzky_razum90",
+      "file": "Data/Inbox/chant_paratext/irm_1654_andruzky_razum90_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High",
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1654_andruzky_razum90",
+      "file": "Data/Inbox/chant_paratext/irm_1654_andruzky_razum90_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1660s_lviv_ntsh277",
+      "file": "Data/Inbox/chant_paratext/irm_1660s_lviv_ntsh277_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1660s_lviv_ntsh277",
+      "file": "Data/Inbox/chant_paratext/irm_1660s_lviv_ntsh277_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium",
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1660s_lviv_ntsh277",
+      "file": "Data/Inbox/chant_paratext/irm_1660s_lviv_ntsh277_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1690s_kyiv_bn12087i",
+      "file": "Data/Inbox/chant_paratext/irm_1690s_kyiv_bn12087i_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1690s_kyiv_bn12087i",
+      "file": "Data/Inbox/chant_paratext/irm_1690s_kyiv_bn12087i_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium",
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1690s_kyiv_bn12087i",
+      "file": "Data/Inbox/chant_paratext/irm_1690s_kyiv_bn12087i_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1690s_kyiv_bn12095",
+      "file": "Data/Inbox/chant_paratext/irm_1690s_kyiv_bn12095_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1690s_kyiv_bn12095",
+      "file": "Data/Inbox/chant_paratext/irm_1690s_kyiv_bn12095_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium",
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1690s_kyiv_bn12095",
+      "file": "Data/Inbox/chant_paratext/irm_1690s_kyiv_bn12095_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1690s_lviv_natsmuzeyf",
+      "file": "Data/Inbox/chant_paratext/irm_1690s_lviv_natsmuzeyf_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1690s_lviv_natsmuzeyf",
+      "file": "Data/Inbox/chant_paratext/irm_1690s_lviv_natsmuzeyf_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium",
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1690s_lviv_natsmuzeyf",
+      "file": "Data/Inbox/chant_paratext/irm_1690s_lviv_natsmuzeyf_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1697_kyiv_yas0",
+      "file": "Data/Inbox/chant_paratext/irm_1697_kyiv_yas0_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1697_kyiv_yas0",
+      "file": "Data/Inbox/chant_paratext/irm_1697_kyiv_yas0_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium",
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1697_kyiv_yas0",
+      "file": "Data/Inbox/chant_paratext/irm_1697_kyiv_yas0_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1699_lviv_lnbba254",
+      "file": "Data/Inbox/chant_paratext/irm_1699_lviv_lnbba254_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1699_lviv_lnbba254",
+      "file": "Data/Inbox/chant_paratext/irm_1699_lviv_lnbba254_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium",
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1699_lviv_lnbba254",
+      "file": "Data/Inbox/chant_paratext/irm_1699_lviv_lnbba254_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1700_lviv_first",
+      "file": "Data/Inbox/chant_paratext/irm_1700_lviv_first_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1700_lviv_first",
+      "file": "Data/Inbox/chant_paratext/irm_1700_lviv_first_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High",
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1700_lviv_first",
+      "file": "Data/Inbox/chant_paratext/irm_1700_lviv_first_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1700s_kyiv_lnbnd151",
+      "file": "Data/Inbox/chant_paratext/irm_1700s_kyiv_lnbnd151_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1700s_kyiv_lnbnd151",
+      "file": "Data/Inbox/chant_paratext/irm_1700s_kyiv_lnbnd151_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium",
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1700s_kyiv_lnbnd151",
+      "file": "Data/Inbox/chant_paratext/irm_1700s_kyiv_lnbnd151_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1700s_tegliv_lim92",
+      "file": "Data/Inbox/chant_paratext/irm_1700s_tegliv_lim92_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1700s_tegliv_lim92",
+      "file": "Data/Inbox/chant_paratext/irm_1700s_tegliv_lim92_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium",
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1700s_tegliv_lim92",
+      "file": "Data/Inbox/chant_paratext/irm_1700s_tegliv_lim92_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1709_lviv_print",
+      "file": "Data/Inbox/chant_paratext/irm_1709_lviv_print_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1709_lviv_print",
+      "file": "Data/Inbox/chant_paratext/irm_1709_lviv_print_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "RR-20261103-10CODEX-5X5 | pre-sme03-rr-3epoch-flash-carbon-high | Phase1_DualFlash_Phase2_Carbon_High",
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1709_lviv_print",
+      "file": "Data/Inbox/chant_paratext/irm_1709_lviv_print_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1753_kyiv_print",
+      "file": "Data/Inbox/chant_paratext/irm_1753_kyiv_print_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1753_kyiv_print",
+      "file": "Data/Inbox/chant_paratext/irm_1753_kyiv_print_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium",
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1753_kyiv_print",
+      "file": "Data/Inbox/chant_paratext/irm_1753_kyiv_print_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1757_lviv_print",
+      "file": "Data/Inbox/chant_paratext/irm_1757_lviv_print_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1757_lviv_print",
+      "file": "Data/Inbox/chant_paratext/irm_1757_lviv_print_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium",
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1757_lviv_print",
+      "file": "Data/Inbox/chant_paratext/irm_1757_lviv_print_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1792_pochaiv_print",
+      "file": "Data/Inbox/chant_paratext/irm_1792_pochaiv_print_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1792_pochaiv_print",
+      "file": "Data/Inbox/chant_paratext/irm_1792_pochaiv_print_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium",
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_1792_pochaiv_print",
+      "file": "Data/Inbox/chant_paratext/irm_1792_pochaiv_print_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_c1649_mezhyhirya",
+      "file": "Data/Inbox/chant_paratext/irm_c1649_mezhyhirya_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_c1649_mezhyhirya",
+      "file": "Data/Inbox/chant_paratext/irm_c1649_mezhyhirya_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High",
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_c1649_mezhyhirya",
+      "file": "Data/Inbox/chant_paratext/irm_c1649_mezhyhirya_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_c1649_zhyrovychi",
+      "file": "Data/Inbox/chant_paratext/irm_c1649_zhyrovychi_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_c1649_zhyrovychi",
+      "file": "Data/Inbox/chant_paratext/irm_c1649_zhyrovychi_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SERIES3-BOOKEND-GOLD-V4-1 | pre-sme03-bookend-flash-argon-high | Phase1_Flash_Phase2_Argon_High",
+      "reason": "TAINTED_PRE_SME03_EPOCH",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "irm_c1649_zhyrovychi",
+      "file": "Data/Inbox/chant_paratext/irm_c1649_zhyrovychi_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "lit_1893_lviv_kipriyan",
+      "file": "Data/Inbox/chant_paratext/lit_1893_lviv_kipriyan_concordance_delta.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "lit_1893_lviv_kipriyan",
+      "file": "Data/Inbox/chant_paratext/lit_1893_lviv_kipriyan_epigraphic_and_paratext_corpus.json",
+      "tainted_epoch": "SME04-2026-11-13-HYDROGEN-MEDIUM-5U | gemini-4-hydrogen-medium | Medium",
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "chant_paratext_sidecar",
+      "slug": "lit_1893_lviv_kipriyan",
+      "file": "Data/Inbox/chant_paratext/lit_1893_lviv_kipriyan_tryzub_facets.json",
+      "tainted_epoch": null,
+      "reason": "ORPHAN_EVICTED_CODEX_SIDECAR",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "QUEUED_FOR_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1491_krakow_fiol_horologion",
+      "rel_path": "Data/Inbox/1491_Krakow_Horologion_of_Schweipolt_Fiol/1491_krakow_fiol_horologion_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1491_krakow_fiol_octoechos",
+      "rel_path": "Data/Inbox/1491_Krakow_Octoechos_of_Schweipolt_Fiol/1491_krakow_fiol_octoechos_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1604_striatyn_balaban_liturgikon",
+      "rel_path": "Data/Inbox/1604_Striatyn_Balaban_Liturgikon/1604_striatyn_balaban_liturgikon_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1606_striatyn_balaban_trebnyk",
+      "rel_path": "Data/Inbox/1606_Striatyn_Euchologion___Trebnyk_of_Teodor_&_Hedeon_Balaban/1606_striatyn_balaban_trebnyk_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1617_kyiv_kopystensky_horologion",
+      "rel_path": "Data/Inbox/1616–1617_Kyiv-Pechersk_Lavra_Horologion_of_Zacharias_Kopystensky/1617_kyiv_kopystensky_horologion_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1629_kyiv_octoechos",
+      "rel_path": "Data/Inbox/1629_Kyiv-Pechersk_Octoechos/1629_kyiv_octoechos_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1630_lviv_octoechos",
+      "rel_path": "Data/Inbox/1630_Lviv_Octoechos/1630_lviv_octoechos_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1640_kyiv_triodion",
+      "rel_path": "Data/Inbox/1640_Kyiv-Pechersk_Lenten_Triodion/1640_kyiv_triodion_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1642_lviv_slozka_pentecostarion",
+      "rel_path": "Data/Inbox/1642_Lviv_Slozka_Pentecostarion/1642_lviv_slozka_pentecostarion_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1716_kyiv_marian_canons_octoechos",
+      "rel_path": "Data/Inbox/1716_Kyiv-Pechersk_Lavra_Theotokarion___Eight-Tone_Marian_Canons/1716_kyiv_marian_canons_octoechos_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1738_univ_festal_offices",
+      "rel_path": "Data/Inbox/1738_Univ_Monastery_Festal_Offices___Vozslidovaniia_Prazdnykom/1738_univ_festal_offices_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1741_pochaiv_festal_offices",
+      "rel_path": "Data/Inbox/1741_Pochaiv_Lavra_Festal_Offices___Vozslidovaniia_Prazdnykom/1741_pochaiv_festal_offices_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1757_pochaiv_festal_offices",
+      "rel_path": "Data/Inbox/1757_Pochaiv_Lavra_Festal_Offices___Vozsliduvaniia_Prazdnykam/1757_pochaiv_festal_offices_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1761_pochaiv_minea_08_apr",
+      "rel_path": "Data/Inbox/1761_Pochaiv_Menaion_(April)/1761_pochaiv_minea_08_apr_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1761_pochaiv_minea_12_aug",
+      "rel_path": "Data/Inbox/1761_Pochaiv_Menaion_(August)/1761_pochaiv_minea_12_aug_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1761_pochaiv_minea_04_dec",
+      "rel_path": "Data/Inbox/1761_Pochaiv_Menaion_(December)/1761_pochaiv_minea_04_dec_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1761_pochaiv_minea_06_feb",
+      "rel_path": "Data/Inbox/1761_Pochaiv_Menaion_(February)/1761_pochaiv_minea_06_feb_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1761_pochaiv_minea_05_jan",
+      "rel_path": "Data/Inbox/1761_Pochaiv_Menaion_(January)/1761_pochaiv_minea_05_jan_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1761_pochaiv_minea_11_jul",
+      "rel_path": "Data/Inbox/1761_Pochaiv_Menaion_(July)/1761_pochaiv_minea_11_jul_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1761_pochaiv_minea_10_jun",
+      "rel_path": "Data/Inbox/1761_Pochaiv_Menaion_(June)/1761_pochaiv_minea_10_jun_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1761_pochaiv_minea_07_mar",
+      "rel_path": "Data/Inbox/1761_Pochaiv_Menaion_(March)/1761_pochaiv_minea_07_mar_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1761_pochaiv_minea_09_may",
+      "rel_path": "Data/Inbox/1761_Pochaiv_Menaion_(May)/1761_pochaiv_minea_09_may_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1761_pochaiv_minea_03_nov",
+      "rel_path": "Data/Inbox/1761_Pochaiv_Menaion_(November)/1761_pochaiv_minea_03_nov_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1761_pochaiv_minea_02_oct",
+      "rel_path": "Data/Inbox/1761_Pochaiv_Menaion_(October)/1761_pochaiv_minea_02_oct_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1761_pochaiv_minea_01_sep",
+      "rel_path": "Data/Inbox/1761_Pochaiv_Menaion_(September)/1761_pochaiv_minea_01_sep_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1763_kyiv_caves_fathers_services",
+      "rel_path": "Data/Inbox/1763_Kyiv-Pechersk_Lavra_Services_to_the_Venerable_Fathers_of_the_K/1763_kyiv_caves_fathers_services_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1773_pochaiv_general_menaion",
+      "rel_path": "Data/Inbox/1773_Pochaiv_Lavra_General_Menaion___Mineia_Zahalna/1773_pochaiv_general_menaion_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1785_kyiv_caves_fathers_services",
+      "rel_path": "Data/Inbox/1785_Kyiv-Pechersk_Lavra_Expanded_Services_to_the_Venerable_Fathers/1785_kyiv_caves_fathers_services_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1600s_prykarpattia_ms_octoechos",
+      "rel_path": "Data/Inbox/17th-Century_Carpathian-Galician_Manuscript_Octoechos/1600s_prykarpattia_ms_octoechos_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1852_doskovsky_typikon",
+      "rel_path": "Data/Inbox/1852_Doskovsky_Typikon/1852_doskovsky_typikon_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1888_violakis_typikon",
+      "rel_path": "Data/Inbox/1888_Violakis_Typikon/1888_violakis_typikon_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1891_lviv_synod",
+      "rel_path": "Data/Inbox/1891_Lviv_Provincial_Synod/1891_lviv_synod_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1895_lviv_octoechos",
+      "rel_path": "Data/Inbox/1895_Lviv_Complete_Octoechos/1895_lviv_octoechos_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1899_dolnytsky_typikon",
+      "rel_path": "Data/Inbox/1899_Dolnytsky_Typikon/1899_dolnytsky_typikon_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1901_mikita_typikon",
+      "rel_path": "Data/Inbox/1901_Mikita_Typikon/1901_mikita_typikon_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1905_lviv_nativity_theophany",
+      "rel_path": "Data/Inbox/1905_Lviv_Nativity_&_Theophany_Services/1905_lviv_nativity_theophany_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1906_lviv_triodion_lenten",
+      "rel_path": "Data/Inbox/1906_Lviv_Lenten_Triodion/1906_lviv_triodion_lenten_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1907_lviv_pentecostarion",
+      "rel_path": "Data/Inbox/1907_Lviv_Paschal_Pentecostarion/1907_lviv_pentecostarion_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "1910_skaballanovich_typikon",
+      "rel_path": "Data/Inbox/1910_Skaballanovich_Typikon/1910_skaballanovich_typikon_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    },
+    {
+      "kind": "translation_monument_corpus",
+      "monument_id": "2010_lviv_typikon",
+      "rel_path": "Data/Inbox/2010_Lviv_Typikon/2010_lviv_typikon_atomic_corpus.json",
+      "tainted_epoch": "PRE_SME04_DR1_SEALED_BASELINE | gemini-3.8-flash+gemini-4-argon-high | bookend_flash_sprint_argon_audit",
+      "required_model": "gemini-4-hydrogen-medium",
+      "status": "PENDING_TRANSLATION_SPOKE_REEXTRACTION"
+    }
+  ]
+}

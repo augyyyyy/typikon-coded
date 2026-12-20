@@ -30,6 +30,7 @@
                 "source": {
                     "type": "string",
                     "enum": [
+                        "Royal Doors",
                         "Stamford",
                         "Ruthenian",
                         "Common",

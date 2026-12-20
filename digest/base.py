@@ -1479,6 +1479,7 @@ class DigestGeneratorBase:
                         small_context = context.copy()
                         small_context["is_small_vespers"] = True
                         small_context["active_structure_id"] = "small_vespers"
+                        small_context["active_structure_file"] = "01h_struct_vespers.json"
                         self._process_skeleton(skeleton, small_context, rubrics, digest)
                         digest.append("")
 
@@ -1542,6 +1543,7 @@ class DigestGeneratorBase:
             # Walk sequence
             service_context = context.copy()
             service_context["active_structure_id"] = root_id
+            service_context["active_structure_file"] = os.path.basename(struct_file)
             self._process_skeleton(skeleton, service_context, rubrics, digest)
             
             # Attach actionable synodal footnote callouts for this service
@@ -3848,8 +3850,11 @@ class DigestGeneratorBase:
         
         # Resolver registry validation for context safety
         active_structure = context.get("active_structure_id")
+        active_structure_file = context.get("active_structure_file")
         if hasattr(self.engine, "resolver_registry"):
-            if not self.engine.resolver_registry.is_allowed(active_structure, actual_func_name):
+            if not self.engine.resolver_registry.is_allowed(
+                active_structure, actual_func_name, structure_file=active_structure_file
+            ):
                 digest.append(f"[ERROR: Logic resolver {actual_func_name} is not permitted in structure {active_structure}]")
                 return
         

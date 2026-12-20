@@ -1,18 +1,41 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "SME-03-v2.0",
   "spoke": "Typikon Coded",
   "spoke_uuid": "44e7dbeb",
   "workload_class": "STAGE_4_DETERMINISTIC_ENGINEERING",
   "sme_rule": "SME-01",
-  "pinned_model_id": "gemini-4-hydrogen-medium",
-  "allowed_engineering_models": [
-    "gemini-4-hydrogen-medium",
-    "gemini-4-carbon",
-    "gemini-4-argon",
-    "gemini-4-hydrogen"
-  ],
+  "coordinator_model_id": "gemini-4-neon-high",
+  "coordinator_ui_selector_label": "Gemini 4 Neon (High)",
+  "pinned_model_id": "gemini-4-neon-medium",
+  "ui_selector_label": "Gemini 4 Neon (High) [Plan/Coordinator] -> Gemini 4 Neon (Medium) [Run/Standard]",
+  "thinking_tier": "Medium",
+  "routing_profiles": {
+    "deterministic": {
+      "plan": "gemini-4-neon-high",
+      "run": "gemini-4-neon-low"
+    },
+    "standard": {
+      "plan": "gemini-4-neon-high",
+      "run": "gemini-4-neon-medium"
+    },
+    "deep": {
+      "plan": "gemini-4-neon-xhigh",
+      "run": "gemini-4-neon-high"
+    }
+  },
+  "capc_kv_cache_guard": {
+    "warm_compact_min_tokens": 140000,
+    "warm_compact_max_idle_minutes": 10,
+    "cold_compact_ban_min_tokens": 90000,
+    "cold_compact_ban_min_idle_minutes": 15,
+    "rotate_via": "compact_handoff.md"
+  },
+  "vendor": "Google",
   "subagent_dispatch_model": "inherit",
+  "zero_ui_dropdown_switching": true,
   "enforce_pre_invocation_pin": false,
   "third_party_models_banned": true,
-  "updated_at_utc": "2026-11-30T16:47:05.935880+00:00"
+  "pinned_at_utc": "2026-12-15T22:55:00+00:00",
+  "neon_rollout_at_utc": "2026-12-15T22:55:00+00:00",
+  "updated_at_utc": "2026-12-15T22:55:00+00:00"
 }

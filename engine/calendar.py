@@ -161,9 +161,12 @@ class CalendarMixin:
             month = (d + e + 114) // 31
             day = ((d + e + 114) % 31) + 1
             
-            # Result is Julian Date. Convert to Gregorian (+13 days for 20th/21st Century)
+            # Result is Julian Date. Convert to Gregorian via dynamic century delta
+            # (e.g., +10 for 1583..1699, +11 for 1700..1799, +12 for 1800..1899,
+            #  +13 for 1900..2099, +14 for 2100..2199, +15 for 2200).
             pascha_julian = date(year, month, day)
-            pascha_gregorian = pascha_julian + timedelta(days=13)
+            century_shift = (year // 100) - (year // 400) - 2
+            pascha_gregorian = pascha_julian + timedelta(days=century_shift)
             return pascha_gregorian
         else:
             # Gregorian Pascha Calculation (Meeus/Jones/Butcher Algorithm)

@@ -124,12 +124,36 @@ def build_arg_parser() -> argparse.ArgumentParser:
         default=None,
         help="Optional custom output directory (defaults to reports/digests/generated_digests).",
     )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Emit a compact <= 2,000 B JSON preflight receipt without writing files to disk.",
+    )
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_arg_parser().parse_args(argv)
     target_date = date.fromisoformat(args.date)
+    if args.dry_run:
+        out_dir = str(Path(args.output_dir)) if args.output_dir else "reports/digests/generated_digests"
+        print(
+            json.dumps(
+                {
+                    "status": "DRY_RUN",
+                    "requested_date": target_date.isoformat(),
+                    "service": args.service,
+                    "mode": args.mode,
+                    "paschalion": args.paschalion,
+                    "civil_evening": bool(args.civil_evening),
+                    "patron": bool(args.patron),
+                    "output_dir": out_dir,
+                    "disk_writes": 0,
+                },
+                ensure_ascii=False,
+            )
+        )
+        return 0
     options = StamfordPolicyOptions(
         paschalion=args.paschalion,
         civil_evening=bool(args.civil_evening),

@@ -1708,7 +1708,7 @@
                                     ],
                                     "heirmos_twice": true,
                                     "source_book": "triodion",
-                                    "ref_key": "triodion.canon_great_saturday"
+                                    "slot_key": "triodion.canon_great_saturday"
                                 }
                             }
                         }
@@ -1744,8 +1744,8 @@
                                         "note": "Return through the Royal Doors. Place shroud on the tetrapod in the center of the church."
                                     },
                                     "content": {
-                                        "type": "fixed_ref",
-                                        "ref_key": "triodion.shroud_placement_rubric"
+                                        "type": "fixed_action",
+                                        "action": "shroud_placement_on_tetrapod"
                                     }
                                 },
                                 {
@@ -1881,7 +1881,7 @@
                             3
                         ],
                         "sessional_hymn_num": 1,
-                        "ref_key": "triodion.passion_antiphons_1_3_sessional_1"
+                        "slot_key": "triodion.passion_antiphons_1_3_sessional_1"
                     }
                 },
                 {
@@ -1906,7 +1906,7 @@
                             6
                         ],
                         "sessional_hymn_num": 2,
-                        "ref_key": "triodion.passion_antiphons_4_6_sessional_2"
+                        "slot_key": "triodion.passion_antiphons_4_6_sessional_2"
                     }
                 },
                 {
@@ -1931,7 +1931,7 @@
                             9
                         ],
                         "sessional_hymn_num": 3,
-                        "ref_key": "triodion.passion_antiphons_7_9_sessional_3"
+                        "slot_key": "triodion.passion_antiphons_7_9_sessional_3"
                     }
                 },
                 {
@@ -1956,7 +1956,7 @@
                             12
                         ],
                         "sessional_hymn_num": 4,
-                        "ref_key": "triodion.passion_antiphons_10_12_sessional_4"
+                        "slot_key": "triodion.passion_antiphons_10_12_sessional_4"
                     }
                 },
                 {
@@ -1981,7 +1981,7 @@
                             15
                         ],
                         "sessional_hymn_num": 5,
-                        "ref_key": "triodion.passion_antiphons_13_15_sessional_5"
+                        "slot_key": "triodion.passion_antiphons_13_15_sessional_5"
                     }
                 },
                 {

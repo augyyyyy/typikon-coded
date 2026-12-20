@@ -569,7 +569,7 @@ def test_wednesday_evening_nov_25_2026_daily_vespers_fidelity(
     assert "Vespers without Nocturnal Vigil (Litiya)" in md_f
     assert "Vespers with Nocturnal Vigil (Litiya)" not in md_f
     assert "O glorious apostles of Christ" in md_f
-    assert "your feastday has arrived, O God-bearer" in md_f
+    assert "your feastday has arrived, o god-bearer" in md_f.lower()
     assert "We honor you, O our father (name)" in md_f
     assert "Tossed about by an overwhelming ocean of sinfulness" in md_f
     assert "On Wednesday Evening: Ps. 53 (Tone 5)" in md_f

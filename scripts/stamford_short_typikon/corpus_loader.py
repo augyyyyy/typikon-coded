@@ -596,11 +596,17 @@ class StamfordCorpusLoader:
         h9_prayer_and_dism = clean(_slice_1based(hor_lines, 2792, 2800))
         more_honorable_and_blessing = clean(_slice_1based(hor_lines, 2429, 2438))
 
-        dism_deacon = _slice_1based(hor_lines, 488, 488)
-        dism_more_hon = "Choir: " + _slice_1based(hor_lines, 477, 477).split("Choir:", 1)[-1].strip()
-        dism_glory_dialog = _slice_1based(hor_lines, 490, 491)
+        dism_hdr_idx = next(
+            (i for i, ln in enumerate(hor_lines, 1) if "Daily Dismissal" in ln), 483
+        )
+        dism_deacon = next((ln for ln in hor_lines[dism_hdr_idx:] if ln.startswith("Deacon:")), _slice_1based(hor_lines, 488, 488))
+        dism_more_hon_ln = next((ln for ln in hor_lines[:dism_hdr_idx] if "More honorable than the cherubim" in ln), _slice_1based(hor_lines, 477, 477))
+        dism_more_hon = "Choir: " + dism_more_hon_ln.split("Choir:", 1)[-1].strip()
+        glory_idx = next((i for i, ln in enumerate(hor_lines[dism_hdr_idx:], dism_hdr_idx + 1) if ln.startswith("Priest: Glory be to You")), 490)
+        dism_glory_dialog = _slice_1based(hor_lines, glory_idx, glory_idx + 1)
         dism_hdr = clean("\n".join([dism_deacon, dism_more_hon, dism_glory_dialog]))
-        line_496 = _slice_1based(hor_lines, 496, 496)
+        sun_idx = next((i for i, ln in enumerate(hor_lines, 1) if ln.startswith("On Sunday evening and Monday morning:")), 496)
+        line_496 = _slice_1based(hor_lines, sun_idx, sun_idx)
         std_saint_tail = (
             "of Saint, N. (whose church it is)"
             + line_496.split("of Saint, N. (whose church it is)", 1)[1]
@@ -614,19 +620,20 @@ class StamfordCorpusLoader:
             return clean(f"Priest: {body}")
 
         daily_dismissals_by_dow = {
-            "1": dism_hdr + "\n" + build_dow_formula(_slice_1based(hor_lines, 496, 496)),
-            "2": dism_hdr + "\n" + build_dow_formula(_slice_1based(hor_lines, 498, 498)),
-            "3": dism_hdr + "\n" + build_dow_formula(_slice_1based(hor_lines, 500, 500)),
-            "4": dism_hdr + "\n" + build_dow_formula(_slice_1based(hor_lines, 502, 502)),
-            "5": dism_hdr + "\n" + build_dow_formula(_slice_1based(hor_lines, 500, 500)),
-            "6": clean(_slice_1based(hor_lines, 472, 480))
+            "1": dism_hdr + "\n" + build_dow_formula(_slice_1based(hor_lines, sun_idx, sun_idx)),
+            "2": dism_hdr + "\n" + build_dow_formula(_slice_1based(hor_lines, sun_idx + 2, sun_idx + 2)),
+            "3": dism_hdr + "\n" + build_dow_formula(_slice_1based(hor_lines, sun_idx + 4, sun_idx + 4)),
+            "4": dism_hdr + "\n" + build_dow_formula(_slice_1based(hor_lines, sun_idx + 6, sun_idx + 6)),
+            "5": dism_hdr + "\n" + build_dow_formula(_slice_1based(hor_lines, sun_idx + 4, sun_idx + 4)),
+            "6": clean(_slice_1based(hor_lines, sun_idx - 24, sun_idx - 16))
             + "\nPriest: "
-            + build_dow_formula(_slice_1based(hor_lines, 504, 504)).removeprefix("Priest: "),
+            + build_dow_formula(_slice_1based(hor_lines, sun_idx + 8, sun_idx + 8)).removeprefix("Priest: "),
         }
+        wk_idx = next((i for i, ln in enumerate(hor_lines, 1) if ln.startswith("On Weekdays:")), 592)
         hymns_after_vespers = {
-            "weekday": clean(_slice_1based(hor_lines, 592, 592).split(":", 1)[-1].strip()),
-            "saturday_evening": clean(_slice_1based(hor_lines, 594, 594).split(":", 1)[-1].strip()),
-            "sunday_evening": clean(_slice_1based(hor_lines, 596, 596).split(":", 1)[-1].strip()),
+            "weekday": clean(_slice_1based(hor_lines, wk_idx, wk_idx).split(":", 1)[-1].strip()),
+            "saturday_evening": clean(_slice_1based(hor_lines, wk_idx + 2, wk_idx + 2).split(":", 1)[-1].strip()),
+            "sunday_evening": clean(_slice_1based(hor_lines, wk_idx + 4, wk_idx + 4).split(":", 1)[-1].strip()),
         }
 
         horologion_data = {
@@ -657,8 +664,8 @@ class StamfordCorpusLoader:
                 "great_prokimena_ps76_t7": clean(_slice_1based(hor_lines, 289, 294)),
                 "great_prokimena_ps68_t8": clean(_slice_1based(hor_lines, 325, 330)),
                 "great_prokimena_ps60_t8": clean(_slice_1based(hor_lines, 319, 324)),
-                "fervent_litany": clean(_slice_1based(hor_lines, 337, 357)),
-                "daily_post_troparia_litany": clean(_slice_1based(hor_lines, 343, 357)),
+                "fervent_litany": clean(_slice_1based(hor_lines, 336, 357)),
+                "daily_post_troparia_litany": clean(_slice_1based(hor_lines, 342, 357)),
                 "deign_o_lord": clean(_slice_1based(hor_lines, 358, 370)),
                 "completion_litany": clean(_slice_1based(hor_lines, 371, 400)),
                 "litiya_prayers": clean(_slice_1based(hor_lines, 401, 420)),
@@ -1054,10 +1061,16 @@ class StamfordCorpusLoader:
     def _split_markdown_h2_sections(lines: list[str]) -> dict[str, list[str]]:
         out: dict[str, list[str]] = {}
         cur: Optional[str] = None
+        h2_re = re.compile(
+            r"^(?:SATURDAY|SUNDAY|MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY)\s+(?:VESPERS|MATINS)$"
+        )
         for l in lines:
             s = l.strip()
             if s.startswith("## "):
                 cur = s[3:].strip().upper()
+                out[cur] = []
+            elif h2_re.match(s):
+                cur = s.upper()
                 out[cur] = []
             elif cur is not None:
                 out[cur].append(l)
@@ -1788,7 +1801,11 @@ class StamfordCorpusLoader:
         # 1. Parse all 366 days from 8. Church Calendar (JERUSALEM MATINS SUPPLEMENTAL.txt L461+)
         cal_by_month: dict[int, list[tuple[int, str, str]]] = {m: [] for m in range(1, 13)}
         cur_m: Optional[int] = None
-        for l in supp_lines[461:]:
+        cal_start_idx = next(
+            (i for i, ln in enumerate(supp_lines) if "8. Church Calendar" in ln),
+            458,
+        )
+        for l in supp_lines[cal_start_idx:]:
             s = l.strip()
             if not s:
                 continue

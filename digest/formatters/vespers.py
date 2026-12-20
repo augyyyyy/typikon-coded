@@ -120,6 +120,15 @@ class VespersFormatterMixin:
                     name = f"{name} Stichera"
             
             dist.append(f"{c} {name} from the {s}")
+        if context.get("is_small_vespers") and dist and (res.get("tone") or res.get("podoben_incipit_slavonic")):
+            sv_cues = []
+            if res.get("tone"):
+                t_rom = self._roman_tone(res["tone"]) if hasattr(self, "_roman_tone") else res["tone"]
+                sv_cues.append(f"Tone {t_rom}")
+            if res.get("podoben_incipit_slavonic"):
+                sv_cues.append(f"Podoben: *\"{res['podoben_incipit_slavonic']}\"*")
+            if sv_cues:
+                dist[-1] = f"{dist[-1]} ({', '.join(sv_cues)})"
         parts = []
         if dist:
             if len(dist) == 1:
@@ -180,7 +189,10 @@ class VespersFormatterMixin:
             else:
                 both_now_human = "Theotokion from the Menaion"
         elif 0 < context.get("day_of_week", 0) <= 6 and not is_fore_after_stich and not is_lord_or_theotokos_feast and context.get("is_small_vespers") and "theotokion" in both_now_human.lower():
-            both_now_human = "Theotokion from the Octoechos in the tone of the Doxastikon"
+            if res.get("both_now_incipit_slavonic"):
+                both_now_human = f"Theotokion (*\"{res['both_now_incipit_slavonic']}\"*)"
+            else:
+                both_now_human = "Theotokion from the Octoechos in the tone of the Doxastikon"
         elif 0 < context.get("day_of_week", 0) <= 6 and not is_fore_after_stich and not is_lord_or_theotokos_feast and not suppress_oct and is_poly_or_vigil_saint and ("dogmatikon" in both_now_human.lower() or "theotokion" in both_now_human.lower()):
             is_vigil_saint = rank_val in ("rank_vigil", "rank_vigil_saint", 2) or context.get("dolnytsky_rank_code") == "[VIGIL]"
             tone_rom = self._roman_tone(context.get("tone", 1)) if hasattr(self, "_roman_tone") else context.get("tone", 1)
@@ -217,7 +229,16 @@ class VespersFormatterMixin:
             else:
                 has_glory = glory_human and glory_human.strip().lower() not in ("none", "", "null", "glory", "(no saint doxastikon)", "(no_saint_doxastikon)")
             if has_glory:
-                parts.append(f"Glory... {glory_human}")
+                if context.get("is_small_vespers") and (res.get("glory_tone") or res.get("glory_incipit_slavonic")):
+                    g_cues = []
+                    if res.get("glory_tone"):
+                        gt_rom = self._roman_tone(res["glory_tone"]) if hasattr(self, "_roman_tone") else res["glory_tone"]
+                        g_cues.append(f"Tone {gt_rom}")
+                    if res.get("glory_incipit_slavonic"):
+                        g_cues.append(f"*\"{res['glory_incipit_slavonic']}\"*")
+                    parts.append(f"Glory... {glory_human} ({', '.join(g_cues)})")
+                else:
+                    parts.append(f"Glory... {glory_human}")
                 if both_now_human and both_now_human.strip().lower() not in ("none", "", "null"):
                     parts.append(f"Both now... {both_now_human}")
             else:

@@ -20,7 +20,7 @@ from scripts import run_inbox_ingestion
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 SAMPLES_13_BOOKS: dict[str, tuple[str, str]] = {
-    "men": ("men.1224.royal_hours.idiomelon.both_now", "MEN-1224-ROYAL_HOURS-IDIOMELON-BOTH_NOW"),
+    "men": ("men.1224.royal_hours.ordinary.idiomelon_1", "MEN-1224-ROYAL_HOURS-ORDINARY-IDIOMELON_1"),
     "oct": ("oct.t1.sat_vespers.stichera_lord_i_call.1", "OCT-T1-SAT_VESPERS-STICHERA_LORD_I_CALL-1"),
     "pen": ("pen.canon_pascha.matins.canon_ode_1.1", "PEN-CANON_PASCHA-MATINS-CANON_ODE_1-1"),
     "typ": (
@@ -30,7 +30,7 @@ SAMPLES_13_BOOKS: dict[str, tuple[str, str]] = {
     "tri": ("tri.lenten_weekday.vespers.stichera_lord_i_call.1", "TRI-LENTEN_WEEKDAY-VESPERS-STICHERA_LORD_I_CALL-1"),
     "gmen": ("gmen.prophet.vespers.stichera_lord_i_call.1", "GMEN-PROPHET-VESPERS-STICHERA_LORD_I_CALL-1"),
     "irm": ("irm.t2.canon_1.ode_7.irmos", "IRM-T2-CANON_1-ODE_7-IRMOS"),
-    "lit": ("lit.basil.liturgy.great_litany.chain_001", "LIT-BASIL-LITURGY-GREAT_LITANY-CHAIN_001"),
+    "lit": ("lit.basil.liturgy.great_litany.chain_002", "LIT-BASIL-LITURGY-GREAT_LITANY-CHAIN_002"),
     "hor": ("hor.daily_office.matins.exapostilarion.1", "HOR-DAILY_OFFICE-MATINS-EXAPOSTILARION-1"),
     "trb": ("trb.water_great.rite.great_litany.chain_005", "TRB-WATER_GREAT-RITE-GREAT_LITANY-CHAIN_005"),
     "psa": ("psa.kathisma_01.stasis_1.psalm.001", "PSA-KATHISMA_01-STASIS_1-PSALM-001"),

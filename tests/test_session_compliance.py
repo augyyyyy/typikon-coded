@@ -276,7 +276,7 @@ def test_session_compliance():
         first_logic, line_no = modified_logic_files[0]
         pytest.fail(
             f"Progressive-Disclosure Rubric Check Failure! Modified logic file ('{first_logic}' at line {line_no}) "
-            f"without loading learnings.md via rubric_compliance_checker."
+            f"without loading learnings.md via typikon_canonical_auditor."
         )
 
     # 2. Banned Phrases Verification
@@ -421,15 +421,6 @@ def test_no_unaligned_chant_lab_ready_tickets():
     expected_mids = {m["monument_id"] for m in manifest_ready["monuments"]}
     assert expected_mon_count >= 40
 
-    mon_map = {
-        p.name.replace("_atomic_corpus.json", ""): p.parent
-        for p in inbox_dir.rglob("*_atomic_corpus.json")
-    }
-    assert len(mon_map) == expected_mon_count, (
-        f"Expected {expected_mon_count} active monument atomic corpora in Data/Inbox, found {len(mon_map)}"
-    )
-    assert set(mon_map.keys()) == expected_mids
-
     translation_tickets = [
         f for f in sorted(pe_dir.glob("translation_*.ready.json"))
         if f.name != "translation_corpus_manifest.ready.json"
@@ -437,15 +428,35 @@ def test_no_unaligned_chant_lab_ready_tickets():
     assert len(translation_tickets) == expected_mon_count, (
         f"Expected {expected_mon_count} active translation_*.ready.json tickets, found {len(translation_tickets)}"
     )
+    mon_map = {
+        p.name.replace("_atomic_corpus.json", ""): p.parent
+        for p in inbox_dir.rglob("*_atomic_corpus.json")
+    }
+    assert set(mon_map.keys()).issubset(expected_mids), (
+        f"Unexpected monument atomic corpora in Data/Inbox: {sorted(set(mon_map.keys()) - expected_mids)}"
+    )
     for ticket_file in translation_tickets:
         data = json.loads(ticket_file.read_text(encoding="utf-8"))
         mid = data.get("monument_id")
+        assert mid in expected_mids, f"Unexpected monument_id in {ticket_file.name}"
+        ticket_sha = data.get("artifacts", {}).get("atomic_corpus_sha256")
+        assert ticket_sha, f"Missing atomic_corpus_sha256 in {ticket_file.name}"
         mdir = mon_map.get(mid)
-        assert mdir is not None, f"Missing Data/Inbox directory for {mid}"
-        atomic_sha = hashlib.sha256((mdir / f"{mid}_atomic_corpus.json").read_bytes()).hexdigest()
-        assert data.get("artifacts", {}).get("atomic_corpus_sha256") == atomic_sha, (
-            f"SHA-256 mismatch in {ticket_file.name} for {mid}_atomic_corpus.json"
-        )
+        if mdir is not None:
+            atomic_sha = hashlib.sha256((mdir / f"{mid}_atomic_corpus.json").read_bytes()).hexdigest()
+            assert ticket_sha == atomic_sha, (
+                f"SHA-256 mismatch in {ticket_file.name} for {mid}_atomic_corpus.json"
+            )
+        else:
+            # Stage A1 cold-archived this Inbox mirror copy; verify upstream Translation artifact SHA-256 parity.
+            up_rel = data.get("artifacts", {}).get("atomic_corpus_path")
+            assert up_rel, f"Missing atomic_corpus_path in {ticket_file.name}"
+            up_path = WORKSPACE_ROOT.parent / up_rel
+            assert up_path.is_file(), f"Missing upstream Translation corpus {up_rel} for {mid}"
+            up_sha = hashlib.sha256(up_path.read_bytes()).hexdigest()
+            assert ticket_sha == up_sha, (
+                f"Upstream SHA-256 mismatch in {ticket_file.name} for {up_rel}"
+            )
 
     # Verify all >= 50 Chant Indexer (irm|apo|lit|osm)_*_atomic_chant_corpus.json files match 2x chant_*.ready.json tickets
     assert not pdfs_subdir.exists(), "Residual Data/Inbox/PDFs/ directory must remain evicted (§4)"

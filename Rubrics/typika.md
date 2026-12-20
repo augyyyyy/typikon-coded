@@ -1,6 +1,9 @@
 # The Typika (Obidnytsia): Typikon Rubrics
 ## Derived from `01e_struct_typika.json` nodes, verified against Dolnytsky Parts I & IV
 
+> **Canonical Authority:** `Dolnytsky Part I §1.6`; `Horologion`
+
+
 > This file contains two layers:
 > - **§ Inline Rubrics** — compact instructions for placement directly into the service book at each structural node.
 > - **§ Appendix** — exhaustive, case-by-case encyclopedia entries.
@@ -16,8 +19,8 @@ The Typika (or "Obidnytsia") is celebrated on days when the Divine Liturgy is no
 ## 1. Opening and Psalmody
 **JSON nodes:** `opening_blessing`, `horologion.psalm_102`, `horologion.psalm_145`, `only_begotten`
 
-The priest vests in the **epitrachelion only**. The holy doors remain **closed**. There is no censing.
-*If the Typika is served as a standalone service*, the priest stands before the closed holy doors, makes a small bow, and gives the blessing: *"Blessed is our God..."* followed by the introductory Trisagion prayers. *If it immediately follows the Sixth or Ninth Hour without interruption, the blessing and introductory prayers are omitted.*
+The priest vests in the **epitrachelion only**. The royal doors remain **closed**. There is no censing.
+*If the Typika is served as a standalone service*, the priest stands before the closed royal doors, makes a small bow, and gives the blessing: *"Blessed is our God..."* followed by the introductory Trisagion prayers. *If it immediately follows the Sixth or Ninth Hour without interruption, the blessing and introductory prayers are omitted.*
 
 Psalms 102 and 145 are read simply by the reader, not sung.
 The hymn *"Only-Begotten Son"* is read.
@@ -125,7 +128,7 @@ Specific Lenten kontakia are chanted in order:
 6. Both now: *"O Protection of Christians unashamed..."* (or Temple Theotokion).
 
 *"Lord, have mercy" (40 times)*.
-The **Prayer of St. Ephrem the Syrian** (*"O Lord and Master of my life..."*) is recited by the priest standing in the middle of the church before the closed holy doors. He makes **3 great prostrations**, followed by **12 small bows** (saying *"O God, cleanse me a sinner"*), concluding with the entire prayer again and **1 final great prostration**.
+The **Prayer of St. Ephrem the Syrian** (*"O Lord and Master of my life..."*) is recited by the priest standing in the middle of the church before the closed royal doors. He makes **3 great prostrations**, followed by **12 small bows** (saying *"O God, cleanse me a sinner"*), concluding with the entire prayer again and **1 final great prostration**.
 
 ---
 

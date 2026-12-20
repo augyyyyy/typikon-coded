@@ -1,6 +1,9 @@
 # Liturgy of the Presanctified Gifts: Typikon Rubrics
 ## Derived from `01j_struct_liturgy.json` nodes, verified against Dolnytsky Part IV
 
+> **Canonical Authority:** `Dolnytsky Part IV (Triodion)`; `Ordo §121–§140`
+
+
 > This file contains two layers:
 > - **§ Inline Rubrics** — compact instructions for placement directly into the service book at each structural node.
 > - **§ Appendix** — exhaustive, case-by-case encyclopedia entries.
@@ -28,7 +31,7 @@ The Presanctified Liturgy is structurally joined to Lenten Vespers.
 ## 2. "Let my prayer arise"
 **JSON node:** *(End of Vespers Portion)*
 
-The priest stands before the holy doors and sings *"Let my prayer arise in Thy sight as incense..."*
+The priest stands before the royal doors and sings *"Let my prayer arise in Thy sight as incense..."*
 The choir repeats the refrain after each of the following four verses, during which the people kneel or make prostrations.
 Following the final singing, three great prostrations are made.
 
@@ -51,7 +54,7 @@ Instead of the Cherubic Hymn, the choir sings *"Now the Powers of Heaven do serv
 The Great Entrance is made. Because the Holy Gifts are already consecrated (Presanctified), the transfer is made **in absolute silence**. 
 - The priest carries the Holy Gifts on his head, or elevated in his hands.
 - The deacon precedes with the censer, censing backwards toward the Gifts.
-- **Rubric:** They exit via the northern door and proceed directly to the holy doors. They do NOT stop in the center of the church to make commemorations.
+- **Rubric:** They exit via the northern door and proceed directly to the royal doors. They do NOT stop in the center of the church to make commemorations.
 - **Rubric:** The people must kneel, touching their foreheads to the floor in profound adoration during the silent transfer. (It is strictly forbidden to stand or bow simply during this entrance).
 
 Once the priest places the Gifts on the altar, he says nothing, but simply covers them and censes them. The choir concludes the hymn: *"Let us draw near with faith and love..."*

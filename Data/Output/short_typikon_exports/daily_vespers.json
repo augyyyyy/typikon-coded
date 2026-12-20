@@ -1,0 +1,478 @@
+{
+  "schema_version": "1.0.0",
+  "layer": "LAYER_1_TYPIKON_STRUCTURAL_LAW",
+  "service_slug": "daily_vespers",
+  "service_name": "Daily Vespers (Vesperae quotidianae)",
+  "deconflation_contract": {
+    "owner_spoke": "Typikon Coded",
+    "consumer_policy": "READ_ONLY_SHA256_PINNED",
+    "prohibited_mixing": [
+      "LAYER_2_ORDINARIUM_CONSENSUS",
+      "LAYER_3_PARISH_DOCX_QUARRY",
+      "LAYER_4_STAMFORD_2014_VERBATIM"
+    ]
+  },
+  "source_provenance": [
+    {
+      "path": "json_db/01h_struct_vespers.json",
+      "sha256": "2264dd264505a0b23d3a1d100b1de74efa621b67d7dce8561c8758a0bab0e525"
+    },
+    {
+      "path": "json_db/02a_logic_general.json",
+      "sha256": "1345d03589e667395958d43cbcc87245c8c94bfd1a4475a924cb2c7f0527e952"
+    },
+    {
+      "path": "json_db/service_book_partitions.json",
+      "sha256": "982ae9d9af2ceb817bbf24bdad23e1aaebaa9188691a496873a07896084f0811"
+    },
+    {
+      "path": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part1_structure.md",
+      "sha256": "022c816cf4aabcc2456552cf4e0f7ae2acfcda1f8fd4e2a93098998d42bb9ae2"
+    },
+    {
+      "path": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "sha256": "5a762cf63e8dae82c80d8c3e7e7b27f0fea650b43871f0c392330fdcbd8bb3d5"
+    },
+    {
+      "path": "Data/Service Books/Typikon/Ordo/Ordo_Celebrationis_1996_CLEAN.md",
+      "sha256": "f6ae3f45c27c686d3d22e17cbf058ec04a9132adc773bb96c86b40f2de2fb529"
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "SHORT_TYPIKON.DAILY_VESPERS.01",
+      "appendix_id": "DV-ST-01",
+      "appendix_title": "Opening Rite, Closed Royal Doors, & Psalm 103",
+      "station_id": "dv_01_opening",
+      "json_node_ids": [
+        "beginning_daily",
+        "psalm_103_simple",
+        "great_litany"
+      ],
+      "audience": "clergy_ceremonial",
+      "case_ids": [
+        "CASE_02",
+        "CASE_02a",
+        "CASE_02b",
+        "CASE_03",
+        "CASE_03a",
+        "CASE_09",
+        "CASE_14",
+        "CASE_20"
+      ],
+      "excluded_case_ids": [
+        "CASE_01",
+        "CASE_04",
+        "CASE_05",
+        "CASE_06",
+        "CASE_07",
+        "CASE_10",
+        "CASE_12"
+      ],
+      "text": "At Daily Vespers, the priest vests in the epitrachelion only (never the phelonion), and the Royal Doors remain closed throughout the service (Ordo §29–§31). Standing before the closed Royal Doors, the priest exclaims 'Blessed is our God...', Psalm 103 is read simply while the Prayers of Light are recited quietly, followed by the Great Litany.",
+      "citations": [
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part1_structure.md",
+          "source_lines": "L10-L18",
+          "dolnytsky_section": "Part I §1.1",
+          "ordo_ref": "Ordo §29, §31",
+          "excerpt_sha256": "98a27a7da08ef66f22d1c67674227a1a3db1898eb87a10fc5de2175bb1cc30b3"
+        }
+      ],
+      "entry_sha256": "e616439f3ae7ebaa031999c7ca5c80c868de34ebe02b9fbf645e1b3376e32d08"
+    },
+    {
+      "entry_id": "SHORT_TYPIKON.DAILY_VESPERS.02",
+      "appendix_id": "DV-ST-02",
+      "appendix_title": "Current Kathisma & Seasonal Psalter Matrix",
+      "station_id": "dv_03_kathisma",
+      "json_node_ids": [
+        "kathisma_daily",
+        "small_litany"
+      ],
+      "audience": "kliros",
+      "case_ids": [
+        "CASE_02",
+        "CASE_02a",
+        "CASE_02b",
+        "CASE_03",
+        "CASE_03a",
+        "CASE_09",
+        "CASE_14",
+        "CASE_20"
+      ],
+      "excluded_case_ids": [
+        "CASE_01",
+        "CASE_04",
+        "CASE_05",
+        "CASE_06",
+        "CASE_07",
+        "CASE_10",
+        "CASE_12"
+      ],
+      "text": "The current appointed Kathisma is read (Kathisma 18 on weekday evenings in winter/Lent and Friday evenings for Saturday; seasonal rotation Mon–Fri in summer; omitted on Sunday evenings and eves of Vigils, Dolnytsky Part II §2.2 L137, §2.3 L208), followed by the Small Litany.",
+      "citations": [
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+          "source_lines": "L135-L137",
+          "dolnytsky_section": "Part II §2.2",
+          "ordo_ref": "Ordo §32",
+          "excerpt_sha256": "39940930231b84e703aad7e613ac2ee342737bee959149cdb67bc547fc5afb9b"
+        },
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+          "source_lines": "L206-L208",
+          "dolnytsky_section": "Part II §2.3",
+          "ordo_ref": "Ordo §32",
+          "excerpt_sha256": "1a55b4735852912be72d78afdc0462035c0be46bb63cdcf64251ac15c7c616a2"
+        }
+      ],
+      "entry_sha256": "23798728015f523749768066efa86ba627a81010cc329dad81709055a8a54114"
+    },
+    {
+      "entry_id": "SHORT_TYPIKON.DAILY_VESPERS.03",
+      "appendix_id": "DV-ST-03",
+      "appendix_title": "Lord, I Have Cried — Always 6 Stichera (Including Great Doxology & Weekday Apodosis)",
+      "station_id": "dv_05_lucernarium",
+      "json_node_ids": [
+        "lord_i_have_cried_6"
+      ],
+      "audience": "kliros",
+      "case_ids": [
+        "CASE_02",
+        "CASE_02a",
+        "CASE_02b",
+        "CASE_03",
+        "CASE_03a",
+        "CASE_09",
+        "CASE_14",
+        "CASE_20"
+      ],
+      "excluded_case_ids": [
+        "CASE_01",
+        "CASE_04",
+        "CASE_05",
+        "CASE_06",
+        "CASE_07",
+        "CASE_10",
+        "CASE_12"
+      ],
+      "text": "At Daily Vespers, the stichera count is ALWAYS 6: Ordinary Weekday + 1 Simple Saint = 3 Octoechos + 3 Saint (CASE_02); 2 Simple Saints = 3 First Saint + 3 Second Saint (CASE_02a); Weekday Saint on 6 / Great Doxology without Polyeleos = all 6 to the Saint (CASE_02b, Dolnytsky Part II §2.2 L141, L178 — remains Daily Vespers, never Great Vespers); Friday Eve for Saturday = 3 Saint + 3 Octoechos with Dogmatikon of departing tone (CASE_03, §2.3 L209); Weekday Forefeast/Afterfeast = 3 Feast + 3 Saint (CASE_09, 14); Weekday Apodosis = all 6 to the Feast (CASE_20, §2.20 L877). One standard censing occurs during 'Lord, I have cried'.",
+      "citations": [
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+          "source_lines": "L138-L141",
+          "dolnytsky_section": "Part II §2.2",
+          "ordo_ref": "Ordo §33",
+          "excerpt_sha256": "53730aae4ab3e06177aff72ce7c969de3aea9738bf4a25069a329c53b77f685a"
+        },
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+          "source_lines": "L174-L178",
+          "dolnytsky_section": "Part II §2.2 Notes",
+          "ordo_ref": "Ordo §33",
+          "excerpt_sha256": "23c0a409348058d7e32059ccd6cda158463211173e73c6c0ba1c73ff0189b8ca"
+        },
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+          "source_lines": "L874-L878",
+          "dolnytsky_section": "Part II §2.20",
+          "ordo_ref": "Ordo §33",
+          "excerpt_sha256": "ca1c182c158f9080fa2f32b6ac8458369c80628dab313b1e5c346817c7d0db17"
+        }
+      ],
+      "entry_sha256": "9d63f0272ca2d7c60aea7422657c6948a8d3e504234387880329184183ffce3d"
+    },
+    {
+      "entry_id": "SHORT_TYPIKON.DAILY_VESPERS.04",
+      "appendix_id": "DV-ST-04",
+      "appendix_title": "No Entrance, O Joyful Light, Daily Prokeimenon, & Vouchsafe",
+      "station_id": "dv_06_no_entrance_prokeimenon",
+      "json_node_ids": [
+        "entrance_suppression",
+        "prokeimenon_daily",
+        "vouchsafe_read"
+      ],
+      "audience": "clergy_ceremonial",
+      "case_ids": [
+        "CASE_02",
+        "CASE_02a",
+        "CASE_02b",
+        "CASE_03",
+        "CASE_03a",
+        "CASE_09",
+        "CASE_14",
+        "CASE_20"
+      ],
+      "excluded_case_ids": [
+        "CASE_01",
+        "CASE_04",
+        "CASE_05",
+        "CASE_06",
+        "CASE_07",
+        "CASE_10",
+        "CASE_12"
+      ],
+      "text": "There is NO Entrance and NO Old Testament readings (Paremias) at Daily Vespers (including CASE_02b Great Doxology and CASE_20 Weekday Apodosis, Dolnytsky Part II §2.20 L878). Before the closed Royal Doors, the priest exclaims 'Wisdom! Stand aright!', 'O Joyful Light' is read/sung simply, the daily Prokeimenon is chanted, the Litany of Fervent Supplication is omitted here, and 'Vouchsafe, O Lord' is read immediately.",
+      "citations": [
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+          "source_lines": "L142-L142",
+          "dolnytsky_section": "Part II §2.2",
+          "ordo_ref": "Ordo §35",
+          "excerpt_sha256": "50d2bb0a099f455a34e9a47d5de3e5f93f394405afe215cf56c70697f78def28"
+        },
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+          "source_lines": "L878-L878",
+          "dolnytsky_section": "Part II §2.20",
+          "ordo_ref": "Ordo §35",
+          "excerpt_sha256": "8e6134ec465db3cd82089004384fba3ea01d1f8c9a0ff30629a8ccb09010746f"
+        }
+      ],
+      "entry_sha256": "278697e6bcff9beb7af38691f7b07a9efb2db0a84c351923df9078ac58cbfa68"
+    },
+    {
+      "entry_id": "SHORT_TYPIKON.DAILY_VESPERS.05",
+      "appendix_id": "DV-ST-05",
+      "appendix_title": "Aposticha, Canticle of Simeon, & Daily Troparia",
+      "station_id": "dv_08_aposticha_troparia",
+      "json_node_ids": [
+        "aposticha",
+        "nunc_dimittis_read",
+        "trisagion",
+        "troparia_daily"
+      ],
+      "audience": "kliros",
+      "case_ids": [
+        "CASE_02",
+        "CASE_02a",
+        "CASE_02b",
+        "CASE_03",
+        "CASE_03a",
+        "CASE_09",
+        "CASE_14",
+        "CASE_20"
+      ],
+      "excluded_case_ids": [
+        "CASE_01",
+        "CASE_04",
+        "CASE_05",
+        "CASE_06",
+        "CASE_07",
+        "CASE_10",
+        "CASE_12"
+      ],
+      "text": "Sing Octoechos weekday Aposticha (Martyria on Friday eve for Saturday, CASE_03; proper saint Aposticha on CASE_02b Great Doxology; festal Aposticha on CASE_20 Apodosis). After 'Now You may dismiss...' and Trisagion, sing the Saint troparion with Glory, Both now: Daily Dismissal Theotokion (Sunday Dismissal Theotokion on CASE_02b Great Doxology and CASE_03 Friday eve for Saturday; Festal troparion once on CASE_20 Weekday Apodosis).",
+      "citations": [
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+          "source_lines": "L143-L146",
+          "dolnytsky_section": "Part II §2.2",
+          "ordo_ref": "Ordo §38, §39, §40",
+          "excerpt_sha256": "dc8bf2ad77a298accaa290a700f021094965162c4d136f94d356a5e9f4123a96"
+        },
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+          "source_lines": "L879-L880",
+          "dolnytsky_section": "Part II §2.20",
+          "ordo_ref": "Ordo §38, §40",
+          "excerpt_sha256": "f89f3d9ea1970ad92be93371f95d53a2532c5ed583ecb5179cfb2d62e9811ae5"
+        }
+      ],
+      "entry_sha256": "a80b71062fb932fff393500ac5fd6f2df9a65b0ac0bc0085b4ff4325c65a72d8"
+    },
+    {
+      "entry_id": "SHORT_TYPIKON.DAILY_VESPERS.06",
+      "appendix_id": "DV-ST-06",
+      "appendix_title": "Short Fervent Litany & Middle Dismissal",
+      "station_id": "dv_10_dismissal",
+      "json_node_ids": [
+        "litany_have_mercy",
+        "dismissal_daily"
+      ],
+      "audience": "clergy_ceremonial",
+      "case_ids": [
+        "CASE_02",
+        "CASE_02a",
+        "CASE_02b",
+        "CASE_03",
+        "CASE_03a",
+        "CASE_09",
+        "CASE_14",
+        "CASE_20"
+      ],
+      "excluded_case_ids": [
+        "CASE_01",
+        "CASE_04",
+        "CASE_05",
+        "CASE_06",
+        "CASE_07",
+        "CASE_10",
+        "CASE_12"
+      ],
+      "text": "Following the troparia, the shortened Litany 'Have mercy on us, O God...' is recited, followed by the Middle Dismissal before the closed Royal Doors (except Friday evening for Saturday CASE_03, which takes the Great Dismissal for the leavetaking of the tone, Dolnytsky Part II §2.3 L218).",
+      "citations": [
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+          "source_lines": "L218-L218",
+          "dolnytsky_section": "Part II §2.3",
+          "ordo_ref": "Ordo §40, §49",
+          "excerpt_sha256": "22563b36d3c3fc8aeda64a105cdbc639da62ea346b0c911e2b2b5c8f91cf9432"
+        },
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+          "source_lines": "L881-L881",
+          "dolnytsky_section": "Part II §2.20",
+          "ordo_ref": "Ordo §40",
+          "excerpt_sha256": "15c6330eb958170f065f69e02fd6ecf1f03fd8c9a047ac6748085c1916a39f61"
+        }
+      ],
+      "entry_sha256": "f54e108bb7b5cddb4844d7fd3878f1b719bcbcbfc238575228e1ad57e761237b"
+    }
+  ],
+  "paradigm_matrix": [
+    {
+      "case_id": "CASE_02",
+      "status": "authorized",
+      "name": "Weekday with 1 Simple Saint",
+      "dolnytsky_section": "Part II §2.2",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L133-L198",
+      "day": "Weekday Evening",
+      "stichera_count_allowed": [
+        6
+      ]
+    },
+    {
+      "case_id": "CASE_02a",
+      "status": "authorized",
+      "name": "Weekday with 2 Simple Saints",
+      "dolnytsky_section": "Part II §2.2",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L133-L198",
+      "day": "Weekday Evening",
+      "stichera_count_allowed": [
+        6
+      ]
+    },
+    {
+      "case_id": "CASE_02b",
+      "status": "authorized",
+      "name": "Weekday Saint on 6 / Great Doxology (without Polyeleos)",
+      "dolnytsky_section": "Part II §2.2",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L133-L198",
+      "day": "Weekday Evening",
+      "stichera_count_allowed": [
+        6
+      ]
+    },
+    {
+      "case_id": "CASE_03",
+      "status": "authorized",
+      "name": "Friday Evening for Saturday with Simple Saint",
+      "dolnytsky_section": "Part II §2.3",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L201-L260",
+      "day": "Friday Evening",
+      "stichera_count_allowed": [
+        6
+      ]
+    },
+    {
+      "case_id": "CASE_03a",
+      "status": "authorized",
+      "name": "Friday Evening for Saturday with 2 Simple Saints",
+      "dolnytsky_section": "Part II §2.3",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L201-L260",
+      "day": "Friday Evening",
+      "stichera_count_allowed": [
+        6
+      ]
+    },
+    {
+      "case_id": "CASE_09",
+      "status": "authorized",
+      "name": "Weekday in Forefeast",
+      "dolnytsky_section": "Part II §2.9",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L450-L499",
+      "day": "Weekday Evening",
+      "stichera_count_allowed": [
+        6
+      ]
+    },
+    {
+      "case_id": "CASE_14",
+      "status": "authorized",
+      "name": "Weekday in Afterfeast with Simple Saint",
+      "dolnytsky_section": "Part II §2.14",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L657-L702",
+      "day": "Weekday Evening",
+      "stichera_count_allowed": [
+        6
+      ]
+    },
+    {
+      "case_id": "CASE_20",
+      "status": "authorized",
+      "name": "Weekday Apodosis of a Feast",
+      "dolnytsky_section": "Part II §2.20",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L872-L904",
+      "day": "Weekday Evening",
+      "stichera_count_allowed": [
+        6
+      ]
+    },
+    {
+      "case_id": "CASE_01",
+      "status": "prohibited",
+      "name": "Sunday Eve is Great Vespers (Binder I, Dolnytsky Part II §2.1)",
+      "dolnytsky_section": "Part II §2.1",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L51-L131",
+      "reason": "Sunday Eve is Great Vespers (Binder I, Dolnytsky Part II §2.1)"
+    },
+    {
+      "case_id": "CASE_05",
+      "status": "prohibited",
+      "name": "Weekday Polyeleos is Great Vespers (Binder I, Dolnytsky Part II §2.5)",
+      "dolnytsky_section": "Part II §2.5",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L306-L347",
+      "reason": "Weekday Polyeleos is Great Vespers (Binder I, Dolnytsky Part II §2.5)"
+    },
+    {
+      "case_id": "CASE_07",
+      "status": "prohibited",
+      "name": "Weekday Vigil is Great Vespers (Binder I, Dolnytsky Part II §2.7)",
+      "dolnytsky_section": "Part II §2.7",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L382-L405",
+      "reason": "Weekday Vigil is Great Vespers (Binder I, Dolnytsky Part II §2.7)"
+    },
+    {
+      "case_id": "CASE_10",
+      "status": "prohibited",
+      "name": "Great Feast of the Lord is Great Vespers (Binder I, Dolnytsky Part II §2.10)",
+      "dolnytsky_section": "Part II §2.10",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L500-L546",
+      "reason": "Great Feast of the Lord is Great Vespers (Binder I, Dolnytsky Part II §2.10)"
+    },
+    {
+      "case_id": "CASE_12",
+      "status": "prohibited",
+      "name": "Weekday Feast of Theotokos is Great Vespers (Binder I, Dolnytsky Part II §2.12)",
+      "dolnytsky_section": "Part II §2.12",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L594-L611",
+      "reason": "Weekday Feast of Theotokos is Great Vespers (Binder I, Dolnytsky Part II §2.12)"
+    }
+  ],
+  "export_sha256": "ad9e90314e9aa40faf1bf84af7ce6b0ba8b2d6885aa9a9b684775c6b2562f39c"
+}

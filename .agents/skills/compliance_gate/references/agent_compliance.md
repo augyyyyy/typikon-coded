@@ -35,7 +35,7 @@ Every claim of completion MUST include terminal output. Acceptable evidence:
 
 ### 1.4 Pre-Flight Checklist (Before ANY Code)
 1. Read `.agents/AGENTS.md`, `.agents/STATE.md`, and `.agents/skills/compliance_gate/references/project_facts.md`
-2. Read `.agents/skills/anti_hallucination_gate/references/anti_patterns.md` (and load `.agents/skills/rubric_compliance_checker/references/learnings.md` on-demand when editing `engine/`, `digest/`, or `json_db/`)
+2. Read `.agents/skills/compliance_gate/references/anti_patterns.md` (and load `.agents/skills/typikon_canonical_auditor/references/learnings.md` on-demand when editing `engine/`, `digest/`, or `json_db/`)
 3. Cite at least ONE specific rule from these files relevant to the task
 4. Run `$env:PYTHONPATH="." ; .venv\Scripts\python.exe -m pytest tests/test_session_compliance.py --verbose`
 
@@ -197,7 +197,7 @@ An agent operates within a sliding context window. As a conversation grows, long
 - The agent focuses solely on the markdown formatting, and when filling in the text, it hallucinates a generic dismissal because the Dolnytsky constraint has "scrolled out" of its active attention.
 
 ### 8.3 Prevention
-- **Periodic Snapping:** If the conversation exceeds 10 turns, or if you feel you are guessing, STOP. Execute a `view_file` on `.agents/AGENTS.md` and `.agents/skills/terminology_enforcer/references/liturgical_authority.md` to force the rules back into your active context window.
+- **Periodic Snapping:** If the conversation exceeds 10 turns, or if you feel you are guessing, STOP. Execute a `view_file` on `.agents/AGENTS.md` and `.agents/skills/typikon_canonical_auditor/references/liturgical_authority.md` to force the rules back into your active context window.
 - **The "Dolnytsky Test":** If you cannot actively recall the 2010 Lviv Typikon / Dolnytsky paragraph for a rubric you are writing, you are suffering from Dilution. Read the control files immediately.
 
 ---
@@ -209,7 +209,20 @@ An agent operates within a sliding context window. As a conversation grows, long
 - Suppressing these services or elements in the core engine logic or structure skeletons is strictly forbidden, as it violates the integrity of the full liturgical daily cycle.
 
 ### 9.2 Context Dilution Defense & Native Gemini Mandate (`GLOBAL_SYSTEM_RULES.md` §3)
-- `[HISTORICAL NOTE — SUPERSEDED]`: Earlier 2026-06 sessions used `DEEPSEEK_API_KEY` for context offloading. Per `GLOBAL_SYSTEM_RULES.md` §3 (Native Gemini Mandate — Zero Third-Party APIs), all third-party LLM APIs (DeepSeek, OpenAI, Anthropic) are strictly banned. Context dilution is mitigated by re-reading `.agents/AGENTS.md` every 10 turns (Master Rule 9).
+- `[HISTORICAL NOTE — SUPERSEDED]`: Earlier 2026-06 sessions used `DEEPSEEK_API_KEY` for context offloading. Per `GLOBAL_SYSTEM_RULES.md` §3 (Native Gemini Mandate — Zero Third-Party APIs), all third-party LLM APIs (DeepSeek, OpenAI, Anthropic) are strictly banned. Context dilution is mitigated by re-reading `.agents/AGENTS.md` every 10 turns (Master Rule 9) and shielding background IDE indexing with workspace root `.antigravityignore`.
+
+### 9.3 Pure `Gemini 4 Neon` Routing, CAPC `90K/15m` KV-Cache Guard & `.antigravityignore`
+- **Pure `Gemini 4 Neon` Routing (`Carbon` & `Hydrogen` Retired)**:
+  - **Planning Tiers**: `Gemini 4 Neon (High)` (`gemini-4-neon-high`, default) or `Gemini 4 Neon (Extra / xHigh)` (`gemini-4-neon-xhigh` for deep architectural/scholarly scopes).
+  - **Execution Tiers**:
+    - `deterministic`: `Plan: gemini-4-neon-high` → `Run: gemini-4-neon-low` (mechanical scripts, manifests, `.antigravityignore` / `EPOCH_PIN.json` stamps).
+    - `standard` (default): `Plan: gemini-4-neon-high` → `Run: gemini-4-neon-medium` (standard engineering, tests, routine spoke relays).
+    - `deep`: `Plan: gemini-4-neon-xhigh` → `Run: gemini-4-neon-high` (complex architecture, liturgical prose, adversarial audits).
+  - **Workspace Pin (`_brain/EPOCH_PIN.json`, `SME-03-v2.0`)**: `coordinator_model_id="gemini-4-neon-high"`, `pinned_model_id="gemini-4-neon-medium"`, `zero_ui_dropdown_switching=true`, `subagent_dispatch_model="inherit"`.
+- **CAPC `90K/15m` Cold-`/compact` Guard (`CACHE-06`)**:
+  - Run `/compact` **only when cache-warm** (`>= 140,000` tokens and `< 10` minutes idle).
+  - **Ban cold `/compact`** once a tab has sat idle `>= 15` minutes at `>= 90,000` tokens; rotate to a fresh tab via `compact_handoff.md` (`"take over from <uuid>"`) instead.
+- **Root `.antigravityignore` Context Shield**: Workspace root `.antigravityignore` excludes transient caches, virtualenvs, cold archives, and heavy binaries from passive IDE context indexing without restricting explicit `read_file` or Python `Path` resolvers (`SGC-09` compliant).
 
 ---
 
@@ -259,7 +272,7 @@ Before declaring any task or ticket complete, the agent must run and pass the fo
 
 ---
 
-*Document created: 2026-06-05. Updated: 2026-11-08 (aligned with `.agents/AGENTS.md` and `GLOBAL_SYSTEM_RULES.md`).*
+*Document created: 2026-06-05. Updated: 2026-12-15 (aligned with Pure Gemini 4 Neon routing, CAPC 90K/15m KV-cache guard, `.agents/AGENTS.md`, and `GLOBAL_SYSTEM_RULES.md`).*
 
 ---
 

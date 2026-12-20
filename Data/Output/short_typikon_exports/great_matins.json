@@ -1,0 +1,643 @@
+{
+  "schema_version": "1.0.0",
+  "layer": "LAYER_1_TYPIKON_STRUCTURAL_LAW",
+  "service_slug": "great_matins",
+  "service_name": "Great Matins (Matutinum festivum)",
+  "deconflation_contract": {
+    "owner_spoke": "Typikon Coded",
+    "consumer_policy": "READ_ONLY_SHA256_PINNED",
+    "prohibited_mixing": [
+      "LAYER_2_ORDINARIUM_CONSENSUS",
+      "LAYER_3_PARISH_DOCX_QUARRY",
+      "LAYER_4_STAMFORD_2014_VERBATIM"
+    ]
+  },
+  "source_provenance": [
+    {
+      "path": "json_db/01i_struct_matins.json",
+      "sha256": "99eb79a567955aa1f32b708a3a61f637ea1dd9bcb1f8bd1226065b37e7a26028"
+    },
+    {
+      "path": "json_db/02a_logic_general.json",
+      "sha256": "1345d03589e667395958d43cbcc87245c8c94bfd1a4475a924cb2c7f0527e952"
+    },
+    {
+      "path": "json_db/service_book_partitions.json",
+      "sha256": "982ae9d9af2ceb817bbf24bdad23e1aaebaa9188691a496873a07896084f0811"
+    },
+    {
+      "path": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part1_structure.md",
+      "sha256": "022c816cf4aabcc2456552cf4e0f7ae2acfcda1f8fd4e2a93098998d42bb9ae2"
+    },
+    {
+      "path": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "sha256": "5a762cf63e8dae82c80d8c3e7e7b27f0fea650b43871f0c392330fdcbd8bb3d5"
+    },
+    {
+      "path": "Data/Service Books/Typikon/Ordo/Ordo_Celebrationis_1996_CLEAN.md",
+      "sha256": "f6ae3f45c27c686d3d22e17cbf058ec04a9132adc773bb96c86b40f2de2fb529"
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "SHORT_TYPIKON.GREAT_MATINS.01",
+      "appendix_id": "GM-ST-01",
+      "appendix_title": "Opening Rite (Vigil vs. Standalone) & Six Psalms",
+      "station_id": "gm_01_opening_six_psalms",
+      "json_node_ids": [
+        "matins_opening",
+        "great_litany"
+      ],
+      "audience": "clergy_ceremonial",
+      "case_ids": [
+        "CASE_01",
+        "CASE_04",
+        "CASE_05",
+        "CASE_06",
+        "CASE_07",
+        "CASE_08",
+        "CASE_10",
+        "CASE_11",
+        "CASE_12",
+        "CASE_13",
+        "CASE_15",
+        "CASE_16",
+        "CASE_17",
+        "CASE_18",
+        "CASE_19"
+      ],
+      "excluded_case_ids": [
+        "CASE_02",
+        "CASE_03",
+        "CASE_09",
+        "CASE_14"
+      ],
+      "text": "Joined to All-Night Vigil (Ordo §60): After 'The blessing of the Lord be upon you...', the priest closes the Royal Doors, removes the phelonion, and stands before the closed Royal Doors reading the Morning Prayers quietly while the reader chants 'Glory to God in the highest' (3x), 'O Lord, open my lips' (2x), and the Six Psalms. Standalone Great Matins: Begins with 'Blessed is our God...', introductory prayers, Psalms 19–20 with censing, and 'Glory to the Holy, Consubstantial...' before the Six Psalms and Great Litany.",
+      "citations": [
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part1_structure.md",
+          "source_lines": "L226-L233",
+          "dolnytsky_section": "Part I §1.2.1.9",
+          "ordo_ref": "Ordo §60",
+          "excerpt_sha256": "d39434556c3f2b185ddbd9fd3a8717018e5852c23e20167eddad69c83621e6d2"
+        }
+      ],
+      "entry_sha256": "174462dd8daf21075b48f369ad2d985d11c7d5ecd12fcef2c281385dbd48dbec"
+    },
+    {
+      "entry_id": "SHORT_TYPIKON.GREAT_MATINS.02",
+      "appendix_id": "GM-ST-02",
+      "appendix_title": "'God Is the Lord' & Troparia Stack",
+      "station_id": "gm_02_god_is_the_lord",
+      "json_node_ids": [
+        "god_is_the_lord"
+      ],
+      "audience": "kliros",
+      "case_ids": [
+        "CASE_01",
+        "CASE_04",
+        "CASE_05",
+        "CASE_06",
+        "CASE_07",
+        "CASE_08",
+        "CASE_10",
+        "CASE_11",
+        "CASE_12",
+        "CASE_13",
+        "CASE_15",
+        "CASE_16",
+        "CASE_17",
+        "CASE_18",
+        "CASE_19"
+      ],
+      "excluded_case_ids": [
+        "CASE_02",
+        "CASE_03",
+        "CASE_09",
+        "CASE_14"
+      ],
+      "text": "Sunday + 1 Simple Saint (CASE_01): Sunday Troparion (2x), Glory: Saint (1x), Both now: Sunday Theotokion in tone of Saint. Sunday + 2 Saints: Sunday (1x), First Saint (1x), Glory: Second Saint (1x), Both now: Sunday Theotokion in tone of Second Saint. Weekday Polyeleos/Vigil (CASE_05, 07): Saint Troparion (2x), Glory, Both now: Sunday Theotokion in tone of Saint. Feast of the Lord (CASE_10): Festal Troparion (2x), Glory, Both now: Festal Troparion (1x).",
+      "citations": [
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+          "source_lines": "L82-L83",
+          "dolnytsky_section": "Part II §2.1",
+          "ordo_ref": "N/A",
+          "excerpt_sha256": "0786ab40746081c44c9b23f939db4b370b09f81e8bed19da1e870d8bbbc05d8c"
+        },
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+          "source_lines": "L325-L325",
+          "dolnytsky_section": "Part II §2.5",
+          "ordo_ref": "N/A",
+          "excerpt_sha256": "7bf5e80d129875be87507f668dbbe62ff2497b4160aa3af97a8551ec72d7be87"
+        },
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+          "source_lines": "L520-L520",
+          "dolnytsky_section": "Part II §2.10",
+          "ordo_ref": "N/A",
+          "excerpt_sha256": "e75274d4c79469c46a1d26e9c5ea53c75de46051dd15526d9b44a373e69d8992"
+        }
+      ],
+      "entry_sha256": "f9fda4fac60b6a4b408d47852608e0a9ecf9691201b20f057a5423241c722c80"
+    },
+    {
+      "entry_id": "SHORT_TYPIKON.GREAT_MATINS.03",
+      "appendix_id": "GM-ST-03",
+      "appendix_title": "Kathismata, Kathisma 17 vs. Polyeleos, & Evlogitaria",
+      "station_id": "gm_03_kathismata_polyeleos",
+      "json_node_ids": [
+        "kathismata_block",
+        "polyeleos_choice"
+      ],
+      "audience": "kliros",
+      "case_ids": [
+        "CASE_01",
+        "CASE_04",
+        "CASE_05",
+        "CASE_06",
+        "CASE_07",
+        "CASE_08",
+        "CASE_10",
+        "CASE_11",
+        "CASE_12",
+        "CASE_13",
+        "CASE_15",
+        "CASE_16",
+        "CASE_17",
+        "CASE_18",
+        "CASE_19"
+      ],
+      "excluded_case_ids": [
+        "CASE_02",
+        "CASE_03",
+        "CASE_09",
+        "CASE_14"
+      ],
+      "text": "Two appointed Kathismata are read/chanted with Sessional Hymns. On ordinary Sundays (CASE_01, Dolnytsky Part II §2.1 L85), Kathisma 17 ('The Blameless') is read between the Apodosis of the Exaltation of the Cross (Sep 21) and the Forefeast of the Nativity (Dec 20), while Kathisma 19 (Polyeleos) is sung between the Apodosis of Theophany (Jan 14) and the 1st Sunday of Great Lent, as well as on every Polyeleos, Vigil, or Great Feast. Resurrection Evlogitaria ('The Angelic Host') follow immediately on all Sundays except Great Feasts of the Lord (CASE_10).",
+      "citations": [
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+          "source_lines": "L84-L85",
+          "dolnytsky_section": "Part II §2.1",
+          "ordo_ref": "N/A",
+          "excerpt_sha256": "b84be81c5cce0b7c88ff0945d5867dda206901f9490801316641891c154a90e3"
+        },
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+          "source_lines": "L326-L326",
+          "dolnytsky_section": "Part II §2.5",
+          "ordo_ref": "N/A",
+          "excerpt_sha256": "5c1f03472207d0cbcb7ddff55a15e27ce456d29818fcfc24fd2e38748718c3b3"
+        }
+      ],
+      "entry_sha256": "7e9af6df9a178feec49d05178e87fbec1301a683588e63b5e863945fb32678d3"
+    },
+    {
+      "entry_id": "SHORT_TYPIKON.GREAT_MATINS.04",
+      "appendix_id": "GM-ST-04",
+      "appendix_title": "Hypakoe, Polyeleos Sessional Stack, & Gradual",
+      "station_id": "gm_04_graduals",
+      "json_node_ids": [
+        "graduals_block"
+      ],
+      "audience": "kliros",
+      "case_ids": [
+        "CASE_01",
+        "CASE_04",
+        "CASE_05",
+        "CASE_06",
+        "CASE_07",
+        "CASE_08",
+        "CASE_10",
+        "CASE_11",
+        "CASE_12",
+        "CASE_13",
+        "CASE_15",
+        "CASE_16",
+        "CASE_17",
+        "CASE_18",
+        "CASE_19"
+      ],
+      "excluded_case_ids": [
+        "CASE_02",
+        "CASE_03",
+        "CASE_09",
+        "CASE_14"
+      ],
+      "text": "On Sundays (CASE_01), read the Resurrection Hypakoe of the current tone followed by the Gradual of the Tone of the Week. On Weekday Polyeleos/Vigil/Great Feasts (CASE_05, 07, 10, 12), sing the post-Polyeleos Sessional Hymn of the Saint/Feast followed by Tone 4, 1st Antiphon ('From my youth...') as the Gradual. On Sundays with a Polyeleos or Vigil Saint (CASE_04, 06), take both the Resurrection Hypakoe and all three Sessional Hymns of the Saint before the Sunday Gradual.",
+      "citations": [
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+          "source_lines": "L86-L86",
+          "dolnytsky_section": "Part II §2.1",
+          "ordo_ref": "N/A",
+          "excerpt_sha256": "73087709d84b343d439bb73f77da3f3f65380462d3ffdd2a8511cf945cce5dbb"
+        },
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+          "source_lines": "L327-L327",
+          "dolnytsky_section": "Part II §2.5",
+          "ordo_ref": "N/A",
+          "excerpt_sha256": "b4b8d2602435a661a3a53d72970e8db76e0d46d42651d42bdbb505ad852ef247"
+        },
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+          "source_lines": "L370-L370",
+          "dolnytsky_section": "Part II §2.6",
+          "ordo_ref": "N/A",
+          "excerpt_sha256": "1bbc7220dbab92f47cb30367b280ad22aac57d12a040441062f0a149a6929323"
+        }
+      ],
+      "entry_sha256": "94916ffc65f421d1726829dfc9fde79eaacf01af22ece52f8841b008df9b50f8"
+    },
+    {
+      "entry_id": "SHORT_TYPIKON.GREAT_MATINS.05",
+      "appendix_id": "GM-ST-05",
+      "appendix_title": "Matins Prokeimenon, Gospel, Psalm 50, & Anointing",
+      "station_id": "gm_05_gospel_rite",
+      "json_node_ids": [
+        "gospel_rite"
+      ],
+      "audience": "clergy_ceremonial",
+      "case_ids": [
+        "CASE_01",
+        "CASE_04",
+        "CASE_05",
+        "CASE_06",
+        "CASE_07",
+        "CASE_08",
+        "CASE_10",
+        "CASE_11",
+        "CASE_12",
+        "CASE_13",
+        "CASE_15",
+        "CASE_16",
+        "CASE_17",
+        "CASE_18",
+        "CASE_19"
+      ],
+      "excluded_case_ids": [
+        "CASE_02",
+        "CASE_03",
+        "CASE_09",
+        "CASE_14"
+      ],
+      "text": "At the end of the Gradual, the priest vests in the phelonion, opens the Royal Doors, censes during 'Let everything that breathes...', and proclaims the Matins Gospel (one of 11 Sunday Resurrection Gospels on Sundays, followed by 'Having beheld the Resurrection of Christ', Psalm 50, and 'Jesus having risen from the tomb...'; or festal/saint Gospel on weekday feasts without 'Having beheld'). Anointing with blessed oil occurs during the Canon only when Matins is part of an All-Night Vigil.",
+      "citations": [
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+          "source_lines": "L87-L89",
+          "dolnytsky_section": "Part II §2.1",
+          "ordo_ref": "N/A",
+          "excerpt_sha256": "c13a2556622dc1142d8137b080f7567ff59c7fb34bf9f749b1df36eb576990ea"
+        },
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+          "source_lines": "L371-L371",
+          "dolnytsky_section": "Part II §2.6",
+          "ordo_ref": "N/A",
+          "excerpt_sha256": "0275216de7feb2083bcb2471de655d360f3ad323ce01d7749f40ea1605632352"
+        }
+      ],
+      "entry_sha256": "552dddaf8e769bd49af5ec20290543942c5457ea54978cbcb1abcef2eb153191"
+    },
+    {
+      "entry_id": "SHORT_TYPIKON.GREAT_MATINS.06",
+      "appendix_id": "GM-ST-06",
+      "appendix_title": "Canons, Katavasia, Ode 9, & Exapostilarion",
+      "station_id": "gm_06_canons",
+      "json_node_ids": [
+        "canon_block"
+      ],
+      "audience": "kliros",
+      "case_ids": [
+        "CASE_01",
+        "CASE_04",
+        "CASE_05",
+        "CASE_06",
+        "CASE_07",
+        "CASE_08",
+        "CASE_10",
+        "CASE_11",
+        "CASE_12",
+        "CASE_13",
+        "CASE_15",
+        "CASE_16",
+        "CASE_17",
+        "CASE_18",
+        "CASE_19"
+      ],
+      "excluded_case_ids": [
+        "CASE_02",
+        "CASE_03",
+        "CASE_09",
+        "CASE_14"
+      ],
+      "text": "Canons combine to 14 troparia per ode (Sunday Simple = 4 Res + 3 Cross-Res + 3 Theotokos + 4 Saint; Sunday Polyeleos/Vigil = 4 Res + 2 Theotokos + 8 Saint; Weekday Polyeleos/Vigil = 6 Theotokos + 8 Saint; Feast of the Lord = 12 troparia with irmoi twice). Seasonal Katavasia is sung after every ode. At Ode 9, sing the Magnificat except on Great Feasts of the Lord/Theotokos (where festal refrains replace 'More honorable'). After Ode 9: 'Holy is the Lord our God' (3x) + Eothinon Exapostilarion on Sundays; 'It is truly meet' + festal/saint Exapostilarion on weekday feasts.",
+      "citations": [
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+          "source_lines": "L90-L104",
+          "dolnytsky_section": "Part II §2.1",
+          "ordo_ref": "N/A",
+          "excerpt_sha256": "94191d4abf10f3f24f35491883a58594cf53dc2742f2d65ac9a8bf8118db716f"
+        },
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+          "source_lines": "L523-L529",
+          "dolnytsky_section": "Part II §2.10",
+          "ordo_ref": "N/A",
+          "excerpt_sha256": "566d397ccb7e656ccfdbcde001a44fd27ee39e961e2fc720eb28988b70ae00aa"
+        }
+      ],
+      "entry_sha256": "28d36a5a717d2ac2a7d04daee311ee3d372e3eb117d24fc1f56e68c3151fb2f0"
+    },
+    {
+      "entry_id": "SHORT_TYPIKON.GREAT_MATINS.07",
+      "appendix_id": "GM-ST-07",
+      "appendix_title": "The Praises (Lauds — Psalms 148–150)",
+      "station_id": "gm_07_praises",
+      "json_node_ids": [
+        "praises"
+      ],
+      "audience": "kliros",
+      "case_ids": [
+        "CASE_01",
+        "CASE_04",
+        "CASE_05",
+        "CASE_06",
+        "CASE_07",
+        "CASE_08",
+        "CASE_10",
+        "CASE_11",
+        "CASE_12",
+        "CASE_13",
+        "CASE_15",
+        "CASE_16",
+        "CASE_17",
+        "CASE_18",
+        "CASE_19"
+      ],
+      "excluded_case_ids": [
+        "CASE_02",
+        "CASE_03",
+        "CASE_09",
+        "CASE_14"
+      ],
+      "text": "On Sundays (CASE_01, 04, 06), sing 8 stichera (8 Resurrection, or 4 Resurrection + 4 Saint on Polyeleos, Vigil, or Saint on 6 with Praises), Glory: Eothinon Gospel Sticheron (1–11), Both now: 'Most Blessed are You, O Virgin Theotokos...'. On Weekday Polyeleos, Vigil, and Great Feasts (CASE_05, 07, 10, 12), sing 4 stichera to the Saint or Feast.",
+      "citations": [
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+          "source_lines": "L105-L107",
+          "dolnytsky_section": "Part II §2.1",
+          "ordo_ref": "N/A",
+          "excerpt_sha256": "d2eaa82489bbab1c45cad75ef92085897300bf532214436bbbd9565d56fa541c"
+        },
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+          "source_lines": "L335-L335",
+          "dolnytsky_section": "Part II §2.5",
+          "ordo_ref": "N/A",
+          "excerpt_sha256": "b95292916f017321d2883374dde6f8f9a73cd527aca6519ff54470a662c7728c"
+        },
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+          "source_lines": "L530-L530",
+          "dolnytsky_section": "Part II §2.10",
+          "ordo_ref": "N/A",
+          "excerpt_sha256": "95f42fca248e59afdef034c44c55ae771139fe179e70980efa15d442e5c70de8"
+        }
+      ],
+      "entry_sha256": "e28ffe99a756d840e81785bfcf806bce02eac2d61f38b85a3004cea27c19fb01"
+    },
+    {
+      "entry_id": "SHORT_TYPIKON.GREAT_MATINS.08",
+      "appendix_id": "GM-ST-08",
+      "appendix_title": "Great Doxology, Dismissal Troparion, & Conclusion",
+      "station_id": "gm_08_doxology_dismissal",
+      "json_node_ids": [
+        "great_doxology",
+        "post_doxology_event",
+        "conclusion"
+      ],
+      "audience": "kliros",
+      "case_ids": [
+        "CASE_01",
+        "CASE_04",
+        "CASE_05",
+        "CASE_06",
+        "CASE_07",
+        "CASE_08",
+        "CASE_10",
+        "CASE_11",
+        "CASE_12",
+        "CASE_13",
+        "CASE_15",
+        "CASE_16",
+        "CASE_17",
+        "CASE_18",
+        "CASE_19"
+      ],
+      "excluded_case_ids": [
+        "CASE_02",
+        "CASE_03",
+        "CASE_09",
+        "CASE_14"
+      ],
+      "text": "At Great Matins, the Great Doxology is always sung festively with sung Trisagion. Immediately afterward: on Sundays, sing the Sunday Resurrection Dismissal Troparion alone (odd tones 1/3/5/7: 'Today salvation has come to the world'; even tones 2/4/6/8: 'Having risen from the tomb'); on Weekday Polyeleos/Vigil, Saint troparion with Glory, Both now: Sunday Dismissal Theotokion; on Great Feasts, Festal troparion once. Conclude with litanies and Great Dismissal (or proceed directly to First Hour at Vigil).",
+      "citations": [
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+          "source_lines": "L108-L111",
+          "dolnytsky_section": "Part II §2.1",
+          "ordo_ref": "N/A",
+          "excerpt_sha256": "5565dc3462034617f49755f81a0e2c2117a2416166f5e22c2f37e9417227ac5a"
+        },
+        {
+          "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+          "source_lines": "L336-L337",
+          "dolnytsky_section": "Part II §2.5",
+          "ordo_ref": "N/A",
+          "excerpt_sha256": "be9def05b3dd84613c4b464b1782d10e58811a71ba1c7ca8e4e12842ce4f43e2"
+        }
+      ],
+      "entry_sha256": "708855a422c5b177e9a209a464cd1d480fda9b83079cce86622136cc4b27015e"
+    }
+  ],
+  "paradigm_matrix": [
+    {
+      "case_id": "CASE_01",
+      "status": "authorized",
+      "name": "Sunday with Simple Saint",
+      "dolnytsky_section": "Part II §2.1",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L51-L131",
+      "day": "Sunday"
+    },
+    {
+      "case_id": "CASE_04",
+      "status": "authorized",
+      "name": "Sunday with Polyeleos Saint",
+      "dolnytsky_section": "Part II §2.4",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L261-L305",
+      "day": "Sunday"
+    },
+    {
+      "case_id": "CASE_05",
+      "status": "authorized",
+      "name": "Weekday with Polyeleos Saint",
+      "dolnytsky_section": "Part II §2.5",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L306-L347",
+      "day": "Weekday"
+    },
+    {
+      "case_id": "CASE_06",
+      "status": "authorized",
+      "name": "Sunday with Vigil Saint",
+      "dolnytsky_section": "Part II §2.6",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L349-L380",
+      "day": "Sunday"
+    },
+    {
+      "case_id": "CASE_07",
+      "status": "authorized",
+      "name": "Weekday with Vigil Saint",
+      "dolnytsky_section": "Part II §2.7",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L382-L405",
+      "day": "Weekday"
+    },
+    {
+      "case_id": "CASE_08",
+      "status": "authorized",
+      "name": "Sunday in Forefeast",
+      "dolnytsky_section": "Part II §2.8",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L407-L449",
+      "day": "Sunday"
+    },
+    {
+      "case_id": "CASE_10",
+      "status": "authorized",
+      "name": "Class I Great Feast of the Lord",
+      "dolnytsky_section": "Part II §2.10",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L500-L546",
+      "day": "Any"
+    },
+    {
+      "case_id": "CASE_11",
+      "status": "authorized",
+      "name": "Sunday with Feast of Theotokos",
+      "dolnytsky_section": "Part II §2.11",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L547-L593",
+      "day": "Sunday"
+    },
+    {
+      "case_id": "CASE_12",
+      "status": "authorized",
+      "name": "Weekday Feast of Theotokos",
+      "dolnytsky_section": "Part II §2.12",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L594-L611",
+      "day": "Weekday"
+    },
+    {
+      "case_id": "CASE_13",
+      "status": "authorized",
+      "name": "Sunday in Afterfeast with Simple Saint",
+      "dolnytsky_section": "Part II §2.13",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L612-L656",
+      "day": "Sunday"
+    },
+    {
+      "case_id": "CASE_15",
+      "status": "authorized",
+      "name": "Sunday in Afterfeast with Polyeleos",
+      "dolnytsky_section": "Part II §2.15",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L703-L745",
+      "day": "Sunday"
+    },
+    {
+      "case_id": "CASE_16",
+      "status": "authorized",
+      "name": "Weekday in Afterfeast with Polyeleos",
+      "dolnytsky_section": "Part II §2.16",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L746-L788",
+      "day": "Weekday"
+    },
+    {
+      "case_id": "CASE_17",
+      "status": "authorized",
+      "name": "Sunday in Afterfeast with Vigil",
+      "dolnytsky_section": "Part II §2.17",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L789-L806",
+      "day": "Sunday"
+    },
+    {
+      "case_id": "CASE_18",
+      "status": "authorized",
+      "name": "Weekday in Afterfeast with Vigil",
+      "dolnytsky_section": "Part II §2.18",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L807-L824",
+      "day": "Weekday"
+    },
+    {
+      "case_id": "CASE_19",
+      "status": "authorized",
+      "name": "Sunday Apodosis of Feast",
+      "dolnytsky_section": "Part II §2.19",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L825-L871",
+      "day": "Sunday"
+    },
+    {
+      "case_id": "CASE_02",
+      "status": "prohibited",
+      "name": "Weekday Simple Saint uses Daily Matins (Dolnytsky Part II §2.2 L157)",
+      "dolnytsky_section": "Part II §2.2",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L133-L198",
+      "reason": "Weekday Simple Saint uses Daily Matins (Dolnytsky Part II §2.2 L157)"
+    },
+    {
+      "case_id": "CASE_03",
+      "status": "prohibited",
+      "name": "Saturday Simple Saint uses Daily Matins (Dolnytsky Part II §2.3)",
+      "dolnytsky_section": "Part II §2.3",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L201-L260",
+      "reason": "Saturday Simple Saint uses Daily Matins (Dolnytsky Part II §2.3)"
+    },
+    {
+      "case_id": "CASE_09",
+      "status": "prohibited",
+      "name": "Weekday Forefeast uses Daily Matins (Dolnytsky Part II §2.9)",
+      "dolnytsky_section": "Part II §2.9",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L450-L499",
+      "reason": "Weekday Forefeast uses Daily Matins (Dolnytsky Part II §2.9)"
+    },
+    {
+      "case_id": "CASE_14",
+      "status": "prohibited",
+      "name": "Weekday Afterfeast with Simple Saint uses Daily Matins (Dolnytsky Part II §2.14)",
+      "dolnytsky_section": "Part II §2.14",
+      "source_file": "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md",
+      "source_lines": "L657-L702",
+      "reason": "Weekday Afterfeast with Simple Saint uses Daily Matins (Dolnytsky Part II §2.14)"
+    }
+  ],
+  "export_sha256": "5d2533303b237c48abe75f1ba52e70da46d43e87324dad6629b98cdb88220219"
+}

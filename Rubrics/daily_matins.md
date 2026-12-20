@@ -1,6 +1,9 @@
 # Daily Matins: Typikon Rubrics
 ## Derived from `01i_struct_matins.json` nodes, verified against Dolnytsky Parts I & II
 
+> **Canonical Authority:** `Dolnytsky Part I §1.5`; `Dolnytsky Part II §2.2`; `Ordo §60–§80`
+
+
 > This file contains two layers:
 > - **§ Inline Rubrics** — compact instructions for placement directly into the service book at each structural node.
 > - **§ Appendix** — exhaustive, case-by-case encyclopedia entries.
@@ -16,11 +19,11 @@ These are placed directly in the Word document at the corresponding structural p
 ## 1. The Enarxis (Opening) & Six Psalms
 **JSON node:** `opening_daily`
 
-The priest vests in the **epitrachelion only** (never the phelonion). The holy doors remain **closed**.
-He exits through the northern door, stands before the closed holy doors, makes a small bow, and exclaims *"Blessed is our God."* The choir reads the introductory prayers and Trisagion.
-The priest enters the sanctuary through the southern door, puts incense in the censer, censes around the holy table, exits the northern door, and censes the iconostasis, choirs, and people while Psalms 19 & 20 are read. Returning to the closed holy doors, he exclaims *"For thine is the kingdom"*, enters the southern door to put away the censer, exits the northern door, and recites the opening litany. Finally, he exclaims: *"Glory to the Holy, Consubstantial..."* and the Six Psalms begin.
+The priest vests in the **epitrachelion only** (never the phelonion). The royal doors remain **closed**.
+He exits through the northern door, stands before the closed royal doors, makes a small bow, and exclaims *"Blessed is our God."* The choir reads the introductory prayers and Trisagion.
+The priest enters the sanctuary through the southern door, puts incense in the censer, censes around the holy table, exits the northern door, and censes the iconostasis, choirs, and people while Psalms 19 & 20 are read. Returning to the closed royal doors, he exclaims *"For thine is the kingdom"*, enters the southern door to put away the censer, exits the northern door, and recites the opening litany. Finally, he exclaims: *"Glory to the Holy, Consubstantial..."* and the Six Psalms begin.
 
-*Crucial Rubric:* The Six Psalms are read with all piety and attention. It is strictly forbidden to walk or talk during the Six Psalms. The priest stands before the closed holy doors and reads the Morning Prayers silently.
+*Crucial Rubric:* The Six Psalms are read with all piety and attention. It is strictly forbidden to walk or talk during the Six Psalms. The priest stands before the closed royal doors and reads the Morning Prayers silently.
 
 ---
 
@@ -52,7 +55,7 @@ Psalm 50 is read immediately after the final Sessional Hymn. There are no post-G
 ## 5. The Canons
 **JSON node:** `canon_daily`
 
-Three canons are chanted, targeting a total of 14 troparia per ode. The Heirmoi are sung only for the first canon of the Octoechos. 
+Three canons are chanted, targeting a total of 14 troparia per ode. The Irmoi are sung only for the first canon of the Octoechos. 
 *See Appendix B for the exact mathematical distributions governing Daily Matins.*
 
 Following the 3rd Ode: Sessional Hymn of the saint.
@@ -64,7 +67,7 @@ Following the 6th Ode: Kontakion and Ikos of the saint (if available).
 **JSON nodes:** `katavasia_3`, `katavasia_6`, `katavasia_8`, `katavasia_9`
 
 At Daily Matins, Katavasia is only sung following the 3rd, 6th, 8th, and 9th Odes.
-In all cases, the Katavasia is the **Heirmos of the last canon** (the canon of the saint), *not* the seasonal heirmos.
+In all cases, the Katavasia is the **Irmos of the last canon** (the canon of the saint), *not* the seasonal irmos.
 
 ---
 
@@ -97,7 +100,7 @@ Psalms 148, 149, and 150 are read simply by the reader, without singing and with
 ## 10. Small Doxology
 **JSON node:** `small_doxology`, `litany_supplication`
 
-The priest, standing before the closed holy doors, exclaims: *"Glory to Thee Who hast shown us the light!"*
+The priest, standing before the closed royal doors, exclaims: *"Glory to Thee Who hast shown us the light!"*
 At Daily Matins, the Small Doxology is READ. The priest does **not** exclaim "To thee belongs glory" before the Doxology. He remains standing before the doors. Following the Small Doxology, the Litany of Supplication (*"Let us complete"*) is sung by the priest.
 
 ---
@@ -136,27 +139,27 @@ Litany of Fervent Supplication (*"Have mercy on us"*), followed by the Small Dis
 
 ## Appendix B: Canon Distribution Mathematics
 
-The combination of Canons must equal 14, inclusive of the Heirmos.
-*Note: At Daily Matins, the Heirmos is only sung for the FIRST Canon listed.*
+The combination of Canons must equal 14, inclusive of the Irmos.
+*Note: At Daily Matins, the Irmos is only sung for the FIRST Canon listed.*
 
 ### Octoechos & Menaion Distributions
 
 **Weekday + Simple Saint on 4 ("On 14")**
-- `Octoechos Canon 1` (w/ Heirmos): 6
-- `Octoechos Canon 2` (w/o Heirmos): 4
-- `Saint` (w/o Heirmos): 4
+- `Octoechos Canon 1` (w/ Irmos): 6
+- `Octoechos Canon 2` (w/o Irmos): 4
+- `Saint` (w/o Irmos): 4
 *(Total: 14)*
 
 **Weekday + Two Saints ("On 14")**
-- `Octoechos Canon 1` (w/ Heirmos): 6 (The second Octoechos canon is not taken)
-- `First Saint` (w/o Heirmos): 4
-- `Second Saint` (w/o Heirmos): 4
+- `Octoechos Canon 1` (w/ Irmos): 6 (The second Octoechos canon is not taken)
+- `First Saint` (w/o Irmos): 4
+- `Second Saint` (w/o Irmos): 4
 *(Total: 14)*
 
 **Weekday + Saint on 6 ("On 14")**
-- `Octoechos Canon 1` (w/ Heirmos): 4 (Two martyria are omitted, except on Thursday)
-- `Octoechos Canon 2` (w/o Heirmos): 4
-- `Menaion Saint` (w/o Heirmos): 6
+- `Octoechos Canon 1` (w/ Irmos): 4 (Two martyria are omitted, except on Thursday)
+- `Octoechos Canon 2` (w/o Irmos): 4
+- `Menaion Saint` (w/o Irmos): 6
 *(Total: 14)*
 
 ### Triodion & Pentecostarion Distributions
@@ -164,9 +167,9 @@ The combination of Canons must equal 14, inclusive of the Heirmos.
 During the Pre-Lenten weeks (Publican & Pharisee to Cheesefare) and the Pentecostarion (Pascha to All Saints), Daily Matins is sung with additions from the seasonal book.
 
 **Weekday + Triodion/Pentecostarion + Simple Saint ("On 14")**
-- `Octoechos Canon 1` (w/ Heirmos): 6 (The second Octoechos canon is discarded)
-- `Triodion/Pentecostarion` (w/o Heirmos): 4
-- `Menaion Saint` (w/o Heirmos): 4
+- `Octoechos Canon 1` (w/ Irmos): 6 (The second Octoechos canon is discarded)
+- `Triodion/Pentecostarion` (w/o Irmos): 4
+- `Menaion Saint` (w/o Irmos): 4
 *(Total: 14)*
 
 ---

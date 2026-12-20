@@ -187,6 +187,8 @@ _dedup_meta/backups/
 *.db
 *.sqlite
 *.sqlite3
+*.sqlite*
+*.bak
 *.parquet
 *.pkl
 *.bin

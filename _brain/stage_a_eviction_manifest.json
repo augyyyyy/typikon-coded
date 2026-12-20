@@ -1,0 +1,2020 @@
+{
+  "batches": [
+    {
+      "generated_at": "2026-12-03T18:32:02.485331+00:00",
+      "src_root": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks",
+      "dst_root": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks",
+      "dry_run": false,
+      "evict_source": true,
+      "files_verified": 219,
+      "total_bytes": 1953821,
+      "evicted_files": 219,
+      "records": [
+        {
+          "relpath": "APPENDIX/chunk_001.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\APPENDIX\\chunk_001.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\APPENDIX\\chunk_001.txt",
+          "bytes": 8527,
+          "sha256": "3150b7ad86cfe3426df27357fe500fe924560e580abdbfded311e9ca326142ea",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "COMMON OF THE SAINTS/chunk_001.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\COMMON OF THE SAINTS\\chunk_001.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\COMMON OF THE SAINTS\\chunk_001.txt",
+          "bytes": 8576,
+          "sha256": "54928565a0851a1e340b6fd9c039671b7831008b3f70a2d5c7b72f9317273628",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "COMMON OF THE SAINTS/chunk_002.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\COMMON OF THE SAINTS\\chunk_002.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\COMMON OF THE SAINTS\\chunk_002.txt",
+          "bytes": 11573,
+          "sha256": "170349cebaca7f95d870d1f07a433eba9a9cbfbd3eb20806eb7ac713fb7e4cf9",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "COMMON OF THE SAINTS/chunk_003.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\COMMON OF THE SAINTS\\chunk_003.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\COMMON OF THE SAINTS\\chunk_003.txt",
+          "bytes": 8602,
+          "sha256": "35e192985d264e36b732a41d1b3c9f29d6824406beaa5ea05e231acbbf1caad6",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "COMMON OF THE SAINTS/chunk_004.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\COMMON OF THE SAINTS\\chunk_004.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\COMMON OF THE SAINTS\\chunk_004.txt",
+          "bytes": 9788,
+          "sha256": "46595374c5eef877bed8cab8a4647c807f4db713bf2c16aee71d74413fe22004",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "COMMON OF THE SAINTS/chunk_005.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\COMMON OF THE SAINTS\\chunk_005.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\COMMON OF THE SAINTS\\chunk_005.txt",
+          "bytes": 11615,
+          "sha256": "d528bb1016c69580b1224ae9246b8d57be8458bb7ef3af4ea45579a1d4711496",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "COMMON OF THE SAINTS/chunk_006.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\COMMON OF THE SAINTS\\chunk_006.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\COMMON OF THE SAINTS\\chunk_006.txt",
+          "bytes": 10958,
+          "sha256": "456c1e70ee7b452071bb13270a036daf0001ed49e767c1440c246626f666c42c",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "COMMON OF THE SAINTS/chunk_007.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\COMMON OF THE SAINTS\\chunk_007.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\COMMON OF THE SAINTS\\chunk_007.txt",
+          "bytes": 9237,
+          "sha256": "2416cea57cf0159643f4c8a742520223c04dcfd3c3c090c66264f418009fca74",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "COMMON OF THE SAINTS/chunk_008.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\COMMON OF THE SAINTS\\chunk_008.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\COMMON OF THE SAINTS\\chunk_008.txt",
+          "bytes": 7325,
+          "sha256": "0be4e97a30d5160b98b1f48aa29a4ae842b0710e6b0cc6f99809fd35c37caf28",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "COMMON OF THE SAINTS/chunk_009.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\COMMON OF THE SAINTS\\chunk_009.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\COMMON OF THE SAINTS\\chunk_009.txt",
+          "bytes": 6091,
+          "sha256": "2a84cc81b4991e5176b0bd079404920bb049d6d8309bffc93f18b84bb426956b",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "COMMON OF THE SAINTS/chunk_010.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\COMMON OF THE SAINTS\\chunk_010.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\COMMON OF THE SAINTS\\chunk_010.txt",
+          "bytes": 6558,
+          "sha256": "fc04f32386ee4ffdf0ea72c6b7e8045112d1921918bc2a4779f177c6ad2a05ed",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "COMMON OF THE SAINTS/chunk_011.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\COMMON OF THE SAINTS\\chunk_011.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\COMMON OF THE SAINTS\\chunk_011.txt",
+          "bytes": 2258,
+          "sha256": "53cb55be69d121442e730e174283ae36dddb0d334e62559d8b5cf21639f4c8a6",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_001.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_001.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_001.txt",
+          "bytes": 9040,
+          "sha256": "dc1f361a58ebccc1231b68df9b729e7d178f9335f01c08fa8a8593cd793db045",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_002.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_002.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_002.txt",
+          "bytes": 6919,
+          "sha256": "9565a0cb99598980d9059e9a38bd73845e4975fb62870588291aa2381b05c126",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_003.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_003.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_003.txt",
+          "bytes": 12191,
+          "sha256": "e59f681fe50a125569a5a9cfa5cdefe08a947e51f3231c4d2983dee66b029239",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_004.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_004.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_004.txt",
+          "bytes": 8098,
+          "sha256": "30279b5cff78f4770322ee817d555198b25cb7810fcebbf42462162a9bc41ca2",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_005.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_005.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_005.txt",
+          "bytes": 6926,
+          "sha256": "ab2e31dcb59d5f0b8a266ecbd34fd86171a4a8ca96573cddf66926147802a18b",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_006.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_006.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_006.txt",
+          "bytes": 6935,
+          "sha256": "5bd9886f5b65431dc75c9c02907f2506b21a34aef5671ff9c0287119e5866520",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_007.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_007.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_007.txt",
+          "bytes": 7884,
+          "sha256": "7003784a70139635b754b129bf65b4a2ff27b484b7c973e75555187051bb6d58",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_008.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_008.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_008.txt",
+          "bytes": 9230,
+          "sha256": "9beb5886e6723079f1c3b6ee266827036986ff4c414bff84a66ed1ef5159f7ad",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_009.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_009.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_009.txt",
+          "bytes": 16453,
+          "sha256": "1ee60a0050cde6378579276792fbe90dcf6bb096be0546eca8399abf913efeff",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_010.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_010.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_010.txt",
+          "bytes": 11861,
+          "sha256": "d85aa15793d853c79a14e1ccdafd3c86be35500fae60c949321717c7505c81f2",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_011.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_011.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_011.txt",
+          "bytes": 7848,
+          "sha256": "05b234900f8b0372f2ce44faa48423c5d463193793499586ad2e93cd47d82ff6",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_012.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_012.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_012.txt",
+          "bytes": 7586,
+          "sha256": "7e94f96087c41a2cb7fa2254664a63635ad00036e626254530dfa79c488de26f",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_013.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_013.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_013.txt",
+          "bytes": 7199,
+          "sha256": "4cb9ca25c6208479bcade6e6c5d926baeab82542da37b05562409bc75e7036b7",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_014.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_014.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_014.txt",
+          "bytes": 10410,
+          "sha256": "8a9ddf2d52f58fe4f02f4a31c3246c81c933cbf8790bf5268870bed25a0ef859",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_015.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_015.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_015.txt",
+          "bytes": 16620,
+          "sha256": "d4901948e434755a95f28f0da7813c7475239bb850bf6ed85f12e2d8bd418393",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_016.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_016.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_016.txt",
+          "bytes": 16033,
+          "sha256": "14f47f7a44dbdf46e98e5e3ce4b66c835182b8c309b958ed87a97e397dd0d70e",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_017.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_017.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_017.txt",
+          "bytes": 17148,
+          "sha256": "0cc9c5d36268256b9f35633f210bbf498d941e925c5bfdd302df41cfb1228b88",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_018.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_018.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_018.txt",
+          "bytes": 6886,
+          "sha256": "72cf92b847a5669ac68a8970b15a6fecaa780484ee1b2e5bf76c20632a4772f7",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_019.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_019.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_019.txt",
+          "bytes": 6155,
+          "sha256": "2d37639a08ed743cbd7ae9ea9513f9a782105f3b934530dfb26ec3b6c33c393e",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_020.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_020.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_020.txt",
+          "bytes": 10148,
+          "sha256": "9d2a0fdb972137e9eb7de97b9f222ad09256805019a7a13b81a3902c18db44f5",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_021.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_021.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_021.txt",
+          "bytes": 6193,
+          "sha256": "6c3db7b27eac536b1b110bb3c99f7213fbec78905cb1ac32b43dc1ed6ed29a33",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_022.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_022.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_022.txt",
+          "bytes": 7965,
+          "sha256": "bef5e9840bd52dc711940b0ad66f2bd6ee0f9f949e65e6c9617d08836246dcf2",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_023.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_023.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_023.txt",
+          "bytes": 7078,
+          "sha256": "6e0d6fed5a38a77f67110260decc5dc71bd9171f3ce471fffd65a4faac82aa61",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_024.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_024.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_024.txt",
+          "bytes": 6805,
+          "sha256": "7208289cbee70c83cf6b226f8892a355dd295911086656a24e8998cd9998cf20",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_025.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_025.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_025.txt",
+          "bytes": 8312,
+          "sha256": "123cd88325f9119a719ad3d3134c323d44504a768c14f4d763d920f8ffaf9a9f",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_026.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_026.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_026.txt",
+          "bytes": 9480,
+          "sha256": "49524515ef2fd65bd0d385414f9631be0f8b277375c77539e566648c0565008e",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_027.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_027.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_027.txt",
+          "bytes": 6055,
+          "sha256": "7e0988ad049dd349f137f88aeb5f40b442ef8bed719015b1b656541e847d33fd",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_028.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_028.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_028.txt",
+          "bytes": 8750,
+          "sha256": "0abe5b7c0a8d55ca52e46bf85fd156d06b9b26fb87c1869d2bffa4ccb2cf188b",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_029.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_029.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_029.txt",
+          "bytes": 8512,
+          "sha256": "d8cf1234c094b42c2a12735763bcc68b34fe72a00c192c09c62e5c46735ba049",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_030.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_030.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_030.txt",
+          "bytes": 6948,
+          "sha256": "ab72857fde5c76bd8767c1bc8140ed2dd70d677007f0c6f31760c9791e55751d",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_031.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_031.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_031.txt",
+          "bytes": 7298,
+          "sha256": "563c37583b1d2055bdcdba11a7941f3fe5d919756e9dfed18d44369ff697ac6a",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_032.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_032.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_032.txt",
+          "bytes": 7308,
+          "sha256": "2ee84a9e51cba9c49e7359f34c5ffe8b50d3f701dd51dbb91b9659c3ca46a6a3",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_033.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_033.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_033.txt",
+          "bytes": 6063,
+          "sha256": "d5c44e0c8bd943487b7925baa64784d0c0e17cf6cedc9e87b73a6886b0033f5a",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_034.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_034.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_034.txt",
+          "bytes": 17783,
+          "sha256": "e6b7ae50372afcb0d5eef9ef1297cc97c34adad09451ce6077aab51350c92d2d",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_035.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_035.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_035.txt",
+          "bytes": 9062,
+          "sha256": "e89584abce10dc5a08c0ca6be49f3832ce5ab9f1201a829aa56269934db60c7f",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_036.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_036.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_036.txt",
+          "bytes": 5992,
+          "sha256": "9f63d23b9c411d465f651feda5e8738a62c0a19744a944d6c52705abe167e819",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_037.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_037.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_037.txt",
+          "bytes": 6516,
+          "sha256": "dbf9b8de508beed3a1c84bc4e9c1b9ee79356a2b96aee21f13496d1e89f5cfd9",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_038.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_038.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_038.txt",
+          "bytes": 8972,
+          "sha256": "19b42f7684d3481e53dddc7da332ebab078e92b0c38d479a0a18249f7eaed7e5",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_039.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_039.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_039.txt",
+          "bytes": 10467,
+          "sha256": "295209b4bcda5c5ddf667cd6a3d7624f8e130e6a0f1a239203515972bcf66adf",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_040.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_040.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_040.txt",
+          "bytes": 7702,
+          "sha256": "ad04161847362d0f9a3a5b04b83403b993ab3cc28f9fcb8868b44e9d84cea0c1",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_041.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_041.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_041.txt",
+          "bytes": 10079,
+          "sha256": "fc86630efd81536632f880b9dba8e0e8d27670ab2c396b5e71867a063c3a0f7b",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION/chunk_042.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\FLORAL_TRIODION\\chunk_042.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\FLORAL_TRIODION\\chunk_042.txt",
+          "bytes": 9650,
+          "sha256": "6aefaa446142287d3b14ff20b8480b05e1224fba5d7f76e0811245d1d69c4f71",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "HOROLOGION/chunk_001.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\HOROLOGION\\chunk_001.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\HOROLOGION\\chunk_001.txt",
+          "bytes": 16932,
+          "sha256": "b853215aa9a8bc39bc882d63da53e86600b9d5581e99d8e772da24f1c339a0d8",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "HOROLOGION/chunk_002.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\HOROLOGION\\chunk_002.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\HOROLOGION\\chunk_002.txt",
+          "bytes": 16534,
+          "sha256": "7fe96f6c72460a5eedf88db5265ab213de75a78dd827418f862bd7c9a4319803",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "HOROLOGION/chunk_003.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\HOROLOGION\\chunk_003.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\HOROLOGION\\chunk_003.txt",
+          "bytes": 12412,
+          "sha256": "7e3915326086fe45c07a05b17341e150dc81f1e57fcb617f74d6fbfeda2a4198",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "HOROLOGION/chunk_004.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\HOROLOGION\\chunk_004.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\HOROLOGION\\chunk_004.txt",
+          "bytes": 15934,
+          "sha256": "45812a5027821d81f4f082305087501f239f1e79524773cca3db07fe258a3f51",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "HOROLOGION/chunk_005.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\HOROLOGION\\chunk_005.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\HOROLOGION\\chunk_005.txt",
+          "bytes": 9961,
+          "sha256": "ccfabb1f2d3f02564447e05e4441ae20e6687d45cf134768ab9c787076f263c1",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "HOROLOGION/chunk_006.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\HOROLOGION\\chunk_006.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\HOROLOGION\\chunk_006.txt",
+          "bytes": 16276,
+          "sha256": "6cce769541205846209109d163c441aea02d53305254dacc3fde57757c3a1666",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "HOROLOGION/chunk_007.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\HOROLOGION\\chunk_007.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\HOROLOGION\\chunk_007.txt",
+          "bytes": 8201,
+          "sha256": "a0381ebdc36f2918929a2d1fe3ed1bf68d8943c76fff990ae2cfa5f7f00c6f34",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "HOROLOGION/chunk_008.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\HOROLOGION\\chunk_008.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\HOROLOGION\\chunk_008.txt",
+          "bytes": 16167,
+          "sha256": "274bd54e908c5bb0b339d135f06059fbc2cecc89a4210aa865708359c843453c",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "HOROLOGION/chunk_009.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\HOROLOGION\\chunk_009.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\HOROLOGION\\chunk_009.txt",
+          "bytes": 8103,
+          "sha256": "0fe5f1d43175fdd0214908191aa34fb320a65b77c8cd2e0e7bd6d3cc5bee5904",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "HOROLOGION/chunk_010.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\HOROLOGION\\chunk_010.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\HOROLOGION\\chunk_010.txt",
+          "bytes": 16100,
+          "sha256": "1b30b5f5bfe8983f8144b2191725d53f894df16a699a6ff55c8c8b609c5b325b",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "HOROLOGION/chunk_011.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\HOROLOGION\\chunk_011.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\HOROLOGION\\chunk_011.txt",
+          "bytes": 16798,
+          "sha256": "dd436367de1e17c7140936185e02462f7f5210fa8568c2df881626d8ab8e945d",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "HOROLOGION/chunk_012.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\HOROLOGION\\chunk_012.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\HOROLOGION\\chunk_012.txt",
+          "bytes": 16581,
+          "sha256": "c10691809c357bfc95b2068d2f7238a30ef326bcd167d6005a385fcfce1a0199",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "HOROLOGION/chunk_013.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\HOROLOGION\\chunk_013.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\HOROLOGION\\chunk_013.txt",
+          "bytes": 7099,
+          "sha256": "6908cea1e243c1a18d33d29e354f230980d6d048213c6f85706370c0d882b33a",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "HOROLOGION/chunk_014.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\HOROLOGION\\chunk_014.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\HOROLOGION\\chunk_014.txt",
+          "bytes": 9217,
+          "sha256": "903cc78e8ff478f6acd9afff7faac5c402d9f9642f92a036a286387fdd8e6966",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "HOROLOGION/chunk_015.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\HOROLOGION\\chunk_015.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\HOROLOGION\\chunk_015.txt",
+          "bytes": 8357,
+          "sha256": "0e341322abe79d5cb95b91368e2494834f6582b77e9c0caeaec33d1e96bab63d",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "HOROLOGION/chunk_016.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\HOROLOGION\\chunk_016.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\HOROLOGION\\chunk_016.txt",
+          "bytes": 8686,
+          "sha256": "a78d6e9b368835c574023f79d457dcf6c7c5e84acb4aac2afb3a4f45c184aef4",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "HOROLOGION/chunk_017.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\HOROLOGION\\chunk_017.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\HOROLOGION\\chunk_017.txt",
+          "bytes": 7996,
+          "sha256": "fbc92511f97244ecd47c042c63373cd311619e40231b9a44c81a9f8b0476aeaf",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "HOROLOGION/chunk_018.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\HOROLOGION\\chunk_018.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\HOROLOGION\\chunk_018.txt",
+          "bytes": 5673,
+          "sha256": "f4af351bc6f4552c42c53ac900e36290824bb83a37f4a912856bd092049b8e62",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "JERUSALEM MATINS SUPPLEMENTAL/chunk_001.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\JERUSALEM MATINS SUPPLEMENTAL\\chunk_001.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\JERUSALEM MATINS SUPPLEMENTAL\\chunk_001.txt",
+          "bytes": 5964,
+          "sha256": "4b93f003df96f20e04a267f45df1db637efa572731163c276b9048b7e0f80555",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "JERUSALEM MATINS SUPPLEMENTAL/chunk_002.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\JERUSALEM MATINS SUPPLEMENTAL\\chunk_002.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\JERUSALEM MATINS SUPPLEMENTAL\\chunk_002.txt",
+          "bytes": 17176,
+          "sha256": "73bbea3746b7309c29e23e6af1a574f7cbb151c48e9ba22442e5aa3e76d97dae",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "JERUSALEM MATINS SUPPLEMENTAL/chunk_003.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\JERUSALEM MATINS SUPPLEMENTAL\\chunk_003.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\JERUSALEM MATINS SUPPLEMENTAL\\chunk_003.txt",
+          "bytes": 8508,
+          "sha256": "e36cf6fc789bc4cf219303aa272ded79615e901a3fe65fabffe780f6c33e5d81",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "JERUSALEM MATINS SUPPLEMENTAL/chunk_004.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\JERUSALEM MATINS SUPPLEMENTAL\\chunk_004.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\JERUSALEM MATINS SUPPLEMENTAL\\chunk_004.txt",
+          "bytes": 7331,
+          "sha256": "e96438616da6da19d2e6f8d8deed53a8fcbdbb7e37a901bdae6c8fa8ec2a5364",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "JERUSALEM MATINS SUPPLEMENTAL/chunk_005.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\JERUSALEM MATINS SUPPLEMENTAL\\chunk_005.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\JERUSALEM MATINS SUPPLEMENTAL\\chunk_005.txt",
+          "bytes": 6727,
+          "sha256": "8239623624739292e5221e0236fef92ab269bc668271dde20067ed0937396a42",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "JERUSALEM MATINS SUPPLEMENTAL/chunk_006.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\JERUSALEM MATINS SUPPLEMENTAL\\chunk_006.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\JERUSALEM MATINS SUPPLEMENTAL\\chunk_006.txt",
+          "bytes": 5139,
+          "sha256": "89a6e51e40d1bd12223f5f9624cacfd3a5f6c33826287f3734c3ca3f29593ea2",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "LENTEN_TRIODION/chunk_001.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\LENTEN_TRIODION\\chunk_001.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\LENTEN_TRIODION\\chunk_001.txt",
+          "bytes": 6597,
+          "sha256": "3560db727dc8e83987eee7761d56014beb463309ccdaef225c918c57a170ef95",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "LENTEN_TRIODION/chunk_002.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\LENTEN_TRIODION\\chunk_002.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\LENTEN_TRIODION\\chunk_002.txt",
+          "bytes": 7246,
+          "sha256": "422d85b70315f7b2f0cbdbd1c40bc3b96300f3f005c1e8900b8aa960ead860cc",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "LENTEN_TRIODION/chunk_003.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\LENTEN_TRIODION\\chunk_003.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\LENTEN_TRIODION\\chunk_003.txt",
+          "bytes": 8173,
+          "sha256": "4a495e82b1afc8be67f684ef7769a6a0941392bb3e65cbcdf8b885bbaff4a3cb",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "LENTEN_TRIODION/chunk_004.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\LENTEN_TRIODION\\chunk_004.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\LENTEN_TRIODION\\chunk_004.txt",
+          "bytes": 7554,
+          "sha256": "8c47357b7fd5bc56c9667ddb8b43a1afcc9dfb1a6c4189d8fa29482c3f93e685",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "LENTEN_TRIODION/chunk_005.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\LENTEN_TRIODION\\chunk_005.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\LENTEN_TRIODION\\chunk_005.txt",
+          "bytes": 7359,
+          "sha256": "c92dedfb6812e2afd33b257c8907903785f9f88e1c6a969791a778d4a199bc1e",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "LENTEN_TRIODION/chunk_006.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\LENTEN_TRIODION\\chunk_006.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\LENTEN_TRIODION\\chunk_006.txt",
+          "bytes": 9545,
+          "sha256": "91b4bf546bba23eef46a634103bdcbda43bc3c8a35a7b607c3b971017bdac2d7",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "LENTEN_TRIODION/chunk_007.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\LENTEN_TRIODION\\chunk_007.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\LENTEN_TRIODION\\chunk_007.txt",
+          "bytes": 6239,
+          "sha256": "bb08bb1899cbdecaee7088023f614506efd50feeb41be87f54636523b7e17846",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "LENTEN_TRIODION/chunk_008.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\LENTEN_TRIODION\\chunk_008.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\LENTEN_TRIODION\\chunk_008.txt",
+          "bytes": 5633,
+          "sha256": "9ee27d052703cec28473d474a53680064589a2f6107dd299a64497cac10cc271",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "LENTEN_TRIODION/chunk_009.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\LENTEN_TRIODION\\chunk_009.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\LENTEN_TRIODION\\chunk_009.txt",
+          "bytes": 7318,
+          "sha256": "1dcf3274a19526e331abfc5c2f5fdad95b6a07598cdbe1ab080e337f71a0ca2a",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "LENTEN_TRIODION/chunk_010.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\LENTEN_TRIODION\\chunk_010.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\LENTEN_TRIODION\\chunk_010.txt",
+          "bytes": 7627,
+          "sha256": "1db028c1602e34a275a3cb37d5bc286f138d3af7c153faa346003f42cad2b0f1",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "LENTEN_TRIODION/chunk_011.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\LENTEN_TRIODION\\chunk_011.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\LENTEN_TRIODION\\chunk_011.txt",
+          "bytes": 16335,
+          "sha256": "437ad5fe4015b34d933eb475de68e68af07f6a93bc802359dd1baa21bbf7a23d",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "LENTEN_TRIODION/chunk_012.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\LENTEN_TRIODION\\chunk_012.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\LENTEN_TRIODION\\chunk_012.txt",
+          "bytes": 16646,
+          "sha256": "e3a8072a27a2012d45719bf8931567f90ece6346d7bda3b23bbec261b9283971",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "LENTEN_TRIODION/chunk_013.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\LENTEN_TRIODION\\chunk_013.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\LENTEN_TRIODION\\chunk_013.txt",
+          "bytes": 5649,
+          "sha256": "bfff15545cf75918ebb8fc5adae7c76dd4e207e797f57f239b5ffb76b05ad026",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_001.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_001.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_001.txt",
+          "bytes": 8124,
+          "sha256": "c663154f38ab07ce3a567bc83f07f59604b0692327e436b21f73c91a60c0dbec",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_002.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_002.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_002.txt",
+          "bytes": 6383,
+          "sha256": "9af885708e48a801dc3f908571f31cab5d78b3c1152f5bd683d0db5247a1a60b",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_003.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_003.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_003.txt",
+          "bytes": 7239,
+          "sha256": "bdfa8f77cfc2abb94d740b6f337d63a11b44af21a1d1ba517387217090254e8e",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_004.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_004.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_004.txt",
+          "bytes": 8352,
+          "sha256": "8cf11307cdddaeef74f13433d9dafdaf9db8699b26bc8e3dc80e591a69dffe00",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_005.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_005.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_005.txt",
+          "bytes": 8246,
+          "sha256": "63c769004ee2f1d7ad9b03301a298b2962a2e82fa332402ad39c0e5435ee7ca7",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_006.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_006.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_006.txt",
+          "bytes": 16189,
+          "sha256": "07f12c51d3c126dee9d9835b675d59a8df9300668e31f3b34ab12965c562d3db",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_007.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_007.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_007.txt",
+          "bytes": 12336,
+          "sha256": "86c2e48fb6ac45d666276b4bcee7a42419bc5df9b1731c172b8fed4356ddf23c",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_008.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_008.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_008.txt",
+          "bytes": 16854,
+          "sha256": "745eac7cf633199cb8640a6a1d20d7276b13fe893eeee8045113643ee9abcb0d",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_009.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_009.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_009.txt",
+          "bytes": 7881,
+          "sha256": "f95dc7207cd508a8fa4c46e5c7241415bb5c85e9e356194f1532cae981e45f02",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_010.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_010.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_010.txt",
+          "bytes": 8349,
+          "sha256": "f999f22e6246cf868dc7aae943218a46d7a2eaf7406bbc49bdb5cef019613ee0",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_011.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_011.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_011.txt",
+          "bytes": 6624,
+          "sha256": "b6df87c9da9b784a56d4b0488c78e3214119df259c1a9593b2d606b22517781d",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_012.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_012.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_012.txt",
+          "bytes": 8095,
+          "sha256": "6b8125817951982021a75bba28e9f6b76a12ef93e77adf63dd741245b623adb2",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_013.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_013.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_013.txt",
+          "bytes": 8857,
+          "sha256": "8ceab428b86f8abd6a8faeeacb5d0e375cd65fd532dab812411646f03cef7560",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_014.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_014.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_014.txt",
+          "bytes": 7854,
+          "sha256": "18fb2cfec2e9a45848cc3bd993b5a48406ee23b9176ecf5406a0e95de51ff962",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_015.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_015.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_015.txt",
+          "bytes": 8627,
+          "sha256": "60a2a5521d1ea8c5881529fd6ff80d511527b622437b9066aa0662160ca04a67",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_016.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_016.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_016.txt",
+          "bytes": 5836,
+          "sha256": "d40665d43c5c7c116dfd1bd42427a575e81ecd88c3c5303685809d2bf10d19ee",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_017.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_017.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_017.txt",
+          "bytes": 9127,
+          "sha256": "17c74a73151f9b58b099414243dfdb57e1be6a5f79bf07e8eb185bcd516b3739",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_018.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_018.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_018.txt",
+          "bytes": 9500,
+          "sha256": "9a227ab70a9efd83d5be2afe899533451181cda730d9fb2056f39f37bdbb1053",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_019.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_019.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_019.txt",
+          "bytes": 6520,
+          "sha256": "992ad5508dd2f7c4523366a89e2b97a04553d4117c0b10d60d775161151f4180",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_020.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_020.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_020.txt",
+          "bytes": 9244,
+          "sha256": "39c5a867e92456374d5016bc90a5eee1034c597fc6dc47360c7c01d023fe14bf",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_021.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_021.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_021.txt",
+          "bytes": 8140,
+          "sha256": "a0c8daf6d00e3587f82dcc24f54b2524579ba6dce64581a0683dd8696d48a460",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_022.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_022.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_022.txt",
+          "bytes": 8633,
+          "sha256": "5a0286d992d4984a421489645d9b902e43227da0a7a94b2446140cbd51befb94",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_023.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_023.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_023.txt",
+          "bytes": 10166,
+          "sha256": "c928d2e3a5172ddcd8034fcf8d197b272872d05e4999f01eb15133ab1aec583e",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_024.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_024.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_024.txt",
+          "bytes": 8628,
+          "sha256": "961e78862cbf883f45eee062c3239a368dfa06631b7fb9ba29f1c5f5b5be5a09",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_025.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_025.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_025.txt",
+          "bytes": 8458,
+          "sha256": "53be57906db59982bb7ad52e4aca5e558167a8533333e4ac3ccbf5ac34d13d16",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_026.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_026.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_026.txt",
+          "bytes": 5857,
+          "sha256": "cf718388c99c9befeeeaf74bf0e8116595adfdaa95a5b56cf8bb3151ae218f89",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_027.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_027.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_027.txt",
+          "bytes": 6615,
+          "sha256": "8a9cfcb3d735648267498f33824bfbc7cc9a0bfda582d8056e494fd49e503b80",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_028.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_028.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_028.txt",
+          "bytes": 10110,
+          "sha256": "79a0740669fb2a70cc85d73e2f1d46b45bccb2b7ae96f525319e293236b7cd63",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_029.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_029.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_029.txt",
+          "bytes": 6847,
+          "sha256": "15cf04e61ee1718a3bc79cec2d354e72d4384d9dd59ac34338be86461f9e18c6",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_030.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_030.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_030.txt",
+          "bytes": 6386,
+          "sha256": "efc390f37f3c0de8e14f97239921ee581bfe21df2f121ecfd21b0feff3f3a782",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_031.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_031.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_031.txt",
+          "bytes": 8307,
+          "sha256": "1e334f6c9db292cbd79eb181bb7f59280927899cdf9e0e0dd112e7cae2b31691",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_032.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_032.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_032.txt",
+          "bytes": 13568,
+          "sha256": "b8174f27630239d4126fedc521019091e7eaac57b0f02d2e7041f54222ec263e",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_033.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_033.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_033.txt",
+          "bytes": 9279,
+          "sha256": "da1a9f06e8ac07eb41d68ab5e5989968d319280ef974d5583ddb80a7894f6bf1",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_034.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_034.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_034.txt",
+          "bytes": 6286,
+          "sha256": "5f9ff3bb7077aed4eb57912716b438d80873a50f4ca36bb3b17f9f649469737e",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_035.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_035.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_035.txt",
+          "bytes": 9518,
+          "sha256": "c30ccf30827556fe666b98c82dcf03b08e61f0990cccf4d7df38ff10a77a729c",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_036.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_036.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_036.txt",
+          "bytes": 9259,
+          "sha256": "5d1c92c67c87f424562086a98a79225d8094405360fb74229d2348afaf7c6aad",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_037.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_037.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_037.txt",
+          "bytes": 8207,
+          "sha256": "ecca584fa1505b51b4b6ed2af9dea33bf71006fd59fe38412dca68c648ae63af",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_038.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_038.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_038.txt",
+          "bytes": 7028,
+          "sha256": "6d4f7e18bae872b4344a59119abca381087babe78e836023f70591a8b27eb28f",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_039.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_039.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_039.txt",
+          "bytes": 5793,
+          "sha256": "a9cb5fed40e8f79ce8d28448630970884f97023c3eb540f14664f5bd160b7287",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_040.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_040.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_040.txt",
+          "bytes": 10658,
+          "sha256": "d194b8b81eb7e60ffbe990335054778004ec00756c4f3c462dedefba12df99ac",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_041.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_041.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_041.txt",
+          "bytes": 5884,
+          "sha256": "ead2347312d740841061eadd1c748bfe1a789014d52d345c51859d7e848b0c66",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_042.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_042.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_042.txt",
+          "bytes": 11578,
+          "sha256": "e8a6364687c6152710a76545c8d2c3380fad9d5175c483ea4de718755ab6d199",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_043.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_043.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_043.txt",
+          "bytes": 11947,
+          "sha256": "a45fda508c2d9b08c04f3f0c5729e2c94df8496132a89960b7d5cb6944edb953",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_044.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_044.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_044.txt",
+          "bytes": 6760,
+          "sha256": "6f5b8658d00bcbabf9eb2cd7bb19b63ce20baaea356a73f308cfba95ba8d72f3",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_045.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_045.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_045.txt",
+          "bytes": 11977,
+          "sha256": "9c85d8198ac829f43616e372c06ce2eb409a4a80c50d79d01e0aa5a1cacfabf0",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_046.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_046.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_046.txt",
+          "bytes": 6610,
+          "sha256": "e1dd419105e0c9c3b6a3627826c1b39a0100ffb1684229c3e02e4737e76189b3",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_047.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_047.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_047.txt",
+          "bytes": 10433,
+          "sha256": "35a19bcb7bf86ea0b2a31a2996661f9191a0c35b842c703642f8e8165d5c64cd",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_048.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_048.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_048.txt",
+          "bytes": 6068,
+          "sha256": "c99edb9d9b1d3170cffc5e63af0c3c44354d39c058c54690d22d02e63a4db285",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_049.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_049.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_049.txt",
+          "bytes": 6054,
+          "sha256": "cca1e3eea74c8c84e2c65515f39b1c2ce00cc3570ce656a43ef42ac03ed68b41",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_050.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_050.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_050.txt",
+          "bytes": 13249,
+          "sha256": "02b80d3732653ec960c7e57d52dd4bc907aaac329a216ff5858413ce15104b06",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_051.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_051.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_051.txt",
+          "bytes": 7838,
+          "sha256": "8810c2e31ea4ed99b525cffdc9110912d0b3437d0490046ec41ee12e9857eae4",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_052.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_052.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_052.txt",
+          "bytes": 12272,
+          "sha256": "7ec355a5f7593af8db53211a18d090ac7ac914b7b09db548e7630d88de029c89",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_053.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_053.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_053.txt",
+          "bytes": 6016,
+          "sha256": "ce59c8e5aa7e42afae88c975fb415641f3a14e765f601df26c7240d79379df90",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_054.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_054.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_054.txt",
+          "bytes": 9505,
+          "sha256": "0cc843bdda56532ac83ebae0d983946a98050f66c76b35605a7b67181e81ec34",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_055.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_055.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_055.txt",
+          "bytes": 7240,
+          "sha256": "980e6a8998b4856ca14674dd51727f9a6849592b501b0c353c1a8012f4d91927",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_056.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_056.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_056.txt",
+          "bytes": 7328,
+          "sha256": "01ae3579accb1e689f89510f14b469e78d0fc5103fcd33374dd3d4e028530e05",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_057.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_057.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_057.txt",
+          "bytes": 7280,
+          "sha256": "b50d0e8bd2324fb311f4b3df9b84ff552df4d7c00eb87a4c5807d9b0c9cf9e77",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_058.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_058.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_058.txt",
+          "bytes": 6003,
+          "sha256": "9ae1ded9cc161abdceff800e8bf724d9212806091a7d471633a503cdefe9534a",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_059.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_059.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_059.txt",
+          "bytes": 7332,
+          "sha256": "e22bad915faa00650b2736a71e8870a197479b4a43cd001cf3f32450b22d119e",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_060.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_060.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_060.txt",
+          "bytes": 10161,
+          "sha256": "c20ba7512d9f1ad98f4df5e650ebf890937cde7f0a17027e8ddcfa00254dcef2",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_061.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_061.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_061.txt",
+          "bytes": 16021,
+          "sha256": "7480d616d1d67d55bc0c61307815274001508871c30d530ac32a9593703aabc9",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_062.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_062.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_062.txt",
+          "bytes": 11233,
+          "sha256": "fdc3b91bc79e9c1bd67c8e304dd3827a4d1160a657fec869253dcc561d00b044",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_063.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_063.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_063.txt",
+          "bytes": 7502,
+          "sha256": "ced5174f43ff3b900aa1df684267de9f594a9b54d8654088dafd09dcf046fbc8",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_064.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_064.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_064.txt",
+          "bytes": 6991,
+          "sha256": "dfec6cd32a4d6c3d693480cc12c0e33319d16d9de3dbd9a901e86d2b662e7bb3",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION/chunk_065.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\MENAION\\chunk_065.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\MENAION\\chunk_065.txt",
+          "bytes": 6829,
+          "sha256": "fb6f10ffef070f7a909e90c49ba2263ac45149629dbfdaa91bda24e0af5ad188",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_001.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_001.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_001.txt",
+          "bytes": 11174,
+          "sha256": "87f23f24d9fc7177375e37cb6cb5e1c5fe18e178c63b42b9037aec9d14dc30aa",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_002.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_002.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_002.txt",
+          "bytes": 7199,
+          "sha256": "92fd1bc0756885ef3acc18aa19f1f0ba8bff0f2e16a81c8c1f8ca0973c8d59b0",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_003.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_003.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_003.txt",
+          "bytes": 8471,
+          "sha256": "958ce1c85901ac29c8564d60f483a752a73312123cca65c4c66ae24ff31b3fcb",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_004.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_004.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_004.txt",
+          "bytes": 7162,
+          "sha256": "189738398229a622214e7b7032dabd034191ccf0edcf47d9efabfe4bd7d9a670",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_005.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_005.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_005.txt",
+          "bytes": 9462,
+          "sha256": "0ef39e9bf16d8c778452285ea7ab2e52874e94ea45ba2701efc4a17106de04ee",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_006.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_006.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_006.txt",
+          "bytes": 11308,
+          "sha256": "1f9a7f0c80451d7b231440817bc5733a5c362364d4a4ec029904f2cb823048b1",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_007.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_007.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_007.txt",
+          "bytes": 6461,
+          "sha256": "0a3d269e9cb30fa7afbc0723e9c1f4128cc6538b6c6ae4cede940f25a75ea930",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_008.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_008.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_008.txt",
+          "bytes": 7998,
+          "sha256": "3b94e4c25ca5dab5fe2e4768e67512e9ff56eceb41489bceb97f280b77c19465",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_009.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_009.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_009.txt",
+          "bytes": 6499,
+          "sha256": "7f4ddd3b00378615661b4ca4e675f4b30f51d838fda990517c5b823dd76d79ee",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_010.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_010.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_010.txt",
+          "bytes": 8550,
+          "sha256": "a4f10dbc7167ab02307b85fc47b161b977889371e36b7adfed17723f41416c81",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_011.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_011.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_011.txt",
+          "bytes": 10998,
+          "sha256": "2e166eb770e3e0516778285b31a0b2eb71367e0372d9c1bd38cc62bf7b34cc0c",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_012.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_012.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_012.txt",
+          "bytes": 6381,
+          "sha256": "1c8372fad2161c5affe28f96666c24a240b7975d933056513a1c0a678f1280af",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_013.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_013.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_013.txt",
+          "bytes": 7915,
+          "sha256": "4b00aee155b1476e82e1289e521060d4f0033af3c2bf0a325362a7ccab40781c",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_014.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_014.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_014.txt",
+          "bytes": 5883,
+          "sha256": "7d7c04e4ad82cc5c453bfe0948baa8134f0af5149b25351a726a233b8e86501b",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_015.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_015.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_015.txt",
+          "bytes": 7437,
+          "sha256": "7c1d0c6e1230ecee38ad053eec700d6fe10b34daa0e43b00593afdc37f7904cd",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_016.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_016.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_016.txt",
+          "bytes": 7809,
+          "sha256": "403b388dc1bd218b6272962870a8c1bee644ec3ae292695d910076ed7396552b",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_017.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_017.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_017.txt",
+          "bytes": 6962,
+          "sha256": "6af39492694303acdf0049018891212bbe73c29dbf2cabeae21fb0b95e6578d6",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_018.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_018.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_018.txt",
+          "bytes": 7059,
+          "sha256": "96dd7d78b2c2741adeeeea94ee1106b396c8f42c871ed0d4424ddc2f47ed151f",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_019.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_019.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_019.txt",
+          "bytes": 8174,
+          "sha256": "dc4bc8b00e3832a1a863019e1137c42b8f80c506721ce10d64abdbb7bf6969c1",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_020.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_020.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_020.txt",
+          "bytes": 6519,
+          "sha256": "7618aff75aac33de678743ba9d19755d5bee0dd227da4b306a7c03ce4db7b12f",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_021.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_021.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_021.txt",
+          "bytes": 5900,
+          "sha256": "df4c01c861d633242692d8dfadeb8186b7c27728ab01795d6df51a2c31aede6a",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_022.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_022.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_022.txt",
+          "bytes": 8402,
+          "sha256": "3f281efcd3c6a7d1f7d59756618dec43d70eb294850af0303fdd3d96dbc7794f",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_023.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_023.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_023.txt",
+          "bytes": 8028,
+          "sha256": "56e32d51b92d6564f8f43d40525623b6ea22704e0952edf2fdaba061332c37fc",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_024.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_024.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_024.txt",
+          "bytes": 5816,
+          "sha256": "7b70671d24b4d7ee85132669528901088851f5a89cecf1f2537e25d0b3a8aec6",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_025.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_025.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_025.txt",
+          "bytes": 8302,
+          "sha256": "be0e3fcca6d30907156c115d9a0d694c67d4ff1a996817db6e60695177be7bd4",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_026.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_026.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_026.txt",
+          "bytes": 5849,
+          "sha256": "ec8ff5d7efe939d6b9e6f0e3f491ef48378645f29abd6a741ab2d1cc1cd416f6",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_027.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_027.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_027.txt",
+          "bytes": 5926,
+          "sha256": "6ceaeac63a90710ebc21e30c5f00aa995aa90048490cf461476295300cce2f67",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_028.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_028.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_028.txt",
+          "bytes": 6163,
+          "sha256": "bbe3d4061798b0de99d7c87dd73e2b0436283f92c51d24702906f8b153e4263c",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_029.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_029.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_029.txt",
+          "bytes": 7036,
+          "sha256": "b7f08f6cbdbe7d2425209b63cae75429d4fa116efdd4c19d909fdaa6bc3d491e",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_030.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_030.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_030.txt",
+          "bytes": 6809,
+          "sha256": "0601a8a18618e480bfb79ba51a9633aca3ed057bba14856143404870354b0aec",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_031.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_031.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_031.txt",
+          "bytes": 6537,
+          "sha256": "996805eecf8df0dab8011ec945340ab6c4ffc7c63f539e3c07afaa84d4fd8497",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_032.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_032.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_032.txt",
+          "bytes": 7469,
+          "sha256": "5e67f583b6eb426522c10dfaa2b8309b71a28361b3289f615ed8884c5e1d44d7",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_033.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_033.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_033.txt",
+          "bytes": 5935,
+          "sha256": "c1ed311b69a097893550cb865c3417ca2a0624c947f3d3ee2d1972804359bf2d",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_034.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_034.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_034.txt",
+          "bytes": 5811,
+          "sha256": "2bbf7f4f5bdbf4189c5628a0eb2461fd29cd95837b3b8c86cea080a1b8316257",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_035.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_035.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_035.txt",
+          "bytes": 6623,
+          "sha256": "b840bb419e3ed057e5194bd9581103408f86ddae19205b74094349f3cadb573e",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_036.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_036.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_036.txt",
+          "bytes": 6926,
+          "sha256": "832b1136ff85955173e97c8fe3ec592cb6f3fd987d26adf484f459c61239370d",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_037.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_037.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_037.txt",
+          "bytes": 6284,
+          "sha256": "b6172259522da091842a89f6ac951d6f8580515025f5c49db9c7c3b899bb2bc1",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_038.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_038.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_038.txt",
+          "bytes": 5874,
+          "sha256": "585ab266964ca93cd385c6e828bbe7bace5cf886288a26a9617cd649f87cb5a8",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_039.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_039.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_039.txt",
+          "bytes": 5713,
+          "sha256": "e6b5b5e9375387f131cdd862944671b2e7b1daab7ca697a92d8c6c0d705f21bb",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_040.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_040.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_040.txt",
+          "bytes": 7492,
+          "sha256": "4d5f7ffd1634c3346106bf22fe748524a27ad7db8afb4f0fefd650dc5d0b8bb0",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_041.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_041.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_041.txt",
+          "bytes": 11002,
+          "sha256": "f9ee07f25a140c38f8007d9144fcbd749b348717fa62c18ca41f9d0293567e5b",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_042.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_042.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_042.txt",
+          "bytes": 7207,
+          "sha256": "cd26f1117efadc742cc249cfca9c9c3613260b693ef9ec611ff9d50ee3afc1e2",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_043.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_043.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_043.txt",
+          "bytes": 8786,
+          "sha256": "377f66b1fa6b7193a460aeb9077a22485b80cfcbdffa3b7697a48aa7c2f2463a",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_044.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_044.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_044.txt",
+          "bytes": 7071,
+          "sha256": "59301e96e6739407e4ea15940d38b7597de675681d918d63f647c99f1519e4b6",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_045.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_045.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_045.txt",
+          "bytes": 6323,
+          "sha256": "23d76a07e13408105d843fc9c3baea4099ddca774f8c0b32a69398dfcfabd304",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS/chunk_046.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\OCTOECHOS\\chunk_046.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\OCTOECHOS\\chunk_046.txt",
+          "bytes": 3258,
+          "sha256": "a90d5fca92ac4c4b8897155cd4888515638f9e48746bce68aac2c3325343c715",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "RESURRECTION GOSPELS, EXAPOSTILARIA AND GOSPEL STICHERA/chunk_001.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\RESURRECTION GOSPELS, EXAPOSTILARIA AND GOSPEL STICHERA\\chunk_001.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\RESURRECTION GOSPELS, EXAPOSTILARIA AND GOSPEL STICHERA\\chunk_001.txt",
+          "bytes": 16611,
+          "sha256": "cab50edac9e101999a39e64a9be1814d03bbbf3bde7777f1ce9d4cccdc7c8f11",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "RESURRECTION GOSPELS, EXAPOSTILARIA AND GOSPEL STICHERA/chunk_002.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\RESURRECTION GOSPELS, EXAPOSTILARIA AND GOSPEL STICHERA\\chunk_002.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\RESURRECTION GOSPELS, EXAPOSTILARIA AND GOSPEL STICHERA\\chunk_002.txt",
+          "bytes": 13548,
+          "sha256": "7a898e0633764a1e7044d4cf94799537559acae7d976cf73984592e754ff5697",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "TROPARIA CALENDAR THEOTOKIA/chunk_001.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\TROPARIA CALENDAR THEOTOKIA\\chunk_001.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\TROPARIA CALENDAR THEOTOKIA\\chunk_001.txt",
+          "bytes": 6193,
+          "sha256": "504e8497f87899a36115827584c9b5136b895eeb59f14567a936c1b658b2fa16",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "TROPARIA CALENDAR THEOTOKIA/chunk_002.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\TROPARIA CALENDAR THEOTOKIA\\chunk_002.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\TROPARIA CALENDAR THEOTOKIA\\chunk_002.txt",
+          "bytes": 15048,
+          "sha256": "cfbbaa60beaeaf07f3714eb1c6578bf9dfa46b49238e6207b11d4c97daace695",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "TROPARIA CALENDAR THEOTOKIA/chunk_003.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\TROPARIA CALENDAR THEOTOKIA\\chunk_003.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\TROPARIA CALENDAR THEOTOKIA\\chunk_003.txt",
+          "bytes": 17322,
+          "sha256": "4d305e04f0099bd1440f2cee00d35dadd172d0ee8d71c2cbabbc3703ec1a91c2",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "TROPARIA CALENDAR THEOTOKIA/chunk_004.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\TROPARIA CALENDAR THEOTOKIA\\chunk_004.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\TROPARIA CALENDAR THEOTOKIA\\chunk_004.txt",
+          "bytes": 6106,
+          "sha256": "74e395eecc20e5ade3d3d6f4afb1de039ba67f5fa352f4cacf155780b5a30e9d",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "TROPARIA CALENDAR THEOTOKIA/chunk_005.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\TROPARIA CALENDAR THEOTOKIA\\chunk_005.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\TROPARIA CALENDAR THEOTOKIA\\chunk_005.txt",
+          "bytes": 17247,
+          "sha256": "81d204264dfe84a632a545f5b57e299ad8426041d44f39444d280cce531e122f",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "TROPARIA CALENDAR THEOTOKIA/chunk_006.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\TROPARIA CALENDAR THEOTOKIA\\chunk_006.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\TROPARIA CALENDAR THEOTOKIA\\chunk_006.txt",
+          "bytes": 2167,
+          "sha256": "6d806110f44931a40100cb227d7aeea8587f7403075ebe997074358a33eb1647",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "TROPARIA MENAION/chunk_001.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\TROPARIA MENAION\\chunk_001.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\TROPARIA MENAION\\chunk_001.txt",
+          "bytes": 9720,
+          "sha256": "fc44500cdf07d0c2f98e936e306d72d6333fcad6915e6138524d36a4f9b847b1",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "TROPARIA MENAION/chunk_002.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\TROPARIA MENAION\\chunk_002.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\TROPARIA MENAION\\chunk_002.txt",
+          "bytes": 9284,
+          "sha256": "ec5c88a7f33a9334eb0e7fe43a21d865fc7552d5986daf32407107cb2c182859",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "TROPARIA MENAION/chunk_003.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\TROPARIA MENAION\\chunk_003.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\TROPARIA MENAION\\chunk_003.txt",
+          "bytes": 12657,
+          "sha256": "319f17df93708e4f8ec577c0791f3ade0949071fcbb3bf3a31d4a248def65b76",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "TROPARIA MENAION/chunk_004.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\TROPARIA MENAION\\chunk_004.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\TROPARIA MENAION\\chunk_004.txt",
+          "bytes": 17187,
+          "sha256": "559963f4c112d3eb6baac2e8c48397a6a3daafd26e2c6d2cf33e5b41ff23214a",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "TROPARIA MENAION/chunk_005.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\TROPARIA MENAION\\chunk_005.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\TROPARIA MENAION\\chunk_005.txt",
+          "bytes": 6334,
+          "sha256": "fa0fdf4908ec6cc8fd0a1791db1b581894e8ced0ba920d67199e493ff1e55839",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "TROPARIA MENAION/chunk_006.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\TROPARIA MENAION\\chunk_006.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\TROPARIA MENAION\\chunk_006.txt",
+          "bytes": 7825,
+          "sha256": "35aa65559657cc0010bf7e892598709eed360def47974bc06626819a91b1132e",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "TROPARIA MENAION/chunk_007.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\TROPARIA MENAION\\chunk_007.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\TROPARIA MENAION\\chunk_007.txt",
+          "bytes": 6942,
+          "sha256": "308fdddf0292a740bed59334aaa1893971236880d5cac71883790697465d0a4a",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "TROPARIA MENAION/chunk_008.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\TROPARIA MENAION\\chunk_008.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\TROPARIA MENAION\\chunk_008.txt",
+          "bytes": 8491,
+          "sha256": "b7643c3f07b6a5d931bb41dc8a4b4664799a711f943ea8815839a27a62ca4d39",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "TROPARIA MENAION/chunk_009.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_Chunks\\TROPARIA MENAION\\chunk_009.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_Chunks\\TROPARIA MENAION\\chunk_009.txt",
+          "bytes": 11624,
+          "sha256": "75b5591676bc8faef580b2594b0d3eb7ab5fca7bc4bb4fe774831765a0dc29de",
+          "action": "copied_and_verified"
+        }
+      ]
+    },
+    {
+      "generated_at": "2026-12-03T18:32:02.680141+00:00",
+      "src_root": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT",
+      "dst_root": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT",
+      "dry_run": false,
+      "evict_source": true,
+      "files_verified": 30,
+      "total_bytes": 2776371,
+      "evicted_files": 30,
+      "records": [
+        {
+          "relpath": "APPENDIX.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\APPENDIX.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\APPENDIX.txt",
+          "bytes": 8618,
+          "sha256": "311d4edb6eaa07c29760f2695702fd5079de25bc8fe96b178cdc68109be9dc6f",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "COMMON OF THE SAINTS.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\COMMON OF THE SAINTS.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\COMMON OF THE SAINTS.txt",
+          "bytes": 93609,
+          "sha256": "9b42bb8e4c954be5ac29a71be436b99e79574378538caaf587a178dada4538b8",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "Diff_Report.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\Diff_Report.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\Diff_Report.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "FLORAL_TRIODION.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\FLORAL_TRIODION.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\FLORAL_TRIODION.txt",
+          "bytes": 388393,
+          "sha256": "76f62a409d080fde60734c0b398943f47d485b6472b23bc64af392f51a01a525",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "HOROLOGION.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\HOROLOGION.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\HOROLOGION.txt",
+          "bytes": 219922,
+          "sha256": "ddd13c8d1305921b134024bcd4c1d60245290f5bb18ff101baa09d62f384e702",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "HOROLOGION_Diff.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\HOROLOGION_Diff.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\HOROLOGION_Diff.txt",
+          "bytes": 70263,
+          "sha256": "51eb9b1fa5144b3e395dee043836afbe2fa675af06846428428866a5d3687440",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "HOROLOGION_TEST_CHUNK.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\HOROLOGION_TEST_CHUNK.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\HOROLOGION_TEST_CHUNK.txt",
+          "bytes": 6478,
+          "sha256": "098510e5177ca0f7c4aeb00e6a98f93468080c0c8ebc41cff5066065281a6e04",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "JERUSALEM MATINS SUPPLEMENTAL.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\JERUSALEM MATINS SUPPLEMENTAL.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\JERUSALEM MATINS SUPPLEMENTAL.txt",
+          "bytes": 51713,
+          "sha256": "8ba98f20235b96954503c8ea96c6206168bb0c568fa1a7bada894b00fe00305d",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "LENTEN_TRIODION.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\LENTEN_TRIODION.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\LENTEN_TRIODION.txt",
+          "bytes": 113249,
+          "sha256": "51a58c8bd140fbf1396b2b3471e40e79c82333d3d9acd411b37ddfb67d8f9470",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\MENAION.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\MENAION.txt",
+          "bytes": 573709,
+          "sha256": "a61a8b637bfdef3af85c6dcdc6824a9f7928db92f12b5618fa1ac661108a4138",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "MENAION.txt.progress",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\MENAION.txt.progress",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\MENAION.txt.progress",
+          "bytes": 3,
+          "sha256": "bb668ca95563216088b98a62557fa1e26802563f3919ac78ae30533bb9ed422c",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\OCTOECHOS.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\OCTOECHOS.txt",
+          "bytes": 338973,
+          "sha256": "3297c5cfc9f1dd4eb50e1d7884f4cc41a38ff3fbcef2acc2c1301dccd052b0d4",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS.txt.part",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\OCTOECHOS.txt.part",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\OCTOECHOS.txt.part",
+          "bytes": 324070,
+          "sha256": "6b5afb0630547a9fecab7df815e7403750657bd381c8f8128756763124b916fa",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS.txt.progress",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\OCTOECHOS.txt.progress",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\OCTOECHOS.txt.progress",
+          "bytes": 3,
+          "sha256": "28dae7c8bde2f3ca608f86d0e16a214dee74c74bee011cdfdd46bc04b655bc14",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS_Tone1.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\OCTOECHOS_Tone1.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\OCTOECHOS_Tone1.txt",
+          "bytes": 43755,
+          "sha256": "6dd16b6b2b195fdd5497c657136e03a0a45eb6d4db376e4e39524ecbe7db2016",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS_Tone2.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\OCTOECHOS_Tone2.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\OCTOECHOS_Tone2.txt",
+          "bytes": 41593,
+          "sha256": "fac4a005e98d6e62b64c5633c7143f2b29118d214140121a61253f55c4082ba3",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS_Tone3.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\OCTOECHOS_Tone3.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\OCTOECHOS_Tone3.txt",
+          "bytes": 42448,
+          "sha256": "98c089b863977cb081aa053bba2a3af2be2dcafd792e07ba7272f95a83c649bd",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS_Tone4.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\OCTOECHOS_Tone4.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\OCTOECHOS_Tone4.txt",
+          "bytes": 42939,
+          "sha256": "c35e0ea68397cfe4c08ce851770d407d499f087e7f283b3b28a9cba6c23a2e21",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS_Tone5.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\OCTOECHOS_Tone5.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\OCTOECHOS_Tone5.txt",
+          "bytes": 48171,
+          "sha256": "d9ce64776a39a293ab947b0903cea0e6b284d4c52b8b1314f7a188407539e0d3",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS_Tone6.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\OCTOECHOS_Tone6.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\OCTOECHOS_Tone6.txt",
+          "bytes": 39564,
+          "sha256": "99746b484e07a9f1db42894a6dfeeced2eb81764378978f57dd9fe4a99eccd43",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS_Tone7.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\OCTOECHOS_Tone7.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\OCTOECHOS_Tone7.txt",
+          "bytes": 36158,
+          "sha256": "643b3ae8441812f10ff4075273b554e85f647289020e3b9dc5f2ca4a190d0fcd",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "OCTOECHOS_Tone8.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\OCTOECHOS_Tone8.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\OCTOECHOS_Tone8.txt",
+          "bytes": 43715,
+          "sha256": "3082c4ba11d2c1e460c86a217d6821e11a69dc8667dc24659f4e983a5f434dbf",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "RESURRECTION GOSPELS, EXAPOSTILARIA AND GOSPEL STICHERA.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\RESURRECTION GOSPELS, EXAPOSTILARIA AND GOSPEL STICHERA.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\RESURRECTION GOSPELS, EXAPOSTILARIA AND GOSPEL STICHERA.txt",
+          "bytes": 30282,
+          "sha256": "c5ef6d9f5fcd037eed06c849f4d910de2b4e44dea515eb07f5d77906ecca8405",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "temp_cleaned.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\temp_cleaned.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\temp_cleaned.txt",
+          "bytes": 4670,
+          "sha256": "09409e504d03b6dd4202f2239fa96b7c769f5bc05e865a5ca2f75b7eadcce506",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "temp_raw.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\temp_raw.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\temp_raw.txt",
+          "bytes": 4977,
+          "sha256": "151c866aad0d13f8223915ff5055352a088fa33677f57ae12fd1f3a32eb49c87",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "TROPARIA CALENDAR THEOTOKIA.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\TROPARIA CALENDAR THEOTOKIA.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\TROPARIA CALENDAR THEOTOKIA.txt",
+          "bytes": 64942,
+          "sha256": "72a1bb75ad2ac64067aebd1358c2a237dfe91d57659ac1edc13a79bcef3b170c",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "TROPARIA CALENDAR THEOTOKIA.txt.progress",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\TROPARIA CALENDAR THEOTOKIA.txt.progress",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\TROPARIA CALENDAR THEOTOKIA.txt.progress",
+          "bytes": 2,
+          "sha256": "b17ef6d19c7a5b1ee83b907c595526dcb1eb06db8227d650d5dda0a9f4ce8cd9",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "TROPARIA MENAION.txt",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\TROPARIA MENAION.txt",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\TROPARIA MENAION.txt",
+          "bytes": 91295,
+          "sha256": "458d3f8ab29a32db3db6d3177ba0c3146252ab045f1ef3774493b4ac1894d466",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "TROPARIA MENAION.txt.part",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\TROPARIA MENAION.txt.part",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\TROPARIA MENAION.txt.part",
+          "bytes": 52855,
+          "sha256": "4500462049aaf247dc762ce5b27ed5a26a2ce48e5ce9978bafa96803bf4b617e",
+          "action": "copied_and_verified"
+        },
+        {
+          "relpath": "TROPARIA MENAION.txt.progress",
+          "source": "Data\\Service Books\\Recensions\\Stamford Divine Office\\TXT\\Cleaned_TXT\\TROPARIA MENAION.txt.progress",
+          "dest": "E:\\_Antigravity_Cold_Evictions\\stage_a_graveyard\\typikon_coded\\Stamford_Divine_Office_TXT_Cleaned_TXT\\TROPARIA MENAION.txt.progress",
+          "bytes": 2,
+          "sha256": "3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278",
+          "action": "copied_and_verified"
+        }
+      ]
+    }
+  ]
+}

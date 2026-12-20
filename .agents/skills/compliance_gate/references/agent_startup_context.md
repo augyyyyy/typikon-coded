@@ -9,8 +9,8 @@ Welcome. You are working on the **Typikon Coded** project. This file is your hot
 
 **Also read** (in this order):
 1. `.agents/AGENTS.md` & `.agents/STATE.md` — Agent operational rules + live 6-Tier state
-2. `.agents/skills/anti_hallucination_gate/references/anti_patterns.md` & `.agents/skills/compliance_gate/references/project_facts.md` — 14 anti-patterns + authoritative codebase baseline
-3. `.agents/skills/rubric_compliance_checker/references/learnings.md` — Progressive-disclosure deep encyclopedic memory (loaded when editing `engine/`, `digest/`, or `json_db/`)
+2. `.agents/skills/compliance_gate/references/anti_patterns.md` & `.agents/skills/compliance_gate/references/project_facts.md` — 14 anti-patterns + authoritative codebase baseline
+3. `.agents/skills/typikon_canonical_auditor/references/learnings.md` — Progressive-disclosure deep encyclopedic memory (loaded when editing `engine/`, `digest/`, or `json_db/`)
 
 ## Project Architecture
 This is a purely headless Python logic engine that models the **Ruthenian Recension** of the Byzantine Typikon (using the **2010 Lviv Typikon** and **1899 Dolnytsky Typikon** for variable content and the **Ordo Celebrationis 1944/1996** for service choreography).
@@ -58,7 +58,7 @@ All heavy architectural documentation, deep audits, and gap reports have been ar
 
 If you need to research a specific rule or find a past audit, look in:
 - `docs/master_unimplemented_roadmap.md`: Inventory of historically abandoned/decoupled plans (Pyodide Wasm, MEI, CS Translation, Yasinovsky).
-- `.agents/skills/terminology_enforcer/references/authoritative_sourcing_assessment.md`: Audit of canonical sources, UGCC terminology, and visual aesthetics standards.
+- `.agents/skills/typikon_canonical_auditor/references/authoritative_sourcing_assessment.md`: Audit of canonical sources, UGCC terminology, and visual aesthetics standards.
 - `docs/historical_artifacts/legacy_brain_control/`: Archived historical architecture, audit, and knowledge documents.
 - `docs/ARCHITECTURE.md` & `docs/MASTER_FEATURE_STATUS.md`: System design rules and feature status.
 - `reports/audits/FORENSIC_AUDIT_REPORT.md`: Comprehensive forensic audit ledger.

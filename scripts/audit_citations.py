@@ -8,8 +8,14 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR))
 
 from scripts.generate_citation_matrix import CitationMatrixGenerator
+from scripts.ocr_and_rubric_hygiene_gate import (
+    audit_target_path,
+    scan_text_for_ocr_defects,
+)
 
 ENCYCLOPEDIA_DIR = ROOT_DIR / "docs" / "encyclopedia"
+RUBRICS_DIR = ROOT_DIR / "Rubrics"
+EXPORT_DIR = ROOT_DIR / "Data" / "Output" / "short_typikon_exports"
 JSON_DB_DIR = ROOT_DIR / "json_db"
 DOLNYTSKY_PATH = ROOT_DIR / "Data" / "Service Books" / "Typikon" / "Dolnytsky_Typikon_Master.md"
 ORDO_PATH = ROOT_DIR / "Data" / "Service Books" / "Typikon" / "Ordo" / "Ordo_Celebrationis_1996_CLEAN.md"
@@ -24,7 +30,7 @@ MD_EXCLUDE = {
 }
 
 MD_CITATION_PATTERN = re.compile(
-    r"(?:Authority:\s*(?:Dolnytsky|Ordo)|Dolnytsky\s+(?:Part|Line|L\d+|§|\d+\.\d+)|Ordo\s+(?:Part|Line|L\d+|§)|Dolnytsky_Typikon_Master\.md|Ordo_Celebrationis)",
+    r"(?:Authority:\s*`?(?:Dolnytsky|Ordo)|Dolnytsky\s+(?:Part|Line|L\d+|§|\d+\.\d+)|Ordo\s+(?:Part|Line|L\d+|§)|Dolnytsky_Typikon_Master\.md|Ordo_Celebrationis)",
     re.IGNORECASE,
 )
 
@@ -32,6 +38,36 @@ JSON_REF_PATTERN = re.compile(
     r"(?:dolnytsky|ordo|pentecostarion|triodion|oktoechos|octoechos|typikon|liturgicon|footnotes|horologion)",
     re.IGNORECASE,
 )
+
+RUBRIC_BANNED_TERMS = (
+    "holy doors",
+    "sedalion",
+    "heirmos",
+    "heirmoi",
+    "last supper",
+    "prokimenon",
+    "prokimena",
+    "anabathmoi",
+)
+
+
+def _collect_struct_node_ids() -> set[str]:
+    ids: set[str] = set()
+    for fp in sorted(JSON_DB_DIR.glob("01*_struct_*.json")):
+        data = json.loads(fp.read_text(encoding="utf-8"))
+
+        def _walk(obj):
+            if isinstance(obj, dict):
+                if isinstance(obj.get("id"), str):
+                    ids.add(obj["id"])
+                for v in obj.values():
+                    _walk(v)
+            elif isinstance(obj, list):
+                for item in obj:
+                    _walk(item)
+
+        _walk(data)
+    return ids
 
 
 def audit_markdown_files():
@@ -67,7 +103,62 @@ def audit_markdown_files():
             except Exception as e:
                 errors.append(f"Error reading {file_path.name}: {e}")
 
-    print(f"   Checked {files_checked} markdown files.")
+    print(f"   Checked {files_checked} encyclopedia markdown files.")
+    return len(errors) == 0, errors
+
+
+def audit_rubrics_files():
+    """Audits all Rubrics/*.md files for Dolnytsky/Ordo citations, valid 01*_struct node IDs, UGCC terms, and OCR hygiene."""
+    print("[INFO] Auditing Rubrics/*.md files...")
+    if not RUBRICS_DIR.exists():
+        return False, [f"Rubrics directory not found: {RUBRICS_DIR}"]
+
+    valid_node_ids = _collect_struct_node_ids()
+    errors = []
+    files_checked = 0
+
+    for file_path in sorted(RUBRICS_DIR.glob("*.md")):
+        files_checked += 1
+        content = file_path.read_text(encoding="utf-8")
+
+        if not MD_CITATION_PATTERN.search(content):
+            errors.append(f"Rubrics/{file_path.name} missing Dolnytsky/Ordo authority citation")
+
+        # Validate every backticked JSON node reference
+        for ref_line in re.findall(r"\*\*JSON nodes?:\*\*\s*(.+)", content):
+            for tok in re.findall(r"`([a-zA-Z0-9_.\-]+)`", ref_line):
+                if tok not in valid_node_ids and not tok.endswith(".json"):
+                    errors.append(f"Rubrics/{file_path.name} references unknown JSON node '{tok}'")
+
+        # Enforce UGCC Royal Doors terminology
+        for banned in RUBRIC_BANNED_TERMS:
+            if re.search(rf"\b{re.escape(banned)}\b", content, re.IGNORECASE):
+                errors.append(f"Rubrics/{file_path.name} contains banned terminology '{banned}'")
+
+        # Blocking OCR/mojibake hygiene scan
+        for defect in scan_text_for_ocr_defects(content, f"Rubrics/{file_path.name}", is_markdown=True):
+            errors.append(
+                f"Rubrics/{file_path.name} OCR/hygiene defect [{defect['defect_class']}]: {defect.get('snippet', '')}"
+            )
+
+    print(f"   Checked {files_checked} Rubrics markdown files.")
+    return len(errors) == 0, errors
+
+
+def audit_short_typikon_exports():
+    """Audits Data/Output/short_typikon_exports/*.json for SHA-256 provenance, line-slice parity, and OCR hygiene."""
+    print("[INFO] Auditing Short-Typikon Canonical Exports...")
+    if not EXPORT_DIR.exists():
+        return False, [f"Short-Typikon export directory not found: {EXPORT_DIR}"]
+
+    manifest_path = EXPORT_DIR / "manifest.json"
+    if not manifest_path.is_file():
+        return False, [f"Short-Typikon manifest missing: {manifest_path}"]
+
+    defects = audit_target_path(EXPORT_DIR)
+    errors = [f"{d.get('location')}: [{d.get('defect_class')}] {d.get('reason') or d.get('snippet')}" for d in defects]
+    export_files = [p for p in sorted(EXPORT_DIR.glob("*.json")) if p.name != "manifest.json"]
+    print(f"   Checked {len(export_files)} Short-Typikon export files.")
     return len(errors) == 0, errors
 
 
@@ -121,16 +212,18 @@ def audit_json_files():
 
 def main():
     md_ok, md_errors = audit_markdown_files()
+    rub_ok, rub_errors = audit_rubrics_files()
+    exp_ok, exp_errors = audit_short_typikon_exports()
     json_ok, json_errors = audit_json_files()
 
-    all_errors = md_errors + json_errors
+    all_errors = md_errors + rub_errors + exp_errors + json_errors
 
     print("\n" + "=" * 40)
     if not all_errors:
-        print("[SUCCESS] All audited files contain valid, source-resolved citations!")
+        print("[SUCCESS] All audited files contain valid, source-resolved citations & zero hygiene defects!")
         return 0
     else:
-        print(f"[FAILURE] Found {len(all_errors)} citation errors:\n")
+        print(f"[FAILURE] Found {len(all_errors)} citation/hygiene errors:\n")
         for err in all_errors:
             print(f"  - {err}")
         return 1

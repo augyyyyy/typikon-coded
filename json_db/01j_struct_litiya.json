@@ -1,17 +1,17 @@
 {
   "file_metadata": {
     "filename": "01j_struct_litiya.json",
-    "version": "1.1",
-    "last_updated": "2026-06-23",
-    "authority": "Ordo Celebrationis §57–§66; Dolnytsky Typikon Part I §1.2.1.6",
-    "authority_file": "Data/Service Books/Ordo/Ordo_Celebrationis_1996_CLEAN.md",
+    "version": "1.2",
+    "last_updated": "2026-12-16",
+    "authority": "Ordo Celebrationis §57–§59; Dolnytsky Typikon Part I §1.2.1.6",
+    "authority_file": "Data/Service Books/Typikon/Ordo/Ordo_Celebrationis_1996_CLEAN.md",
     "scope": "Litiya and Loaves Blessing (Artoklasia) Ordinary (Wing 2)",
     "description": "Systematic ordinary of the Litiya service, outlining narthex procession, censing, petitions, return to tetrapod, and blessing of bread, wheat, wine, and oil."
   },
   "structures": {
     "litiya": {
       "title_key": "titles.litiya",
-      "source_ref": "Dolnytsky_Typikon_Master.md:1.2.1.9",
+      "source_ref": "Dolnytsky_Typikon_Master.md:1.2.1.6",
       "sequence": [
         {
           "id": "litiya_procession",
@@ -19,7 +19,7 @@
             "title": "Procession to the Narthex",
             "ordo_ref": "§57",
             "roles": {
-              "priest": "Vest in epitrachelion and phelonion, carry hand cross, exit sanctuary through northern door, process to narthex.",
+              "priest": "Vest in epitrachelion and phelonion, carry hand cross, exit sanctuary through royal doors (or northern door where doors are closed), process to narthex.",
               "deacon": "Carry censer, walk ahead of priest, censing the nave during procession.",
               "cantor": "Chant the Litiya stichera of the Feast or Saint during procession."
             }
@@ -50,11 +50,13 @@
           "id": "litiya_petitions",
           "rubric": {
             "title": "Litiya Petitions",
-            "ordo_ref": "§58",
+            "ordo_ref": "§57",
+            "dolnytsky_ref": "Part I §1.2.1.6 (L168-L180)",
+            "horologion_citation_status": "PENDING_ROME_1950_CASOSLOV_VERIFICATION",
             "roles": {
-              "priest": "Exclaim the priestly prayer 'Hear us, O God...'",
-              "deacon": "Intone the litany of the Litiya ('O God, save Your people...').",
-              "cantor": "Respond 'Lord, have mercy' 40x, 30x, 50x after each appointed petition."
+              "priest": "Exclaim the priestly prayer 'Hear us, O God...', bless with 'Peace be with all', and chant 'Sovereign Lord Most Merciful...'",
+              "deacon": "Intone the petitions of the Litiya ('O God, save Your people...') aloud in the narthex.",
+              "cantor": "Respond 'Lord, have mercy' after each petition according to the appointed Horologion (neither Dolnytsky Part I §1.2.1.6 nor Ordo §57 prescribes numeric repetition counts; any local parish abridgment belongs to Layer 3)."
             }
           },
           "content": {
@@ -66,7 +68,7 @@
           "id": "return_procession",
           "rubric": {
             "title": "Return Procession",
-            "ordo_ref": "§59",
+            "ordo_ref": "§57",
             "roles": {
               "priest": "Process from narthex into the nave, stand before the tetrapod.",
               "deacon": "Lead procession carrying the candle, stand at tetrapod.",

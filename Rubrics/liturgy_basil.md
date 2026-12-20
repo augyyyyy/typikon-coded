@@ -1,6 +1,9 @@
 # Divine Liturgy of St. Basil the Great: Typikon Rubrics
 ## Derived from `01j_struct_liturgy.json` nodes, verified against Dolnytsky Appendix V
 
+> **Canonical Authority:** `Dolnytsky Part IV`; `Ordo §81–§120`; `Liturgicon`
+
+
 > This file contains two layers:
 > - **§ Inline Rubrics** — compact instructions for placement directly into the service book at each structural node.
 > - **§ Appendix** — exhaustive, case-by-case encyclopedia entries.
@@ -12,7 +15,7 @@
 The Liturgy of St. Basil the Great follows the exact structural sequence of the Liturgy of St. John Chrysostom, with critical exceptions during the Anaphora and the Megalynarion. These rubrics define those specific overrides.
 
 ## Physical Choreography Note
-The physical movements, liturgical vestments, and censing paths—specifically the mandate that the Little and Great Entrances exit via the **northern door** to process to the holy doors—are identical to the strict physical rubrics defined in the Liturgy of St. John Chrysostom. 
+The physical movements, liturgical vestments, and censing paths—specifically the mandate that the Little and Great Entrances exit via the **northern door** to process to the royal doors—are identical to the strict physical rubrics defined in the Liturgy of St. John Chrysostom. 
 
 ---
 

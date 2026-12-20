@@ -200,8 +200,8 @@ def resolve_standard_format_number(context: dict, general_case: dict, dolnytsky_
 
 
 def extract_canonical_format_row(format_num: int) -> str:
-    """Extract the matching Format row from .agents/skills/digest_validator/references/canonical_maximalist_digest_standard.md."""
-    std_path = PROJECT_ROOT / ".agents" / "skills" / "digest_validator" / "references" / "canonical_maximalist_digest_standard.md"
+    """Extract the matching Format row from .agents/skills/typikon_canonical_auditor/references/canonical_maximalist_digest_standard.md."""
+    std_path = PROJECT_ROOT / ".agents" / "skills" / "typikon_canonical_auditor" / "references" / "canonical_maximalist_digest_standard.md"
     if not std_path.exists() or not format_num:
         return ""
     fmt_tag = f"**FORMAT {int(format_num):02d}**"

@@ -172,7 +172,31 @@ CANONICAL_STATION_REGISTRY: Dict[str, List[Dict[str, Any]]] = {
             "variable": True,
             "pointer_code": "PTR-GV-07"
         }
-    ]
+    ],
+    "daily_vespers": [
+        {"index": 1, "id": "dv_01_opening", "title": "Opening Rite (Closed Royal Doors) & Psalm 103", "ordo": "Ordo §29–§31", "dolnytsky": "Part I §1.2.2", "patterns": [r"blessed\s+is\s+our\s+god", r"psalm\s+103"]},
+        {"index": 2, "id": "dv_02_great_litany", "title": "Great Litany", "ordo": "Ordo §31", "dolnytsky": "Part I §1.2.2", "patterns": [r"great\s+litany", r"in\s+peace\s+let\s+us\s+pray"]},
+        {"index": 3, "id": "dv_03_kathisma", "title": "Current Kathisma & Small Litany", "ordo": "Ordo §32", "dolnytsky": "Part II §2.2", "patterns": [r"kathisma"], "variable": True, "pointer_code": "PTR-DV-01"},
+        {"index": 4, "id": "dv_04_lucernarium", "title": "Lord, I Have Cried (6 Stichera)", "ordo": "Ordo §33", "dolnytsky": "Part II §2.2", "patterns": [r"lord,\s+i\s+(have\s+)?c(all|ried)", r"6\s+stichera"], "variable": True, "pointer_code": "PTR-DV-02"},
+        {"index": 5, "id": "dv_05_phos_hilaron", "title": "O Joyful Light (No Entrance)", "ordo": "Ordo §34", "dolnytsky": "Part I §1.2.2", "patterns": [r"o\s+joyful\s+light", r"no\s+entrance"]},
+        {"index": 6, "id": "dv_06_prokeimenon", "title": "Daily Prokeimenon & Vouchsafe", "ordo": "Ordo §35–§36", "dolnytsky": "Part II §2.2", "patterns": [r"prokeimenon", r"vouchsafe"]},
+        {"index": 7, "id": "dv_07_aposticha", "title": "Aposticha", "ordo": "Ordo §38", "dolnytsky": "Part II §2.2", "patterns": [r"aposticha"], "variable": True, "pointer_code": "PTR-DV-03"},
+        {"index": 8, "id": "dv_08_nunc_dimittis", "title": "Canticle of Simeon & Trisagion", "ordo": "Ordo §39", "dolnytsky": "Part I §1.2.2", "patterns": [r"now\s+(you\s+may\s+)?dismiss", r"trisagion"]},
+        {"index": 9, "id": "dv_09_troparia", "title": "Daily Troparia", "ordo": "Ordo §40", "dolnytsky": "Part II §2.2", "patterns": [r"troparia", r"troparion"], "variable": True, "pointer_code": "PTR-DV-04"},
+        {"index": 10, "id": "dv_10_dismissal", "title": "Short Fervent Litany & Middle Dismissal", "ordo": "Ordo §40, §49", "dolnytsky": "Part II §2.2", "patterns": [r"middle\s+dismissal", r"have\s+mercy\s+on\s+us"]},
+    ],
+    "great_matins": [
+        {"index": 1, "id": "gm_01_opening", "title": "Opening Rite & Six Psalms", "ordo": "Ordo §60–§64", "dolnytsky": "Part I §1.5", "patterns": [r"six\s+psalms", r"glory\s+to\s+god\s+in\s+the\s+highest"]},
+        {"index": 2, "id": "gm_02_god_is_the_lord", "title": "God Is the Lord & Troparia", "ordo": "Ordo §65", "dolnytsky": "Part II §2.1", "patterns": [r"god\s+is\s+the\s+lord"], "variable": True, "pointer_code": "PTR-GM-01"},
+        {"index": 3, "id": "gm_03_kathismata", "title": "Kathismata & Sessional Hymns", "ordo": "Ordo §66", "dolnytsky": "Part II §2.1", "patterns": [r"kathisma", r"sessional\s+hymn"], "variable": True, "pointer_code": "PTR-GM-02"},
+        {"index": 4, "id": "gm_04_polyeleos", "title": "Kathisma 17 / Polyeleos & Evlogitaria", "ordo": "Ordo §67–§68", "dolnytsky": "Part II §2.1", "patterns": [r"polyeleos", r"evlogitaria"], "variable": True, "pointer_code": "PTR-GM-03"},
+        {"index": 5, "id": "gm_05_graduals", "title": "Hypakoe & Gradual", "ordo": "Ordo §69", "dolnytsky": "Part II §2.1", "patterns": [r"hypakoe", r"gradual"]},
+        {"index": 6, "id": "gm_06_gospel", "title": "Matins Gospel & Psalm 50", "ordo": "Ordo §70–§73", "dolnytsky": "Part II §2.1", "patterns": [r"matins\s+gospel", r"psalm\s+50"]},
+        {"index": 7, "id": "gm_07_canons", "title": "Canons, Katavasia, & Ode 9", "ordo": "Ordo §74–§76", "dolnytsky": "Part II §2.1", "patterns": [r"canon", r"katavasia"], "variable": True, "pointer_code": "PTR-GM-04"},
+        {"index": 8, "id": "gm_08_exapostilarion", "title": "Exapostilarion", "ordo": "Ordo §76", "dolnytsky": "Part II §2.1", "patterns": [r"exapostilarion"]},
+        {"index": 9, "id": "gm_09_praises", "title": "The Praises (Psalms 148–150)", "ordo": "Ordo §77", "dolnytsky": "Part II §2.1", "patterns": [r"praises", r"psalms?\s+148"], "variable": True, "pointer_code": "PTR-GM-05"},
+        {"index": 10, "id": "gm_10_doxology", "title": "Great Doxology & Dismissal", "ordo": "Ordo §78–§80", "dolnytsky": "Part II §2.1", "patterns": [r"great\s+doxology", r"dismissal"]},
+    ],
 }
 
 BANNED_TERMINOLOGY_MAP = {
@@ -218,6 +242,15 @@ class CanonicalBookletAuditor:
                     "error": f"Invalid JSON syntax in {file_path}: {e}"
                 }
 
+        from scripts.ocr_and_rubric_hygiene_gate import (
+            scan_text_for_ocr_defects,
+            verify_short_typikon_provenance,
+        )
+
+        layer_6 = self._audit_layer_6_ocr_and_provenance(
+            content, json_data, str(file_path), scan_text_for_ocr_defects, verify_short_typikon_provenance
+        )
+
         report = {
             "file": str(file_path),
             "service_type": self.service_type,
@@ -226,6 +259,7 @@ class CanonicalBookletAuditor:
             "layer_3_appendix": self._audit_layer_3(content, json_data),
             "layer_4_compliance": self._audit_layer_4(content, json_data),
             "layer_5_primary_sources": self._audit_layer_5_primary_sources(content),
+            "layer_6_ocr_and_provenance": layer_6,
         }
 
         # Calculate score
@@ -235,13 +269,15 @@ class CanonicalBookletAuditor:
         l3_status = report["layer_3_appendix"]["overall_status"]
         l4_status = report["layer_4_compliance"]["overall_status"]
         l5_status = report["layer_5_primary_sources"]["overall_status"]
+        l6_status = report["layer_6_ocr_and_provenance"]["overall_status"]
 
         passed_layers = (
-            (l1_pass == l1_total) +
+            (l1_total > 0 and l1_pass == l1_total) +
             (l2_status == "PASS") +
             (l3_status == "PASS") +
             (l4_status == "PASS") +
-            (l5_status == "PASS")
+            (l5_status == "PASS") +
+            (l6_status == "PASS")
         )
         report["summary"] = {
             "stations_passed": f"{l1_pass}/{l1_total}",
@@ -249,7 +285,8 @@ class CanonicalBookletAuditor:
             "appendix_validation": l3_status,
             "choreography_terminology": l4_status,
             "primary_source_grounding": l5_status,
-            "overall_status": "PASS" if passed_layers == 5 else "FAIL"
+            "ocr_and_provenance": l6_status,
+            "overall_status": "PASS" if passed_layers == 6 else "FAIL"
         }
         return report
 
@@ -355,12 +392,12 @@ class CanonicalBookletAuditor:
             "citation": "Dolnytsky Part II & Ordo §54"
         })
 
-        # 2. Check for Stichera Distribution Rules (10, 8, 6)
+        # 2. Check for Stichera Distribution Rules (10 on Sunday, 8 on Feast/Vigil, 6 or 8 on Weekday Polyeleos)
         has_stichera_dist = bool(re.search(r"stichera\s+(distribution|on\s+10|on\s+8|on\s+6)", text, re.I))
         checks.append({
-            "check": "Stichera Count & Distribution Matrix (10 on Sunday/Vigils, 8 on Polyeleos, 6 on Doxology)",
+            "check": "Stichera Count & Distribution Matrix (10 on Sunday, 8 on Feast/Vigil, 6 or 8 on Weekday Polyeleos; Doxology excluded to Daily Vespers)",
             "status": "PASS" if has_stichera_dist else "FAIL",
-            "citation": "Dolnytsky Part I §4 & Part II §§1–20"
+            "citation": "Dolnytsky Part I §1.2 & Part II §§2.1–2.20"
         })
 
         # 3. Check for Entrance & Paremias Rules
@@ -405,39 +442,39 @@ class CanonicalBookletAuditor:
                 gv_info = part_data.get("binders", {}).get("BINDER_I_VIGIL_FESTAL", {}).get("services", {}).get("great_vespers", {})
                 prohibited_ids = {p["id"] for p in gv_info.get("prohibited_paradigms", [])}
 
-                # Parse table rows: | **CASE_XX** | Description | **Count** | ...
-                row_regex = re.compile(r"\|\s*\*\*([A-Za-z0-9_]+)\*\*\s*\|\s*([^\|]+)\|\s*\*\*(\d+)\*\*\s*\|")
+                # Parse table rows: | **CASE_XX** | Description | **Count** | (supports '6 or 8')
+                row_regex = re.compile(r"\|\s*\*\*([A-Za-z0-9_]+)\*\*\s*\|\s*([^\|]+)\|\s*\*\*(\d+(?:\s+or\s+\d+)?)\*\*\s*\|", re.I)
                 parsed_rows = row_regex.findall(text)
-                
+
                 saturday_cases = {
                     "CASE_01", "CASE_01a", "CASE_01_6st", "CASE_04", "CASE_06",
                     "CASE_08", "CASE_11", "CASE_13", "CASE_15", "CASE_17", "CASE_19"
                 }
 
                 for p_id, desc, count_str in parsed_rows:
-                    count = int(count_str)
-                    # Check 1: Prohibited contamination (e.g. Case 2 in Great Vespers)
+                    counts = [int(n) for n in re.findall(r"\d+", count_str)]
+                    # Check 1: Prohibited contamination (incl. CASE_02b Great Doxology & CASE_20 Weekday Apodosis)
                     if p_id in prohibited_ids:
                         db_discrepancies.append(
                             f"Prohibited Paradigm Contamination: {p_id} belongs strictly to Daily Vespers (Binder II)!"
                         )
 
                     # Check 2: Saturday evening stichera invariant (Must strictly be 10)
-                    if p_id in saturday_cases and count != 10:
+                    if p_id in saturday_cases and counts != [10]:
                         db_discrepancies.append(
-                            f"Saturday Evening Stichera Violation: {p_id} has count {count}, but must strictly be 10!"
+                            f"Saturday Evening Stichera Violation: {p_id} has count {count_str}, but must strictly be 10!"
                         )
 
-                    # Check 3: Weekday Doxology invariant (Must strictly be 6)
-                    if p_id == "CASE_02b" and count != 6:
+                    # Check 3: Weekday Polyeleos invariant (6 or 8 per Dolnytsky Part II §2.5 L313)
+                    if p_id == "CASE_05" and not set(counts).issubset({6, 8}):
                         db_discrepancies.append(
-                            f"Weekday Doxology Stichera Violation: CASE_02b has count {count}, but must strictly be 6!"
+                            f"Weekday Polyeleos Stichera Violation: CASE_05 has count {count_str}, but must be 6 or 8!"
                         )
 
-                    # Check 4: Weekday Polyeleos invariant (Must strictly be 8)
-                    if p_id == "CASE_05" and count != 8:
+                    # Check 4: Class I Great Feast of the Lord invariant (8 per Dolnytsky Part II §2.10 L513)
+                    if p_id == "CASE_10" and counts != [8]:
                         db_discrepancies.append(
-                            f"Weekday Polyeleos Stichera Violation: CASE_05 has count {count}, but must strictly be 8!"
+                            f"Great Feast of the Lord Stichera Violation: CASE_10 has count {count_str}, but must strictly be 8!"
                         )
 
             except Exception as e:
@@ -574,6 +611,26 @@ class CanonicalBookletAuditor:
             "errors": errors,
         }
 
+    def _audit_layer_6_ocr_and_provenance(
+        self,
+        text: str,
+        json_data: Optional[Dict],
+        file_label: str,
+        scan_fn,
+        verify_prov_fn,
+    ) -> Dict[str, Any]:
+        """Layer 6: Hard-blocking OCR/text-hygiene & Short-Typikon SHA-256 provenance gate."""
+        is_md = json_data is None
+        defects = scan_fn(text, file_label, is_markdown=is_md)
+        if json_data is not None:
+            defects.extend(verify_prov_fn(json_data, file_label))
+        return {
+            "overall_status": "FAIL" if defects else "PASS",
+            "can_fail": True,
+            "defect_count": len(defects),
+            "defects": defects,
+        }
+
     def print_report(self, report: Dict[str, Any]):
         """Print human-readable summary report to terminal."""
         print("\n" + "=" * 78)
@@ -587,6 +644,7 @@ class CanonicalBookletAuditor:
         print(f"Layer 3 (Appendix Paradigms):   {summary.get('appendix_validation')}")
         print(f"Layer 4 (Choreography/Terms):   {summary.get('choreography_terminology')}")
         print(f"Layer 5 (Primary Sources):      {summary.get('primary_source_grounding')}")
+        print(f"Layer 6 (OCR & Provenance):     {summary.get('ocr_and_provenance')}")
         print("-" * 78)
         print(f"OVERALL AUDIT VERDICT:          {summary.get('overall_status')}")
         print("=" * 78)
@@ -639,7 +697,7 @@ class CanonicalBookletAuditor:
 def main():
     parser = argparse.ArgumentParser(description="Audit divine office service booklets against canonical standards.")
     parser.add_argument("--booklet", required=True, help="Path to Markdown (.md) or JSON (.json) service booklet")
-    parser.add_argument("--service-type", default="great_vespers", choices=["great_vespers", "daily_vespers"], help="Service type")
+    parser.add_argument("--service-type", default="great_vespers", choices=["great_vespers", "daily_vespers", "great_matins"], help="Service type")
     parser.add_argument("--json-out", help="Optional path to write JSON audit report")
 
     args = parser.parse_args()

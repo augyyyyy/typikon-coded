@@ -1,6 +1,9 @@
 # Small Vespers: Typikon Rubrics
 ## Derived from `01h_struct_vespers.json` nodes, verified against Dolnytsky Part I
 
+> **Canonical Authority:** `Dolnytsky Part I §1.2.3`; `Dolnytsky Part II §2.6–§2.7, §2.10`; `Ordo §29–§40`
+
+
 > This file contains two layers:
 > - **§ Inline Rubrics** — compact instructions for placement directly into the service book at each structural node.
 > - **§ Appendix** — exhaustive, case-by-case encyclopedia entries.
@@ -16,7 +19,7 @@ Small Vespers is an abbreviated form of Vespers served only before an All-Night 
 ## 1. The Opening
 **JSON node:** `beginning_small`
 
-The priest, vested in the epitrachelion, stands before the closed holy doors and exclaims *"Blessed is our God..."*
+The priest, vested in the epitrachelion, stands before the closed royal doors and exclaims *"Blessed is our God..."*
 Following the introductory prayers (*"O Heavenly King,"* Trisagion, etc.) and *"Come, let us worship"*, Psalm 103 is read simply by the reader. 
 *(The Great Litany and the Kathisma are completely omitted).*
 
@@ -64,7 +67,7 @@ The stichera of the Aposticha are sung.
 ---
 
 ## 7. Conclusion
-**JSON nodes:** `nunc_dimittis_read`, `trisagion`, `troparia`, `dismissal`
+**JSON nodes:** `nunc_dimittis_read`, `trisagion`, `troparia_small`, `dismissal_small`
 
 *"Now lettest Thou Thy servant depart in peace"* is read.
 Following the Trisagion and *"Our Father"*, the Troparia are sung.

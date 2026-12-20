@@ -87,7 +87,21 @@ class EngineCore:
         self.temple_feast_date = temple_feast_date
         self.temple_patron = temple_patron
         self.temple_type = temple_type
-        self.parish_profile = parish_profile or {}
+        self.modern_english_profiles = self._load_json("json_db/modern_english_profiles.json") or {}
+        self.parish_profile = dict(parish_profile or {})
+        _default_modern_prof = self.modern_english_profiles.get("default_profile", "st_josaphat_parish")
+        _modern_prof_ids = set(self.modern_english_profiles.get("modern_english_profiles") or [
+            "st_josaphat_parish", "royal_doors", "stamford_2014", "sheptytsky_2021", "st_sergius"
+        ])
+        if self.version_id in _modern_prof_ids:
+            self.parish_profile.setdefault("pointing_profile", _default_modern_prof)
+            self.parish_profile.setdefault("doxology_pointing", _default_modern_prof)
+            _prof_cfg = (self.modern_english_profiles.get("profiles") or {}).get(
+                self.version_id, (self.modern_english_profiles.get("profiles") or {}).get(_default_modern_prof, {})
+            )
+            self.parish_profile.setdefault(
+                "terminology_glossary", _prof_cfg.get("terminology_glossary", "ugcc_royal_doors_modern_en")
+            )
         self.hierarchy = hierarchy or {}
         self.trace_log = []
         self._almanacs = {}

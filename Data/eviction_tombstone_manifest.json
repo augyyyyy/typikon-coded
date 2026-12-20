@@ -1,0 +1,17 @@
+{
+  "schema_version": "sgc12_eviction_tombstone_v1",
+  "campaign_id": "campaign_v11d_poison_excision",
+  "spoke": "Typikon Coded",
+  "generated_at_utc": "2026-12-02T03:26:13.378657+00:00",
+  "excised_outside_workspace": true,
+  "external_disposal_vault": "E:/_Antigravity_Cold_Evictions",
+  "total_evicted_files": 0,
+  "total_evicted_bytes": 0,
+  "finding_ids": [],
+  "items": [],
+  "tombstone_records": [],
+  "execution_mode": "EXCISED_TO_EXTERNAL_VAULT",
+  "terminated_or_moved_files_count": 466,
+  "terminated_or_moved_bytes": 191089963,
+  "rescued_redo_queue": "data/redo_queue.json"
+}

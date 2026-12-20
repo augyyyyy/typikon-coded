@@ -21,7 +21,7 @@ Every liturgical assertion, rubric, or text mapping must cite a canonical path. 
 Never compare outputs against external human-authored digest PDFs. The sole rubric authority is the **2010 Lviv Typikon**.
 
 ### 4. Zero-Tolerance Anti-Patterns
-The 14 blacklisted anti-patterns in `.agents/skills/anti_hallucination_gate/references/anti_patterns.md` are zero-tolerance violations causing immediate reversion.
+The 14 blacklisted anti-patterns in `.agents/skills/compliance_gate/references/anti_patterns.md` are zero-tolerance violations causing immediate reversion.
 
 ### 5. Deterministic Execution
 Simulate `temperature=0.0` reasoning. Avoid speculative language ("probably", "presumably", "looks correct"). Rely on deterministic verification.
@@ -36,7 +36,7 @@ Every claim of completion, fixing, or testing MUST include actual terminal outpu
 3. **Collision-Free Spoke Status & Per-Spoke Dispatch (§7)**: Spoke handoffs enter via `Data/Inbox/` and are validated read-only by `scripts/audit_inbox_handoffs.py`. Publish Hub status exclusively to `Data/Inbox/spoke_status/typikon_coded.json` and dispatches to `Data/Inbox/cross_spoke_dispatch/<spoke_slug>_queue.json` (preserving foreign-spoke items). Never write directly to write-locked `../GLOBAL_ECOSYSTEM_STATE.md`.
 
 ### 8. UGCC Terminology Compliance
-Use standardized UGCC terminology mapped to Royal Doors standards in `.agents/skills/terminology_enforcer/references/liturgical_authority.md`.
+Use standardized UGCC terminology mapped to Royal Doors standards in `.agents/skills/typikon_canonical_auditor/references/liturgical_authority.md`.
 
 ### 9. Context Dilution Defense & Epistemic Continuity (`SGC-08a`)
 Every 10 turns, stop and re-read this file to realign context. After any compaction, server restart, or model switch, inspect `transcript_full.jsonl` before claiming missing context.
@@ -45,13 +45,11 @@ Every 10 turns, stop and re-read this file to realign context. After any compact
 Always specify `encoding='utf-8'` in all file operations. Never hardcode absolute paths in source code; resolve dynamically relative to project root.
 
 ### 11. Progressive-Disclosure Pre-Flight Checklist (Before ANY Code Change)
-0. **Zero Auto-Execution & Mandatory Model/Cache Gate (`EXEC-GATE-01..03`)**: Never auto-execute after `/grill-me`, `ask_question`, `/plan`, or diagnostic Q&A. Before execution (unless already approved or told `"execute immediately on current model"`), present a concise **Model & Cache Gate** recommending Google UI `Model Selection` (`Gemini 4 Hydrogen (Medium)` `1.0x`, `/compact` at `>= 120K`/`>= 150K`), subagent/swarm routing, and KV-cache rationale, then **STOP**.
+0. **Zero Auto-Execution, Pure `Gemini 4 Neon` Model/Cache Gate (`EXEC-GATE-01..03`), & CAPC `90K/15m` Guard**: Never auto-execute after `/grill-me`, `ask_question`, `/plan`, or diagnostic Q&A without explicit approval; present a concise **Model & Cache Gate** using **Pure `Gemini 4 Neon`** routing (`Plan: High/xHigh` -> `Run: Low` [`deterministic`] / `Medium` [`standard`] / `High` [`deep`]; `Carbon`/`Hydrogen` retired; `_brain/EPOCH_PIN.json`: `coordinator_model_id="gemini-4-neon-high"`, `pinned_model_id="gemini-4-neon-medium"`, `zero_ui_dropdown_switching=true`, `subagent_dispatch_model="inherit"`), enforce the **CAPC `90K/15m` KV-cache guard** (warm `/compact` only at `>= 140K` tokens & `< 10m` idle; ban cold `/compact` at `>= 90K` tokens & `>= 15m` idle — rotate via `compact_handoff.md`), keep root `.antigravityignore` active for IDE indexing hygiene, and **STOP** (see `compliance_gate/references/agent_compliance.md`).
 Once approved, before editing/creating workspace files:
-1. Read `.agents/AGENTS.md`, `.agents/STATE.md`, `.agents/skills/compliance_gate/references/project_facts.md`, and `.agents/skills/anti_hallucination_gate/references/anti_patterns.md`.
-2. When modifying `engine/`, `digest/`, or `json_db/`, load `.agents/skills/rubric_compliance_checker/references/learnings.md`.
-3. Cite at least ONE relevant rule from these files.
-4. Run and paste:
-   `$env:PYTHONPATH="." ; $env:PAGER="cat" ; .venv\Scripts\python.exe -m pytest tests/test_session_compliance.py --verbose`
+1. Read `.agents/AGENTS.md`, `.agents/STATE.md`, `.agents/skills/compliance_gate/references/project_facts.md`, and `.agents/skills/compliance_gate/references/anti_patterns.md`.
+2. When modifying `engine/`, `digest/`, or `json_db/`, load `.agents/skills/typikon_canonical_auditor/references/learnings.md`.
+3. Cite at least ONE relevant rule and run `$env:PYTHONPATH="." ; $env:PAGER="cat" ; .venv\Scripts\python.exe -m pytest tests/test_session_compliance.py --verbose`.
 
 ### 12. Post-Flight Checklist & Handoff (After ANY Code Change)
 Before concluding:

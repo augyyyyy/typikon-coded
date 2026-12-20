@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "ratified_decisions": ["Q6", "Q9"],
+  "default_profile": "st_josaphat_parish",
+  "modern_english_profiles": [
+    "st_josaphat_parish",
+    "royal_doors",
+    "stamford_2014",
+    "sheptytsky_2021",
+    "st_sergius"
+  ],
+  "profiles": {
+    "st_josaphat_parish": {
+      "label": "St. Josaphat Parish (Default Modern English)",
+      "pointing_standard": "st_josaphat_parish",
+      "doxology_pointing": "st_josaphat_parish",
+      "doxology_register": "contemporary_english_you_your",
+      "source_standard": "US 1988 Anthology / SingCon 2026 / St. Josaphat UGCC Parish",
+      "terminology_glossary": "ugcc_royal_doors_modern_en"
+    },
+    "royal_doors": {
+      "label": "UGCC Royal Doors (Modern English)",
+      "pointing_standard": "st_josaphat_parish",
+      "doxology_pointing": "st_josaphat_parish",
+      "doxology_register": "contemporary_english_you_your",
+      "source_standard": "Royal Doors + St. Josaphat Parish Default Pointing/Doxology",
+      "terminology_glossary": "ugcc_royal_doors_modern_en"
+    },
+    "stamford_2014": {
+      "label": "Stamford 2014 Divine Office",
+      "pointing_standard": "st_josaphat_parish",
+      "doxology_pointing": "st_josaphat_parish",
+      "doxology_register": "contemporary_english_you_your",
+      "source_standard": "Stamford 2014 + St. Josaphat Parish Default Pointing/Doxology",
+      "terminology_glossary": "ugcc_royal_doors_modern_en"
+    },
+    "sheptytsky_2021": {
+      "label": "Metropolitan Andrey Sheptytsky Institute (2021)",
+      "pointing_standard": "st_josaphat_parish",
+      "doxology_pointing": "st_josaphat_parish",
+      "doxology_register": "hieratic_thou_thy",
+      "source_standard": "Sheptytsky 2021 + St. Josaphat Parish Default Pointing/Doxology",
+      "terminology_glossary": "ugcc_royal_doors_modern_en"
+    },
+    "st_sergius": {
+      "label": "St. Sergius Unabridged",
+      "pointing_standard": "st_josaphat_parish",
+      "doxology_pointing": "st_josaphat_parish",
+      "doxology_register": "hieratic_thou_thy",
+      "source_standard": "St. Sergius + St. Josaphat Parish Default Pointing/Doxology",
+      "terminology_glossary": "ugcc_royal_doors_modern_en"
+    }
+  },
+  "terminology_glossaries": {
+    "ugcc_royal_doors_modern_en": {
+      "application_stage": "profile_projection_time",
+      "preserve_historical_stage1a": true,
+      "replacements": {
+        "prokimenon": "Prokeimenon",
+        "prokimena": "Prokeimena",
+        "anabathmoi": "Gradual",
+        "Holy Doors": "Royal Doors"
+      }
+    }
+  }
+}

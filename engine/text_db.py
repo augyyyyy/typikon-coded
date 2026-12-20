@@ -135,6 +135,61 @@ EXTENDED_KEY_ALIASES = {
     "triodion.dismissal_presanctified": "liturgikon.dismissal_presanctified",
     "liturgikon.litanies_catechumens_presanctified": "liturgikon.litanies_catechumens",
     "horologion.litany_before_communion": "liturgikon.litany_before_communion",
+    # 01a..01n Canonical Structure Ref-Key Aliases (23)
+    "horologion.gladsome_light": "horologion.o_gladsome_light_read",
+    "horologion.it_is_truly_meet": "horologion.axion_estin",
+    "horologion.trisagion_our_father": "horologion.trisagion_block",
+    "horologion.o_come_let_us_worship_3x": "horologion.invitatory_3x",
+    "horologion.litany_have_mercy": "horologion.lord_have_mercy_12",
+    "horologion.let_us_bless": "horologion.blessed_be_name_3x",
+    "horologion.we_praise_bless_worship": "horologion.glory_to_holy",
+    "horologion.dismissal_paschal": "pentecostarion.dismissal_paschal_full",
+    "horologion.dismissal_intermediate_great_friday": "horologion.dismissal_great_friday",
+    "horologion.entrance_prayer": "hor.daily_office.vespers.ordinary.entrance_prayer",
+    "horologion.litiya_prayers": "horologion.litany_fervent",
+    "triodion.prayer_st_ephrem_16": "triodion.prayer_st_ephrem",
+    "triodion.troparion_glorious_disciples_triple": "triodion.troparion_glorious_disciples",
+    "triodion.aposticha_great_friday": "pentecostarion.great_friday.vespers.stichera_aposticha",
+    "triodion.praises_great_friday_6": "triodion.praises_great_friday",
+    "triodion.evlogitaria_resurrection": "OCT-SUNDAY_MATINS_OBIKHOD_EVLOGI-MATINS-RESURRECTIONAL_EVLOGITARIA_AFTER_PSALM_118-ANHELSKYY_SOBOR_UDYVYSYA",
+    "triodion.exapostilarion_bridegroom": "tri.ordinary.liturgy.exapostilarion_of_the_bridegroom_service.chertoh_tvoy_spase",
+    "triodion.exapostilarion_bridal_chamber_3x": "tri.ordinary.liturgy.exapostilarion_of_the_bridegroom_service.chertoh_tvoy_spase",
+    "triodion.alleluia_great_saturday": "pen.f_138r.great_and_holy_saturday_ma.refran_alleluia.the_paraecclesiarch_strike",
+    "triodion.to_thee_belongs_glory": "horologion.glory_to_god_highest",
+    "triodion.beatitudes_great_friday_9": "tri.great_canon_thursday.liturgy.beatitudes.1",
+    "triodion.prokeimenon_great_saturday": "hor.daily_office.vespers.great_prokeimenon.hide_not_your_face",
+    "pentecostarion.homily_chrysostom": "pen.f_210r.at_matins_384.devotional_prayer.the_catechetical_homily_of",
+}
+
+SGC04_CANONICAL_GAPS = {
+    "liturgikon.water_blessing_prayers": {
+        "title": "Water Blessing Prayers",
+        "gap_marker": "[UNRESOLVED_CANONICAL_GAP: liturgikon.water_blessing_prayers — Prayers for the Blessing of Water (Trebnyk/Liturgikon)]",
+    },
+    "octoechos.anabathmoi_tone5_antiphon1": {
+        "title": "Anabathmoi Tone 5 Antiphon 1",
+        "gap_marker": "[UNRESOLVED_CANONICAL_GAP: octoechos.anabathmoi_tone5_antiphon1 — Octoechos Tone 5 Gradual Antiphon 1 (Great Saturday Matins)]",
+    },
+    "triodion.prokeimenon_passion_friday": {
+        "title": "Prokeimenon Passion Friday",
+        "gap_marker": "[UNRESOLVED_CANONICAL_GAP: triodion.prokeimenon_passion_friday — Prokeimenon of Great Friday Passion Matins]",
+    },
+    "triodion.troparion_behold_bridegroom_3x": {
+        "title": "Troparion: Behold, the Bridegroom (3x)",
+        "gap_marker": "[UNRESOLVED_CANONICAL_GAP: triodion.troparion_behold_bridegroom_3x — Troparion 'Behold, the Bridegroom comes at midnight' (3x)]",
+    },
+    "triodion.troparion_behold_bridegroom_once": {
+        "title": "Troparion: Behold, the Bridegroom (1x)",
+        "gap_marker": "[UNRESOLVED_CANONICAL_GAP: triodion.troparion_behold_bridegroom_once — Troparion 'Behold, the Bridegroom comes at midnight' (1x)]",
+    },
+    "triodion.troparion_noble_joseph": {
+        "title": "Troparion: The Noble Joseph",
+        "gap_marker": "[UNRESOLVED_CANONICAL_GAP: triodion.troparion_noble_joseph — Troparion 'The Noble Joseph' (Tone 2)]",
+    },
+    "triodion.troparion_thou_hast_redeemed": {
+        "title": "Troparion: Thou Hast Redeemed Us",
+        "gap_marker": "[UNRESOLVED_CANONICAL_GAP: triodion.troparion_thou_hast_redeemed — Troparion 'Thou hast redeemed us from the curse of the Law' (Great Friday)]",
+    },
 }
 
 ATOMIC_CORPUS_HUB_ALIASES = {
@@ -476,6 +531,9 @@ class TextDBMixin:
                     "source": f"Shared Atomic Corpus ({entry.get('corpus_division', 'MASTER')})",
                 }
                 self.atomic_corpus_db[sid] = record
+                c_slot = rationale.get("canonical_slot_id")
+                if c_slot:
+                    self.atomic_corpus_aliases.setdefault(c_slot, sid)
                 for alias in set(rationale.get("hub_key_aliases", [])):
                     alias_counts[alias] = alias_counts.get(alias, 0) + 1
                     self.atomic_corpus_aliases[alias] = sid
@@ -1374,6 +1432,9 @@ class TextDBMixin:
             pod_aliases_ci = {str(k).lower(): v for k, v in (cube_data.get("podoben_alias_map") or {}).items()}
             heirmoi_ci = {str(k).upper(): k for k in (cube_data.get("sunday_heirmoi") or {})}
 
+            l3b_sqlite_path = os.path.join(
+                self._get_shared_lexicon_dir(), "atomic_corpus", "witness_coordinate_cube.sqlite"
+            )
             runtime_indexes = {
                 "slot_to_indices": slot_to_indices,
                 "pod_to_indices": pod_to_indices,
@@ -1383,9 +1444,46 @@ class TextDBMixin:
                 "pod_models_ci": pod_models_ci,
                 "pod_aliases_ci": pod_aliases_ci,
                 "heirmoi_ci": heirmoi_ci,
+                "l3b_sqlite_path": l3b_sqlite_path if os.path.exists(l3b_sqlite_path) else None,
             }
             _WITNESS_CUBE_CACHE[cache_key] = (cube_data, runtime_indexes)
         return _WITNESS_CUBE_CACHE[cache_key]
+
+    def query_witness_cube_incipit(self, query_text: str, limit: int = 25) -> list[dict]:
+        """
+        BR-03 L3b SQLite / Shared_Lexicon/query_witness_cube.py fallback for incipit token
+        lookup after `by_incipit_word` eviction from L3a `06_witness_coordinate_cube_index.json`.
+        """
+        import sqlite3
+
+        tokens = [t for t in re.split(r"\s+", str(query_text or "").strip().lower()) if t]
+        if not tokens:
+            return []
+        cube, rt = self._get_witness_cube_with_indexes()
+        units_all = cube.get("stage1a_units") or []
+        l3b_path = rt.get("l3b_sqlite_path") or os.path.join(
+            self._get_shared_lexicon_dir(), "atomic_corpus", "witness_coordinate_cube.sqlite"
+        )
+        if not os.path.exists(l3b_path):
+            return []
+        matched_indices: list[int] = []
+        con = sqlite3.connect(f"file:{l3b_path}?mode=ro", uri=True)
+        try:
+            cur = con.cursor()
+            placeholders = ",".join("?" for _ in tokens)
+            rows = cur.execute(
+                f"SELECT unit_idx FROM incipit_word_index WHERE token IN ({placeholders}) "
+                f"GROUP BY unit_idx ORDER BY COUNT(DISTINCT token) DESC, unit_idx ASC LIMIT ?",
+                (*tokens, int(limit)),
+            ).fetchall()
+            matched_indices = [int(r[0]) for r in rows]
+        finally:
+            con.close()
+        results: list[dict] = []
+        for idx_u in matched_indices:
+            if 0 <= idx_u < len(units_all):
+                results.append(copy.deepcopy(units_all[idx_u]))
+        return results
 
     def get_witness_cube_index(self) -> dict:
         """
@@ -1407,7 +1505,8 @@ class TextDBMixin:
         return out
 
     def _load_shard_entry_collation(self, corpus_division: str, structural_id: str) -> dict:
-        """Lazily reads `adjudication_rationale` (including `witness_collation_matrix`) from Shard 01..05."""
+        """Lazily reads `adjudication_rationale` (including `witness_collation_matrix`) from Shard 01..05
+        or via O(1) byte-slice into `master_liturgical_corpus.json` when `storage_mode == 'INDEX_TO_MASTER'`."""
         shard_map = {
             "ORDINARIUM_PRIMITIVES": "01_ordinarium_primitives.json",
             "STICHERARION": "02_sticherarion.json",
@@ -1418,7 +1517,8 @@ class TextDBMixin:
         shard_file = shard_map.get(corpus_division or "")
         if not shard_file:
             return {}
-        shard_path = os.path.join(self._get_shared_lexicon_dir(), "atomic_corpus", shard_file)
+        sl_corpus_dir = os.path.join(self._get_shared_lexicon_dir(), "atomic_corpus")
+        shard_path = os.path.join(sl_corpus_dir, shard_file)
         if not os.path.exists(shard_path):
             return {}
         stat = os.stat(shard_path)
@@ -1426,9 +1526,27 @@ class TextDBMixin:
         if cache_key not in _SHARD_COLLATION_CACHE:
             with open(shard_path, "r", encoding="utf-8") as f:
                 sdata = json.load(f)
-            _SHARD_COLLATION_CACHE[cache_key] = sdata.get("entries", {})
-        ent = _SHARD_COLLATION_CACHE[cache_key].get(structural_id) or {}
-        return copy.deepcopy(ent.get("adjudication_rationale") or {})
+            _SHARD_COLLATION_CACHE[cache_key] = (
+                sdata.get("storage_mode"),
+                sdata.get("master_file") or "master_liturgical_corpus.json",
+                sdata.get("entries", {}),
+            )
+        storage_mode, master_file, entries = _SHARD_COLLATION_CACHE[cache_key]
+        ent = entries.get(structural_id) or {}
+        if ent and "adjudication_rationale" in ent:
+            return copy.deepcopy(ent.get("adjudication_rationale") or {})
+        if storage_mode == "INDEX_TO_MASTER" and "master_offset" in ent and "master_length" in ent:
+            master_path = os.path.join(sl_corpus_dir, master_file)
+            if os.path.exists(master_path):
+                try:
+                    with open(master_path, "rb") as mf:
+                        mf.seek(int(ent["master_offset"]))
+                        raw_slice = mf.read(int(ent["master_length"])).decode("utf-8")
+                    full_ent = json.loads(raw_slice)
+                    return copy.deepcopy(full_ent.get("adjudication_rationale") or {})
+                except Exception:
+                    return {}
+        return {}
 
     def get_slot_witness_stack(
         self,
@@ -1776,6 +1894,8 @@ class TextDBMixin:
             "podoben_id": podoben_id,
             "parent_heirmos_id": heirmos_id,
             "podoben_model": copy.deepcopy((cube.get("podoben_models") or {}).get(podoben_id)) if podoben_id else None,
+            "winner_free_collation": True,
+            "witness_display_tiebreak_order": list(recension_witnesses.keys()),
             "recension_witnesses": recension_witnesses,
             "slavonic_witnesses_stacked": slavonic_stacked,
             "stage1a_notated_witnesses": stage1a_witnesses,
@@ -1865,6 +1985,29 @@ class TextDBMixin:
 
         text = re.sub(r'\banabathmoi\b', _repl_anab, text, flags=re.IGNORECASE)
         return text.strip() if text.startswith(" ") else text
+
+    def apply_profile_terminology_glossary(self, text: str, profile_id: str | None = None) -> str:
+        """
+        Q9 profile-projection-time terminology glossary application.
+        Applies `ugcc_royal_doors_modern_en` (or profile-configured glossary) strictly
+        at projection time without mutating Stage-1A historical sources on disk.
+        """
+        if not text or not isinstance(text, str):
+            return text
+        out = self._normalize_ugcc_text(text)
+        profiles_cfg = getattr(self, "modern_english_profiles", {}) or {}
+        glossaries = profiles_cfg.get("terminology_glossaries") or {}
+        parish_prof = getattr(self, "parish_profile", {}) or {}
+        glossary_id = parish_prof.get("terminology_glossary")
+        if not glossary_id and profile_id:
+            prof_entry = (profiles_cfg.get("profiles") or {}).get(profile_id) or {}
+            glossary_id = prof_entry.get("terminology_glossary")
+        glossary = glossaries.get(glossary_id or "ugcc_royal_doors_modern_en") or {}
+        replacements = glossary.get("replacements") or {}
+        for src_term, dst_term in replacements.items():
+            if src_term and dst_term and src_term in out:
+                out = re.sub(rf"\b{re.escape(src_term)}\b", dst_term, out)
+        return out
 
     def _classify_key_domain(self, text_id: str) -> str:
         """
@@ -2994,6 +3137,20 @@ class TextDBMixin:
         directive_item = self._resolve_cantorial_directive(text_id, context)
         if directive_item:
             return _attach_opt_in_witness_summary(directive_item)
+
+        # 3.5 Typed SGC-04 Canonical Gaps
+        if text_id in SGC04_CANONICAL_GAPS:
+            gap_info = SGC04_CANONICAL_GAPS[text_id]
+            return _attach_opt_in_witness_summary({
+                "title": gap_info["title"],
+                "content": gap_info["gap_marker"],
+                "source": "SGC-04 Canonical Gap",
+                "is_missing": True,
+                "is_canonical_gap": True,
+                "gap_marker": gap_info["gap_marker"],
+                "canonical_gap_key": text_id,
+                "canonical_gap_badge": gap_info["gap_marker"],
+            })
 
         # 4. Missing Handler (Human-readable clean placeholder + structured SGC-04 gap metadata)
         humanized = self.canonical_humanize_key(text_id)

@@ -6562,25 +6562,28 @@
     "timestamp": "2026-10-28T14:11:15.240437+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\irm_1590s_lviv_mv50_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\irm_1590s_lviv_mv50_parsed.json",
     "sha256": "38fdc419001e1b6f00940c8e3caca5e80da2c2e0527efa9866ac4ce19c5c9b8d",
-    "timestamp": "2026-10-28T14:11:15.286830+00:00"
+    "timestamp": "2026-10-28T14:11:15.286830+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\irm_1625q2_lviv_ba28_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\irm_1625q2_lviv_ba28_parsed.json",
     "sha256": "d46281e8ce8ffeccdcdf748cca968b55ac76a643f8aa4f1249cb27f6a42fdc97",
-    "timestamp": "2026-10-28T14:11:15.328775+00:00"
+    "timestamp": "2026-10-28T14:11:15.328775+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\irm_1625q2_lviv_nd161_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\irm_1625q2_lviv_nd161_parsed.json",
     "sha256": "54411d79a42d7f050432dc98f8293f2ac48b816f47b2ae5e2bac241b36060048",
-    "timestamp": "2026-10-28T14:11:15.392622+00:00"
+    "timestamp": "2026-10-28T14:11:15.392622+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -6597,109 +6600,124 @@
     "timestamp": "2026-10-28T14:11:15.507422+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\irm_1650q3_belarus_f19117_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\irm_1650q3_belarus_f19117_parsed.json",
     "sha256": "c2d6c8882cbf602bb2b08b7389a0b031df576af598e027b06242511fddda8c92",
-    "timestamp": "2026-10-28T14:11:15.529737+00:00"
+    "timestamp": "2026-10-28T14:11:15.529737+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\irm_1654_andruzky_razum90_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\irm_1654_andruzky_razum90_parsed.json",
     "sha256": "e15de3872570660af78f1cd806be7f4ba86f605119006558c95339bfae99242f",
-    "timestamp": "2026-10-28T14:11:15.585217+00:00"
+    "timestamp": "2026-10-28T14:11:15.585217+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\yas_no_108_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\yas_no_108_parsed.json",
     "sha256": "7a815c6d415afaff3495d15cfbafeb0f71f7f98a0444f21b0e716ec257ca6f5b",
-    "timestamp": "2026-10-28T14:11:15.627526+00:00"
+    "timestamp": "2026-10-28T14:11:15.627526+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\yas_no_14_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\yas_no_14_parsed.json",
     "sha256": "36e5035362a8cb85de142647d8d200f6752372ad06af3a204819c238d7365a3c",
-    "timestamp": "2026-10-28T14:11:15.666066+00:00"
+    "timestamp": "2026-10-28T14:11:15.666066+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\yas_no_1629_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\yas_no_1629_parsed.json",
     "sha256": "743d1bc4c2daf317a01db9174d97cf2ad4a1626ef1079c7414dd79f42637df81",
-    "timestamp": "2026-10-28T14:11:15.720917+00:00"
+    "timestamp": "2026-10-28T14:11:15.720917+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\yas_no_21_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\yas_no_21_parsed.json",
     "sha256": "9f440cc89dfbfcba3ec8d450a5ea5032d4250fee0c5c82590f0c2ad1c5ae23d3",
-    "timestamp": "2026-10-28T14:11:15.775276+00:00"
+    "timestamp": "2026-10-28T14:11:15.775276+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\yas_no_22_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\yas_no_22_parsed.json",
     "sha256": "ba734ed9304465cfc779bdb679b9415a7f00d7bc69afb3c56f681727d417000e",
-    "timestamp": "2026-10-28T14:11:15.809620+00:00"
+    "timestamp": "2026-10-28T14:11:15.809620+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\yas_no_2_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\yas_no_2_parsed.json",
     "sha256": "afaabb000a720057abcd5da84aac92cb5737056e42ce9b5eea102926f16658cd",
-    "timestamp": "2026-10-28T14:11:15.846497+00:00"
+    "timestamp": "2026-10-28T14:11:15.846497+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\yas_no_31_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\yas_no_31_parsed.json",
     "sha256": "eea0d0cb315d198202b7887c9ccb083b93649ec764ea3da5159f2075ca8deeb5",
-    "timestamp": "2026-10-28T14:11:15.890250+00:00"
+    "timestamp": "2026-10-28T14:11:15.890250+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\yas_no_38_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\yas_no_38_parsed.json",
     "sha256": "5a51c29c2616a56899d80616526aa71ca30282b8b4eccc3d7c378c4909a776d2",
-    "timestamp": "2026-10-28T14:11:15.932168+00:00"
+    "timestamp": "2026-10-28T14:11:15.932168+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\yas_no_39_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\yas_no_39_parsed.json",
     "sha256": "b8ffc868d826cd16dcb30529bab85a53022d747a36c670999f6734073fa701ed",
-    "timestamp": "2026-10-28T14:11:15.973254+00:00"
+    "timestamp": "2026-10-28T14:11:15.973254+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\yas_no_40_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\yas_no_40_parsed.json",
     "sha256": "aaedff4c2ead7850fd910b460656c5c4fa3850c09defca4492fefcc5d1539630",
-    "timestamp": "2026-10-28T14:11:16.023692+00:00"
+    "timestamp": "2026-10-28T14:11:16.023692+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\yas_no_44_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\yas_no_44_parsed.json",
     "sha256": "ee8b076852a08b0bbe32990098e2a0997877b3e93132f7e0fe33144e9a179316",
-    "timestamp": "2026-10-28T14:11:16.064948+00:00"
+    "timestamp": "2026-10-28T14:11:16.064948+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\yas_no_45_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\yas_no_45_parsed.json",
     "sha256": "6157d5d5da83a5ea720c91f1b45b93bcb5d9ac3f74dd55125882b4d275f46767",
-    "timestamp": "2026-10-28T14:11:16.086808+00:00"
+    "timestamp": "2026-10-28T14:11:16.086808+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\yas_no_47_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\yas_no_47_parsed.json",
     "sha256": "a2c3bea6cca0b20020dac99ffbdebe30069ee88c905da80dde8a33f4af2f7047",
-    "timestamp": "2026-10-28T14:11:16.120657+00:00"
+    "timestamp": "2026-10-28T14:11:16.120657+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -6709,25 +6727,28 @@
     "timestamp": "2026-10-28T14:11:16.172367+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\yas_no_5_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\yas_no_5_parsed.json",
     "sha256": "c57f37ac57cbfc13c9e3970262f028ef52b1c69e51d8d78de04bb61a6c63e683",
-    "timestamp": "2026-10-28T14:11:16.221946+00:00"
+    "timestamp": "2026-10-28T14:11:16.221946+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\yas_no_76_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\yas_no_76_parsed.json",
     "sha256": "6da877aa3f647ccf25b0872e7c0454e31ab83214a99cb85790342eee3a503973",
-    "timestamp": "2026-10-28T14:11:16.234444+00:00"
+    "timestamp": "2026-10-28T14:11:16.234444+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\yas_no_93_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\yas_no_93_parsed.json",
     "sha256": "4c5df535f6d6f1a4cdd03a22f80f6162242b6c17a012c99f853f08cd27f5a4fb",
-    "timestamp": "2026-10-28T14:11:16.256301+00:00"
+    "timestamp": "2026-10-28T14:11:16.256301+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -8428,88 +8449,100 @@
     "timestamp": "2026-11-16T13:21:45.712401+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\irm_1625q2_razum92_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\irm_1625q2_razum92_parsed.json",
     "sha256": "5f4b32bdfdbe4a5940c232712824e1adcf419c38929e4000d898e84c6ecc8763",
-    "timestamp": "2026-11-16T13:21:45.757310+00:00"
+    "timestamp": "2026-11-16T13:21:45.757310+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\irm_1625q2_tarasii_oidr248_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\irm_1625q2_tarasii_oidr248_parsed.json",
     "sha256": "a149f1754140545116a6c82b1bb02ff97bb41b5261dc279b0a1fa9d9f985c4ca",
-    "timestamp": "2026-11-16T13:21:45.814390+00:00"
+    "timestamp": "2026-11-16T13:21:45.814390+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\irm_1625q2_vanevychi_bn12054_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\irm_1625q2_vanevychi_bn12054_parsed.json",
     "sha256": "7fec1ce54ef067652d302c8a1a2f67320506b21f8bb9bb2d012705307ba8a5e9",
-    "timestamp": "2026-11-16T13:21:45.859311+00:00"
+    "timestamp": "2026-11-16T13:21:45.859311+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\irm_1625q2_verkhrata_bn12053_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\irm_1625q2_verkhrata_bn12053_parsed.json",
     "sha256": "8e4f783f341994408d4b19073ea6761e18a12fdab8ae52b571f1ac54de6b2485",
-    "timestamp": "2026-11-16T13:21:45.895801+00:00"
+    "timestamp": "2026-11-16T13:21:45.895801+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\irm_1625q2_warsaw_bn12052_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\irm_1625q2_warsaw_bn12052_parsed.json",
     "sha256": "20ca3fee3e091c6f92a3faef5dac52f86fc61044ec492e1ee96fdb4199b90f2e",
-    "timestamp": "2026-11-16T13:21:45.931821+00:00"
+    "timestamp": "2026-11-16T13:21:45.931821+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\irm_1630_bruslenovsky_bn12055_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\irm_1630_bruslenovsky_bn12055_parsed.json",
     "sha256": "af8711b14ef42f8fabe1a6ff400851ac316dcb450bfd72119a376166e82dfd19",
-    "timestamp": "2026-11-16T13:21:46.062355+00:00"
+    "timestamp": "2026-11-16T13:21:46.062355+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\irm_1632_lviv_ntsh330_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\irm_1632_lviv_ntsh330_parsed.json",
     "sha256": "be9c7105734a1939dac628e6688f5eba17227ffdcfd5f2b676af07350cadb7a2",
-    "timestamp": "2026-11-16T13:21:46.088013+00:00"
+    "timestamp": "2026-11-16T13:21:46.088013+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\irm_1639_domashiv_bn12056_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\irm_1639_domashiv_bn12056_parsed.json",
     "sha256": "998bc92684c6dd2b509b96be26f66e22b6bd128359f9cdbca72b5fd41fc8978a",
-    "timestamp": "2026-11-16T13:21:46.126514+00:00"
+    "timestamp": "2026-11-16T13:21:46.126514+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\irm_1700_lviv_first_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\irm_1700_lviv_first_parsed.json",
     "sha256": "1caf612818fcf718d4f663a6088838c610e119553b2bed2c348116507baeaa3c",
-    "timestamp": "2026-11-16T13:21:46.167695+00:00"
+    "timestamp": "2026-11-16T13:21:46.167695+00:00",
+    "reconciled_note": "SGC-12 poisoned derivative shadow/argon file evicted"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\irm_1709_lviv_print_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\irm_1709_lviv_print_parsed.json",
     "sha256": "78c94114a6a9c627dd276d3a4c50269eb7b8cf244f6d3ec0d29cce18eebe3fe1",
-    "timestamp": "2026-11-16T13:21:46.215173+00:00"
+    "timestamp": "2026-11-16T13:21:46.215173+00:00",
+    "reconciled_note": "SGC-12 poisoned derivative shadow/argon file evicted"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\irm_c1649_mezhyhirya_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\irm_c1649_mezhyhirya_parsed.json",
     "sha256": "cdc8a02375f316f6bf310898b485ec5dfeb05fba25a6406059c2f6d3e7f2750d",
-    "timestamp": "2026-11-16T13:21:46.273814+00:00"
+    "timestamp": "2026-11-16T13:21:46.273814+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\irm_c1649_zhyrovychi_parsed.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\irm_c1649_zhyrovychi_parsed.json",
     "sha256": "cc455f31ef40531acad7c296f0d5a3b98200124aba1af93d24a2560245420935",
-    "timestamp": "2026-11-16T13:21:46.342776+00:00"
+    "timestamp": "2026-11-16T13:21:46.342776+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -8519,60 +8552,68 @@
     "timestamp": "2026-11-16T13:21:46.350930+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\evidence_manifest_irm_1625q2_razum92.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Codex_Dossiers\\evidence_manifest_irm_1625q2_razum92.json",
     "sha256": "e61fe5017b54a7bc4ce6e5140051e4a7d6e3c5707b8c0c3f7574008c81866f01",
-    "timestamp": "2026-11-16T13:21:46.362535+00:00"
+    "timestamp": "2026-11-16T13:21:46.362535+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\evidence_manifest_irm_1625q2_tarasii_oidr248.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Codex_Dossiers\\evidence_manifest_irm_1625q2_tarasii_oidr248.json",
     "sha256": "d79f59ffb49d302b1b0fa560a6ec0148e4b2e1bd6fbfe48698084a32ad5c3627",
-    "timestamp": "2026-11-16T13:21:46.375621+00:00"
+    "timestamp": "2026-11-16T13:21:46.375621+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\evidence_manifest_irm_1625q2_vanevychi_bn12054.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Codex_Dossiers\\evidence_manifest_irm_1625q2_vanevychi_bn12054.json",
     "sha256": "c3b10ebd1e85fe559508456fafbbaf36cf7a6759da899458c16dd21e4e136e79",
-    "timestamp": "2026-11-16T13:21:46.388699+00:00"
+    "timestamp": "2026-11-16T13:21:46.388699+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\evidence_manifest_irm_1625q2_verkhrata_bn12053.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Codex_Dossiers\\evidence_manifest_irm_1625q2_verkhrata_bn12053.json",
     "sha256": "21661c6858c9b54599cf13973e1655895b7e87956efefb8f4aae2d2ff14c611a",
-    "timestamp": "2026-11-16T13:21:46.400315+00:00"
+    "timestamp": "2026-11-16T13:21:46.400315+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\evidence_manifest_irm_1625q2_warsaw_bn12052.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Codex_Dossiers\\evidence_manifest_irm_1625q2_warsaw_bn12052.json",
     "sha256": "b4583cca3d267730aabdeb89e0287f63587f6f8c5aba18a9b8ecbe32a10725b4",
-    "timestamp": "2026-11-16T13:21:46.411838+00:00"
+    "timestamp": "2026-11-16T13:21:46.411838+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\evidence_manifest_irm_1630_bruslenovsky_bn12055.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Codex_Dossiers\\evidence_manifest_irm_1630_bruslenovsky_bn12055.json",
     "sha256": "337af0cb32a485b5d9467bf8286298c243f16a36a43a603af3cd85f12ea1e8f9",
-    "timestamp": "2026-11-16T13:21:46.423748+00:00"
+    "timestamp": "2026-11-16T13:21:46.423748+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\evidence_manifest_irm_1632_lviv_ntsh330.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Codex_Dossiers\\evidence_manifest_irm_1632_lviv_ntsh330.json",
     "sha256": "0605537629f32d51e18c4c2143ce94534c0c2ef88fee7b4779c235332ba29d17",
-    "timestamp": "2026-11-16T13:21:46.436292+00:00"
+    "timestamp": "2026-11-16T13:21:46.436292+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\evidence_manifest_irm_1639_domashiv_bn12056.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Codex_Dossiers\\evidence_manifest_irm_1639_domashiv_bn12056.json",
     "sha256": "b87f18c02637092f5c8a4a50779ad21d34719a01c98e633671af6cfc3870ff88",
-    "timestamp": "2026-11-16T13:21:46.447775+00:00"
+    "timestamp": "2026-11-16T13:21:46.447775+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -8589,18 +8630,20 @@
     "timestamp": "2026-11-16T13:21:46.465630+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\evidence_manifest_irm_c1649_mezhyhirya.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Codex_Dossiers\\evidence_manifest_irm_c1649_mezhyhirya.json",
     "sha256": "efa4c8e5309a4650ab54878a25793413e59e5abb9727e67a6165877509b6de7b",
-    "timestamp": "2026-11-16T13:21:46.477451+00:00"
+    "timestamp": "2026-11-16T13:21:46.477451+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Inbox\\evidence_manifest_irm_c1649_zhyrovychi.json",
     "dest": "C:\\Users\\augus\\Documents\\Google Antigravity\\Projects\\Typikon Coded\\Data\\Service Books\\Codex_Dossiers\\evidence_manifest_irm_c1649_zhyrovychi.json",
     "sha256": "a8d3ca5de86b13951d044b4e268b9fa20219b4dbb6eaccc68d4255ac9bcf0f10",
-    "timestamp": "2026-11-16T13:21:46.489049+00:00"
+    "timestamp": "2026-11-16T13:21:46.489049+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "superseded_monument_dir_evict",
@@ -8694,25 +8737,28 @@
     "timestamp": "2026-11-20T12:39:14.567264+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1650h2_korshyliv_ntsh311_parsed.json",
     "dest": "Data/irm_1650h2_korshyliv_ntsh311_parsed.json",
     "sha256": "380196756537c03d60f4a4e87c5c111ebb0af447a01e83ab51cf05d49262d459",
-    "timestamp": "2026-11-20T12:39:14.577211+00:00"
+    "timestamp": "2026-11-20T12:39:14.577211+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1650m_lapshyn_oss3688_parsed.json",
     "dest": "Data/irm_1650m_lapshyn_oss3688_parsed.json",
     "sha256": "aa4e01bee0b0d679a52cad6d822cb1421b384c140c7d8feea0357a5c22d2364b",
-    "timestamp": "2026-11-20T12:39:14.597350+00:00"
+    "timestamp": "2026-11-20T12:39:14.597350+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1650s_manyava_nd65_parsed.json",
     "dest": "Data/irm_1650s_manyava_nd65_parsed.json",
     "sha256": "2cab258b8d6d9286aaf2e8c32d05c64703177efd23b5ebc674eb9bbc1f4eb9bd",
-    "timestamp": "2026-11-20T12:39:14.694831+00:00"
+    "timestamp": "2026-11-20T12:39:14.694831+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -8729,25 +8775,28 @@
     "timestamp": "2026-11-20T12:39:14.737339+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/evidence_manifest_irm_1650h2_korshyliv_ntsh311.json",
     "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1650h2_korshyliv_ntsh311.json",
     "sha256": "16d5b6edd06b46b8864c1988e9b5d780f4b8daa83b784e666d206e627ae53680",
-    "timestamp": "2026-11-20T12:39:14.738654+00:00"
+    "timestamp": "2026-11-20T12:39:14.738654+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/evidence_manifest_irm_1650m_lapshyn_oss3688.json",
     "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1650m_lapshyn_oss3688.json",
     "sha256": "dbb58a445f12e6a25c73ede3e19392f3cbf87cabbd3b06d1f35647a018ff78d3",
-    "timestamp": "2026-11-20T12:39:14.740033+00:00"
+    "timestamp": "2026-11-20T12:39:14.740033+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/evidence_manifest_irm_1650s_manyava_nd65.json",
     "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1650s_manyava_nd65.json",
     "sha256": "fd2fdd6f5d1f689aad540d4a1965d6218880038970f96815a2af32d23586374a",
-    "timestamp": "2026-11-20T12:39:14.741310+00:00"
+    "timestamp": "2026-11-20T12:39:14.741310+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -8764,11 +8813,12 @@
     "timestamp": "2026-11-24T17:47:59.180851+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1590s_lviv_mv50_parsed.json",
     "dest": "Data/irm_1590s_lviv_mv50_parsed.json",
     "sha256": "5b3cac3ae0519482f3a1618e7e5360339a224f2c0248d3025f60fe640caeb468",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -8778,53 +8828,60 @@
     "timestamp": "2026-11-24T17:47:59.180851+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1625q2_lviv_ba28_parsed.json",
     "dest": "Data/irm_1625q2_lviv_ba28_parsed.json",
     "sha256": "757929ab5655ca889a1d3aeb93bc2b199c1e7458d4f6f1212d7dbc61f8f2b5c7",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1625q2_lviv_nd161_parsed.json",
     "dest": "Data/irm_1625q2_lviv_nd161_parsed.json",
     "sha256": "01ee1dc396c7079ccfd2fa05ba40794c15fd12a4f92875b128d2b101cfb2860f",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1625q2_razum92_parsed.json",
     "dest": "Data/irm_1625q2_razum92_parsed.json",
     "sha256": "55e8bbe4829fbfcfe412c263385f7c07938f651e56a10c60d3a370c3ed7f8621",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1625q2_tarasii_oidr248_parsed.json",
     "dest": "Data/irm_1625q2_tarasii_oidr248_parsed.json",
     "sha256": "e86c14a3551db893cc029c255e35bf4b4ada807eec514a3ccf26bbcc3ec01cfb",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1625q2_vanevychi_bn12054_parsed.json",
     "dest": "Data/irm_1625q2_vanevychi_bn12054_parsed.json",
     "sha256": "bca8eb280e566d3eb356802acb33b1df361e7edf9d49639b012a61d074f5132a",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1625q2_verkhrata_bn12053_parsed.json",
     "dest": "Data/irm_1625q2_verkhrata_bn12053_parsed.json",
     "sha256": "dd9407ceb9089803b61db18470628729f31b6d26cdcb4bc344e16a36927a0b0b",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1625q2_warsaw_bn12052_parsed.json",
     "dest": "Data/irm_1625q2_warsaw_bn12052_parsed.json",
     "sha256": "4e47a7474e78092f866e052e2f6510ceb34dc3c0ea8b3e18fe4b1221af94e637",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -8834,11 +8891,12 @@
     "timestamp": "2026-11-24T17:47:59.180851+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1630_bruslenovsky_bn12055_parsed.json",
     "dest": "Data/irm_1630_bruslenovsky_bn12055_parsed.json",
     "sha256": "8716d2112a2f5af79279d6be1bc7914bc31eb43955a97fa2a04b6f71074e493d",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -8848,18 +8906,20 @@
     "timestamp": "2026-11-24T17:47:59.180851+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1632_lviv_ntsh330_parsed.json",
     "dest": "Data/irm_1632_lviv_ntsh330_parsed.json",
     "sha256": "18d493b78763a3b4e33b664a5ffc2b3c857aea8495e8291d2efbbaad038c0772",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1639_domashiv_bn12056_parsed.json",
     "dest": "Data/irm_1639_domashiv_bn12056_parsed.json",
     "sha256": "f01b8c86613a2796c7c63736ebfcdeac958469f995a00e9d1f78a5061960f0f8",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -8869,39 +8929,44 @@
     "timestamp": "2026-11-24T17:47:59.180851+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1650h2_korshyliv_ntsh311_parsed.json",
     "dest": "Data/irm_1650h2_korshyliv_ntsh311_parsed.json",
     "sha256": "9fad6881aba473822288148ab3ed3d9ace79734bb0b157503d8d30d4a4f6e5e5",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1650m_lapshyn_oss3688_parsed.json",
     "dest": "Data/irm_1650m_lapshyn_oss3688_parsed.json",
     "sha256": "3e22be0e6ec8510f6aaae4ffe1c5dadb473c468754e69f9d8fcccb6ea1b57b80",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1650q3_belarus_f19117_parsed.json",
     "dest": "Data/irm_1650q3_belarus_f19117_parsed.json",
     "sha256": "726d0bfccc5c002873c171b2c0544674fdb1a7c92224d2d6beb971c8dfe3a70f",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1650s_manyava_nd65_parsed.json",
     "dest": "Data/irm_1650s_manyava_nd65_parsed.json",
     "sha256": "b59185c579a31c29ddf81a069779f480adb1aafb3b6968d70d3692275dc0a9cc",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1654_andruzky_razum90_parsed.json",
     "dest": "Data/irm_1654_andruzky_razum90_parsed.json",
     "sha256": "e9f10abcd28d6e4c3118e0b384c58f5edfe6c1257a1f967ac3466ff665c09715",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -8946,25 +9011,28 @@
     "timestamp": "2026-11-24T17:47:59.180851+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1700_lviv_first_parsed.json",
     "dest": "Data/irm_1700_lviv_first_parsed.json",
     "sha256": "8fddbc6af9258842c6098bea5a1b3550f5299a421a29bc5bea83c2fe0924978f",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "SGC-12 poisoned derivative shadow/argon file evicted"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1700s_tegliv_lim92_parsed.json",
     "dest": "Data/irm_1700s_tegliv_lim92_parsed.json",
     "sha256": "a6a32d31407f63712ffa7f5b519372bee0a4c3a74ca4dfff934d28fda29128da",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1709_lviv_print_parsed.json",
     "dest": "Data/irm_1709_lviv_print_parsed.json",
     "sha256": "e81387e06b1bbd024175c7af8c614c4eb1c979dc16f283611a226a7c9b9d7833",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "SGC-12 poisoned derivative shadow/argon file evicted"
   },
   {
     "action_type": "codex_db_promote",
@@ -9023,18 +9091,20 @@
     "timestamp": "2026-11-24T17:47:59.180851+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_c1649_mezhyhirya_parsed.json",
     "dest": "Data/irm_c1649_mezhyhirya_parsed.json",
     "sha256": "56a114046cba4d992d43843f9d353d8b3ed30cb598d62b496c96ac9a07e793af",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_c1649_zhyrovychi_parsed.json",
     "dest": "Data/irm_c1649_zhyrovychi_parsed.json",
     "sha256": "d0589b13135db6cdb93ea6a0b73a726ee8b3698f66dba499cf5b5e15f7a0af9c",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -9044,11 +9114,12 @@
     "timestamp": "2026-11-24T17:47:59.180851+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/evidence_manifest_irm_1590s_lviv_mv50.json",
     "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1590s_lviv_mv50.json",
     "sha256": "5ebfcfcdb383ceb3a718dca6bb4a99be28747d3b11d24df787a3289d669f767b",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -9058,53 +9129,60 @@
     "timestamp": "2026-11-24T17:47:59.180851+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/evidence_manifest_irm_1625q2_lviv_ba28.json",
     "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1625q2_lviv_ba28.json",
     "sha256": "c065b84e3b563b4b41934c6bb6eea18d4bdaca9f7ad7b13dc9be1c7b7d936fec",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/evidence_manifest_irm_1625q2_lviv_nd161.json",
     "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1625q2_lviv_nd161.json",
     "sha256": "d2f944b668743cef17e9397e5b767b01bca99ade0966b04005e41150b8b69ea3",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/evidence_manifest_irm_1625q2_razum92.json",
     "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1625q2_razum92.json",
     "sha256": "33ddbe23a93c2cd8480a60c63a6b7bb61d41e100a22c9267aa931a326bf93079",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/evidence_manifest_irm_1625q2_tarasii_oidr248.json",
     "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1625q2_tarasii_oidr248.json",
     "sha256": "1200071e41ff6e49ccaf92a3bf5813faa6eaf48933c2245382c8507e19ed00e3",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/evidence_manifest_irm_1625q2_vanevychi_bn12054.json",
     "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1625q2_vanevychi_bn12054.json",
     "sha256": "92f3ac968445d5933a1a31e5e98345cea1c66970fb3df05270e2404ec898635f",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/evidence_manifest_irm_1625q2_verkhrata_bn12053.json",
     "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1625q2_verkhrata_bn12053.json",
     "sha256": "5db0b19ba895ec7b4c8cecc5791d444ae2156b77444915b55896f35c6e29d8a1",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/evidence_manifest_irm_1625q2_warsaw_bn12052.json",
     "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1625q2_warsaw_bn12052.json",
     "sha256": "b94ade7d068429f494953b1d814602762bbb28a7ec944c24ecbfcc46f9ce225d",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -9114,11 +9192,12 @@
     "timestamp": "2026-11-24T17:47:59.180851+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/evidence_manifest_irm_1630_bruslenovsky_bn12055.json",
     "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1630_bruslenovsky_bn12055.json",
     "sha256": "66be497bc71a5112b318b1ff59d5b630ce81216500a8718b855f2a36b46cf13d",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -9128,18 +9207,20 @@
     "timestamp": "2026-11-24T17:47:59.180851+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/evidence_manifest_irm_1632_lviv_ntsh330.json",
     "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1632_lviv_ntsh330.json",
     "sha256": "9c094fa967eb2dfc8bed212cee908df642e1545432903845c25156ba0fe6aeb0",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/evidence_manifest_irm_1639_domashiv_bn12056.json",
     "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1639_domashiv_bn12056.json",
     "sha256": "654ff23be919b47a4c1c87259cc40246a0008ffba3aa8048f18609a6a61ae634",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -9149,18 +9230,20 @@
     "timestamp": "2026-11-24T17:47:59.180851+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/evidence_manifest_irm_1650q3_belarus_f19117.json",
     "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1650q3_belarus_f19117.json",
     "sha256": "3154555bb4cc24c007bd3c374fd871aadf3c5d65f83395ab8cf4488baea857dc",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/evidence_manifest_irm_1654_andruzky_razum90.json",
     "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1654_andruzky_razum90.json",
     "sha256": "f2c7ad45b3dea339bc6e1b779ac4a44c69a4b2474219aef0de97231cff8482c3",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -9205,11 +9288,12 @@
     "timestamp": "2026-11-24T17:47:59.180851+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/evidence_manifest_irm_1700s_tegliv_lim92.json",
     "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1700s_tegliv_lim92.json",
     "sha256": "f26321055673309c3201f7b2b91f9ad45f9f493e715a28b278c67790de311338",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -9275,18 +9359,20 @@
     "timestamp": "2026-11-24T17:47:59.180851+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/evidence_manifest_irm_c1649_mezhyhirya.json",
     "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_c1649_mezhyhirya.json",
     "sha256": "3eedda7fb5baed5b519bf848c103acee16589fd077c89818a72739cc1ca0f90a",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/evidence_manifest_irm_c1649_zhyrovychi.json",
     "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_c1649_zhyrovychi.json",
     "sha256": "be5a3f12c3d6a23117ee023c5b08c454c7309f9a3c6f8d30870d993ef26fa8b7",
-    "timestamp": "2026-11-24T17:47:59.180851+00:00"
+    "timestamp": "2026-11-24T17:47:59.180851+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "pdf_deduplicate_evict_internal",
@@ -9382,11 +9468,12 @@
     "timestamp": "2026-11-24T18:10:28.369954+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1590s_lviv_mv50_parsed.json",
     "dest": "Data/irm_1590s_lviv_mv50_parsed.json",
     "sha256": "dc9c3229c394386ffe3e195edaa97d6ba2ec2513a255f885d6deb0a9f5b8bab1",
-    "timestamp": "2026-11-24T18:10:28.369954+00:00"
+    "timestamp": "2026-11-24T18:10:28.369954+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -9396,53 +9483,60 @@
     "timestamp": "2026-11-24T18:10:28.369954+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1625q2_lviv_ba28_parsed.json",
     "dest": "Data/irm_1625q2_lviv_ba28_parsed.json",
     "sha256": "80d72721da6251dae90372a3c1d00fa791fb8704bf46aa67e1332afc71a2e706",
-    "timestamp": "2026-11-24T18:10:28.369954+00:00"
+    "timestamp": "2026-11-24T18:10:28.369954+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1625q2_lviv_nd161_parsed.json",
     "dest": "Data/irm_1625q2_lviv_nd161_parsed.json",
     "sha256": "c6830df1bceb311015a336f72f8587ec1b397fc8effd309c3662e0821342f03e",
-    "timestamp": "2026-11-24T18:10:28.369954+00:00"
+    "timestamp": "2026-11-24T18:10:28.369954+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1625q2_razum92_parsed.json",
     "dest": "Data/irm_1625q2_razum92_parsed.json",
     "sha256": "8f0ebcf4fffaefdd4d757819b1e78cca4338b99772529420eff76148d195dea2",
-    "timestamp": "2026-11-24T18:10:28.369954+00:00"
+    "timestamp": "2026-11-24T18:10:28.369954+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1625q2_tarasii_oidr248_parsed.json",
     "dest": "Data/irm_1625q2_tarasii_oidr248_parsed.json",
     "sha256": "ac320216684d739404d96ae8567fc58b8e4282a7ea329b70a6c5f4fec530354b",
-    "timestamp": "2026-11-24T18:10:28.369954+00:00"
+    "timestamp": "2026-11-24T18:10:28.369954+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1625q2_vanevychi_bn12054_parsed.json",
     "dest": "Data/irm_1625q2_vanevychi_bn12054_parsed.json",
     "sha256": "dd03fbf20ad9b27fe6842ba99c9f0567cf008593383e17439dcd9cc774d0b163",
-    "timestamp": "2026-11-24T18:10:28.369954+00:00"
+    "timestamp": "2026-11-24T18:10:28.369954+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1625q2_verkhrata_bn12053_parsed.json",
     "dest": "Data/irm_1625q2_verkhrata_bn12053_parsed.json",
     "sha256": "9842ad2d4785c2f10b25029176f5a00865fe65befc51a036a455837fa17aa160",
-    "timestamp": "2026-11-24T18:10:28.369954+00:00"
+    "timestamp": "2026-11-24T18:10:28.369954+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1625q2_warsaw_bn12052_parsed.json",
     "dest": "Data/irm_1625q2_warsaw_bn12052_parsed.json",
     "sha256": "c0efd8d1c88f1c9b44841bc335b85e885ac0dbc0db12e29b8995cb5c0ba32c08",
-    "timestamp": "2026-11-24T18:10:28.369954+00:00"
+    "timestamp": "2026-11-24T18:10:28.369954+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -9452,11 +9546,12 @@
     "timestamp": "2026-11-24T18:10:28.369954+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1630_bruslenovsky_bn12055_parsed.json",
     "dest": "Data/irm_1630_bruslenovsky_bn12055_parsed.json",
     "sha256": "e616cc8a73e6ff602335b71acdbd2ed7b2c9b4dfba79a3b36a63798f498809ce",
-    "timestamp": "2026-11-24T18:10:28.369954+00:00"
+    "timestamp": "2026-11-24T18:10:28.369954+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -9466,18 +9561,20 @@
     "timestamp": "2026-11-24T18:10:28.369954+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1632_lviv_ntsh330_parsed.json",
     "dest": "Data/irm_1632_lviv_ntsh330_parsed.json",
     "sha256": "c04b7f9a87a24a21a45da7698f828290bb3c23d14ef5dff2f45fff91801622d1",
-    "timestamp": "2026-11-24T18:10:28.369954+00:00"
+    "timestamp": "2026-11-24T18:10:28.369954+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1639_domashiv_bn12056_parsed.json",
     "dest": "Data/irm_1639_domashiv_bn12056_parsed.json",
     "sha256": "cb247de8a2f5a4746ec0afc2a64f84a894ca4b00e527366341b8fb267a3ff4ee",
-    "timestamp": "2026-11-24T18:10:28.369954+00:00"
+    "timestamp": "2026-11-24T18:10:28.369954+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -9487,39 +9584,44 @@
     "timestamp": "2026-11-24T18:10:28.369954+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1650h2_korshyliv_ntsh311_parsed.json",
     "dest": "Data/irm_1650h2_korshyliv_ntsh311_parsed.json",
     "sha256": "77c79e9f2b537d7179cc0b4fb9cdb4c116a6b13dea37ffbdf530e135fb126db5",
-    "timestamp": "2026-11-24T18:10:28.369954+00:00"
+    "timestamp": "2026-11-24T18:10:28.369954+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1650m_lapshyn_oss3688_parsed.json",
     "dest": "Data/irm_1650m_lapshyn_oss3688_parsed.json",
     "sha256": "b4fa2be498d79faf0df8ac4d665d8d4591e0daada497c3ad87233342b4fa659d",
-    "timestamp": "2026-11-24T18:10:28.369954+00:00"
+    "timestamp": "2026-11-24T18:10:28.369954+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1650q3_belarus_f19117_parsed.json",
     "dest": "Data/irm_1650q3_belarus_f19117_parsed.json",
     "sha256": "d5ac4ef2afbe38f6b4afa868b3765c8e91a5081de5fc8576b377033f7d5c1465",
-    "timestamp": "2026-11-24T18:10:28.369954+00:00"
+    "timestamp": "2026-11-24T18:10:28.369954+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1650s_manyava_nd65_parsed.json",
     "dest": "Data/irm_1650s_manyava_nd65_parsed.json",
     "sha256": "23091622ef2b08ff5d2edf486e278d18aae963bd16944224c30e7f83af78d25b",
-    "timestamp": "2026-11-24T18:10:28.369954+00:00"
+    "timestamp": "2026-11-24T18:10:28.369954+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1654_andruzky_razum90_parsed.json",
     "dest": "Data/irm_1654_andruzky_razum90_parsed.json",
     "sha256": "be290c57560b68189edc57d442297766cba4ff70f59798551f47170e939b030a",
-    "timestamp": "2026-11-24T18:10:28.369954+00:00"
+    "timestamp": "2026-11-24T18:10:28.369954+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -9564,25 +9666,28 @@
     "timestamp": "2026-11-24T18:10:28.369954+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1700_lviv_first_parsed.json",
     "dest": "Data/irm_1700_lviv_first_parsed.json",
     "sha256": "b390b2e23f7f0cef302ac669ebbec93fdf932b9fa267a1868799a277a61f3772",
-    "timestamp": "2026-11-24T18:10:28.369954+00:00"
+    "timestamp": "2026-11-24T18:10:28.369954+00:00",
+    "reconciled_note": "SGC-12 poisoned derivative shadow/argon file evicted"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1700s_tegliv_lim92_parsed.json",
     "dest": "Data/irm_1700s_tegliv_lim92_parsed.json",
     "sha256": "cb5218a92147861f9f5fa44a92b619e8360db262833fbfd7721acbc0be6e5876",
-    "timestamp": "2026-11-24T18:10:28.369954+00:00"
+    "timestamp": "2026-11-24T18:10:28.369954+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1709_lviv_print_parsed.json",
     "dest": "Data/irm_1709_lviv_print_parsed.json",
     "sha256": "385c94d2eba798404f23fed74ad9161da42e393bc6dcc244cb46877055130e18",
-    "timestamp": "2026-11-24T18:10:28.369954+00:00"
+    "timestamp": "2026-11-24T18:10:28.369954+00:00",
+    "reconciled_note": "SGC-12 poisoned derivative shadow/argon file evicted"
   },
   {
     "action_type": "codex_db_promote",
@@ -9641,18 +9746,20 @@
     "timestamp": "2026-11-24T18:10:28.369954+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_c1649_mezhyhirya_parsed.json",
     "dest": "Data/irm_c1649_mezhyhirya_parsed.json",
     "sha256": "a47bc4953481622da668a154db41b10aa5a2e922c8eebe3f2a112f9b4dadf9c1",
-    "timestamp": "2026-11-24T18:10:28.369954+00:00"
+    "timestamp": "2026-11-24T18:10:28.369954+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_c1649_zhyrovychi_parsed.json",
     "dest": "Data/irm_c1649_zhyrovychi_parsed.json",
     "sha256": "c08f6e30ec329ff1910e0f6bff7ebde13f82d9ea64665786677969b2add46974",
-    "timestamp": "2026-11-24T18:10:28.369954+00:00"
+    "timestamp": "2026-11-24T18:10:28.369954+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "monument_ingest",
@@ -9743,11 +9850,12 @@
     "timestamp": "2026-11-25T16:54:57.279351+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1590s_lviv_mv50_parsed.json",
     "dest": "Data/irm_1590s_lviv_mv50_parsed.json",
     "sha256": "dc9c3229c394386ffe3e195edaa97d6ba2ec2513a255f885d6deb0a9f5b8bab1",
-    "timestamp": "2026-11-25T16:54:57.279351+00:00"
+    "timestamp": "2026-11-25T16:54:57.279351+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -9757,53 +9865,60 @@
     "timestamp": "2026-11-25T16:54:57.279351+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1625q2_lviv_ba28_parsed.json",
     "dest": "Data/irm_1625q2_lviv_ba28_parsed.json",
     "sha256": "80d72721da6251dae90372a3c1d00fa791fb8704bf46aa67e1332afc71a2e706",
-    "timestamp": "2026-11-25T16:54:57.279351+00:00"
+    "timestamp": "2026-11-25T16:54:57.279351+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1625q2_lviv_nd161_parsed.json",
     "dest": "Data/irm_1625q2_lviv_nd161_parsed.json",
     "sha256": "c6830df1bceb311015a336f72f8587ec1b397fc8effd309c3662e0821342f03e",
-    "timestamp": "2026-11-25T16:54:57.279351+00:00"
+    "timestamp": "2026-11-25T16:54:57.279351+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1625q2_razum92_parsed.json",
     "dest": "Data/irm_1625q2_razum92_parsed.json",
     "sha256": "8f0ebcf4fffaefdd4d757819b1e78cca4338b99772529420eff76148d195dea2",
-    "timestamp": "2026-11-25T16:54:57.279351+00:00"
+    "timestamp": "2026-11-25T16:54:57.279351+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1625q2_tarasii_oidr248_parsed.json",
     "dest": "Data/irm_1625q2_tarasii_oidr248_parsed.json",
     "sha256": "ac320216684d739404d96ae8567fc58b8e4282a7ea329b70a6c5f4fec530354b",
-    "timestamp": "2026-11-25T16:54:57.279351+00:00"
+    "timestamp": "2026-11-25T16:54:57.279351+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1625q2_vanevychi_bn12054_parsed.json",
     "dest": "Data/irm_1625q2_vanevychi_bn12054_parsed.json",
     "sha256": "dd03fbf20ad9b27fe6842ba99c9f0567cf008593383e17439dcd9cc774d0b163",
-    "timestamp": "2026-11-25T16:54:57.279351+00:00"
+    "timestamp": "2026-11-25T16:54:57.279351+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1625q2_verkhrata_bn12053_parsed.json",
     "dest": "Data/irm_1625q2_verkhrata_bn12053_parsed.json",
     "sha256": "9842ad2d4785c2f10b25029176f5a00865fe65befc51a036a455837fa17aa160",
-    "timestamp": "2026-11-25T16:54:57.279351+00:00"
+    "timestamp": "2026-11-25T16:54:57.279351+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1625q2_warsaw_bn12052_parsed.json",
     "dest": "Data/irm_1625q2_warsaw_bn12052_parsed.json",
     "sha256": "c0efd8d1c88f1c9b44841bc335b85e885ac0dbc0db12e29b8995cb5c0ba32c08",
-    "timestamp": "2026-11-25T16:54:57.279351+00:00"
+    "timestamp": "2026-11-25T16:54:57.279351+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -9813,11 +9928,12 @@
     "timestamp": "2026-11-25T16:54:57.279351+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1630_bruslenovsky_bn12055_parsed.json",
     "dest": "Data/irm_1630_bruslenovsky_bn12055_parsed.json",
     "sha256": "e616cc8a73e6ff602335b71acdbd2ed7b2c9b4dfba79a3b36a63798f498809ce",
-    "timestamp": "2026-11-25T16:54:57.279351+00:00"
+    "timestamp": "2026-11-25T16:54:57.279351+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -9827,18 +9943,20 @@
     "timestamp": "2026-11-25T16:54:57.279351+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1632_lviv_ntsh330_parsed.json",
     "dest": "Data/irm_1632_lviv_ntsh330_parsed.json",
     "sha256": "c04b7f9a87a24a21a45da7698f828290bb3c23d14ef5dff2f45fff91801622d1",
-    "timestamp": "2026-11-25T16:54:57.279351+00:00"
+    "timestamp": "2026-11-25T16:54:57.279351+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1639_domashiv_bn12056_parsed.json",
     "dest": "Data/irm_1639_domashiv_bn12056_parsed.json",
     "sha256": "cb247de8a2f5a4746ec0afc2a64f84a894ca4b00e527366341b8fb267a3ff4ee",
-    "timestamp": "2026-11-25T16:54:57.279351+00:00"
+    "timestamp": "2026-11-25T16:54:57.279351+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -9848,39 +9966,44 @@
     "timestamp": "2026-11-25T16:54:57.279351+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1650h2_korshyliv_ntsh311_parsed.json",
     "dest": "Data/irm_1650h2_korshyliv_ntsh311_parsed.json",
     "sha256": "77c79e9f2b537d7179cc0b4fb9cdb4c116a6b13dea37ffbdf530e135fb126db5",
-    "timestamp": "2026-11-25T16:54:57.279351+00:00"
+    "timestamp": "2026-11-25T16:54:57.279351+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1650m_lapshyn_oss3688_parsed.json",
     "dest": "Data/irm_1650m_lapshyn_oss3688_parsed.json",
     "sha256": "b4fa2be498d79faf0df8ac4d665d8d4591e0daada497c3ad87233342b4fa659d",
-    "timestamp": "2026-11-25T16:54:57.279351+00:00"
+    "timestamp": "2026-11-25T16:54:57.279351+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1650q3_belarus_f19117_parsed.json",
     "dest": "Data/irm_1650q3_belarus_f19117_parsed.json",
     "sha256": "d5ac4ef2afbe38f6b4afa868b3765c8e91a5081de5fc8576b377033f7d5c1465",
-    "timestamp": "2026-11-25T16:54:57.279351+00:00"
+    "timestamp": "2026-11-25T16:54:57.279351+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1650s_manyava_nd65_parsed.json",
     "dest": "Data/irm_1650s_manyava_nd65_parsed.json",
     "sha256": "23091622ef2b08ff5d2edf486e278d18aae963bd16944224c30e7f83af78d25b",
-    "timestamp": "2026-11-25T16:54:57.279351+00:00"
+    "timestamp": "2026-11-25T16:54:57.279351+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1654_andruzky_razum90_parsed.json",
     "dest": "Data/irm_1654_andruzky_razum90_parsed.json",
     "sha256": "be290c57560b68189edc57d442297766cba4ff70f59798551f47170e939b030a",
-    "timestamp": "2026-11-25T16:54:57.279351+00:00"
+    "timestamp": "2026-11-25T16:54:57.279351+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -9925,25 +10048,28 @@
     "timestamp": "2026-11-25T16:54:57.279351+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1700_lviv_first_parsed.json",
     "dest": "Data/irm_1700_lviv_first_parsed.json",
     "sha256": "b390b2e23f7f0cef302ac669ebbec93fdf932b9fa267a1868799a277a61f3772",
-    "timestamp": "2026-11-25T16:54:57.279351+00:00"
+    "timestamp": "2026-11-25T16:54:57.279351+00:00",
+    "reconciled_note": "SGC-12 poisoned derivative shadow/argon file evicted"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1700s_tegliv_lim92_parsed.json",
     "dest": "Data/irm_1700s_tegliv_lim92_parsed.json",
     "sha256": "cb5218a92147861f9f5fa44a92b619e8360db262833fbfd7721acbc0be6e5876",
-    "timestamp": "2026-11-25T16:54:57.279351+00:00"
+    "timestamp": "2026-11-25T16:54:57.279351+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1709_lviv_print_parsed.json",
     "dest": "Data/irm_1709_lviv_print_parsed.json",
     "sha256": "385c94d2eba798404f23fed74ad9161da42e393bc6dcc244cb46877055130e18",
-    "timestamp": "2026-11-25T16:54:57.279351+00:00"
+    "timestamp": "2026-11-25T16:54:57.279351+00:00",
+    "reconciled_note": "SGC-12 poisoned derivative shadow/argon file evicted"
   },
   {
     "action_type": "codex_db_promote",
@@ -10002,25 +10128,28 @@
     "timestamp": "2026-11-25T16:54:57.279351+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_c1649_mezhyhirya_parsed.json",
     "dest": "Data/irm_c1649_mezhyhirya_parsed.json",
     "sha256": "a47bc4953481622da668a154db41b10aa5a2e922c8eebe3f2a112f9b4dadf9c1",
-    "timestamp": "2026-11-25T16:54:57.279351+00:00"
+    "timestamp": "2026-11-25T16:54:57.279351+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_c1649_zhyrovychi_parsed.json",
     "dest": "Data/irm_c1649_zhyrovychi_parsed.json",
     "sha256": "c08f6e30ec329ff1910e0f6bff7ebde13f82d9ea64665786677969b2add46974",
-    "timestamp": "2026-11-25T16:54:57.279351+00:00"
+    "timestamp": "2026-11-25T16:54:57.279351+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1625q2_minsk_091309_parsed.json",
     "dest": "Data/irm_1625q2_minsk_091309_parsed.json",
     "sha256": "46573209e94b2d2c59a66abc6463c489b6d69b4761f2b4c2130c2dcbd3abc315",
-    "timestamp": "2026-11-27T01:44:53.527575+00:00"
+    "timestamp": "2026-11-27T01:44:53.527575+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -10030,11 +10159,12 @@
     "timestamp": "2026-11-27T01:44:53.527575+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1650s_kyiv_kp788_parsed.json",
     "dest": "Data/irm_1650s_kyiv_kp788_parsed.json",
     "sha256": "a6ffd9e44c19426ca9fc4e093675cdeb27ea6f5c5a1d5b649a4c0ab314925754",
-    "timestamp": "2026-11-27T01:44:53.527575+00:00"
+    "timestamp": "2026-11-27T01:44:53.527575+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -10044,32 +10174,36 @@
     "timestamp": "2026-11-27T01:44:53.527575+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1753_kyiv_print_parsed.json",
     "dest": "Data/irm_1753_kyiv_print_parsed.json",
     "sha256": "7e8625092d3fd62237963291a5266e97e46b62c2766792301842eeb2e362fd92",
-    "timestamp": "2026-11-27T01:44:53.527575+00:00"
+    "timestamp": "2026-11-27T01:44:53.527575+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1757_lviv_print_parsed.json",
     "dest": "Data/irm_1757_lviv_print_parsed.json",
     "sha256": "f70eddf9f33ddde5e034dd94cdd1efcc7336356304e16a0d8909740094dd63e0",
-    "timestamp": "2026-11-27T01:44:53.527575+00:00"
+    "timestamp": "2026-11-27T01:44:53.527575+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/irm_1792_pochaiv_print_parsed.json",
     "dest": "Data/irm_1792_pochaiv_print_parsed.json",
     "sha256": "9d32735f76d2f80ee8f40ea9c98971aec44a28dd91fbae195bcc924d2098c5f3",
-    "timestamp": "2026-11-27T01:44:53.527575+00:00"
+    "timestamp": "2026-11-27T01:44:53.527575+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/lit_1893_lviv_kipriyan_parsed.json",
     "dest": "Data/lit_1893_lviv_kipriyan_parsed.json",
     "sha256": "4f135062d2917d8bd00255f22ac077182bce156453f3e011a18570000d099cf2",
-    "timestamp": "2026-11-27T01:44:53.527575+00:00"
+    "timestamp": "2026-11-27T01:44:53.527575+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -10086,11 +10220,12 @@
     "timestamp": "2026-11-27T01:44:53.527575+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/evidence_manifest_irm_1625q2_minsk_091309.json",
     "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1625q2_minsk_091309.json",
     "sha256": "fe169d0aede66dd0424bef6308a1c4c483420f08d1c32574bd21bf03f16ac73c",
-    "timestamp": "2026-11-27T01:44:53.527575+00:00"
+    "timestamp": "2026-11-27T01:44:53.527575+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -10100,11 +10235,12 @@
     "timestamp": "2026-11-27T01:44:53.527575+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/evidence_manifest_irm_1650s_kyiv_kp788.json",
     "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1650s_kyiv_kp788.json",
     "sha256": "80cc28f580a2df7bbe92909129acaae3dc21188f375ab8ebad06dfa42135d54d",
-    "timestamp": "2026-11-27T01:44:53.527575+00:00"
+    "timestamp": "2026-11-27T01:44:53.527575+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
@@ -10128,32 +10264,36 @@
     "timestamp": "2026-11-27T01:44:53.527575+00:00"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/evidence_manifest_irm_1753_kyiv_print.json",
     "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1753_kyiv_print.json",
     "sha256": "a90e3f7dce5e22cb5f082c8b09b45f90931a67a08dc62235aa24556a8c4ff72a",
-    "timestamp": "2026-11-27T01:44:53.527575+00:00"
+    "timestamp": "2026-11-27T01:44:53.527575+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/evidence_manifest_irm_1757_lviv_print.json",
     "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1757_lviv_print.json",
     "sha256": "d2e6983445fd8f9bae526b3cf37ce44b959aa8a6a78f5fb833d2ac5077acfaa7",
-    "timestamp": "2026-11-27T01:44:53.527575+00:00"
+    "timestamp": "2026-11-27T01:44:53.527575+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/evidence_manifest_irm_1792_pochaiv_print.json",
     "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1792_pochaiv_print.json",
     "sha256": "eb9231b8b59fc44f74e24633c4b85f870e4c89a16bf7142604d70014c2a32936",
-    "timestamp": "2026-11-27T01:44:53.527575+00:00"
+    "timestamp": "2026-11-27T01:44:53.527575+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
-    "action_type": "codex_db_promote",
+    "action_type": "codex_db_promote_evicted_stage_a1",
     "src": "Data/Inbox/evidence_manifest_lit_1893_lviv_kipriyan.json",
     "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_lit_1893_lviv_kipriyan.json",
     "sha256": "b583da196f6878f8fea6cd41b648bd2af1beda1ea583032e93f72c1b86f6a4bc",
-    "timestamp": "2026-11-27T01:44:53.527575+00:00"
+    "timestamp": "2026-11-27T01:44:53.527575+00:00",
+    "reconciled_note": "Stage-A1 untainted deduplication/eviction"
   },
   {
     "action_type": "codex_db_promote",
