@@ -109,9 +109,40 @@ def test_cantor_dashboard_synodal_footnotes_filter_contract():
     # 1. Verify View Office dropdown contains "Synodal Footnotes" option
     assert '<option value="Synodal Footnotes">Synodal Footnotes &amp; Notes</option>' in index_html
 
-    # 2. Verify getGenericServiceName and getServiceOrderWeight in main.js map FOOTNOTE / SYNODAL / NOTES -> "Synodal Footnotes"
-    assert 'return "Synodal Footnotes";' in main_js
-    assert 'order.push("Synodal Footnotes");' in main_js
+    # 2. Verify server-side ResolvedDayAST (engine/ir_schema.py) maps FOOTNOTE / SYNODAL / NOTES -> "Synodal Footnotes"
+    #    and declarative main.js filters & renders the server-emitted AST without legacy Markdown scraping (DO-08)
+    from engine.ir_schema import (
+        _SERVICE_ORDER,
+        _generic_service_name,
+        _service_order_weight,
+        build_resolved_day_ast,
+    )
+
+    assert "Synodal Footnotes" in _SERVICE_ORDER
+    assert _generic_service_name("SYNODAL FOOTNOTES & ALTERNATIVE PRACTICES (DOLNYTSKY TYPIKON)") == "Synodal Footnotes"
+    assert _generic_service_name("FOOTNOTE") == "Synodal Footnotes"
+    assert _generic_service_name("COLLISION NOTES") == "Synodal Footnotes"
+    assert _service_order_weight("Synodal Footnotes") == _SERVICE_ORDER.index("Synodal Footnotes")
+
+    eng = RuthenianEngine(base_dir=".", load_atomic_corpus=False)
+    gen = TypikonDigestGenerator(eng)
+    ctx_nat = eng.get_liturgical_context(date(2026, 12, 25))
+    rub_nat = eng.resolve_rubrics(ctx_nat)
+    md_nat = gen.generate(ctx_nat, rub_nat, mode="full")
+    ast_nat = build_resolved_day_ast(
+        engine=eng,
+        context=ctx_nat,
+        rubrics=rub_nat,
+        digest=md_nat,
+        booklet="",
+        katavasia=eng.resolve_katavasia(ctx_nat),
+    )
+    synodal_sections = [s for s in ast_nat["sections"] if s.get("generic_name") == "Synodal Footnotes"]
+    assert len(synodal_sections) >= 1, "Expected ResolvedDayAST to emit a 'Synodal Footnotes' section on Nativity"
+    assert len(ast_nat.get("synodal_footnotes", [])) >= 1, "Expected structured synodal_footnotes entries in ResolvedDayAST"
+
+    assert 'selected === "Synodal Footnotes"' in main_js
+    assert 'filterAstSectionsByOffice' in main_js
     assert 'No Synodal footnotes or collision notes are appointed on this day.' in main_js
 
     # 3. Verify 0 duplicate method definitions across all digest/**/*.py files via AST
