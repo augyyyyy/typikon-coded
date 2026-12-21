@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "baseline_date": "2026-12-21",
+  "corpus_mode": "STANDALONE_GIT_TRACKED",
+  "python_version": "3.14.2",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "cold_init_ms": 336.363,
+  "cold_init_peak_rss_mb": 183.36,
+  "p50_ms": 25.945,
+  "p95_ms": 38.724,
+  "max_ms": 44.543,
+  "mean_ms": 27.662,
+  "total_365_s": 10.097,
+  "peak_rss_mb": 184.21,
+  "anchor_12_dates": {
+    "dates": [
+      "2026-01-06",
+      "2026-03-25",
+      "2026-03-29",
+      "2026-04-03",
+      "2026-04-05",
+      "2026-05-24",
+      "2026-08-06",
+      "2026-08-15",
+      "2026-09-10",
+      "2026-10-25",
+      "2026-12-06",
+      "2026-12-25"
+    ],
+    "count": 12,
+    "p50_ms": 35.622,
+    "p95_ms": 51.69,
+    "max_ms": 51.69,
+    "mean_ms": 32.254,
+    "total_s": 0.387
+  },
+  "sweep_365": {
+    "count": 365,
+    "p50_ms": 25.945,
+    "p95_ms": 38.724,
+    "max_ms": 44.543,
+    "mean_ms": 27.662,
+    "total_s": 10.097
+  },
+  "regression_bounds": {
+    "max_cold_init_ms": 10000.0,
+    "max_p95_ms": 500.0,
+    "max_total_365_s": 45.0,
+    "max_peak_rss_mb": 600.0
+  }
+}

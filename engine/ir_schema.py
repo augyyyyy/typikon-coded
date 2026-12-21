@@ -681,10 +681,15 @@ def _resolve_service_combination(engine: Any, context: dict[str, Any], rubrics: 
     )
     dolnytsky_rank = str(context.get("dolnytsky_rank") or "").upper()
     feast_level = str(context.get("feast_level") or "").lower()
+    period = str(context.get("period") or "").lower()
+    is_non_feast_period = (
+        bool(context.get("is_afterfeast") or context.get("is_forefeast"))
+        or period in ("forefeast", "afterfeast", "apodosis")
+    )
     is_vigil_rank_feast = (
         rank_code in ("[LORD]", "[MOG]", "[VIGIL]")
         or dolnytsky_rank in ("LORD", "THEOTOKOS", "VIGIL")
-        or feast_level in ("lord", "theotokos")
+        or (feast_level in ("lord", "theotokos") and not is_non_feast_period)
     )
     has_vigil_template = (
         v_type in ("great_vespers_vigil", "vespers_with_vigil")
