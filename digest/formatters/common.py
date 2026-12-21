@@ -53,7 +53,13 @@ class CommonFormatterMixin:
         if is_pure_great_feast_lit and len(parts) >= 3 and parts[-2].startswith("Glory... ") and parts[-1].startswith("Both now... "):
             g_lbl = parts[-2][len("Glory... "):]
             parts = parts[:-2] + [f"Glory, Both now: {g_lbl}"]
+        if not parts:
+            return ""
         return "; ".join(parts) + "."
+
+
+    def _format_resolve_litiya_stichera(self, res, context):
+        return self._format_resolve_litya_content(res, context)
 
 
     def _format_resolve_aposticha(self, res, context):

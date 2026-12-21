@@ -392,8 +392,8 @@ def test_mutant_killer_100_percent_detection(monkeypatch):
     _expect_kill(lambda: _assert_12_slots(date(2027, 1, 10)))
     monkeypatch.setattr(engine, "resolve_liturgy_readings", orig_lr)
 
-    # 62. Digest formatter leaks "Heirmos of the last canon" on Dec 24 during Nativity Katavasia season
-    monkeypatch.setattr(engine, "generate_typikon_digest", lambda c, r, mode="full": orig_dig(c, r, mode=mode) + "\nKatavasia: Heirmos of the last canon after Odes 3, 6, 8, and 9.")
+    # 62. Digest formatter leaks "Irmos of the last canon" on Dec 24 during Nativity Katavasia season
+    monkeypatch.setattr(engine, "generate_typikon_digest", lambda c, r, mode="full": orig_dig(c, r, mode=mode) + "\nKatavasia: Irmos of the last canon after Odes 3, 6, 8, and 9.")
     _expect_kill(lambda: _assert_5_surfaces(date(2026, 12, 24)))
 
     # 63. Digest formatter renders "## GREAT VESPERS" on Christmas Day instead of Great Compline Vigil

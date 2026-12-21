@@ -1012,14 +1012,14 @@ class DigestGeneratorBase:
         res = res.replace("Exaposteilaria", "Exapostilaria")
         res = res.replace("exaposteilaria", "exapostilaria")
         
-        # Standardize Heirmos spelling (Royal Doors standard)
+        # Standardize Irmos spelling (UGCC Royal Doors standard — HD-05)
         import re
-        res = re.sub(r'\bIrmos\b', 'Heirmos', res)
-        res = re.sub(r'\birmos\b', 'heirmos', res)
-        res = re.sub(r'\bIrmoi\b', 'Heirmoi', res)
-        res = re.sub(r'\birmoi\b', 'heirmoi', res)
-        res = re.sub(r'\bIrmologion\b', 'Heirmologion', res)
-        res = re.sub(r'\birmologion\b', 'heirmologion', res)
+        res = re.sub(r'\bHeirmos\b', 'Irmos', res)
+        res = re.sub(r'\bheirmos\b', 'irmos', res)
+        res = re.sub(r'\bHeirmoi\b', 'Irmoi', res)
+        res = re.sub(r'\bheirmoi\b', 'irmoi', res)
+        res = re.sub(r'\bHeirmologion\b', 'Irmologion', res)
+        res = re.sub(r'\bheirmologion\b', 'irmologion', res)
         
         # Standardize Litiya and Gradual spelling (Royal Doors standard)
         res = re.sub(r'\bLytia\b', 'Litiya', res)
@@ -2514,20 +2514,36 @@ class DigestGeneratorBase:
                                 
                         canon_order = ", then the ".join(deduped_sources)
                         suppress_oct = enriched.get("suppress_octoechos", False)
-                        irmos_source = "Heirmos from the Feast" if suppress_oct else "Heirmos from the Octoechos"
+                        irmos_source = "Irmos from the Feast" if suppress_oct else "Irmos from the Octoechos"
                         digest.append(f"**Canon:** We sing the canon of the {canon_order}. At each ode: {irmos_source}; troparia with refrains; Glory... both now.")
                         digest.append("")
-                        digest.append("**After Ode III:** Sessional hymns; Glory... both now... Theotokion.")
-                        digest.append("")
-                        digest.append("**After Ode VI:** Kontakion and Ikos.")
-                        digest.append("")
+                        _ode3_resolved = self.engine.resolve_canon_interludes(3, enriched)
+                        _ode3_line = self._format_canon_interludes_ode_3(enriched)
+                        if not _ode3_line and isinstance(_ode3_resolved, dict) and _ode3_resolved.get("components"):
+                            _ode3_notes = "; ".join(
+                                str(c.get("note") or c.get("id") or "") for c in _ode3_resolved["components"] if c
+                            )
+                            _ode3_line = f"**After Ode III:** {_ode3_notes}."
+                        if _ode3_line:
+                            digest.append(_ode3_line)
+                            digest.append("")
+                        _ode6_resolved = self.engine.resolve_canon_interludes(6, enriched)
+                        _ode6_line = self._format_canon_interludes_ode_6(enriched)
+                        if not _ode6_line and isinstance(_ode6_resolved, dict) and _ode6_resolved.get("components"):
+                            _ode6_notes = "; ".join(
+                                str(c.get("note") or c.get("id") or "") for c in _ode6_resolved["components"] if c
+                            )
+                            _ode6_line = f"**After Ode VI:** {_ode6_notes}."
+                        if _ode6_line:
+                            digest.append(_ode6_line)
+                            digest.append("")
                         
                         try:
                             res = self.engine.resolve_magnificat(enriched)
                             if res and res.get("type") == "festal_magnificat":
-                                digest.append("**At Ode IX:** We do not sing 'More honorable than the Cherubim' nor the Magnification ('My soul magnifies the Lord'), but we sing the Festal Refrains and the Heirmos of Ode IX of the Feast.  ")
+                                digest.append("**At Ode IX:** We do not sing 'More honorable than the Cherubim' nor the Magnification ('My soul magnifies the Lord'), but we sing the Festal Refrains and the Irmos of Ode IX of the Feast.  ")
                             elif res and res.get("type") == "suppressed_magnificat":
-                                digest.append("**After Ode VIII:** We sing 'We praise, we bless, we worship the Lord...'; at Ode IX we do not sing 'More honorable' but immediately the Heirmos of the Feast.  ")
+                                digest.append("**After Ode VIII:** We sing 'We praise, we bless, we worship the Lord...'; at Ode IX we do not sing 'More honorable' but immediately the Irmos of the Feast.  ")
                             else:
                                 digest.append("**At Ode IX:** We sing the Magnification.  ")
                         except Exception:

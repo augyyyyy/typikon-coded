@@ -37,6 +37,7 @@ To prevent terminology drift between different translation layers, the engine en
 * **Sessional Hymn / Sessional Hymns** (Accepted: Kathisma Reading / Kathisma. Deprecated/Banned: *Sedalion*, *Kathisma & Small Litany*).
 * **Gradual Hymn / Gradual Hymns** (Accepted: Gradual Hymn Antiphon. Deprecated/Banned: *Stepenna*, *Antiphons of the Gradual*).
 * **Exapostilarion / Exapostilaria** (Accepted: Hymn of Light, Hymn of Light (Gospel). Deprecated/Banned: *Svetilen*, *Lamp-Lighting Psalms*).
+* **Irmos / Irmoi / Irmologion** (UGCC Royal Doors standard — HD-05. Deprecated/Banned: *Heirmos*, *Heirmoi*, *Heirmologion*).
 * **Communion Hymn** (Accepted: Communion Verse. Deprecated/Banned: *Koinonikon*).
 * **At Psalm 140 (Lord, I Call)** (Deprecated/Banned: *Lord, I have cried*, *At Psalm*).
 * **Aposticha** (Accepted: At the Aposticha. Deprecated/Banned: *Apostikh*).

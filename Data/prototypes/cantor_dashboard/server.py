@@ -104,6 +104,7 @@ try:
     from engine import RuthenianEngine
 except ImportError:
     from engine.core import RuthenianEngine
+from engine.ir_schema import build_resolved_day_ast, _parse_booklet_sections
 
 PORT = int(os.environ.get("PORT", 8080))
 
@@ -803,6 +804,7 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
                 }
                 self.send_json_response({
                     "booklet": booklet,
+                    "booklet_sections": _parse_booklet_sections(booklet),
                     "recension_meta": recension_meta,
                 })
                 return
@@ -842,12 +844,23 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
             # Add resolved service title to context
             serializable_context["service_title"] = engine.resolve_service_title(context, rubrics)
             matins_canon_blueprint = engine.resolve_matins_canon_blueprint(context)
+            resolved_day_ast = build_resolved_day_ast(
+                engine=engine,
+                context=context,
+                rubrics=rubrics,
+                digest=digest,
+                booklet=booklet,
+                fasting=fasting,
+                vestment=vestment,
+                katavasia=katavasia,
+            )
 
             response = {
                 "context": serializable_context,
                 "fasting": fasting,
                 "katavasia": katavasia,
                 "matins_canon_blueprint": matins_canon_blueprint,
+                "resolved_day_ast": resolved_day_ast,
                 "ceremonial": {
                     "vestment": vestment,
                     "prostrations": prostrations_info,

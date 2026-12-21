@@ -486,24 +486,3 @@ class VespersFormatterMixin:
         )
 
 
-    def _format_resolve_litya_content(self, res, context):
-        if not isinstance(res, dict) or not res.get("included"):
-            return ""
-        fname = self._get_feast_display_name(context, form="short")
-        stich_parts = []
-        for s in res.get("stichera", []):
-            qty = s.get("qty", "all")
-            typ = str(s.get("type", ""))
-            if "feast" in typ:
-                stich_parts.append(f"{qty} Idiomela Stichera of {fname}")
-            else:
-                sname = self._get_saint_display_name(context, 0, form="short")
-                stich_parts.append(f"{qty} Stichera of {sname}")
-        joined = ", and ".join(stich_parts) if stich_parts else f"Idiomela Stichera of {fname}"
-        return f"**At the Litiya:** Procession to the narthex; we sing {joined}; Glory, Both now: Doxastikon of {fname}."
-
-
-    def _format_resolve_litiya_stichera(self, res, context):
-        return self._format_resolve_litya_content(res, context)
-
-

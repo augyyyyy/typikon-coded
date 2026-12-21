@@ -357,9 +357,9 @@ def compare_five_surfaces(
             if "BASIL" not in h2_joined:
                 violations.append(f"{civil_date}: Surface 3 ({mode_lbl}) missing Vesperal St. Basil heading: {pd.h2_headings}")
 
-        # Seasonal Katavasia check: forbid "Heirmos of the last canon" on Sundays, Feasts,
+        # Seasonal Katavasia check: forbid "Irmos of the last canon" (or legacy "Heirmos of the last canon") on Sundays, Feasts,
         # Polyeleos/Vigil saints, Post-Vigil Synaxes (Dec 26, Jan 7), Apodoses, Bright Week, & Eucharist
-        # (Whereas on simple weekday afterfeasts like Jan 8-10/12-13, Dolnytsky §2.14 L682 prescribes Heirmos of the saint!)
+        # (Whereas on simple weekday afterfeasts like Jan 8-10/12-13, Dolnytsky §2.14 L682 prescribes Irmos of the saint!)
         requires_full_seasonal_katavasia = (
             oracle_spec.katavasia_family in ("nativity", "theophany", "meeting", "pascha", "ascension", "pentecost", "eucharist")
             and (
@@ -373,8 +373,8 @@ def compare_five_surfaces(
         )
         if requires_full_seasonal_katavasia:
             for kl in pd.katavasia_lines:
-                if "heirmos of the last canon" in kl.lower():
-                    violations.append(f"{civil_date}: Surface 3 ({mode_lbl}) leaked 'Heirmos of the last canon' during {oracle_spec.katavasia_family}: {kl!r}")
+                if "irmos of the last canon" in kl.lower() or "heirmos of the last canon" in kl.lower():
+                    violations.append(f"{civil_date}: Surface 3 ({mode_lbl}) leaked 'Irmos of the last canon' during {oracle_spec.katavasia_family}: {kl!r}")
 
         # Both now Dogmatikon check
         if oracle_spec.forbid_octoechos_dogmatikon_both_now:
