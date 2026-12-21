@@ -930,6 +930,17 @@ class MatinsFormatterMixin:
         )
         if is_great_feast:
             fname = self._get_feast_display_name(context, form="short")
+            m_int = int(context.get("month") or 0)
+            d_int = int(context.get("day") or 0)
+            # Dolnytsky Part III §3.4.9 L1242 (Nativity T8), §3.5.4 L1710 (Theophany T5), Part II §2.11 L573 (Dormition T8)
+            if (m_int, d_int) == (12, 25):
+                return f"**After Ode III:** Hypakoe of {fname} (Tone VIII).  "
+            if (m_int, d_int) == (1, 6):
+                return f"**After Ode III:** Hypakoe of {fname} (Tone V).  "
+            if (m_int, d_int) == (8, 15):
+                if is_sunday:
+                    return f"**After Ode III:** Resurrection Kontakion and Ikos in Tone {tone_rom}, and Hypakoe of {fname} (Tone VIII).  "
+                return f"**After Ode III:** Hypakoe of {fname} (Tone VIII).  "
             if is_sunday and (context.get("feast_level") == "theotokos" or context.get("dolnytsky_rank") == "THEOTOKOS"):
                 return f"**After Ode III:** Resurrection Kontakion and Ikos in Tone {tone_rom}, and Sessional Hymn of {fname} (twice).  "
             return f"**After Ode III:** Sessional Hymn of {fname} (twice).  "
@@ -948,6 +959,9 @@ class MatinsFormatterMixin:
                 return f"**After Ode III:** Kontakion, Ikos, and Sessional Hymn of {sname1}; Glory: Kontakion, Ikos, and Sessional Hymn of {sname2}; Both now: Theotokion from the Menaion.  "
             elif saints:
                 sname = self._get_saint_display_name(context, 0, form="full")
+                if int(context.get("month") or 0) == 12 and int(context.get("day") or 0) == 6:
+                    # Dolnytsky Part I §1.5.1.5 (L509) & Footnote [^36]: Dec 6 St. Nicholas has two Sessional Hymns
+                    return f"**After Ode III:** Kontakion, Ikos, and 1st Sessional Hymn of {sname}; Glory: 2nd Sessional Hymn of {sname}; Both now: Theotokion from the Menaion.  "
                 return f"**After Ode III:** Kontakion, Ikos, and Sessional Hymn of {sname}; Glory, Both now: Theotokion from the Menaion.  "
             return f"**After Ode III:** Hypakoe in Tone {tone_rom}.  "
         else:
@@ -1064,7 +1078,7 @@ class MatinsFormatterMixin:
             "  10. **Mark 15:43–47** (Joseph of Arimathea asks for the Body of Jesus)",
             "  11. **John 19:38–42** (The Burial of Christ by Joseph and Nicodemus)",
             "  12. **Matthew 27:62–66** (The Guard set at the Sepulchre)",
-            "**The Beatitudes** with 8 Troparia; Canon of Holy Friday (Triode by St. Cosmas); Exaposteilarion: *\"The wise thief in a single moment...\"* (3x); Praises on 4; Aposticha; Dismissal of Holy Friday."
+            "**The Beatitudes** with 8 Troparia; **Canon of Holy Friday (3-ode Triodion Canon by St. Cosmas: Odes V, VIII, IX only — no Odes III or VI)**; **After Ode V:** Kontakion & Ikos of Great Friday; Exapostilarion: *\"The wise thief in a single moment...\"* (3x); Praises on 4; Aposticha; Dismissal of Holy Friday."
         ]
         return "\n\n".join(lines)
 
@@ -1076,7 +1090,7 @@ class MatinsFormatterMixin:
             "  - 2nd Stasis: *\"Right it is to praise Thee, Giver of Life...\"*",
             "  - 3rd Stasis: *\"Every generation, O my Christ, offers praises to Thy burial...\"*",
             "**Evlogitaria of the Resurrection:** *\"Blessed are You, O Lord, teach me Your statutes... The angelic council was amazed\"*.",
-            "**Canon of Holy Saturday:** *\"Do not weep for Me, O Mother\"* (Tone VI). Katavasia: Heirmos of the same canon.",
+            "**Canon of Holy Saturday:** *\"Do not weep for Me, O Mother\"* (Tone VI). Katavasia: Irmos of the same canon.",
             "**At the Praises:** Stichera on 4 from the Triodion; Glory: Doxastikon from the Triodion; Both now: *\"Most blessed art Thou, O Virgin Theotokos\"*.",
             "**Great Doxology (sung):** Procession of the Holy Shroud (Plashchanytsia) around the church while singing the Trisagion.",
             "**Readings after the Procession:**",
@@ -1089,17 +1103,17 @@ class MatinsFormatterMixin:
         return "\n\n".join(lines)
 
     def _format_paschal_matins(self, enriched, rubrics):
-        canon_line = "**Paschal Canon of St. John of Damascus (Tone I):** *\"This is the day of Resurrection, let us be illumined, O people...\"* Katavasia: Heirmos of the same ode. At each ode, the priest censes with the Paschal greeting *\"Christ is risen!\"*"
+        canon_line = "**Paschal Canon of St. John of Damascus (Tone I):** *\"This is the day of Resurrection, let us be illumined, O people...\"* Katavasia: Irmos of the same ode. At each ode, the priest censes with the Paschal greeting *\"Christ is risen!\"*"
         if str(enriched.get("date", "")).endswith("-03-25") or enriched.get("scenario_id") == "collision_annunciation_pascha_sunday" or enriched.get("feast_id") == "annunciation" or "annunciation" in str(enriched.get("title", "")).lower():
-            canon_line = "**At the Canon:** Paschal Canon with irmos on 8 and of the Annunciation with irmos on 8. Katavasia: Heirmos of the Paschal Canon."
+            canon_line = "**At the Canon:** Paschal Canon with irmos on 8 and of the Annunciation with irmos on 8. Katavasia: Irmos of the Paschal Canon."
 
         lines = [
             "**Paschal Procession:** The clergy and faithful circle the church with candles, chanting *\"Thy Resurrection, O Christ our Savior, angels hymn in the heavens...\"*",
             "**Opening of Matins:** At the church doors: *\"Glory to the Holy, Consubstantial, Life-Creating and Undivided Trinity...\"* and the Paschal Troparion *\"Christ is risen from the dead, trampling down death by death, and upon those in the tombs bestowing life\"* (thrice by clergy, then by choir with the Paschal Verses *\"Let God arise...\"*).",
             canon_line,
-            "**Hypakoe (Tone IV):** *\"When they who were with Mary came, anticipating the dawn, and found the stone rolled away from the tomb...\"*",
-            "**Kontakion & Ikos (Tone VIII):** *\"Though You went down into the tomb, O Immortal One, yet You destroyed the power of Hades...\"*",
-            "**Exaposteilarion (thrice):** *\"Having fallen asleep in the flesh as a mortal, O King and Lord, on the third day You rose again...\"*",
+            "**After Ode III:** Hypakoe of Pascha (Tone IV): *\"When they who were with Mary came, anticipating the dawn, and found the stone rolled away from the tomb...\"*",
+            "**After Ode VI:** Kontakion & Ikos of Pascha (Tone VIII): *\"Though You went down into the tomb, O Immortal One, yet You destroyed the power of Hades...\"*; *\"Having beheld the Resurrection of Christ\"* (3x); *\"Jesus having risen from the tomb\"*.",
+            "**Exapostilarion (thrice):** *\"Having fallen asleep in the flesh as a mortal, O King and Lord, on the third day You rose again...\"*",
             "**At the Praises:** 4 Stichera of the Resurrection in Tone I, followed by the **Paschal Stichera** (*\"Let God arise... Today a sacred Pascha is revealed to us...\"*); Glory, Both now: *\"This is the day of Resurrection! Let us be illumined by the feast...\"*.",
             "**Paschal Homily of St. John Chrysostom** read by the celebrant (*\"If any man be devout and love God, let him enjoy this fair and radiant triumphal feast...\"*)."
         ]

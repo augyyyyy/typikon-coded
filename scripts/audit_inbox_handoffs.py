@@ -844,6 +844,37 @@ def _audit_cross_spoke_dispatch_dir(
 
     portal_root = base_root / "Kyivan Musicology" / "Academics" / "Wing_B_Translations_Portal"
 
+    # §7 Per-Spoke Queue Authority: map (item_key, path_key) -> verified live SHA-256 from owning
+    # <spoke_slug>_queue.json files so pinned foreign copies in cross_spoke_dispatch_queue.json
+    # do not force §7 violations by mutating Kyivan Musicology's SHA-256-pinned snapshot.
+    per_spoke_verified_artifacts: set[tuple[str, str]] = set()
+    for _jf in json_files:
+        if not _jf.name.endswith("_queue.json") or _jf.name == "cross_spoke_dispatch_queue.json":
+            continue
+        try:
+            _qo = json.loads(_jf.read_text(encoding="utf-8-sig"))
+        except Exception as _exc:  # noqa: silent-ok(malformed per-spoke queue reported in main loop below)
+            _ = _exc
+            continue
+        if not isinstance(_qo, dict):
+            continue
+        _q_items = _qo.get("wing_b_items") if isinstance(_qo.get("wing_b_items"), list) else _qo.get("items")
+        if not isinstance(_q_items, list):
+            continue
+        for _it in _q_items:
+            if not isinstance(_it, dict):
+                continue
+            _ik = _dispatch_item_key(_it)
+            for _pk, _sk in DISPATCH_ARTIFACT_PAIRS:
+                _ar = str(_it.get(_pk) or "").strip()
+                _as = str(_it.get(_sk) or "").strip()
+                if not _ar or not SHA256_RE.match(_as):
+                    continue
+                _ca = Path(_ar)
+                _aa = _ca.resolve() if _ca.is_absolute() else (base_root / _ar).resolve()
+                if _aa.is_file() and _sha256_file(_aa, sha_cache) == _as:
+                    per_spoke_verified_artifacts.add((_ik, _pk))
+
     for jfile in json_files:
         if jfile.name == "pending_archive_cids.json":
             continue
@@ -960,7 +991,10 @@ def _audit_cross_spoke_dispatch_dir(
                     if not abs_art.is_file():
                         errs.append(f"item '{ikey}': missing dispatch artifact '{art_rel}' on disk (SGC-02).")
                     else:
-                        if d_status != "COMPLETED" and _sha256_file(abs_art, sha_cache) != art_sha:
+                        superseded_by_owning_queue = (
+                            is_shared_queue and (ikey, path_key) in per_spoke_verified_artifacts
+                        )
+                        if d_status != "COMPLETED" and not superseded_by_owning_queue and _sha256_file(abs_art, sha_cache) != art_sha:
                             errs.append(
                                 f"item '{ikey}': runtime SGC-02 SHA-256 mismatch on '{art_rel}'."
                             )

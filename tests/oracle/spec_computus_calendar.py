@@ -90,7 +90,7 @@ def compute_tone(civil_date: date, regime: CalendarRegime) -> Optional[int]:
     pascha = compute_pascha_for_regime(civil_date.year, regime)
     delta = (civil_date - pascha).days
 
-    if -8 <= delta <= -1:
+    if -8 <= delta <= -1 or delta == 49:
         return None
     if 0 <= delta <= 6:
         return {0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 8}[delta]

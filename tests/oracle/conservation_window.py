@@ -33,10 +33,10 @@ def verify_tone_and_eothinon_conservation(
         tone = ctx.get("tone")
         eoth = ctx.get("eothinon")
 
-        # Holy Week (-8..-1) must have tone=None
-        if off is not None and -8 <= off <= -1:
+        # Holy Week (-8..-1) and Pentecost (+49, Feast of the Lord) must have tone=None
+        if off is not None and (-8 <= off <= -1 or off == 49):
             if tone is not None:
-                violations.append(f"{dt} (offset={off}): expected tone=None in Holy Week, got {tone}")
+                violations.append(f"{dt} (offset={off}): expected tone=None in Holy Week / Pentecost, got {tone}")
         elif off is not None and 0 <= off <= 6:
             bright_tones = {0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 8}
             if tone != bright_tones[off]:

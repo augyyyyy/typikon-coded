@@ -308,8 +308,9 @@ class CalendarMixin:
             else:
                 tone = 1  # Fallback (should not happen in practice)
                 
-        # Lazarus Saturday, Palm Sunday, and Holy Week: weekly Octoechos tone is completely suspended
-        if delta is not None and -8 <= delta <= -1:
+        # Lazarus Saturday, Palm Sunday, Holy Week, and Pentecost (Feast of the Lord):
+        # weekly Octoechos tone is completely suspended (Dolnytsky Part II §2.10 L502; Part IV §4.2.19 L2064-2074)
+        if delta is not None and (-8 <= delta <= -1 or delta == 49):
             tone = None
 
         # --- EOTHINON GOSPEL CYCLE (1-11, Sundays only) ---

@@ -636,18 +636,57 @@ class CommonResolverMixin:
 
     def resolve_canon_interludes(self, ode_number, context):
         """
-        Resolves Sessional Hymns (Ode 3) and Kontakion/Ikos (Ode 6).
+        Resolves Sessional Hymns / Hypakoe (Ode 3) and Kontakion/Ikos (Ode 6, or Ode 5 on Great Friday).
         
-        Citation: Dolnytsky Part I Lines 175-180:
-        After Ode 3: Sessional Hymns. On Sunday, includes Hypakoe/displaced Saint Kontakion.
-        After Ode 6: Kontakion & Ikos. On Sunday, Resurrection Kontakion.
+        Citations:
+          - Dolnytsky Part I §1.5.1.5 (L509), Part II §2.10 (L526-527), §2.11 (L573)
+          - Dolnytsky Part III §3.4.9 (L1242 Nativity Hypakoe), §3.5.4 (L1710 Theophany Hypakoe)
+          - Dolnytsky Part IV §4.2.5 (L1320 Great Friday 3-ode canon), §4.2.8 (L1508 Pascha Hypakoe & Ode 6)
         """
-        if ode_number not in [3, 6]:
+        if ode_number not in [3, 5, 6]:
              return None
 
         result = {"type": "canon_interlude", "pos": ode_number, "components": []}
         day = context.get("day_of_week", 0)
         is_sunday = (day == 0)
+        pascha_offset = context.get("pascha_offset")
+        month = int(context.get("month") or 0)
+        day_num = int(context.get("day") or 0)
+
+        # Great Friday (pascha_offset == -2): 3-ode canon (Odes 5, 8, 9 only) — Dolnytsky Part IV §4.2.5 (L1320)
+        if pascha_offset == -2:
+            if ode_number == 5:
+                result["components"].append({
+                    "type": "kontakion", "id": "kontakion_great_friday",
+                    "source": "triodion", "note": "Kontakion and Ikos of Great and Holy Friday (after Ode V of the 3-ode canon)"
+                })
+                result["items"] = result["components"]
+                return result
+            result["note"] = "Not applicable — Great Friday Passion Matins has a 3-ode canon (Odes 5, 8, 9); Kontakion and Ikos follow Ode V"
+            result["items"] = result["components"]
+            return result
+
+        if ode_number == 5:
+            return None
+
+        # Pascha Sunday (pascha_offset == 0): Dolnytsky Part IV §4.2.8 (L1508)
+        if pascha_offset == 0:
+            if ode_number == 3:
+                result["components"].append({
+                    "type": "hypakoe", "id": "hypakoe_pascha_tone_4",
+                    "source": "pentecostarion", "note": "Hypakoe of Pascha (Tone IV)"
+                })
+            elif ode_number == 6:
+                result["components"].append({
+                    "type": "kontakion", "id": "kontakion_pascha_tone_8",
+                    "source": "pentecostarion", "note": "Kontakion and Ikos of Pascha (Tone VIII)"
+                })
+                result["components"].append({
+                    "type": "hymn", "id": "having_beheld_resurrection",
+                    "source": "pentecostarion", "note": "\"Having beheld the Resurrection of Christ\" (3x) and \"Jesus having risen from the tomb\""
+                })
+            result["items"] = result["components"]
+            return result
         
         rank = context.get("rank", 5)
         if isinstance(rank, str):
@@ -661,20 +700,43 @@ class CommonResolverMixin:
         paradigm = self.identify_paradigm(context)
         saints = context.get("saints", [])
         has_polyeleos = any(parse_rank_integer(s.get("rank", 5)) <= 3 for s in saints)
-        is_feast = (rank == 1 or paradigm in ["p_feast_lord", "p_feast_theotokos"])
+        is_fore_or_after = bool(
+            context.get("is_afterfeast")
+            or context.get("is_forefeast")
+            or context.get("is_apodosis")
+            or context.get("period") in ("afterfeast", "forefeast", "apodosis")
+        )
+        is_feast = (not is_fore_or_after) and (rank == 1 or paradigm in ["p_feast_lord", "p_feast_theotokos"])
 
         # ODE 3 Logic
         if ode_number == 3:
             if is_feast:
-                # Scenario 2: Feast of Lord/Theotokos on Sunday or weekday
-                result["components"].append({
-                    "type": "sessional", "id": "feast_sidalen_ode_3",
-                    "source": "menaion", "note": "Sessional of the Feast"
-                })
-                result["components"].append({
-                    "type": "glory_both_now", "id": "glory_both_now_feast_theotokion",
-                    "source": "theotokion"
-                })
+                # Great Feasts taking Hypakoe after Ode III: Nativity (T8), Theophany (T5), Dormition (T8)
+                if (month, day_num) == (12, 25):
+                    result["components"].append({
+                        "type": "hypakoe", "id": "hypakoe_nativity_tone_8",
+                        "source": "menaion", "note": "Hypakoe of the Nativity (Tone VIII)"
+                    })
+                elif (month, day_num) == (1, 6):
+                    result["components"].append({
+                        "type": "hypakoe", "id": "hypakoe_theophany_tone_5",
+                        "source": "menaion", "note": "Hypakoe of the Theophany (Tone V)"
+                    })
+                elif (month, day_num) == (8, 15):
+                    result["components"].append({
+                        "type": "hypakoe", "id": "hypakoe_dormition_tone_8",
+                        "source": "menaion", "note": "Hypakoe of the Dormition (Tone VIII)"
+                    })
+                else:
+                    # Scenario 2: Feast of Lord/Theotokos on Sunday or weekday
+                    result["components"].append({
+                        "type": "sessional", "id": "feast_sidalen_ode_3",
+                        "source": "menaion", "note": "Sessional of the Feast"
+                    })
+                    result["components"].append({
+                        "type": "glory_both_now", "id": "glory_both_now_feast_theotokion",
+                        "source": "theotokion", "note": "Glory, Both now: Sessional of the Feast (or Festal Theotokion)"
+                    })
             elif is_sunday:
                 # Always start with Hypakoe of the Tone
                 tone = context.get("octoechos_tone", context.get("tone", 1))
@@ -699,10 +761,21 @@ class CommonResolverMixin:
                         "type": "sessional", "id": f"sessional_{saint_id}",
                         "source": "menaion", "note": "Sessional of the Saint"
                     })
-                result["components"].append({
-                    "type": "glory_both_now", "id": "glory_both_now_theotokion",
-                    "source": "theotokion"
-                })
+                if (month, day_num) == (12, 6):
+                    # Dolnytsky Part I §1.5.1.5 (L509) & Footnote [^36]: Dec 6 St. Nicholas has two Sessional Hymns
+                    result["components"].append({
+                        "type": "glory", "id": "sessional_2_st_nicholas",
+                        "source": "menaion", "note": "Glory: 2nd Sessional Hymn of St. Nicholas"
+                    })
+                    result["components"].append({
+                        "type": "both_now", "id": "both_now_theotokion",
+                        "source": "theotokion", "note": "Both now: Theotokion from the Menaion"
+                    })
+                else:
+                    result["components"].append({
+                        "type": "glory_both_now", "id": "glory_both_now_theotokion",
+                        "source": "theotokion", "note": "Glory, Both now: Theotokion from the Menaion"
+                    })
             else:
                 # Weekday (Scenario 3): Sessional of the Saint (plus 2nd Saint Kontakion/Ikos/Sessional if 2 saints)
                 is_afterfeast_inter = bool(context.get("is_afterfeast") or context.get("is_forefeast") or context.get("period") in ("afterfeast", "forefeast"))
@@ -771,7 +844,7 @@ class CommonResolverMixin:
                     else:
                         result["components"].append({
                             "type": "both_now", "id": "both_now_theotokion",
-                            "source": "theotokion"
+                            "source": "theotokion", "note": "Both now: Theotokion from the Menaion"
                         })
                 elif saints:
                     saint_id = saints[0].get("id", "saint")
@@ -799,16 +872,16 @@ class CommonResolverMixin:
                         })
                         result["components"].append({
                             "type": "glory_both_now", "id": "glory_both_now_theotokion",
-                            "source": "theotokion"
+                            "source": "theotokion", "note": "Glory, Both now: Theotokion from the Menaion"
                         })
                 else:
                     result["components"].append({
                         "type": "sessional", "id": "sessional_menaion",
-                        "source": "menaion", "count": 1
+                        "source": "menaion", "count": 1, "note": "Sessional Hymn from the Menaion"
                     })
                     result["components"].append({
                         "type": "glory_both_now", "id": "glory_both_now_theotokion",
-                        "source": "theotokion"
+                        "source": "theotokion", "note": "Glory, Both now: Theotokion"
                     })
              
         # ODE 6 Logic
@@ -863,11 +936,11 @@ class CommonResolverMixin:
                 else:
                     result["components"].append({
                         "type": "kontakion", "id": "kontakion_menaion",
-                        "source": "menaion"
+                        "source": "menaion", "note": "Kontakion from the Menaion"
                     })
                     result["components"].append({
                         "type": "ikos", "id": "ikos_menaion",
-                        "source": "menaion"
+                        "source": "menaion", "note": "Ikos from the Menaion"
                     })
 
         # Alias: expose as "items" for backward-compatible access
@@ -1626,8 +1699,9 @@ class CommonResolverMixin:
                         seas_tone = rule["tone"]
                         season_label = f"{rule['feast']} ({sm}/{sd} – {em}/{ed})"
                         break
-            # Dolnytsky §2.14:1550, 1554: On afterfeast weekdays with a saint without Polyeleos,
-            # Katavasia is after Odes 3, 6, 8, 9 (Heirmos of the saint / last canon).
+            # Dolnytsky §2.14 (L681-682) & Rubrics/daily_matins.md (L69-70):
+            # On afterfeast weekdays with a saint without Polyeleos, Katavasia is after Odes 3, 6, 8, 9
+            # (Irmos of the saint / last canon — NOT the seasonal feast katavasia).
             return {
                 "type": "daily_katavasia",
                 "katavasia_id": "irmos_last_canon",
@@ -1635,9 +1709,9 @@ class CommonResolverMixin:
                 "seasonal_katavasia_id": seas_id,
                 "seasonal_text": seas_text,
                 "seasonal_tone": seas_tone,
-                "text": "Heirmos of the last canon",
+                "text": "Irmos of the last canon (Saint's canon)",
                 "season_label": season_label,
-                "citation": "Dolnytsky Typikon Part I §11, Part II §2.14 & Part V",
+                "citation": "Dolnytsky Typikon Part I §1.5.3 (L566), Part II §2.14 (L681–682)",
                 "frequency": "limited_odes",
                 "after_odes": [3, 6, 8, 9]
             }
@@ -1785,12 +1859,23 @@ class CommonResolverMixin:
                 found = True
             elif -6 <= pascha_offset <= -1:
                 kat_id = "katavasia_passion_week"
-                text = "Triodion Canon Heirmos"
+                text = "Triodion Canon Irmos"
                 tone = 0
                 kat_type = "triodion_katavasia"
                 frequency = "after_each_ode"
-                after_odes = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+                after_odes = [5, 8, 9] if pascha_offset == -2 else [1, 2, 3, 4, 5, 6, 7, 8, 9]
                 season_label = "Great and Holy Week"
+                found = True
+            elif (m, d) == (3, 25) and -48 <= pascha_offset <= -7 and context.get("day_of_week") in (1, 2, 3, 4, 5):
+                # Dolnytsky Part III §3.7.3 (L3320): On Lenten weekdays (Tue-Fri / Mon-Fri with Tripesnets),
+                # Annunciation Matins takes the Irmos of the Triodion three-ode canon as Katavasia (and at Ode 9 both Triodion & Feast).
+                kat_id = "katavasia_annunciation_lenten_tripesnets"
+                text = "Irmos of the Triodion three-ode canon (Odes 3, 8, 9; with Feast at Ode 9)"
+                tone = 0
+                kat_type = "triodion_katavasia"
+                frequency = "after_each_ode"
+                after_odes = [3, 8, 9]
+                season_label = "Annunciation on a Lenten Weekday (Dolnytsky §3.7.3 L3320)"
                 found = True
 
         # Check Pentecostarion and Movables from JSON

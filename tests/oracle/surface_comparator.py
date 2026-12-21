@@ -242,17 +242,18 @@ def verify_engine_day_12_slots(
     elif oracle_spec.fasting_category == "nativity_forefeast_no_fish":
         if f_type == "fish_permitted" or "afterfeast" in f_note.lower():
             violations.append(f"{civil_date}: Nativity Forefeast (Dec 20-23) illegally permitted fish or labeled afterfeast: {fast_res}")
-    elif oracle_spec.fasting_category == "paramony_strict" and f_type != "strict_fast":
-        violations.append(f"{civil_date}: weekday Paramony Eve must be strict_fast, got {fast_res}")
-    elif oracle_spec.fasting_category == "paramony_weekend_oil" and f_type != "oil_and_wine":
-        violations.append(f"{civil_date}: weekend Paramony Eve must be oil_and_wine, got {fast_res}")
+    elif oracle_spec.fasting_category in ("paramony_strict", "paramony_weekend_oil"):
+        # 2010 Lviv Typikon, Intro §6.2.2(c) (L217) — 1966 UGCC Norms: Eve of Nativity & Theophany
+        # observe abstinence from meat with a single meal to satiety (including weekends, cf. Part III L473).
+        if f_type != "fast_single_meal":
+            violations.append(f"{civil_date}: Paramony Eve must be fast_single_meal (1966 UGCC Norms), got {fast_res}")
 
     if oracle_spec.vestment_category == "paramony_violet" and v_col not in ("purple", "dark_purple", "violet"):
         violations.append(f"{civil_date}: Paramony/Fast Royal Hours must use violet/purple vestments (Dolnytsky §3.4.7 L1022), got {vest_res}")
     elif oracle_spec.vestment_category == "transferred_theophany_bright" and v_col not in ("white", "gold"):
         violations.append(f"{civil_date}: Jan 3/4 transferred Royal Hours must use bright vestments (Dolnytsky §3.4.7 L1022), got {vest_res}")
-    elif oracle_spec.vestment_category == "lenten_dark" and v_col not in ("purple", "dark_purple", "black"):
-        violations.append(f"{civil_date}: Lenten weekday must use dark/purple vestments, got {vest_res}")
+    elif oracle_spec.vestment_category == "lenten_dark" and v_col not in ("purple", "dark_purple", "violet", "black"):
+        violations.append(f"{civil_date}: Lenten weekday must use dark/purple/violet vestments, got {vest_res}")
 
     return violations
 

@@ -692,18 +692,58 @@ def _resolve_service_combination(engine: Any, context: dict[str, Any], rubrics: 
         or dolnytsky_rank in ("LORD", "THEOTOKOS", "VIGIL")
         or (feast_level in ("lord", "theotokos") and not is_non_feast_period)
     )
+    p_off = context.get("pascha_offset")
+    month = int(context.get("month") or 0)
+    day_num = int(context.get("day") or 0)
+    day_of_week = context.get("day_of_week")
+    c_type = str(overrides.get("compline_type") or variables.get("compline_type") or "")
+
+    # Anchor 03 (Palm Sunday, Part4 L1104-1108) & Anchor 04 (Pentecost, Part2 L502 / Part4 L2066):
+    # Both are Great Feasts of the Lord with All-Night Vigil.
+    is_palm_or_pentecost = p_off in (-7, 49)
+    # Anchor 07 (Annunciation on Lenten Tue-Fri, Part3 §3.7.3 L3286-3346):
+    # All-Night Vigil begins with Great Compline (not Small+Great Vespers).
+    is_lenten_tue_fri_annunciation = (
+        (month, day_num) == (3, 25)
+        and p_off is not None
+        and -48 <= int(p_off) <= -7
+        and day_of_week in (2, 3, 4, 5)
+    )
+
+    if is_lenten_tue_fri_annunciation:
+        c_type = "great_compline_vigil"
+        v_type = "great_compline_vigil"
+        v_label = "Great Compline (All-Night Vigil)"
+    elif c_type == "great_compline_vigil":
+        v_label = "Great Compline (All-Night Vigil)"
+    elif p_off == 0:
+        v_label = "Paschal Vespers (Sun Eve / Bright Mon)"
+    elif p_off == 49:
+        v_type = "great_vespers_vigil"
+        v_label = "All-Night Vigil (Sat Eve) + Kneeling Vespers (Sun Eve)"
+
     has_vigil_template = (
-        v_type in ("great_vespers_vigil", "vespers_with_vigil")
+        v_type in ("great_vespers_vigil", "vespers_with_vigil", "great_compline_vigil")
         or m_type == "great_matins_vigil"
+        or c_type == "great_compline_vigil"
     )
     rubric_appoints_vigil = (
         bool(variables.get("is_all_night_vigil") or overrides.get("is_all_night_vigil"))
+        or is_palm_or_pentecost
+        or is_lenten_tue_fri_annunciation
         or (has_vigil_template and is_vigil_rank_feast)
     )
     is_all_night_vigil = bool(vigil_profile or rubric_appoints_vigil)
 
     if is_all_night_vigil:
-        label = f"All-Night Vigil ({l_label})"
+        if c_type == "great_compline_vigil":
+            label = f"All-Night Vigil with Great Compline ({l_label})"
+        elif p_off == 49:
+            label = f"All-Night Vigil ({l_label}) + Kneeling Vespers (Sun Eve)"
+        elif p_off == -7:
+            label = f"All-Night Vigil without Litiya ({l_label})"
+        else:
+            label = f"All-Night Vigil ({l_label})"
     elif (
         v_type in ("great_vespers", "great_vespers_simple", "great_vespers_vigil", "vespers_with_vigil")
         and m_type in ("great_matins", "great_matins_simple", "great_matins_vigil")
@@ -753,11 +793,17 @@ def _resolve_katavasia_policy(context: dict[str, Any], katavasia: Any) -> dict[s
         incipit = katavasia
         kat_id = katavasia.lower()
     elif isinstance(katavasia, Mapping):
-        incipit = str(katavasia.get("seasonal_text") or katavasia.get("text") or katavasia.get("content") or "")
         kat_id = str(katavasia.get("id") or katavasia.get("katavasia_id") or "").lower()
-        raw_tone = katavasia.get("seasonal_tone")
-        if raw_tone is None:
-            raw_tone = katavasia.get("tone")
+        if kat_id == "irmos_last_canon":
+            # Dolnytsky Part II §2.14 (L681-682) & Rubrics/daily_matins.md (L69-70):
+            # Do NOT conflate seasonal feast katavasia incipit with the saint's last-canon irmos.
+            incipit = str(katavasia.get("text") or "Irmos of the last canon (Saint's canon)")
+            raw_tone = None
+        else:
+            incipit = str(katavasia.get("seasonal_text") or katavasia.get("text") or katavasia.get("content") or "")
+            raw_tone = katavasia.get("seasonal_tone")
+            if raw_tone is None:
+                raw_tone = katavasia.get("tone")
         if raw_tone not in (None, 0, ""):
             tone = raw_tone
         if katavasia.get("season_label"):
@@ -867,7 +913,25 @@ def _parse_digest_sections(digest_text: str) -> tuple[list[dict[str, Any]], list
     return sections, all_footnotes, first_vestment, first_fasting
 
 
+def _humanize_interlude_component(comp: Mapping[str, Any]) -> str:
+    note = str(comp.get("note") or "").strip()
+    if note:
+        return note
+    raw_id = str(comp.get("id") or "").strip()
+    if not raw_id:
+        return ""
+    return " ".join(w.capitalize() for w in raw_id.replace("_", " ").split())
+
+
 def _extract_ode_interludes(engine: Any, context: dict[str, Any], digest_text: str) -> dict[str, str]:
+    # Great Friday (pascha_offset == -2): 3-ode canon (Odes 5, 8, 9 only) — Dolnytsky Part IV §4.2.5 (L1320)
+    if context.get("pascha_offset") == -2:
+        return {
+            "ode_3": "Not applicable — Great Friday 3-ode canon (Odes 5, 8, 9 only)",
+            "ode_5": "Kontakion and Ikos of Great and Holy Friday (after Ode V)",
+            "ode_6": "Not applicable — Great Friday 3-ode canon (Odes 5, 8, 9 only)",
+        }
+
     ode_3_line = ""
     ode_6_line = ""
     for line in str(digest_text or "").splitlines():
@@ -881,13 +945,13 @@ def _extract_ode_interludes(engine: Any, context: dict[str, Any], digest_text: s
         r3 = engine.resolve_canon_interludes(3, context)
         if isinstance(r3, Mapping) and r3.get("components"):
             ode_3_line = "; ".join(
-                str(c.get("note") or c.get("id") or "") for c in r3["components"] if c
+                _humanize_interlude_component(c) for c in r3["components"] if c
             )
     if not ode_6_line and hasattr(engine, "resolve_canon_interludes"):
         r6 = engine.resolve_canon_interludes(6, context)
         if isinstance(r6, Mapping) and r6.get("components"):
             ode_6_line = "; ".join(
-                str(c.get("note") or c.get("id") or "") for c in r6["components"] if c
+                _humanize_interlude_component(c) for c in r6["components"] if c
             )
 
     return {"ode_3": ode_3_line, "ode_6": ode_6_line}
@@ -1007,7 +1071,7 @@ def build_resolved_day_ast(
     fasting_summary = digest_fasting or ""
     if not fasting_summary and isinstance(fasting, Mapping):
         f_title = fasting.get("title") or fasting.get("level") or ""
-        f_desc = fasting.get("description") or fasting.get("rule") or ""
+        f_desc = fasting.get("note") or fasting.get("description") or fasting.get("rule") or ""
         fasting_summary = f"{f_title}: {f_desc}" if f_title and f_desc else str(f_title or f_desc)
 
     unresolved_refs = list(getattr(engine, "_last_unresolved_refs", []) or [])

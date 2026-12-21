@@ -2186,6 +2186,15 @@ class RubricsMixin:
                     rubrics["variables"]["vespers_type"] = "vesperal_liturgy_chrysostom"
                     rubrics["overrides"]["hours_type"] = "standard_hours"
                     rubrics["variables"]["hours_type"] = "standard_hours"
+                    if day_of_week in (2, 3, 4, 5):
+                        # Dolnytsky Part III §3.7.3 (L3286-3346) & Rubrics/compline.md (L84):
+                        # On Lenten Tue-Fri, Annunciation All-Night Vigil begins with Great Compline
+                        # (Small+Great Vespers Vigil occurs only on Monday).
+                        rubrics["overrides"]["compline_type"] = "great_compline_vigil"
+                        rubrics["variables"]["compline_type"] = "great_compline_vigil"
+                        rubrics["overrides"]["vespers_type"] = "structure_suppressed"
+                        rubrics["variables"]["is_all_night_vigil"] = True
+                        rubrics["overrides"]["is_all_night_vigil"] = True
                 rubrics["overrides"]["has_polyeleos"] = True
                 rubrics["variables"]["has_polyeleos"] = True
                 rubrics["overrides"]["doxology_type"] = "great_doxology"

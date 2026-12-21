@@ -19,200 +19,155 @@ class CeremonialMixin:
 
     def resolve_fasting_rule(self, context, rubrics=None):
         """
-        NEW-5: Determines the refectory/fasting rule for the day.
-        
-        Citation: Dolnytsky Appendix — Fasting Rules
+        Determines the fasting rule for the day strictly according to the
+        2010 Lviv Typikon (binding 1966 UGCC Synod / Cardinal Josyf Slipyj Norms,
+        Final_Dolnytsky_intro.md §6.2 Point 2, L214-218), with historical 1891
+        Lviv Synod notes (Dolnytsky Part III §3.3.2 L473; Part IV §4.1.7 L402).
         """
-        season = context.get("season_id", "")
         day_of_week = context.get("day_of_week", 0)
-        pascha_offset = context.get("pascha_offset", 0)
-        rank_code = context.get("dolnytsky_rank", "")
-        rank_val = context.get("rank")
-        if rank_val is None:
-            try:
-                rank_val = self.calculate_rank(context)
-            except Exception:
-                rank_val = 5
-        from engine.utils.type_utils import parse_rank_integer
-        rank_val = parse_rank_integer(rank_val)
-        month = context.get("month", 0)
-        day = context.get("day", 0)
-        
-        # 0.5. Holy Week & Lazarus Saturday/Palm Sunday overrides
-        if pascha_offset is not None:
-            if pascha_offset == -8:  # Lazarus Saturday
-                return {"type": "oil_and_wine", "note": "Lazarus Saturday: Caviar, oil, and wine permitted",
-                        "citation": "Dolnytsky Appendix — Lazarus Saturday"}
-            elif pascha_offset == -7:  # Palm Sunday
-                return {"type": "fish_permitted", "note": "Palm Sunday: Fish, oil, and wine permitted",
-                        "citation": "Dolnytsky Appendix — Palm Sunday"}
-            elif -6 <= pascha_offset <= -4:  # Holy Monday, Tuesday, Wednesday
-                return {"type": "xerophagy", "note": "Holy Week: Dry eating",
-                        "citation": "Dolnytsky Appendix — Holy Week weekdays"}
-            elif pascha_offset == -3:  # Holy Thursday
-                return {"type": "oil_and_wine", "note": "Holy Thursday: Oil and wine permitted (institution of the Liturgy)",
-                        "citation": "Dolnytsky Appendix — Holy Thursday"}
-            elif pascha_offset == -2:  # Great Friday
-                return {"type": "strict_fast", "note": "Great Friday: Strict fast, complete abstinence from food",
-                        "citation": "Dolnytsky Appendix — Great Friday"}
-            elif pascha_offset == -1:  # Holy Saturday
-                return {"type": "strict_fast", "note": "Holy Saturday: Strict fast (no oil, wine permitted in moderation)",
-                        "citation": "Dolnytsky Appendix — Holy Saturday"}
-        
-        # 1. Fast-Free Weeks (Splotnyye Sedmitsy)
-        # Publican and Pharisee Week: -69 <= pascha_offset <= -63
-        # Bright Week: 0 <= pascha_offset <= 6
-        # Trinity Week: 49 <= pascha_offset <= 55
-        # Post-Nativity: month == 12 and day >= 25 or month == 1 and day <= 4
-        is_fast_free = False
-        if -69 <= pascha_offset <= -63:
-            is_fast_free = True
-        elif 0 <= pascha_offset <= 6:
-            is_fast_free = True
-        elif 49 <= pascha_offset <= 55:
-            is_fast_free = True
-        elif (month == 12 and day >= 25) or (month == 1 and day <= 4):
-            is_fast_free = True
-            
-        if is_fast_free:
-            return {"type": "no_fast", "note": "Fast-free week, no fasting restrictions",
-                    "citation": "Dolnytsky Appendix — Fast-free week"}
+        pascha_offset = context.get("pascha_offset")
+        rank_code = str(
+            context.get("rank_code")
+            or context.get("dolnytsky_rank_code")
+            or context.get("fixed_rank_code")
+            or ""
+        ).upper()
+        dolnytsky_rank = str(context.get("dolnytsky_rank") or "").upper()
+        feast_level = str(context.get("feast_level") or "").lower()
+        period = str(context.get("period") or "").lower()
+        month = int(context.get("month") or 0)
+        day = int(context.get("day") or 0)
 
-        # 1.5. Fixed Strict Fast Days / Fasting Feasts
-        # Eve of Nativity (Dec 24), Eve of Theophany (Jan 5)
-        # Beheading of John the Baptist (Aug 29), Exaltation of the Cross (Sep 14)
-        if month == 1 and day == 5:
-            if day_of_week in (6, 0): # Sat/Sun
-                return {"type": "oil_and_wine", "note": "Eve of Theophany (mitigated for Saturday/Sunday)",
-                        "citation": "Dolnytsky Appendix — Fast of Theophany Eve"}
-            return {"type": "strict_fast", "note": "Eve of Theophany: Strict fast",
-                    "citation": "Dolnytsky Appendix — Fast of Theophany Eve"}
-        elif month == 12 and day == 24:
-            if day_of_week in (6, 0): # Sat/Sun
-                return {"type": "oil_and_wine", "note": "Eve of Nativity (mitigated for Saturday/Sunday)",
-                        "citation": "Dolnytsky Appendix — Fast of Nativity Eve"}
-            return {"type": "strict_fast", "note": "Eve of Nativity: Strict fast",
-                    "citation": "Dolnytsky Appendix — Fast of Nativity Eve"}
-        elif month == 8 and day == 29:
-            return {"type": "oil_and_wine", "note": "Beheading of St. John the Baptist: Fast day (oil and wine permitted)",
-                    "citation": "Dolnytsky Appendix — Beheading of St. John the Baptist"}
-        elif month == 9 and day == 14:
-            return {"type": "oil_and_wine", "note": "Exaltation of the Holy Cross: Fast day (oil and wine permitted)",
-                    "citation": "Dolnytsky Appendix — Exaltation of the Holy Cross"}
-
-        # 2. Great Lent
-        if (season == "triodion" or context.get("season") == "lent") and -48 <= pascha_offset <= -1:
-            # Annunciation Exception during Lent
-            title_text = (context.get("title", "") or "") + " " + (context.get("dolnytsky_title", "") or "") + " " + (context.get("feast_id", "") or "")
-            is_annunciation = (
-                (month == 3 and day == 25) or
-                ("annunciation" in title_text.lower())
-            ) and not any(w in title_text.lower() for w in ["apodosis", "afterfeast", "forefeast"])
-            if is_annunciation:
-                return {"type": "fish_permitted", "note": "Fish and wine permitted on the Annunciation",
-                        "citation": "Dolnytsky Appendix — Annunciation in Lent"}
-                        
-            if day_of_week in (6, 0):  # Sat/Sun
-                return {"type": "oil_and_wine", "note": "Oil and wine permitted on Lenten Saturdays and Sundays",
-                        "citation": "Dolnytsky Appendix — Lenten Saturdays and Sundays"}
-            else:
-                return {"type": "xerophagy", "note": "Dry eating",
-                        "citation": "Dolnytsky Appendix — Lenten weekday"}
-
-        # 3. Cheesefare week + Sunday (no meat, dairy/eggs OK)
-        if -55 <= pascha_offset <= -49:
-            return {"type": "dairy_and_eggs", "note": "Dairy and eggs permitted, no meat",
-                    "citation": "Dolnytsky Appendix — Cheesefare Week"}
-        
-        is_gt_dox_or_poly_only = (
-            "GT_DOX" in rank_code
-            or "GT DOX" in rank_code
-            or context.get("rank") == "rank_doxology"
-            or context.get("variables", {}).get("rank") == "rank_doxology"
-            or (rank_val == 3 and (context.get("has_polyeleos") is False or context.get("variables", {}).get("has_polyeleos") is False))
+        is_fore_or_after = bool(
+            context.get("is_forefeast")
+            or context.get("is_afterfeast")
+            or context.get("is_fore_or_afterfeast")
+            or context.get("is_apodosis")
+            or period in ("forefeast", "afterfeast", "apodosis")
         )
 
-        # 3.5. Apostles' Fast (Lviv Synod)
-        # Starts on Monday after All Saints (pascha_offset >= 57) and ends on June 28 (inclusive)
-        if pascha_offset >= 57 and ((month == 5) or (month == 6 and day <= 28)):
+        # Historical 1891 Lviv Synod seasonal reference (Dolnytsky body text)
+        in_great_lent = pascha_offset is not None and -48 <= pascha_offset <= -1
+        in_nativity_fast = (month == 11 and day >= 15) or (month == 12 and day <= 24)
+        in_apostles_fast = (
+            pascha_offset is not None
+            and pascha_offset >= 57
+            and ((month == 5) or (month == 6 and day <= 28))
+        )
+        historical_note = ""
+        if in_great_lent:
             if day_of_week in (1, 3, 5):
-                if is_gt_dox_or_poly_only:
-                    return {"type": "oil_and_wine", "note": "Oil and wine permitted for the feast",
-                            "citation": "Dolnytsky Appendix — Festal relaxation"}
-                # Great Feasts (Rank 1/2) and Vigils (Rank 3) -> Fish
-                elif rank_val <= 3 or any(r in rank_code for r in ("LORD", "THEOTOKOS", "MOG", "VIGIL")):
-                    return {"type": "fish_permitted", "note": "Fish and wine permitted for the feast",
-                            "citation": "Dolnytsky Appendix — Festal relaxation"}
-                # Polyeleos Feasts (Rank 4) -> Oil and Wine
-                elif rank_val == 4 or "POL" in rank_code or "POLUELEOS" in rank_code:
-                    return {"type": "oil_and_wine", "note": "Oil and wine permitted for the feast",
-                            "citation": "Dolnytsky Appendix — Festal relaxation"}
-                else:
-                    return {"type": "fast_day", "note": "Apostles' Fast: Abstinence from meat and dairy",
-                            "citation": "Lviv Synod — Title XI, part 4"}
-
-        # 3.6. Nativity Fast (Philip's Fast / Pylypivka)
-        # Nov 15 to Dec 24 inclusive
-        is_nativity_fast = (month == 11 and day >= 15) or (month == 12 and day <= 24)
-        if is_nativity_fast:
-            # Strict Forefeast of Nativity (Dec 20–23): no fish even on Sat/Sun or Polyeleos
-            if month == 12 and 20 <= day <= 23:
-                if day_of_week in (6, 0):
-                    return {"type": "oil_and_wine", "note": "Forefeast of Nativity: Wine and oil permitted on Saturday and Sunday (no fish)",
-                            "citation": "Dolnytsky §3.3.1 & Appendix — Forefeast of Nativity (Dec 20–23)"}
-                if day_of_week in (2, 4):
-                    return {"type": "oil_and_wine", "note": "Forefeast of Nativity: Oil and wine permitted (abstinence from meat, dairy, and fish)",
-                            "citation": "Dolnytsky §3.3.1 & Appendix — Forefeast of Nativity (Dec 20–23)"}
-                return {"type": "fast_day", "note": "Forefeast of Nativity: Strict abstinence from meat, dairy, fish, wine, and oil",
-                        "citation": "Dolnytsky §3.3.1 & Appendix — Forefeast of Nativity (Dec 20–23)"}
-
-            has_poly = (
-                context.get("has_polyeleos")
-                or context.get("variables", {}).get("has_polyeleos")
-                or "POL" in rank_code
-                or "POLUELEOS" in rank_code
-            )
-            # Great Feasts (Rank 1/2), Vigils (Rank 3), Polyeleos or Afterfeasts (e.g. Nov 22–25 Entrance) -> Fish permitted
-            if rank_val <= 3 or any(r in rank_code for r in ("LORD", "THEOTOKOS", "MOG", "VIGIL")) or has_poly:
-                return {"type": "fish_permitted", "note": "Nativity Fast: Fish, wine, and oil permitted for the feast",
-                        "citation": "Dolnytsky §3.3.1 Lines 2240–2250 & Appendix"}
-            elif context.get("is_afterfeast") or context.get("is_apodosis"):
-                return {"type": "fish_permitted" if day_of_week not in (3, 5) else "oil_and_wine", 
-                        "note": "Nativity Fast: Fish, wine, and oil permitted (afterfeast)" if day_of_week not in (3, 5) else "Nativity Fast: Wine and oil permitted (afterfeast)",
-                        "citation": "Dolnytsky §3.3.1 Lines 2240–2250 & Appendix"}
-            elif day_of_week in (1, 3, 5):
-                return {"type": "fast_day", "note": "Nativity Fast: Abstinence from meat and dairy",
-                        "citation": "Dolnytsky §3.3.1 Lines 2240–2250"}
-            elif day_of_week in (6, 0): # Sat/Sun
-                return {"type": "fish_permitted", "note": "Nativity Fast: Fish, wine, and oil permitted on Saturday and Sunday",
-                        "citation": "Dolnytsky Appendix — Fasting rules"}
-            else: # Tue/Thu
-                return {"type": "oil_and_wine", "note": "Nativity Fast: Oil and wine permitted (abstinence from meat and dairy)",
-                        "citation": "Dolnytsky §3.3.1 Lines 2240–2250"}
-        
-        # 4. Normal Wed/Fri
-        if day_of_week in (3, 5):
-            if is_gt_dox_or_poly_only:
-                return {"type": "oil_and_wine", "note": "Oil and wine permitted for the feast",
-                        "citation": "Dolnytsky Appendix — Festal relaxation"}
-            # Great Feasts (Rank 1/2) and Vigils (Rank 3) -> Fish
-            elif rank_val <= 3 or any(r in rank_code for r in ("LORD", "THEOTOKOS", "MOG", "VIGIL")):
-                return {"type": "fish_permitted", "note": "Fish and wine permitted for the feast",
-                        "citation": "Dolnytsky Appendix — Festal relaxation"}
-            # Polyeleos Feasts (Rank 4) -> Oil and Wine
-            elif rank_val == 4 or "POL" in rank_code or "POLUELEOS" in rank_code:
-                return {"type": "oil_and_wine", "note": "Oil and wine permitted for the feast",
-                        "citation": "Dolnytsky Appendix — Festal relaxation"}
-            elif (context.get("is_afterfeast") or context.get("is_apodosis")) and context.get("season") != "Eucharist":
-                return {"type": "oil_and_wine", "note": "Oil and wine permitted (afterfeast relaxation)",
-                        "citation": "Dolnytsky Appendix — Afterfeast relaxation"}
+                historical_note = "1891 Lviv Synod (Dolnytsky Part IV §4.1.7 L402): Mon/Wed/Fri fast with dairy permitted."
             else:
-                return {"type": "fast_day", "note": "Abstinence from meat and dairy",
-                        "citation": "Dolnytsky — Wednesday and Friday fast"}
-        
-        # 5. Default
-        return {"type": "no_fast", "note": "No fasting restrictions",
-                "citation": "Dolnytsky Appendix — Normal day"}
+                historical_note = "1891 Lviv Synod (Dolnytsky Part IV §4.1.7 L402): Meat permitted on Sun/Tue/Thu/Sat with appointed prayers."
+        elif in_nativity_fast:
+            if day_of_week in (1, 3, 5):
+                historical_note = "1891 Lviv Synod (Dolnytsky Part III §3.3.2 L473): Mon/Wed/Fri fast with dairy permitted."
+            else:
+                historical_note = "1891 Lviv Synod (Dolnytsky Part III §3.3.2 L473): Meat permitted on Sun/Tue/Thu/Sat with appointed prayers."
+        elif in_apostles_fast and day_of_week in (1, 3, 5):
+            historical_note = "1891 Lviv Synod (Title XI, Part 4): Apostles' Fast observed Mon/Wed/Fri."
+
+        # 1. Binding 1966 UGCC Norms §6.2.2(b): Clean Monday & Great Friday — abstinence from meat and dairy
+        if pascha_offset == -48:
+            return {
+                "type": "strict_fast",
+                "note": "First Day of Great Lent (Clean Monday): Strict fast — abstinence from meat and dairy (1966 UGCC Norms)",
+                "citation": "2010 Lviv Typikon, Intro §6.2.2(b) (L216) — 1966 UGCC Norms",
+                "historical_note": historical_note,
+            }
+        if pascha_offset == -2:
+            return {
+                "type": "strict_fast",
+                "note": "Great and Holy Friday: Strict fast — abstinence from meat and dairy (1966 UGCC Norms)",
+                "citation": "2010 Lviv Typikon, Intro §6.2.2(b) (L216) — 1966 UGCC Norms",
+                "historical_note": "1891 Lviv Synod / Dolnytsky Part IV §4.2.3 (L1124): Strict fast.",
+            }
+
+        # 2. Binding 1966 UGCC Norms §6.2.2(c): Nativity Eve, Theophany Eve, Exaltation of Cross, Beheading of St. John
+        if (month, day) == (12, 24):
+            return {
+                "type": "fast_single_meal",
+                "note": "Eve of Nativity: Abstinence from meat with a single meal to satiety and modest snacks (1966 UGCC Norms)",
+                "citation": "2010 Lviv Typikon, Intro §6.2.2(c) (L217) — 1966 UGCC Norms",
+                "historical_note": "Dolnytsky Part III §3.3.2 (L473): Traditional fast on Nativity Eve.",
+            }
+        if (month, day) == (1, 5):
+            return {
+                "type": "fast_single_meal",
+                "note": "Eve of Theophany: Abstinence from meat with a single meal to satiety and modest snacks (1966 UGCC Norms)",
+                "citation": "2010 Lviv Typikon, Intro §6.2.2(c) (L217) — 1966 UGCC Norms",
+                "historical_note": "Dolnytsky Part III §3.3.2 (L473): Traditional fast on Theophany Eve.",
+            }
+        if (month, day) == (9, 14):
+            return {
+                "type": "fast_single_meal",
+                "note": "Exaltation of the Precious Cross: Abstinence from meat with a single meal to satiety and modest snacks (1966 UGCC Norms)",
+                "citation": "2010 Lviv Typikon, Intro §6.2.2(c) (L217) — 1966 UGCC Norms",
+                "historical_note": historical_note,
+            }
+        if (month, day) == (8, 29):
+            return {
+                "type": "fast_single_meal",
+                "note": "Beheading of St. John the Baptist: Abstinence from meat with a single meal to satiety and modest snacks (1966 UGCC Norms)",
+                "citation": "2010 Lviv Typikon, Intro §6.2.2(c) (L217) — 1966 UGCC Norms",
+                "historical_note": historical_note,
+            }
+
+        # 3. Binding 1966 UGCC Norms §6.2.2(a): Compact weeks (zahalnytsia) exempt from Friday abstinence
+        is_compact_week = False
+        if pascha_offset is not None and (
+            -69 <= pascha_offset <= -63      # Publican & Pharisee
+            or -55 <= pascha_offset <= -49   # Cheesefare week
+            or 0 <= pascha_offset <= 6       # Bright Week
+            or 49 <= pascha_offset <= 55     # Trinity / Pentecost Week
+        ):
+            is_compact_week = True
+        elif (month == 12 and day >= 25) or (month == 1 and day <= 4):
+            is_compact_week = True  # Sviatky (Nativity to Eve of Theophany)
+
+        if is_compact_week:
+            return {
+                "type": "no_fast",
+                "note": "Fast-free compact week (zahalnytsia): No fasting restrictions (1966 UGCC Norms)",
+                "citation": "2010 Lviv Typikon, Intro §6.2.2(a) (L215) — 1966 UGCC Norms",
+                "historical_note": "Dolnytsky Part III §3.4.8 (L1192); Part IV §4.2.8 (L1570), §4.2.19 (L2074).",
+            }
+
+        # 4. Binding 1966 UGCC Norms §6.2.2(a): Occurring Feasts of the Lord and Theotokos exempt (NOT afterfeasts/forefeasts)
+        is_feast_lord_or_theotokos = (
+            not is_fore_or_after
+            and (
+                feast_level in ("lord", "theotokos")
+                or rank_code in ("[LORD]", "[MOG]")
+                or dolnytsky_rank in ("LORD", "THEOTOKOS")
+                or (month, day) in ((1, 6), (2, 2), (3, 25), (8, 6), (8, 15), (9, 8), (11, 21), (12, 25))
+            )
+        )
+        if is_feast_lord_or_theotokos:
+            return {
+                "type": "no_fast",
+                "note": "Feast of the Lord or Theotokos: No fasting restrictions (1966 UGCC Norms)",
+                "citation": "2010 Lviv Typikon, Intro §6.2.2(a) (L215) — 1966 UGCC Norms",
+                "historical_note": historical_note,
+            }
+
+        # 5. Binding 1966 UGCC Norms §6.2.2(a): All other Fridays of the entire year — abstinence from meat
+        if day_of_week == 5:
+            return {
+                "type": "fast_day",
+                "note": "Friday abstinence from meat (1966 UGCC Norms)",
+                "citation": "2010 Lviv Typikon, Intro §6.2.2(a) (L215) — 1966 UGCC Norms",
+                "historical_note": historical_note,
+            }
+
+        # 6. All other days — no binding fasting restriction under 1966 UGCC Norms
+        return {
+            "type": "no_fast",
+            "note": "No fasting restrictions (1966 UGCC Norms)",
+            "citation": "2010 Lviv Typikon, Intro §6.2.2 (L214–218) — 1966 UGCC Norms",
+            "historical_note": historical_note,
+        }
 
 
     def resolve_vestment_color(self, context, rubrics=None):
@@ -264,15 +219,15 @@ class CeremonialMixin:
             return {"color": "red", "alt": "gold",
                     "citation": "Dolnytsky IV:579 — Holy Thursday Vesperal Liturgy of St. Basil, bright/red vestments"}
 
-        # 1. Passion Week: black/dark purple
+        # 1. Passion Week: violet (Dolnytsky Part IV §4.2.3 L1130, §4.2.5 L1304, L1310)
         if offset is not None and -6 <= offset <= -3:
-            return {"color": "black", "alt": "dark_purple",
-                    "citation": "Dolnytsky IV:561 — Passion Week vestments"}
+            return {"color": "violet", "alt": "dark_purple",
+                    "citation": "Dolnytsky Part IV §4.2.3 (L1130) — Passion Week violet vestments"}
         
-        # Great Friday specifically
+        # Great Friday specifically: violet (Dolnytsky Part IV §4.2.5 L1304, L1310)
         if offset is not None and offset == -2:
-            return {"color": "black",
-                    "citation": "Dolnytsky IV:633 — Great Friday"}
+            return {"color": "violet",
+                    "citation": "Dolnytsky Part IV §4.2.5 (L1304, L1310) — Great Friday violet vestments"}
         
         # Great Saturday: white (after prokeimenon at Liturgy)
         if offset is not None and offset == -1:

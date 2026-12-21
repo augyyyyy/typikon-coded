@@ -1278,7 +1278,7 @@ class DigestGeneratorBase:
             if res and res.get("color"):
                 color = res["color"].capitalize()
                 alt = f" or {res['alt'].replace('_', ' ')}" if res.get("alt") else ""
-                is_dark = res["color"] in ("black", "dark_purple", "purple")
+                is_dark = res["color"] in ("black", "dark_purple", "purple", "violet")
                 tone_type = "Dark" if is_dark else "Bright"
                 digest.append(f"Vestment colour: {tone_type} ({color}{alt}).")
         except Exception as e:
@@ -1339,20 +1339,25 @@ class DigestGeneratorBase:
             if root_id in ["structure_suppressed", "no_liturgy"]:
                 continue
             
-            # Suppression logic for Compline and Midnight Office during Weekday Vigil
+            # Suppression logic for Compline and Midnight Office during All-Night Vigil (Weekday or Sunday)
             if service_name in ("Compline", "Midnight Office"):
                 pascha_off = context.get("pascha_offset")
                 if pascha_off == 0:
                     # On Pascha Sunday itself, Compline and Midnight Office are completely omitted
                     continue
-                day = context.get("day_of_week")
                 v_type = rubrics.get("overrides", {}).get("vespers_type") or rubrics.get("variables", {}).get("vespers_type") or context.get("vespers_type")
                 c_type_cur = rubrics.get("overrides", {}).get("compline_type") or rubrics.get("variables", {}).get("compline_type")
+                is_vigil_day = (
+                    v_type in ("great_vespers_vigil", "vespers_with_vigil")
+                    or bool(rubrics.get("variables", {}).get("is_all_night_vigil") or rubrics.get("overrides", {}).get("is_all_night_vigil"))
+                    or pascha_off in (-7, 49)
+                )
                 if service_name == "Compline" and c_type_cur == "great_compline_vigil":
                     pass
                 elif service_name == "Midnight Office" and c_type_cur == "great_compline_vigil":
                     continue
-                elif day != 0 and v_type == "great_vespers_vigil":
+                elif is_vigil_day:
+                    # Dolnytsky Part II §2.6 (L349-378) & Footnote [^161] (L165): All-Night Vigil excludes Compline & Midnight Office
                     continue
             
             # Group Hours into a single section
@@ -1379,7 +1384,9 @@ class DigestGeneratorBase:
                         digest.append("  - **3rd Hour:** Paremia: Isaiah 50:4–11; Epistle: Romans 5:6–10; Gospel: Mark 15:16–41.")
                         digest.append("  - **6th Hour:** Paremia: Isaiah 52:13–54:1; Epistle: Hebrews 2:11–18; Gospel: Luke 23:32–49.")
                         digest.append("  - **9th Hour:** Paremia: Jeremiah 11:18–12:5, 9–11, 14–15; Epistle: Hebrews 10:19–31; Gospel: John 18:28–19:37.")
-                        digest.append("**Typika:** Beatitudes with 8 Troparia; Kontakion 'For our sake was the Crucified'. Aliturgical Day.")
+                        digest.append("")
+                        digest.append("## TYPIKA (ALITURGICAL)")
+                        digest.append("**Typika (Dolnytsky Part IV §4.2.5 L1342–1359):** Served immediately after the 9th Royal Hour (no Prayer of St. Ephrem or Lenten prostrations per §4.2.3 L1212); Beatitudes with 8 Troparia, Kontakion *\"For our sake was the Crucified\"*. Aliturgical Day.")
                         digest.append("")
                     elif pascha_off is not None and 0 <= pascha_off <= 6:
                         digest.append("## PASCHAL HOURS")
@@ -1994,7 +2001,7 @@ class DigestGeneratorBase:
             if res and res.get("color"):
                 color = res["color"].capitalize()
                 alt = f" or {res['alt'].replace('_', ' ')}" if res.get("alt") else ""
-                is_dark = res["color"] in ("black", "dark_purple", "purple")
+                is_dark = res["color"] in ("black", "dark_purple", "purple", "violet")
                 tone_type = "Dark" if is_dark else "Bright"
                 if res["color"] == "gold" and "white" in alt:
                     digest.append(f"Vestment colour: Bright (blue for the forefeast or gold).")
@@ -2021,17 +2028,31 @@ class DigestGeneratorBase:
             enriched["is_sunday_vigil"] = True
             
         active_services = []
+        v_type_qr_chk = rubrics.get("overrides", {}).get("vespers_type") or rubrics.get("variables", {}).get("vespers_type") or enriched.get("vespers_type")
+        c_type_qr_chk = rubrics.get("overrides", {}).get("compline_type") or rubrics.get("variables", {}).get("compline_type")
+        is_vigil_qr = (
+            v_type_qr_chk in ("great_vespers_vigil", "vespers_with_vigil")
+            or bool(rubrics.get("variables", {}).get("is_all_night_vigil") or rubrics.get("overrides", {}).get("is_all_night_vigil"))
+            or enriched.get("pascha_offset") in (-7, 49)
+        )
         for s in self.engine.daily_cycle:
             s_name = s["name"]
             if s_name in ("Compline", "Midnight Office"):
-                is_weekday = 0 < enriched.get("day_of_week", 0) <= 6
-                is_simple = enriched.get("rank") in ("rank_simple_6", "rank_simple_4", "rank_double_6", "rank_none") or enriched.get("variables", {}).get("rank") in ("rank_simple_6", "rank_simple_4", "rank_double_6", "rank_none")
-                has_override = (
-                    s["type_key"] in enriched.get("variables", {}) or
-                    s["type_key"] in enriched.get("overrides", {})
-                )
-                if not has_override and is_weekday and is_simple:
+                if s_name == "Compline" and c_type_qr_chk == "great_compline_vigil":
+                    pass
+                elif s_name == "Midnight Office" and c_type_qr_chk == "great_compline_vigil":
                     continue
+                elif is_vigil_qr or enriched.get("pascha_offset") == 0:
+                    continue
+                else:
+                    is_weekday = 0 < enriched.get("day_of_week", 0) <= 6
+                    is_simple = enriched.get("rank") in ("rank_simple_6", "rank_simple_4", "rank_double_6", "rank_none") or enriched.get("variables", {}).get("rank") in ("rank_simple_6", "rank_simple_4", "rank_double_6", "rank_none")
+                    has_override = (
+                        s["type_key"] in enriched.get("variables", {}) or
+                        s["type_key"] in enriched.get("overrides", {})
+                    )
+                    if not has_override and is_weekday and is_simple:
+                        continue
             active_services.append(s_name)
         
         c_type_qr = rubrics.get("overrides", {}).get("compline_type") or rubrics.get("variables", {}).get("compline_type")
@@ -2692,7 +2713,10 @@ class DigestGeneratorBase:
                 digest.append("  - **3rd Hour:** Paremia: Isaiah 50:4–11; Epistle: Romans 5:6–10; Gospel: Mark 15:16–41.")
                 digest.append("  - **6th Hour:** Paremia: Isaiah 52:13–54:1; Epistle: Hebrews 2:11–18; Gospel: Luke 23:32–49.")
                 digest.append("  - **9th Hour:** Paremia: Jeremiah 11:18–12:5, 9–11, 14–15; Epistle: Hebrews 10:19–31; Gospel: John 18:28–19:37.")
-                digest.append("**Typika:** Beatitudes with 8 Troparia; Kontakion 'For our sake was the Crucified'. Aliturgical Day.")
+                digest.append("")
+                digest.append("## TYPIKA (ALITURGICAL)")
+                digest.append("")
+                digest.append("**Typika (Dolnytsky Part IV §4.2.5 L1342–1359):** Served immediately after the 9th Royal Hour (no Prayer of St. Ephrem or Lenten prostrations per §4.2.3 L1212); Beatitudes with 8 Troparia, Kontakion *\"For our sake was the Crucified\"*. Aliturgical Day.")
                 digest.append("")
             elif pascha_off in range(0, 7):
                 digest.append("## PASCHAL HOURS")
