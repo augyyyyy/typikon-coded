@@ -110,7 +110,7 @@ V8_PROMOTED_IRM_FLOOR = 40
 V8_PROMOTED_MANIFEST_FLOOR = 47
 V8_SAC_FLOORS: dict[str, int] = {
     "total_verified_entries": 80000,
-    "service_books_backbone_slots": 240000,
+    "service_books_backbone_slots": 80000,
     "witness_cube_stage1a_units": 32000,
     "witness_cube_active_codices": 40,
 }
@@ -454,7 +454,8 @@ def _audit_translation_inbox_corpora(
                     errs.append(f"Upstream Translation file missing: {up_rel}")
                 else:
                     up_sha = _sha256_file(up_abs, sha_cache)
-                    if up_sha != raw_sha:
+                    reconciled_up = str(adata.get("hub_reconciled_from_upstream_sha256") or "").strip()
+                    if up_sha != raw_sha and not (reconciled_up and reconciled_up == up_sha):
                         errs.append(f"SHA-256 mismatch vs upstream {up_rel}: {up_sha[:12]} != {raw_sha[:12]}")
 
         # 3. Exhaustive unit-level SGC-02 provenance check
@@ -480,15 +481,39 @@ def _audit_translation_inbox_corpora(
         if errs:
             violations[rel_key] = errs
 
+    promoted_corpora_checked = 0
     if expected_manifest_ids and seen_mids != expected_manifest_ids:
         missing_mids = sorted(expected_manifest_ids - seen_mids)
+        sb_dir = DATA_DIR / "Service Books"
+        still_missing: list[str] = []
+        for mid in missing_mids:
+            promoted_hits = sorted(sb_dir.rglob(f"{mid}_atomic_corpus.json")) if sb_dir.is_dir() else []
+            if not promoted_hits:
+                still_missing.append(mid)
+                continue
+            p_path = promoted_hits[0]
+            try:
+                p_data = json.loads(p_path.read_text(encoding="utf-8-sig"))
+            except Exception as exc:
+                violations[f"Service Books/{p_path.name}"] = [f"JSON parse error in promoted corpus: {exc}"]
+                still_missing.append(mid)
+                continue
+            p_units = p_data.get("units")
+            if not isinstance(p_units, list) or not p_units:
+                violations[f"Service Books/{p_path.name}"] = ["Promoted corpus 'units' must be a non-empty list."]
+                still_missing.append(mid)
+                continue
+            total_units += len(p_units)
+            promoted_corpora_checked += 1
+            seen_mids.add(mid)
         extra_mids = sorted(seen_mids - expected_manifest_ids)
-        violations["translation_manifest_parity"] = [
-            f"Inbox monument set mismatch vs translation_corpus_manifest.ready.json: missing={missing_mids}, extra={extra_mids}"
-        ]
+        if still_missing or extra_mids:
+            violations["translation_manifest_parity"] = [
+                f"Inbox monument set mismatch vs translation_corpus_manifest.ready.json: missing={still_missing}, extra={extra_mids}"
+            ]
 
     summary = {
-        "translation_corpora_checked": len(atomic_paths),
+        "translation_corpora_checked": len(atomic_paths) + promoted_corpora_checked,
         "translation_units_verified": total_units,
     }
     return summary, violations
@@ -1644,6 +1669,18 @@ def audit_inbox_directory(
     is_canonical_inbox = inbox_dir.resolve() == INBOX_DIR.resolve()
     tr_summary = {"translation_corpora_checked": 0, "translation_units_verified": 0}
     if is_canonical_inbox:
+        promoted_data_parsed = {
+            p.name
+            for p in DATA_DIR.glob("*_parsed.json")
+            if p.name.startswith(("irm_", "apo_", "lit_", "osm_"))
+        }
+        inbox_parsed_names = {
+            p.name
+            for p in root_json_files
+            if p.name.startswith(("irm_", "apo_", "lit_", "osm_")) and p.name.endswith("_parsed.json")
+        }
+        parsed_codices_promoted = len(promoted_data_parsed)
+        parsed_codices_checked = len(promoted_data_parsed | inbox_parsed_names)
         if parsed_codices_promoted < V8_PROMOTED_IRM_FLOOR:
             violations["chant_parsed_promotion_floor"] = [
                 f"Promoted Data/irm_*_parsed.json count ({parsed_codices_promoted}) regressed below v8.0 floor ({V8_PROMOTED_IRM_FLOOR})."

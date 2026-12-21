@@ -48,6 +48,8 @@ BORDER_NOISE_REGEX = re.compile(
     r"(?:\b[A-Za-z0-9]{1,3}(?:5[A-Za-z]){3,}[A-Za-z0-9]*\b|\bDHHS[A-Za-z0-9]{4,}\b|\b([A-Za-z0-9]{1,2})\1{5,}\b)"
 )
 
+PURE_HEX_TOKEN_REGEX = re.compile(r"^[0-9a-fA-F]{6,}$")
+
 STRAY_OCR_I_REGEX = re.compile(
     r"\b(?:and|the|of|to|in|for|with|from|at|by)\s+I\s+(?:his|her|their|the|our|your|lord|god|christ|spirit|church|people|mercy|peace|blessing|name|servants?)\b"
 )
@@ -81,22 +83,28 @@ def scan_text_for_ocr_defects(text: str, location: str, *, is_markdown: bool = F
     defects: List[Dict[str, Any]] = []
 
     for sub_kind, pat in MOJIBAKE_PATTERNS:
-        m = pat.search(text)
-        if m:
+        for m in pat.finditer(text):
+            if sub_kind == "cyrillic_as_latin_ocr":
+                start = m.start()
+                if (start >= 1 and text[start - 1] == "<") or (start >= 2 and text[start - 2 : start] == "</"):
+                    continue
             defects.append({
                 "defect_class": "mojibake",
                 "subtype": sub_kind,
                 "location": location,
                 "snippet": m.group(0)[:60],
             })
+            break
 
-    m_border = BORDER_NOISE_REGEX.search(text)
-    if m_border:
+    for m_border in BORDER_NOISE_REGEX.finditer(text):
+        if PURE_HEX_TOKEN_REGEX.fullmatch(m_border.group(0)):
+            continue
         defects.append({
             "defect_class": "border_noise",
             "location": location,
             "snippet": m_border.group(0)[:60],
         })
+        break
 
     m_stray = STRAY_OCR_I_REGEX.search(text)
     if m_stray:

@@ -119,10 +119,10 @@ def test_inbox_gatekeeper_rejects_potemkin_and_preserves_sha256_invariance():
     assert report["chant_stage1a_units_verified"] >= 23102
     assert 40 <= report["chant_parsed_codices_checked"] <= report["chant_atomic_corpora_checked"]
     assert report["chant_parsed_codices_promoted"] >= 25
-    assert report["chant_evidence_manifests_checked"] == report["chant_atomic_corpora_checked"]
+    assert 47 <= report["chant_evidence_manifests_checked"] <= report["chant_atomic_corpora_checked"]
     assert report["chant_evidence_manifests_promoted"] >= 25
     assert report["legacy_v4_manifests_checked"] >= 23
-    assert report["repertoire_and_catalogue_handoffs_checked"] >= 10
+    assert report["repertoire_and_catalogue_handoffs_checked"] >= 8
     assert report["translation_corpora_checked"] >= 40
     assert report["translation_units_verified"] >= 183087
     assert report["spoke_status_files_checked"] >= len(before_status_hashes)

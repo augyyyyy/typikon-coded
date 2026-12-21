@@ -102,6 +102,19 @@ def test_hygiene_gate_blocks_ocr_defects_and_unverified_short_typikon():
     assert any(d["defect_class"] == "raw_pipe_table_leak" for d in scan_text_for_ocr_defects("Prayer |\n| continued", "test"))
     assert scan_text_for_ocr_defects("Lord, I have cried to You, hear me. Part I.", "test") == []
 
+    # 1b. SGC-13 FP exclusions: pure hex tokens & HTML/XML <tag>word / </tag>word
+    assert scan_text_for_ocr_defects("sha256: a5a5a5a5a5a5a5a5deadbeef0123456789abcdef 00000000000000", "test") == []
+    assert scan_text_for_ocr_defects("<span>Kyrie</span>eleison <div>hello</div>world", "test") == []
+    # True defects appearing after excluded tokens must still be caught
+    assert any(
+        d["defect_class"] == "border_noise"
+        for d in scan_text_for_ocr_defects("a5a5a5a5a5a5 K35a5a5H5E5", "test")
+    )
+    assert any(
+        d["defect_class"] == "mojibake"
+        for d in scan_text_for_ocr_defects("<span>clean</span>word Foo>BarBaz", "test")
+    )
+
     # 2. Tampered Layer-1 export fails provenance check
     gv = json.loads((EXPORT_DIR / "great_vespers.json").read_text(encoding="utf-8"))
     tampered = copy.deepcopy(gv)

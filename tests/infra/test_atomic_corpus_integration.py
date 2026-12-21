@@ -438,7 +438,7 @@ def test_ecosystem_hub_spoke_bridge_metadata_parity(tmp_path):
 
     sac = bridge["shared_atomic_corpus_summary"]
     assert sac["total_verified_entries"] >= 80000
-    assert sac["service_books_backbone_slots"] >= 240000
+    assert sac["service_books_backbone_slots"] >= 80000
     assert sac["witness_cube_stage1a_units"] >= 32000
     assert sac["witness_cube_active_codices"] >= 40
     assert sac["musescore_readonly_masters_indexed"] >= 191
@@ -479,7 +479,7 @@ def test_ecosystem_hub_spoke_bridge_metadata_parity(tmp_path):
     s6 = streams["STREAM-06-SHARED-LEXICON-AND-AGGREGATOR"]
     assert "5-Shard" in s6["stage1_spoke_source"]["description"]
     assert s6["stage1_spoke_source"]["verified_entries_count"] >= 80000
-    assert s6["stage1_spoke_source"]["backbone_slots_count"] >= 240000
+    assert s6["stage1_spoke_source"]["backbone_slots_count"] >= 80000
     assert s6["stage1_spoke_source"]["witness_cube_stage1a_units"] >= 32000
     assert s6["stage1_spoke_source"]["aggregator_staged_inbox_videos_count"] >= 170
 

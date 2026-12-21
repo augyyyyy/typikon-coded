@@ -522,7 +522,7 @@ class TextDBMixin:
                     "tone": entry.get("tone"),
                     "gap_marker": canon.get("gap_marker"),
                     "provenance": canon.get("provenance"),
-                    "recension_witnesses": entry.get("recension_witnesses", {}),
+                    "recension_witnesses": entry.get("recension_witnesses") or entry.get("english_reception_witnesses") or {},
                     "podoben_id": rationale.get("podoben_id"),
                     "parent_heirmos_id": rationale.get("parent_heirmos_id"),
                     "canonical_slot_id": rationale.get("canonical_slot_id"),
@@ -876,11 +876,23 @@ class TextDBMixin:
         items = data.get("items") or data.get("propers") or []
         if "propers" not in data:
             data["propers"] = items
+        seen_primary_aliases: set[str] = set()
         for it in items:
-            iid = it.get("item_id")
-            acid = it.get("atomic_corpus_id")
-            if iid and acid and acid in idx["by_corpus_id"]:
-                idx["by_corpus_id"].setdefault(iid, idx["by_corpus_id"][acid])
+            acid = it.get("atomic_corpus_id") or it.get("corpus_id")
+            if acid and acid in idx["by_corpus_id"]:
+                target_u = idx["by_corpus_id"][acid]
+                iid = it.get("item_id")
+                if iid:
+                    idx["by_corpus_id"].setdefault(iid, target_u)
+                    idx["by_corpus_id"].setdefault(f"{norm_id}:{iid}", target_u)
+                d_alias = it.get("dot_alias")
+                if d_alias:
+                    if norm_id == "1895_lviv_octoechos" and d_alias not in seen_primary_aliases:
+                        idx["by_corpus_id"][d_alias] = target_u
+                        seen_primary_aliases.add(d_alias)
+                    else:
+                        idx["by_corpus_id"].setdefault(d_alias, target_u)
+                    idx["by_corpus_id"].setdefault(f"{norm_id}:{d_alias}", target_u)
         idx["propers_cache"][norm_id] = data
         return data
 
@@ -1300,6 +1312,27 @@ class TextDBMixin:
                     f"MEN-{mmdd}-MATINS-CANON_ODE_1-C1_1",
                 ])
 
+        # Reverse expansion for canonical 5-segment Menaion structural_ids (MEN-{mm}{dd}-*)
+        # back to underscore-free Hub recension keys in royal_doors_db / stamford_db.
+        m_men_sid = re.match(
+            r"^MEN-(\d{2})(\d{2})-([A-Z0-9_]+)-([A-Z0-9_]+)(?:-([A-Z0-9_]+))?$",
+            query,
+        )
+        if m_men_sid:
+            mm, dd, seg3, seg4, _seg5 = m_men_sid.groups()
+            mmdd = f"{mm}{dd}"
+            if seg3 == "TROPARION" or seg4 == "TROPARION":
+                trailing_cands.extend([
+                    f"menaion.{mmdd}.troparion",
+                    f"menaion.{mmdd}.vespers.troparion",
+                    f"menaion.{mm}_{dd}.troparion",
+                ])
+            elif seg3 == "KONTAKION" or seg4 == "KONTAKION":
+                trailing_cands.extend([
+                    f"menaion.{mmdd}.kontakion",
+                    f"menaion.{mm}_{dd}.kontakion",
+                ])
+
         # Eothinon keys (eothinon.1.stichera, eothinon_1_stichera, horologion.eothinon_01, etc.)
         m_eoth = re.match(
             r"^(?:horologion\.)?eothinon[._](\d+)(?:[._]([a-z0-9_]+))?$",
@@ -1400,10 +1433,23 @@ class TextDBMixin:
             with open(cube_path, "r", encoding="utf-8") as f:
                 cube_data = json.load(f)
             units = cube_data.get("stage1a_units") or []
+            if not units and isinstance(cube_data.get("rolling_shards"), list):
+                cube_dir = os.path.dirname(cube_path)
+                hydrated_units: list = []
+                for shard_meta in cube_data["rolling_shards"]:
+                    if isinstance(shard_meta, dict) and shard_meta.get("file"):
+                        sp = os.path.join(cube_dir, str(shard_meta["file"]))
+                        if os.path.isfile(sp):
+                            with open(sp, "r", encoding="utf-8") as sf:
+                                sdata = json.load(sf)
+                            hydrated_units.extend(sdata.get("stage1a_units") or [])
+                units = hydrated_units
+                cube_data["stage1a_units"] = units
             slot_to_indices: dict = {}
             pod_to_indices: dict = {}
             irm_to_indices: dict = {}
             uid_to_index: dict = {}
+            cuid_to_indices: dict = {}
             presanctified_cherubic_indices: list = []
 
             for idx_u, u in enumerate(units):
@@ -1412,6 +1458,9 @@ class TextDBMixin:
                 uid = u.get("uid")
                 if uid:
                     uid_to_index[uid] = idx_u
+                cuid = u.get("cuid")
+                if cuid:
+                    cuid_to_indices.setdefault(cuid, []).append(idx_u)
                 for s in u.get("slots") or []:
                     slot_to_indices.setdefault(s, []).append(idx_u)
                 pod_val = u.get("pod")
@@ -1428,18 +1477,33 @@ class TextDBMixin:
                 ):
                     presanctified_cherubic_indices.append(idx_u)
 
+            l3b_sqlite_path = os.path.join(
+                self._get_shared_lexicon_dir(), "atomic_corpus", "witness_coordinate_cube.sqlite"
+            )
+            if os.path.isfile(l3b_sqlite_path):
+                import sqlite3
+
+                con = sqlite3.connect(f"file:{l3b_sqlite_path}?mode=ro", uri=True)
+                try:
+                    for m_key, m_val in con.execute("SELECT key, value_json FROM cube_metadata").fetchall():
+                        if m_key not in cube_data or cube_data.get(m_key) in (None, {}, []):
+                            try:
+                                cube_data[m_key] = json.loads(m_val)
+                            except Exception:
+                                pass
+                finally:
+                    con.close()
+
             pod_models_ci = {str(k).upper(): k for k in (cube_data.get("podoben_models") or {})}
             pod_aliases_ci = {str(k).lower(): v for k, v in (cube_data.get("podoben_alias_map") or {}).items()}
             heirmoi_ci = {str(k).upper(): k for k in (cube_data.get("sunday_heirmoi") or {})}
 
-            l3b_sqlite_path = os.path.join(
-                self._get_shared_lexicon_dir(), "atomic_corpus", "witness_coordinate_cube.sqlite"
-            )
             runtime_indexes = {
                 "slot_to_indices": slot_to_indices,
                 "pod_to_indices": pod_to_indices,
                 "irm_to_indices": irm_to_indices,
                 "uid_to_index": uid_to_index,
+                "cuid_to_indices": cuid_to_indices,
                 "presanctified_cherubic_indices": presanctified_cherubic_indices,
                 "pod_models_ci": pod_models_ci,
                 "pod_aliases_ci": pod_aliases_ci,
@@ -1648,6 +1712,10 @@ class TextDBMixin:
                     valid_bb_sids = self._ensure_backbone_valid_sids()
                 if q_up in valid_bb_sids:
                     resolved_sid = q_up
+                elif q_up.split("-", 1)[0] in {
+                    "HOR", "LIT", "OCT", "MEN", "GMEN", "TRI", "PEN", "IRM", "TRB", "PARALIT", "TYP", "SYN", "PEDAG"
+                }:
+                    resolved_sid = q_up
 
         entry_rec = (
             self.atomic_corpus_db.get(resolved_sid)
@@ -1697,7 +1765,7 @@ class TextDBMixin:
             if slot_cand and slot_cand in slot_idx_map:
                 _add_indices(slot_idx_map[slot_cand])
 
-        by_cuid = cube.get("by_chant_unit_id") or {}
+        by_cuid = cube.get("by_chant_unit_id") or rt.get("cuid_to_indices") or {}
         if query in by_cuid:
             _add_indices(by_cuid[query])
         uid_map = rt.get("uid_to_index") or {}
@@ -1855,7 +1923,11 @@ class TextDBMixin:
                 if query in (sf_entry.get("score_fact_kb_ids") or []) or query == sf_entry.get("score_fact_kb_id"):
                     sfkb_matches.append(copy.deepcopy(sf_entry))
 
-        recension_witnesses = copy.deepcopy(entry_rec.get("recension_witnesses") or {}) if entry_rec else {}
+        recension_witnesses = copy.deepcopy(
+            entry_rec.get("recension_witnesses")
+            or entry_rec.get("english_reception_witnesses")
+            or {}
+        ) if entry_rec else {}
         slavonic_stacked = copy.deepcopy(entry_rec.get("slavonic_witnesses_stacked") or {}) if entry_rec else {}
 
         # Supplement curated Hub recension witnesses (Royal Doors & Stamford 2014) when present on disk,
