@@ -9,6 +9,47 @@ import threading
 import time
 import socket
 from datetime import datetime, date
+from pathlib import Path
+
+# Construction-only engine registry lock (Opus C2: guards engine creation ONLY, never resolve calls)
+_ENGINE_CACHE_LOCK = threading.Lock()
+_ALLOWED_STATIC_EXTENSIONS = frozenset({
+    ".html", ".css", ".js", ".json", ".png", ".jpg", ".jpeg", ".svg", ".ico", ".woff2",
+})
+
+
+def _resolve_safe_static_path(raw_path: str):
+    """
+    Resolve a static asset strictly inside CANTOR_DASHBOARD_DIR using realpath/commonpath
+    containment and an explicit extension allowlist.
+    Returns (filepath: str | None, status_code: int).
+    """
+    decoded = urllib.parse.unquote(raw_path or "")
+    if "\x00" in decoded or "\\" in decoded:
+        return None, 403
+    local_rel = decoded.lstrip("/")
+    if not local_rel:
+        local_rel = "index.html"
+    # Reject Windows drive-qualified or absolute paths and explicit parent traversal segments
+    parts = [p for p in local_rel.split("/") if p]
+    if os.path.isabs(local_rel) or ":" in local_rel or any(p == ".." for p in parts):
+        return None, 403
+    dash_root = Path(CANTOR_DASHBOARD_DIR).resolve()
+    try:
+        candidate = (dash_root / Path(*parts)).resolve()
+    except (OSError, ValueError):
+        return None, 403
+    try:
+        common = os.path.commonpath([str(dash_root), str(candidate)])
+    except ValueError:
+        return None, 403
+    if common != str(dash_root):
+        return None, 403
+    if candidate.suffix.lower() not in _ALLOWED_STATIC_EXTENSIONS:
+        return None, 403
+    if not candidate.is_file():
+        return None, 404
+    return str(candidate), 200
 
 # Frontend file watching for live reload
 FRONTEND_FILES = ["index.html", "style.css", "main.js"]
@@ -378,8 +419,16 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
 
         # Health check endpoint for cloud providers
         if path == "/healthz":
+            corpus_mode = "STANDALONE_GIT_TRACKED"
+            cache_map = getattr(self.__class__, "_engine_cache", None) or {}
+            if any(getattr(e, "corpus_mode", "") == "FULL_LOCAL_CORPUS" for e in cache_map.values()):
+                corpus_mode = "FULL_LOCAL_CORPUS"
+            if query.get("format", [""])[0].lower() == "json":
+                self.send_json_response({"status": "OK", "corpus_mode": corpus_mode})
+                return
             self.send_response(200)
             self.send_header("Content-Type", "text/plain")
+            self.send_header("X-Typikon-Corpus-Mode", corpus_mode)
             self.end_headers()
             self.wfile.write(b"OK")
             return
@@ -388,46 +437,41 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
         if path.startswith("/api/"):
             self.handle_api(path, query)
         else:
-            # Serve static files from cantor_dashboard directory
-            local_path = path.lstrip("/")
-            if not local_path or local_path == "index.html":
-                filepath = os.path.join(CANTOR_DASHBOARD_DIR, "index.html")
-                content_type = "text/html"
-            elif local_path == "style.css":
-                filepath = os.path.join(CANTOR_DASHBOARD_DIR, "style.css")
-                content_type = "text/css"
-            elif local_path == "main.js":
-                filepath = os.path.join(CANTOR_DASHBOARD_DIR, "main.js")
-                content_type = "application/javascript"
-            else:
-                filepath = os.path.join(CANTOR_DASHBOARD_DIR, local_path)
-                if not os.path.exists(filepath):
-                    self.send_error(404, "File not found")
-                    return
-                if filepath.endswith(".html"):
-                    content_type = "text/html"
-                elif filepath.endswith(".css"):
-                    content_type = "text/css"
-                elif filepath.endswith(".js"):
-                    content_type = "application/javascript"
-                elif filepath.endswith(".json"):
-                    content_type = "application/json"
-                elif filepath.endswith(".png"):
-                    content_type = "image/png"
-                elif filepath.endswith(".jpg") or filepath.endswith(".jpeg"):
-                    content_type = "image/jpeg"
-                else:
-                    content_type = "text/plain"
+            # Serve static files strictly contained within CANTOR_DASHBOARD_DIR
+            filepath, status_code = _resolve_safe_static_path(path)
+            if filepath is None:
+                msg = "Forbidden" if status_code == 403 else f"File not found: {path}"
+                self.send_error(status_code, msg)
+                return
 
-            if os.path.exists(filepath):
-                self.send_response(200)
-                self.send_header("Content-Type", content_type)
-                self.send_header("Content-Length", str(os.path.getsize(filepath)))
-                self.end_headers()
-                with open(filepath, "rb") as f:
-                    self.wfile.write(f.read())
+            lower_fp = filepath.lower()
+            if lower_fp.endswith(".html"):
+                content_type = "text/html"
+            elif lower_fp.endswith(".css"):
+                content_type = "text/css"
+            elif lower_fp.endswith(".js"):
+                content_type = "application/javascript"
+            elif lower_fp.endswith(".json"):
+                content_type = "application/json"
+            elif lower_fp.endswith(".png"):
+                content_type = "image/png"
+            elif lower_fp.endswith(".jpg") or lower_fp.endswith(".jpeg"):
+                content_type = "image/jpeg"
+            elif lower_fp.endswith(".svg"):
+                content_type = "image/svg+xml"
+            elif lower_fp.endswith(".ico"):
+                content_type = "image/x-icon"
+            elif lower_fp.endswith(".woff2"):
+                content_type = "font/woff2"
             else:
-                self.send_error(404, f"File not found: {path}")
+                content_type = "application/octet-stream"
+
+            self.send_response(200)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(os.path.getsize(filepath)))
+            self.end_headers()
+            with open(filepath, "rb") as f:
+                self.wfile.write(f.read())
 
     def handle_api(self, path, query):
         if path == "/api/books":
@@ -610,7 +654,11 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
         if date_str:
             try:
                 target_date = datetime.strptime(date_str, "%Y-%m-%d").date()
-                engine = RuthenianEngine(base_dir=REPO_DIR)
+                rep_engine_key = ("royal_doors", "", "", False, "gregorian", None, None, "", "saint", "", False)
+                engine = self._get_or_create_cached_engine(
+                    rep_engine_key,
+                    lambda: RuthenianEngine(base_dir=REPO_DIR, load_atomic_corpus=False),
+                )
                 context = engine.get_liturgical_context(target_date)
                 resolved_for_date = resolve_seasonal_repertoire(target_date, context)
             except ValueError:
@@ -625,6 +673,23 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
             "resolved_for_date": resolved_for_date,
         }
         self.send_json_response(response)
+
+    @classmethod
+    def _get_or_create_cached_engine(cls, engine_key, factory):
+        """
+        Construction-only locked registry lookup (Opus C2).
+        Never mutates a cached engine after __init__, and never holds the lock during resolve calls.
+        """
+        with _ENGINE_CACHE_LOCK:
+            cache_map = getattr(cls, "_engine_cache", None)
+            if cache_map is None:
+                cache_map = {}
+                setattr(cls, "_engine_cache", cache_map)
+            engine = cache_map.get(engine_key)
+            if engine is None:
+                engine = factory()
+                cache_map[engine_key] = engine
+            return engine
 
     def api_resolve(self, query):
         date_str = query.get("date", [None])[0]
@@ -684,11 +749,7 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
                     pass
 
         try:
-            # O(1) Cached Engine Instance + Per-Request Single-Resolver Memoization
-            cache_map = getattr(self.__class__, "_engine_cache", None)
-            if cache_map is None:
-                cache_map = {}
-                setattr(self.__class__, "_engine_cache", cache_map)
+            # Construction-only locked cached engine lookup; zero per-request monkey-patching or post-init mutation.
             engine_key = (
                 version,
                 ordinaries_recension or "",
@@ -700,10 +761,11 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
                 temple_patron or "",
                 temple_type or "saint",
                 json.dumps(parish_profile, sort_keys=True) if parish_profile else "",
+                False,  # load_atomic_corpus=False in lean web/dashboard mode (PeakWorkingSet <= 450 MB)
             )
-            engine = cache_map.get(engine_key)
-            if engine is None:
-                engine = RuthenianEngine(
+            engine = self._get_or_create_cached_engine(
+                engine_key,
+                lambda: RuthenianEngine(
                     base_dir=REPO_DIR,
                     version=version,
                     paschalion=paschalion,
@@ -715,79 +777,40 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
                     ordinaries_recension=ordinaries_recension,
                     propers_recension=propers_recension,
                     strict_corpus_mode=strict_corpus_mode,
-                )
-                cache_map[engine_key] = engine
-            else:
-                engine.temple_feast_date = temple_feast_date
-                engine.temple_patron = temple_patron
-                engine.temple_type = temple_type
-                engine.parish_profile = parish_profile or {}
-                raw_ord = ordinaries_recension or version
-                raw_prop = propers_recension or version
-                engine.ordinaries_recension = engine.version_map.get(raw_ord, raw_ord) if hasattr(engine, "version_map") else raw_ord
-                engine.propers_recension = engine.version_map.get(raw_prop, raw_prop) if hasattr(engine, "version_map") else raw_prop
-                engine.strict_corpus_mode = strict_corpus_mode
-                engine.trace_log = []
+                    load_atomic_corpus=False,
+                ),
+            )
 
-            # Resolve day context & rubrics once (O(1)), then project across all 3 panels (O(n))
+            # Resolve day context & rubrics cleanly without mutating shared engine attributes
             context = engine.get_liturgical_context(target_date)
             rubrics = engine.resolve_rubrics(context)
 
-            memo_Popup = {}
-            orig_fns = {}
-            for m_name in dir(engine):
-                if not m_name.startswith("resolve_") or m_name in ("resolve_rubrics", "resolve_service_title"):
-                    continue
-                orig_fn = getattr(engine, m_name, None)
-                if callable(orig_fn):
-                    orig_fns[m_name] = orig_fn
+            booklet = engine.generate_full_booklet(context, rubrics, include_ceremonial=include_ceremonial)
+            if booklet_only:
+                recension_meta = {
+                    "version": engine.version,
+                    "ordinaries_recension": engine.ordinaries_recension,
+                    "propers_recension": engine.propers_recension,
+                    "strict_corpus_mode": engine.strict_corpus_mode,
+                    "corpus_mode": getattr(engine, "corpus_mode", "STANDALONE_GIT_TRACKED"),
+                    "split_recensions": bool(
+                        ordinaries_recension and propers_recension and ordinaries_recension != propers_recension
+                    ),
+                }
+                self.send_json_response({
+                    "booklet": booklet,
+                    "recension_meta": recension_meta,
+                })
+                return
 
-                    def _make_memo(name, fn):
-                        def _wrapped(ctx_arg, *a, **kw):
-                            k = (
-                                name,
-                                ctx_arg.get("is_small_vespers") if isinstance(ctx_arg, dict) else None,
-                                repr(a),
-                                repr(sorted(kw.items())),
-                            )
-                            if k not in memo_Popup:
-                                memo_Popup[k] = fn(ctx_arg, *a, **kw)
-                            import copy
-                            return copy.deepcopy(memo_Popup[k])
-                        import functools
-                        return functools.wraps(fn)(_wrapped)
+            digest = engine.generate_typikon_digest(context, rubrics, mode=digest_mode)
+            fasting = engine.resolve_fasting_rule(context)
 
-                    setattr(engine, m_name, _make_memo(m_name, orig_fn))
-
-            try:
-                booklet = engine.generate_full_booklet(context, rubrics, include_ceremonial=include_ceremonial)
-                if booklet_only:
-                    recension_meta = {
-                        "version": engine.version,
-                        "ordinaries_recension": engine.ordinaries_recension,
-                        "propers_recension": engine.propers_recension,
-                        "strict_corpus_mode": engine.strict_corpus_mode,
-                        "split_recensions": bool(
-                            ordinaries_recension and propers_recension and ordinaries_recension != propers_recension
-                        ),
-                    }
-                    self.send_json_response({
-                        "booklet": booklet,
-                        "recension_meta": recension_meta,
-                    })
-                    return
-
-                digest = engine.generate_typikon_digest(context, rubrics, mode=digest_mode)
-                fasting = engine.resolve_fasting_rule(context)
-
-                # Resolve daily ceremonial context
-                vestment = engine.resolve_vestment_color(context, rubrics)
-                prostrations_info = engine.resolve_prostrations_rule(context)
-                clergy_variant = engine.resolve_clergy_variant(context, service="liturgy")
-                katavasia = engine.resolve_katavasia(context)
-            finally:
-                for m_name, orig_fn in orig_fns.items():
-                    setattr(engine, m_name, orig_fn)
+            # Resolve daily ceremonial context
+            vestment = engine.resolve_vestment_color(context, rubrics)
+            prostrations_info = engine.resolve_prostrations_rule(context)
+            clergy_variant = engine.resolve_clergy_variant(context, service="liturgy")
+            katavasia = engine.resolve_katavasia(context)
             seasonal_repertoire = resolve_seasonal_repertoire(target_date, context)
 
             # Make context JSON serializable
@@ -831,6 +854,7 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
                     "ordinaries_recension": engine.ordinaries_recension,
                     "propers_recension": engine.propers_recension,
                     "strict_corpus_mode": engine.strict_corpus_mode,
+                    "corpus_mode": getattr(engine, "corpus_mode", "STANDALONE_GIT_TRACKED"),
                     "split_recensions": bool(
                         ordinaries_recension and propers_recension and ordinaries_recension != propers_recension
                     ),
@@ -1039,14 +1063,12 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
             except Exception as e:
                 print(f"Error loading lint report: {e}")
 
-        # Trigger linter dynamically if missing
+        # Run linter strictly in-memory if prebuilt report is absent (GET must never write to disk)
         try:
             sys.path.insert(0, os.path.join(REPO_DIR, "scripts"))
             from lint_liturgical_db import run_linter
 
-            run_linter()
-            with open(report_path, "r", encoding="utf-8") as f:
-                report = json.load(f)
+            report = run_linter(write_reports=False)
             self.send_json_response(report)
         except Exception as e:
             self.send_json_error(f"Linter execution failed: {e}", 500)
@@ -1163,15 +1185,16 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
             self.send_json_error("Ecosystem bridge manifest not found.", 404)
             return
 
-        cache_map = getattr(self.__class__, "_engine_cache", None)
-        if cache_map is None:
-            cache_map = {}
-            setattr(self.__class__, "_engine_cache", cache_map)
-        bridge_eng_key = ("royal_doors", "", "", False, "gregorian", None)
-        engine = cache_map.get(bridge_eng_key)
-        if engine is None:
-            engine = RuthenianEngine(base_dir=REPO_DIR, version="royal_doors", paschalion="gregorian")
-            cache_map[bridge_eng_key] = engine
+        bridge_eng_key = ("royal_doors", "", "", False, "gregorian", None, True)
+        engine = self._get_or_create_cached_engine(
+            bridge_eng_key,
+            lambda: RuthenianEngine(
+                base_dir=REPO_DIR,
+                version="royal_doors",
+                paschalion="gregorian",
+                load_atomic_corpus=True,
+            ),
+        )
 
         cube = engine.get_witness_cube_index() if hasattr(engine, "get_witness_cube_index") else {}
         payload = {

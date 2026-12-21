@@ -36,9 +36,10 @@ class EngineCore:
     """Mixin providing core methods for RuthenianEngine."""
 
 
-    def __init__(self, base_dir=".", temple_feast_date=None, temple_patron=None, temple_type="saint", parish_profile=None, hierarchy=None, version="royal_doors", paschalion="gregorian", fixed_recension_path=None, variable_recension_path=None, external_assets_dir=None, calendar_source=None, use_almanac_cache=False, ordinaries_recension=None, propers_recension=None, strict_corpus_mode=False):
+    def __init__(self, base_dir=".", temple_feast_date=None, temple_patron=None, temple_type="saint", parish_profile=None, hierarchy=None, version="royal_doors", paschalion="gregorian", fixed_recension_path=None, variable_recension_path=None, external_assets_dir=None, calendar_source=None, calendar_regime=None, use_almanac_cache=False, ordinaries_recension=None, propers_recension=None, strict_corpus_mode=False, load_atomic_corpus=True):
         self.base_dir = base_dir
         self.use_almanac_cache = use_almanac_cache
+        self.load_atomic_corpus = bool(load_atomic_corpus)
         self.json_db = os.path.join(base_dir, "json_db")
         self.paschalion = paschalion # 'gregorian' or 'julian'
         print(f"Engine: Paschalion -> [{self.paschalion.upper()}]")
@@ -168,7 +169,7 @@ class EngineCore:
         # Set primary and backup database references
         if self.version_id == "royal_doors":
             self.primary_db = self.royal_doors_db
-            self.backup_db = self.stamford_db
+            self.backup_db = {} if self.strict_corpus_mode else self.stamford_db
         elif self.version_id == "stamford_2014":
             self.primary_db = self.stamford_db
             self.backup_db = {} if self.strict_corpus_mode else self.royal_doors_db
@@ -220,7 +221,19 @@ class EngineCore:
             self._load_external_assets(self.external_assets_dir, "Legacy")
 
         # Primary Source: Unified Calendar Data (Fixed & Movable)
-        calendar_file = "json_db/calendar_typikon.json"
+        # HD-02: Expose calendar_ugcc_official.json as an explicit selectable calendar_regime="ugcc_official"
+        # alongside default "typikon_2010" (preserving 13 synodal overrides & 5 lviv_1899_transfer_to_sunday rules).
+        if calendar_regime is not None:
+            _norm_regime = str(calendar_regime).strip().lower()
+            self.calendar_regime = "ugcc_official" if _norm_regime in ("ugcc_official", "ugcc") else "typikon_2010"
+        else:
+            self.calendar_regime = "typikon_2010"
+
+        calendar_file = (
+            "json_db/calendar_ugcc_official.json"
+            if self.calendar_regime == "ugcc_official"
+            else "json_db/calendar_typikon.json"
+        )
         if calendar_source:
             self.calendar_source = calendar_source
         else:
@@ -286,15 +299,24 @@ class EngineCore:
             )
         self.sheptytsky_2021_db = dict(self.sheptytsky_printed_db)
         self.stamford_2014_db = self.stamford_db
-        self.stamford_printed_db = {k[:-3]: v for k, v in self.pure_typikon_db.items() if k.endswith("_uk")}
+        # HD-09: Quarantine _uk Lviv 2010 propers into dedicated lviv_2010_uk bucket;
+        # remove cross-wiring of Ukrainian Lviv propers into stamford_printed_db.
+        self.lviv_2010_uk_db = {k[:-3]: v for k, v in self.pure_typikon_db.items() if k.endswith("_uk")}
+        self.stamford_printed_db = {}
         self.royal_doors_web_db = {k[:-3]: v for k, v in self.propers_web_db.items() if k.endswith("_en")}
         self.stamford_web_2026_db = {k[:-3]: v for k, v in self.propers_web_db.items() if k.endswith("_uk")}
 
-        # Load 5-Shard Unified Atomic Key-Value Liturgical Corpus (SGC-02 Master, 98,435 entries)
+        # Load 5-Shard Unified Atomic Key-Value Liturgical Corpus only when opted in
+        # (web/dashboard mode passes load_atomic_corpus=False to cap PeakWorkingSet <= 450 MB).
         self.atomic_corpus_db = {}
         self.atomic_corpus_aliases = {}
-        if hasattr(self, "_load_atomic_corpus"):
+        if self.load_atomic_corpus and hasattr(self, "_load_atomic_corpus"):
             self._load_atomic_corpus()
+        self.corpus_mode = (
+            "FULL_LOCAL_CORPUS"
+            if (self.load_atomic_corpus and len(self.atomic_corpus_db) > 0)
+            else "STANDALONE_GIT_TRACKED"
+        )
 
         # Define the Daily Cycle (Standard Sequence)
         self.daily_cycle = [

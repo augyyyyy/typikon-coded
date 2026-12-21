@@ -3,7 +3,7 @@
   "project_name": "Typikon Coded",
   "spoke_uuid": "44e7dbeb",
   "role": "Stage 4 Central Liturgical Logic Hub & Cross-Spoke Event Bus",
-  "updated_at": "2026-12-21T12:50:24.870121+00:00",
+  "updated_at": "2026-12-21T17:55:00+00:00",
   "canonical_deliverables": [
     {
       "id": "HUB-ENGINE-CORE",
@@ -14,7 +14,7 @@
     {
       "id": "HUB-TEXT-AND-WITNESS-RESOLVER",
       "path": "engine/text_db.py",
-      "sha256": "2fa7af519efe56b16cdaf5b34ddec3d10c75463ef8f0a30d2b7bc6004e6156a5",
+      "sha256": "9b68fc2812383b8d995e0df5cccdc333e1db51e4fb31f50f324ed61d6e3475a3",
       "description": "Stage 4 Hub Text & Witness-Stack Resolver connected to the 5-Shard Shared Atomic Corpus (83,026 verified entries), Two-Tier Backbone (83,593 canonical slots), Witness Coordinate Cube (48,227 Stage-1A chant units across 56 active / 89 registered codices, 14 Stage-1C runs, 23 Score Fact KB records), and 180 Tryzub Prong-1B sidecars"
     },
     {
@@ -44,7 +44,7 @@
     {
       "id": "HUB-CANTOR-DASHBOARD",
       "path": "Data/prototypes/cantor_dashboard/server.py",
-      "sha256": "957fd3f85032f268ae22bed39e08a30def9a523d80f10bfe3c462c9535c2d5f8",
+      "sha256": "8d221c24fdf2fc4d0fffacca32a809b861e84338bf873927b73f9596fcc0b0b9",
       "description": "Interactive Cantor Dashboard & Liturgical Verification Server (including GET /api/ecosystem_bridge)"
     },
     {
@@ -107,7 +107,7 @@
       "path": "reports/CHAT_RETIREMENT_HANDOFF_86cb6360.md",
       "size_bytes": 5565,
       "sha256": "9248cb2fd76ed1994404fae116dea127debc115268ce0d703e26263980b19baa",
-      "description": "Archival Chat Retirement Handoff Report (Session 86cb6360 — Stamford Short Typikon Matins & Daily Vespers Fidelity)"
+      "description": "Archival Chat Retirement Handoff Report (Session 86cb6360 â€” Stamford Short Typikon Matins & Daily Vespers Fidelity)"
     },
     {
       "id": "HUB-REPORT-CHRONICLE-INDEX",

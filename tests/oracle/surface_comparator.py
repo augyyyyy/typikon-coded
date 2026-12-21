@@ -393,6 +393,19 @@ def compare_five_surfaces(
             if "afterfeast" in fl_low or ("fish" in fl_low and "no fish" not in fl_low and "abstinence from" not in fl_low):
                 violations.append(f"{civil_date}: Surface 3 ({mode_lbl}) wrong Forefeast fasting line: {pd.fasting_line!r}")
 
+    # Rendered Vestment Line check (closes 85b5c04b/R2 parsed-but-unasserted gap on ParsedDigest.vestment_line)
+        if pd.vestment_line:
+            vl_low = pd.vestment_line.lower()
+            if oracle_spec.vestment_category == "paramony_violet":
+                if not any(tok in vl_low for tok in ("purple", "violet", "dark")):
+                    violations.append(f"{civil_date}: Surface 3 ({mode_lbl}) vestment_line wrong for Paramony: {pd.vestment_line!r}")
+            elif oracle_spec.vestment_category == "transferred_theophany_bright":
+                if not any(tok in vl_low for tok in ("white", "gold", "bright")):
+                    violations.append(f"{civil_date}: Surface 3 ({mode_lbl}) vestment_line wrong for transferred Royal Hours: {pd.vestment_line!r}")
+            elif oracle_spec.vestment_category == "lenten_dark":
+                if not any(tok in vl_low for tok in ("purple", "violet", "dark", "black")):
+                    violations.append(f"{civil_date}: Surface 3 ({mode_lbl}) vestment_line wrong for Lenten weekday: {pd.vestment_line!r}")
+
         # Water Blessing check (Jan 5 & Jan 6)
         if oracle_spec.water_blessing == "great_sanctification_jordan":
             if "SANCTIFICATION OF WATER" not in h2_joined:
@@ -403,10 +416,22 @@ def compare_five_surfaces(
             if "zacchaeus" not in pd.raw_text.lower():
                 violations.append(f"{civil_date}: Surface 3 ({mode_lbl}) missing Sunday of Zacchaeus join")
 
-    # Surface 4: Hydrated Cantor Booklet
+    # Surface 4: Hydrated Cantor Booklet (structural & error-marker check beyond date substring)
     booklet = engine.generate_full_booklet(ctx, rub)
-    if not isinstance(booklet, (dict, str)) or not booklet or civil_date.isoformat() not in str(booklet):
+    booklet_str = str(booklet or "")
+    if not isinstance(booklet, (dict, str)) or not booklet or civil_date.isoformat() not in booklet_str:
         violations.append(f"{civil_date}: Surface 4 booklet empty or missing date")
+    for err_tok in ("[RESOLVE ERROR", "[CANONICAL DEFECT", "[NOT IMPLEMENTED"):
+        if err_tok in booklet_str:
+            violations.append(f"{civil_date}: Surface 4 booklet contains error marker {err_tok!r}")
+
+    # Canon Ode 3 / Ode 6 Interlude Independence Check (catches _make_memo positional-arg collapse)
+    if hasattr(engine, "resolve_canon_interludes"):
+        inter3 = engine.resolve_canon_interludes(3, ctx)
+        inter6 = engine.resolve_canon_interludes(6, ctx)
+        if isinstance(inter3, dict) and isinstance(inter6, dict):
+            if inter3.get("pos") == 3 and inter6.get("pos") == 3:
+                violations.append(f"{civil_date}: resolve_canon_interludes(6) collapsed onto Ode 3 pos")
 
     # Surface 5: Parish Schedule Markdown Exporter
     md = generate_schedule_markdown(
@@ -427,5 +452,168 @@ def compare_five_surfaces(
         violations.append(f"{civil_date}: Surface 5 schedule Katavasia cell empty ('—') during {oracle_spec.katavasia_family}")
     if oracle_spec.water_blessing == "great_sanctification_jordan" and "great_sanctification_jordan" not in md:
         violations.append(f"{civil_date}: Surface 5 schedule missing water_blessing on {oracle_spec.menologion_date}")
+
+    return violations
+
+
+@dataclass(frozen=True)
+class NegativeScopeReceipt:
+    """Machine-generated negative-scope coverage receipt required on every oracle run (DO-04)."""
+    oracle_status: str
+    surfaces_exercised: Tuple[str, ...]
+    surfaces_not_exercised: Tuple[str, ...]
+    recensions_exercised: Tuple[str, ...]
+    recensions_not_exercised: Tuple[str, ...]
+    dates_exercised_count: int
+    typed_corpus_gap_count: int
+    typed_corpus_gap_keys: Tuple[str, ...]
+    unaudited_seam1_anchors: Tuple[str, ...]
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "oracle_status": self.oracle_status,
+            "surfaces_exercised": list(self.surfaces_exercised),
+            "surfaces_not_exercised": list(self.surfaces_not_exercised),
+            "recensions_exercised": list(self.recensions_exercised),
+            "recensions_not_exercised": list(self.recensions_not_exercised),
+            "dates_exercised_count": self.dates_exercised_count,
+            "typed_corpus_gap_count": self.typed_corpus_gap_count,
+            "typed_corpus_gap_keys": list(self.typed_corpus_gap_keys),
+            "unaudited_seam1_anchors": list(self.unaudited_seam1_anchors),
+        }
+
+
+ALL_KNOWN_SURFACES: Tuple[str, ...] = (
+    "surface_1_resolvers",
+    "surface_2_service_cards",
+    "surface_3_digest_full",
+    "surface_3_digest_quick_ref",
+    "surface_4_booklet",
+    "surface_5_parish_schedule",
+    "surface_6_http_api_resolve",
+    "surface_7_browser_dom",
+)
+
+ALL_KNOWN_RECENSIONS: Tuple[str, ...] = (
+    "royal_doors",
+    "stamford_2014",
+    "st_sergius",
+    "sheptytsky_2021",
+    "lviv",
+)
+
+
+def build_negative_scope_receipt(
+    *,
+    surfaces_exercised: List[str],
+    recensions_exercised: List[str],
+    dates_exercised_count: int,
+    typed_corpus_gap_keys: Optional[List[str]] = None,
+    unaudited_seam1_anchors: Optional[List[str]] = None,
+    oracle_status: str = "CHARACTERIZATION_BASELINE",
+) -> NegativeScopeReceipt:
+    """Build an explicit NegativeScopeReceipt enumerating everything NOT verified in this run."""
+    ex_s = tuple(dict.fromkeys(surfaces_exercised))
+    ex_r = tuple(dict.fromkeys(recensions_exercised))
+    not_s = tuple(s for s in ALL_KNOWN_SURFACES if s not in ex_s)
+    not_r = tuple(r for r in ALL_KNOWN_RECENSIONS if r not in ex_r)
+    gap_keys = tuple(sorted(set(typed_corpus_gap_keys or [])))
+    seam1 = tuple(
+        unaudited_seam1_anchors
+        if unaudited_seam1_anchors is not None
+        else (
+            "Rubrics/2010_Lviv_Typikon_Seam1_Unspotted_Anchors",
+            "Pending ~12-anchor human spot-check before NORMATIVE_GOLDEN promotion (HD-08 / Opus C5)",
+        )
+    )
+    return NegativeScopeReceipt(
+        oracle_status=oracle_status,
+        surfaces_exercised=ex_s,
+        surfaces_not_exercised=not_s,
+        recensions_exercised=ex_r,
+        recensions_not_exercised=not_r,
+        dates_exercised_count=dates_exercised_count,
+        typed_corpus_gap_count=len(gap_keys),
+        typed_corpus_gap_keys=gap_keys,
+        unaudited_seam1_anchors=seam1,
+    )
+
+
+def compare_http_resolve_payload(
+    payload: Dict[str, Any],
+    civil_date: date,
+    oracle_spec: Optional[FullOracleDaySpec] = None,
+    regime_name: str = "full_gregorian",
+) -> List[str]:
+    """
+    Validate a live HTTP GET /api/resolve JSON response against Clean-Room FullOracleDaySpec
+    and verify internal cross-surface agreement between context, digest, booklet, ceremonial,
+    katavasia, and matins_canon_blueprint.
+    """
+    violations: List[str] = []
+    if oracle_spec is None:
+        prof = OraclePracticeProfile(calendar_regime=CalendarRegime(regime_name))
+        oracle_spec = build_oracle_day_spec(civil_date, prof)
+
+    required_keys = (
+        "context",
+        "fasting",
+        "katavasia",
+        "matins_canon_blueprint",
+        "ceremonial",
+        "recension_meta",
+        "digest",
+        "booklet",
+    )
+    for rk in required_keys:
+        if rk not in payload:
+            violations.append(f"{civil_date}: HTTP /api/resolve missing required key {rk!r}")
+    if violations:
+        return violations
+
+    ctx = payload["context"]
+    if (ctx.get("month"), ctx.get("day")) != oracle_spec.menologion_date:
+        violations.append(
+            f"{civil_date}: HTTP context menologion {(ctx.get('month'), ctx.get('day'))} != {oracle_spec.menologion_date}"
+        )
+    if ctx.get("pascha_offset") != oracle_spec.pascha_offset:
+        violations.append(f"{civil_date}: HTTP context pascha_offset {ctx.get('pascha_offset')} != {oracle_spec.pascha_offset}")
+    if ctx.get("tone") != oracle_spec.tone:
+        violations.append(f"{civil_date}: HTTP context tone {ctx.get('tone')} != {oracle_spec.tone}")
+
+    # Katavasia family agreement
+    eng_kat_fam = normalize_engine_katavasia_family(payload["katavasia"])
+    if oracle_spec.katavasia_family in ("nativity", "theophany", "meeting", "exaltation", "dormition", "pascha", "mid_pentecost", "ascension", "pentecost", "eucharist"):
+        if eng_kat_fam != oracle_spec.katavasia_family and not (
+            oracle_spec.effective_rank_code in ("[VIGIL]", "[POL]") and 7 <= oracle_spec.pascha_offset <= 55
+        ):
+            violations.append(f"{civil_date}: HTTP katavasia_family {eng_kat_fam!r} != {oracle_spec.katavasia_family!r}")
+
+    # Rendered Digest AST checks (error lines, vestment line, headings)
+    digest_str = str(payload.get("digest") or "")
+    pd = parse_rendered_digest(digest_str)
+    if len(digest_str.strip()) < 40:
+        violations.append(f"{civil_date}: HTTP digest empty or too short")
+    if pd.error_lines:
+        violations.append(f"{civil_date}: HTTP digest contains error markers: {pd.error_lines}")
+    if pd.vestment_line:
+        vl_low = pd.vestment_line.lower()
+        if oracle_spec.vestment_category == "paramony_violet" and not any(t in vl_low for t in ("purple", "violet", "dark")):
+            violations.append(f"{civil_date}: HTTP digest vestment_line wrong for Paramony: {pd.vestment_line!r}")
+        elif oracle_spec.vestment_category == "lenten_dark" and not any(t in vl_low for t in ("purple", "violet", "dark", "black")):
+            violations.append(f"{civil_date}: HTTP digest vestment_line wrong for Lenten weekday: {pd.vestment_line!r}")
+
+    # Booklet structural integrity & cross-surface date alignment
+    booklet_str = str(payload.get("booklet") or "")
+    if len(booklet_str.strip()) < 100 or civil_date.isoformat() not in booklet_str:
+        violations.append(f"{civil_date}: HTTP booklet empty or missing {civil_date.isoformat()}")
+    for err_tok in ("[RESOLVE ERROR", "[CANONICAL DEFECT", "[NOT IMPLEMENTED"):
+        if err_tok in booklet_str:
+            violations.append(f"{civil_date}: HTTP booklet contains error marker {err_tok!r}")
+
+    # Recension meta & corpus_mode presence (DO-03 / HD-07)
+    rmeta = payload.get("recension_meta") or {}
+    if rmeta.get("corpus_mode") not in ("STANDALONE_GIT_TRACKED", "FULL_LOCAL_CORPUS"):
+        violations.append(f"{civil_date}: HTTP recension_meta missing valid corpus_mode: {rmeta!r}")
 
     return violations

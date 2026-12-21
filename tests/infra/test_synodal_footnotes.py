@@ -135,9 +135,11 @@ def test_cantor_dashboard_server_single_resolver_memoization():
 
     server_py = Path("Data/prototypes/cantor_dashboard/server.py").read_text(encoding="utf-8")
     assert "_engine_cache" in server_py
-    assert "_make_memo" in server_py
+    assert "_ENGINE_CACHE_LOCK" in server_py
+    # DO-01: _make_memo monkey-patching was proven to corrupt Odes 3/6 and leak across threads; forbid its reintroduction
+    assert "_make_memo" not in server_py
 
-    eng = RuthenianEngine(base_dir=".")
+    eng = RuthenianEngine(base_dir=".", load_atomic_corpus=False)
     gen = TypikonDigestGenerator(eng)
 
     for test_date in (date(2026, 10, 25), date(2026, 10, 29)):

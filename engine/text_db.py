@@ -633,7 +633,6 @@ class TextDBMixin:
             for scan_sub in (
                 os.path.join(abs_base, "Data", "Service Books", "Typikon", "Monuments"),
                 os.path.join(abs_base, "Data", "Service Books", "Monuments"),
-                os.path.join(abs_base, "Data", "Inbox"),
             ):
                 if not os.path.exists(scan_sub):
                     continue
@@ -3217,6 +3216,9 @@ class TextDBMixin:
                 "title": gap_info["title"],
                 "content": gap_info["gap_marker"],
                 "source": "SGC-04 Canonical Gap",
+                "slot_provenance": "TYPED_CORPUS_GAP",
+                "strict_corpus_mode": bool(strict_mode),
+                "recension_requested": active_rec or getattr(self, "version_id", "royal_doors"),
                 "is_missing": True,
                 "is_canonical_gap": True,
                 "gap_marker": gap_info["gap_marker"],
@@ -3224,7 +3226,7 @@ class TextDBMixin:
                 "canonical_gap_badge": gap_info["gap_marker"],
             })
 
-        # 4. Missing Handler (Human-readable clean placeholder + structured SGC-04 gap metadata)
+        # 4. Missing Handler (Human-readable clean placeholder + structured TYPED_CORPUS_GAP metadata; HD-01)
         humanized = self.canonical_humanize_key(text_id)
         req_str = f" | Required by: {logic_requirement}" if logic_requirement else ""
         if explicit_recension and not (
@@ -3236,13 +3238,22 @@ class TextDBMixin:
             rec_name = RECENSION_DISPLAY_LABELS.get(active_rec, active_rec.replace("_", " ").title())
         else:
             rec_name = getattr(self, "version_id", "royal_doors").replace("_", " ").title()
+        gap_badge = (
+            f"[TYPED_CORPUS_GAP: {rec_name} | {text_id}]"
+            if strict_mode
+            else f"[UNRESOLVED_CANONICAL_GAP: {text_id}]"
+        )
         return _attach_opt_in_witness_summary({
             "title": humanized,
             "content": f"[{humanized} (Missing in {rec_name}{req_str})]",
             "source": "System Logic",
+            "slot_provenance": "TYPED_CORPUS_GAP",
+            "strict_corpus_mode": bool(strict_mode),
+            "recension_requested": active_rec or getattr(self, "version_id", "royal_doors"),
             "is_missing": True,
+            "is_canonical_gap": True,
             "canonical_gap_key": text_id,
-            "canonical_gap_badge": f"[UNRESOLVED_CANONICAL_GAP: {text_id}]"
+            "canonical_gap_badge": gap_badge,
         })
 
     @staticmethod

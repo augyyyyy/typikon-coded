@@ -217,7 +217,7 @@ def find_unsplit_breath_marker_violation(paragraph: str) -> tuple[int, str] | No
     return pos, paragraph[s_idx:e_idx].replace("\n", " ")
 
 
-def _lint_single_recension(profile: str) -> dict[str, Any]:
+def _lint_single_recension(profile: str, write_reports: bool = True) -> dict[str, Any]:
     is_royal_doors = profile == "royal_doors"
     target_db_dir = ROYAL_DOORS_DB_DIR if is_royal_doors else STAMFORD_DB_DIR
     active_drift_patterns = dict(BASE_DRIFT_PATTERNS)
@@ -598,89 +598,92 @@ def _lint_single_recension(profile: str) -> dict[str, Any]:
         + report["summary"]["total_typography_issues"]
     )
 
-    stem = "royal_doors_lint_report" if is_royal_doors else "stamford_lint_report"
-    json_path = os.path.join(AUDIT_DIR, f"{stem}.json")
-    with open(json_path, "w", encoding="utf-8") as out_j:
-        json.dump(report, out_j, indent=2, ensure_ascii=False)
+    if write_reports:
+        os.makedirs(AUDIT_DIR, exist_ok=True)
+        stem = "royal_doors_lint_report" if is_royal_doors else "stamford_lint_report"
+        json_path = os.path.join(AUDIT_DIR, f"{stem}.json")
+        with open(json_path, "w", encoding="utf-8") as out_j:
+            json.dump(report, out_j, indent=2, ensure_ascii=False)
 
-    md_path = os.path.join(AUDIT_DIR, f"{stem}.md")
-    title_label = "Royal Doors (Primary)" if is_royal_doors else "Stamford Divine Office (Diplomatic Backup)"
-    with open(md_path, "w", encoding="utf-8") as out_m:
-        out_m.write(f"# Liturgical Database Lint Report — {title_label}\n\n")
-        out_m.write("## Summary Statistics\n\n")
-        out_m.write(f"- **Recension Profile**: `{profile}`\n")
-        out_m.write(f"- **Total Files Checked**: {report['summary']['total_files_checked']}\n")
-        out_m.write(f"- **Total Issues Found**: {report['summary']['total_issues']}\n")
-        out_m.write(f"  - Terminology Drift Issues: {report['summary']['total_terminology_issues']}\n")
-        out_m.write(f"  - Potential Lowercase Deity Pronouns: {report['summary']['total_pronoun_issues']}\n")
-        out_m.write(f"  - Missing Hieratic Capitalizations: {report['summary']['total_hieratic_issues']}\n")
-        out_m.write(f"  - Typographical Standards Issues: {report['summary']['total_typography_issues']}\n\n")
+        md_path = os.path.join(AUDIT_DIR, f"{stem}.md")
+        title_label = "Royal Doors (Primary)" if is_royal_doors else "Stamford Divine Office (Diplomatic Backup)"
+        with open(md_path, "w", encoding="utf-8") as out_m:
+            out_m.write(f"# Liturgical Database Lint Report — {title_label}\n\n")
+            out_m.write("## Summary Statistics\n\n")
+            out_m.write(f"- **Recension Profile**: `{profile}`\n")
+            out_m.write(f"- **Total Files Checked**: {report['summary']['total_files_checked']}\n")
+            out_m.write(f"- **Total Issues Found**: {report['summary']['total_issues']}\n")
+            out_m.write(f"  - Terminology Drift Issues: {report['summary']['total_terminology_issues']}\n")
+            out_m.write(f"  - Potential Lowercase Deity Pronouns: {report['summary']['total_pronoun_issues']}\n")
+            out_m.write(f"  - Missing Hieratic Capitalizations: {report['summary']['total_hieratic_issues']}\n")
+            out_m.write(f"  - Typographical Standards Issues: {report['summary']['total_typography_issues']}\n\n")
 
-        out_m.write("## File Breakdown\n\n")
-        for fname, issues in sorted(report["files"].items()):
-            file_total = sum(len(x) for x in issues.values())
-            out_m.write(f"### `{fname}` ({file_total} issues)\n\n")
+            out_m.write("## File Breakdown\n\n")
+            for fname, issues in sorted(report["files"].items()):
+                file_total = sum(len(x) for x in issues.values())
+                out_m.write(f"### `{fname}` ({file_total} issues)\n\n")
 
-            if issues["terminology"]:
-                out_m.write("#### Terminology Drift\n")
-                for item in issues["terminology"][:15]:
-                    out_m.write(f"- **Key**: `{item['key']}`\n")
-                    if "snippet" in item:
+                if issues["terminology"]:
+                    out_m.write("#### Terminology Drift\n")
+                    for item in issues["terminology"][:15]:
+                        out_m.write(f"- **Key**: `{item['key']}`\n")
+                        if "snippet" in item:
+                            out_m.write(f"  - *Snippet*: {item['snippet']}\n")
+                        out_m.write(f"  - *Message*: {item['message']}\n")
+                    if len(issues["terminology"]) > 15:
+                        out_m.write(f"- *... and {len(issues['terminology']) - 15} more terminology issues.*\n")
+                    out_m.write("\n")
+
+                if issues["pronoun"]:
+                    out_m.write("#### Lowercase Deity Pronouns\n")
+                    for item in issues["pronoun"][:15]:
+                        out_m.write(f"- **Key**: `{item['key']}` (Confidence: {item['confidence']})\n")
                         out_m.write(f"  - *Snippet*: {item['snippet']}\n")
-                    out_m.write(f"  - *Message*: {item['message']}\n")
-                if len(issues["terminology"]) > 15:
-                    out_m.write(f"- *... and {len(issues['terminology']) - 15} more terminology issues.*\n")
-                out_m.write("\n")
+                        out_m.write(f"  - *Message*: {item['message']}\n")
+                    if len(issues["pronoun"]) > 15:
+                        out_m.write(f"- *... and {len(issues['pronoun']) - 15} more pronoun issues.*\n")
+                    out_m.write("\n")
 
-            if issues["pronoun"]:
-                out_m.write("#### Lowercase Deity Pronouns\n")
-                for item in issues["pronoun"][:15]:
-                    out_m.write(f"- **Key**: `{item['key']}` (Confidence: {item['confidence']})\n")
-                    out_m.write(f"  - *Snippet*: {item['snippet']}\n")
-                    out_m.write(f"  - *Message*: {item['message']}\n")
-                if len(issues["pronoun"]) > 15:
-                    out_m.write(f"- *... and {len(issues['pronoun']) - 15} more pronoun issues.*\n")
-                out_m.write("\n")
+                if issues["hieratic"]:
+                    out_m.write("#### Hieratic Capitalization\n")
+                    for item in issues["hieratic"][:15]:
+                        out_m.write(f"- **Key**: `{item['key']}`\n")
+                        out_m.write(f"  - *Snippet*: {item['snippet']}\n")
+                        out_m.write(f"  - *Message*: {item['message']}\n")
+                    if len(issues["hieratic"]) > 15:
+                        out_m.write(f"- *... and {len(issues['hieratic']) - 15} more hieratic issues.*\n")
+                    out_m.write("\n")
 
-            if issues["hieratic"]:
-                out_m.write("#### Hieratic Capitalization\n")
-                for item in issues["hieratic"][:15]:
-                    out_m.write(f"- **Key**: `{item['key']}`\n")
-                    out_m.write(f"  - *Snippet*: {item['snippet']}\n")
-                    out_m.write(f"  - *Message*: {item['message']}\n")
-                if len(issues["hieratic"]) > 15:
-                    out_m.write(f"- *... and {len(issues['hieratic']) - 15} more hieratic issues.*\n")
-                out_m.write("\n")
+                if issues["typography"]:
+                    out_m.write("#### Typographical & Symbol Normalization\n")
+                    for item in issues["typography"][:15]:
+                        out_m.write(f"- **Key**: `{item['key']}`\n")
+                        out_m.write(f"  - *Snippet*: `{item['snippet']}`\n")
+                        out_m.write(f"  - *Message*: {item['message']}\n")
+                    if len(issues["typography"]) > 15:
+                        out_m.write(f"- *... and {len(issues['typography']) - 15} more typography issues.*\n")
+                    out_m.write("\n")
 
-            if issues["typography"]:
-                out_m.write("#### Typographical & Symbol Normalization\n")
-                for item in issues["typography"][:15]:
-                    out_m.write(f"- **Key**: `{item['key']}`\n")
-                    out_m.write(f"  - *Snippet*: `{item['snippet']}`\n")
-                    out_m.write(f"  - *Message*: {item['message']}\n")
-                if len(issues["typography"]) > 15:
-                    out_m.write(f"- *... and {len(issues['typography']) - 15} more typography issues.*\n")
-                out_m.write("\n")
-
-    print(f"[{profile}] Linter complete. Found {report['summary']['total_issues']} issues across {len(report['files'])} files.")
-    print(f"[{profile}] JSON report saved to: {json_path}")
-    print(f"[{profile}] Markdown report saved to: {md_path}")
+        print(f"[{profile}] Linter complete. Found {report['summary']['total_issues']} issues across {len(report['files'])} files.")
+        print(f"[{profile}] JSON report saved to: {json_path}")
+        print(f"[{profile}] Markdown report saved to: {md_path}")
     return report
 
 
-def run_linter(recension: str = "stamford") -> dict[str, Any]:
+def run_linter(recension: str = "stamford", write_reports: bool = True) -> dict[str, Any]:
     """
     Runs the liturgical database linter for `stamford`, `royal_doors`, or `both`.
     Zero-arg default (`stamford`) preserves backward compatibility with `server.py` `/api/lint`.
+    Pass `write_reports=False` for strictly read-only in-memory execution (e.g., GET /api/lint).
     """
     mode = (recension or "stamford").strip().lower()
     if mode == "both":
-        stam_rep = _lint_single_recension("stamford")
-        rd_rep = _lint_single_recension("royal_doors")
+        stam_rep = _lint_single_recension("stamford", write_reports=write_reports)
+        rd_rep = _lint_single_recension("royal_doors", write_reports=write_reports)
         return {"stamford": stam_rep, "royal_doors": rd_rep}
     if mode in ("royal_doors", "royal-doors"):
-        return _lint_single_recension("royal_doors")
-    return _lint_single_recension("stamford")
+        return _lint_single_recension("royal_doors", write_reports=write_reports)
+    return _lint_single_recension("stamford", write_reports=write_reports)
 
 
 def main() -> int:

@@ -295,21 +295,9 @@ class CalendarMixin:
         else:
             # Before current year's Pascha (delta < 0):
             # Calculate from PREVIOUS year's Pascha + 63 (2nd Sun after Pentecost)
+            # Delegate to the single canonical calculate_pascha() helper (dynamic Julian century shift).
             prev_year = year - 1
-            if self.paschalion == "julian":
-                a2 = prev_year % 4; b2 = prev_year % 7; c2 = prev_year % 19
-                d2 = (19 * c2 + 15) % 30; e2 = (2 * a2 + 4 * b2 - d2 + 34) % 7
-                m2 = (d2 + e2 + 114) // 31; dy2 = ((d2 + e2 + 114) % 31) + 1
-                prev_pascha = date(prev_year, m2, dy2) + timedelta(days=13)
-            else:
-                a2 = prev_year % 19; b2 = prev_year // 100; c2 = prev_year % 100
-                d2 = b2 // 4; e2 = b2 % 4; f2 = (b2 + 8) // 25; g2 = (b2 - f2 + 1) // 3
-                h2 = (19 * a2 + b2 - d2 - g2 + 15) % 30; i2 = c2 // 4; k2 = c2 % 4
-                l2 = (32 + 2 * e2 + 2 * i2 - h2 - k2) % 7
-                m2 = (a2 + 11 * h2 + 22 * l2) // 451
-                mo2 = (h2 + l2 - 7 * m2 + 114) // 31
-                dy2 = ((h2 + l2 - 7 * m2 + 114) % 31) + 1
-                prev_pascha = date(prev_year, mo2, dy2)
+            prev_pascha = self.calculate_pascha(prev_year)
             
             prev_thomas = prev_pascha + timedelta(days=7)
             prev_tone_start = prev_pascha + timedelta(days=63)  # 2nd Sun after Pentecost
