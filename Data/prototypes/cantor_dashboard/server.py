@@ -654,10 +654,10 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
         if date_str:
             try:
                 target_date = datetime.strptime(date_str, "%Y-%m-%d").date()
-                rep_engine_key = ("royal_doors", "", "", False, "gregorian", None, None, "", "saint", "", False)
+                rep_engine_key = ("royal_doors", "", "", False, "gregorian", None, "typikon_2010", None, "", "saint", "", False)
                 engine = self._get_or_create_cached_engine(
                     rep_engine_key,
-                    lambda: RuthenianEngine(base_dir=REPO_DIR, load_atomic_corpus=False),
+                    lambda: RuthenianEngine(base_dir=REPO_DIR, calendar_regime="typikon_2010", load_atomic_corpus=False),
                 )
                 context = engine.get_liturgical_context(target_date)
                 resolved_for_date = resolve_seasonal_repertoire(target_date, context)
@@ -706,6 +706,7 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
         booklet_only = str(booklet_only_val).lower() in ("true", "1", "yes")
 
         calendar_source = query.get("calendar_source", [None])[0]
+        calendar_regime = query.get("calendar_regime", ["typikon_2010"])[0]
         temple_feast = query.get("temple_feast", [None])[0]
         temple_patron = query.get("temple_patron", [None])[0]
         temple_type = query.get("temple_type", ["saint"])[0]
@@ -757,6 +758,7 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
                 strict_corpus_mode,
                 paschalion,
                 calendar_source,
+                calendar_regime,
                 temple_feast_date,
                 temple_patron or "",
                 temple_type or "saint",
@@ -774,6 +776,7 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
                     temple_type=temple_type,
                     parish_profile=parish_profile,
                     calendar_source=calendar_source,
+                    calendar_regime=calendar_regime,
                     ordinaries_recension=ordinaries_recension,
                     propers_recension=propers_recension,
                     strict_corpus_mode=strict_corpus_mode,
@@ -792,6 +795,7 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
                     "ordinaries_recension": engine.ordinaries_recension,
                     "propers_recension": engine.propers_recension,
                     "strict_corpus_mode": engine.strict_corpus_mode,
+                    "calendar_regime": engine.calendar_regime,
                     "corpus_mode": getattr(engine, "corpus_mode", "STANDALONE_GIT_TRACKED"),
                     "split_recensions": bool(
                         ordinaries_recension and propers_recension and ordinaries_recension != propers_recension
@@ -854,6 +858,7 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
                     "ordinaries_recension": engine.ordinaries_recension,
                     "propers_recension": engine.propers_recension,
                     "strict_corpus_mode": engine.strict_corpus_mode,
+                    "calendar_regime": engine.calendar_regime,
                     "corpus_mode": getattr(engine, "corpus_mode", "STANDALONE_GIT_TRACKED"),
                     "split_recensions": bool(
                         ordinaries_recension and propers_recension and ordinaries_recension != propers_recension
@@ -891,6 +896,7 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
         paschalion = query.get("paschalion", ["gregorian"])[0]
         version = query.get("version", ["royal_doors"])[0]
         calendar_source = query.get("calendar_source", [None])[0]
+        calendar_regime = query.get("calendar_regime", ["typikon_2010"])[0]
         temple_feast = query.get("temple_feast", [None])[0]
 
         temple_feast_date = None
