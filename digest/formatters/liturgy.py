@@ -1,3 +1,4 @@
+from collections.abc import Mapping
 class LiturgyFormatterMixin:
     def _format_qr_readings(self, context, rubrics):
         try:
@@ -81,7 +82,7 @@ class LiturgyFormatterMixin:
         if not res:
             return ""
         data = res.get("data")
-        if not data and isinstance(res, dict):
+        if not data and isinstance(res, Mapping):
             paremias = []
             ep_prok = None
             ep = None
@@ -108,7 +109,7 @@ class LiturgyFormatterMixin:
                     "alleluia": all_data,
                     "gospel": gosp
                 }
-        if data and isinstance(data, dict):
+        if data and isinstance(data, Mapping):
             lines = []
             title = context.get("title") or "Vesperal Liturgy"
             lines.append(f"**Vesperal Liturgy Readings & Propers ({title} - St. Basil the Great):**")
@@ -535,7 +536,7 @@ class LiturgyFormatterMixin:
         
         # Check hydration of each reading block
         readings = res["readings"]
-        if isinstance(readings, dict):
+        if isinstance(readings, Mapping):
             readings = [readings]
         
         def is_hydrated(reading):
@@ -555,7 +556,7 @@ class LiturgyFormatterMixin:
             return False
         # Keep all reading slots (even if unhydrated) to ensure placeholders are displayed
         # for saints' readings on double-reading days.
-        if isinstance(readings, dict):
+        if isinstance(readings, Mapping):
             readings = [readings]
         
         def get_ref_label(ref_key, fallback_default):
@@ -717,7 +718,7 @@ class LiturgyFormatterMixin:
             if res.lower() in ("standard", "trisagion", "trisagion_standard"):
                 return ""
             return f"**Trisagion:** {res}"
-        if isinstance(res, dict):
+        if isinstance(res, Mapping):
             if res.get("type") == "standard":
                 return ""
             if res.get("type") == "replacement" and res.get("text"):

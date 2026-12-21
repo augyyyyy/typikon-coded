@@ -1,3 +1,4 @@
+from collections.abc import Mapping
 from engine.core import liturgical_source
 from engine.utils.type_utils import parse_rank_integer
 """
@@ -123,7 +124,7 @@ class MatinsMixin:
                 cases = self.general_cases.get("logic_definitions", {})
                 target_case = None
                 for c_k, c_v in cases.items():
-                    if isinstance(c_v, dict) and (c_v.get("id") == target_id or c_k == target_id):
+                    if isinstance(c_v, Mapping) and (c_v.get("id") == target_id or c_k == target_id):
                         target_case = c_v
                         break
                 if target_case:
@@ -171,7 +172,7 @@ class MatinsMixin:
             cases = self.general_cases.get("logic_definitions", {})
             target_case = None
             for c_k, c_v in cases.items():
-                if isinstance(c_v, dict) and (c_v.get("id") == target_id or c_k == target_id):
+                if isinstance(c_v, Mapping) and (c_v.get("id") == target_id or c_k == target_id):
                     target_case = c_v
                     break
             if target_case:
@@ -186,7 +187,7 @@ class MatinsMixin:
                  context.get("day_of_week") != 0
                  and (
                      context.get("has_praises_stichera_small_doxology")
-                     or any(isinstance(s, dict) and s.get("has_praises_stichera_small_doxology") for s in context.get("saints", []))
+                     or any(isinstance(s, Mapping) and s.get("has_praises_stichera_small_doxology") for s in context.get("saints", []))
                  )
              )
              if has_note3_praises:
@@ -253,7 +254,7 @@ class MatinsMixin:
         rank = self._get_rank_id(context)
         season_id = str(context.get("season_id") or context.get("season") or "").lower()
         praises_stack = self.resolve_praises_stack(context)
-        praises_glory = praises_stack.get("glory") if isinstance(praises_stack, dict) else None
+        praises_glory = praises_stack.get("glory") if isinstance(praises_stack, Mapping) else None
         is_fathers_sunday = any(
             w in str(context.get("title") or context.get("dolnytsky_commemoration") or "").lower()
             for w in ("fathers", "forefathers", "ancestors")
@@ -731,7 +732,7 @@ class MatinsMixin:
         # 1. Check Logic File Variables
         action_spec = rubrics.get("variables", {}).get("matins_post_doxology_action")
         if action_spec:
-            if isinstance(action_spec, dict) and action_spec.get("type") == "inject_component":
+            if isinstance(action_spec, Mapping) and action_spec.get("type") == "inject_component":
                 return {
                     "type": "component_ref",
                     "ref_key": f"components.{action_spec.get('component_id')}"
@@ -1874,7 +1875,7 @@ class MatinsMixin:
             if rubrics_title:
                 try:
                     res = self.get_text(rubrics_title)
-                    res_val = res.get("title") if isinstance(res, dict) else res
+                    res_val = res.get("title") if isinstance(res, Mapping) else res
                     title = f"Gospel of the Feast ({res_val})"
                 except Exception:
                     pass
@@ -1894,7 +1895,7 @@ class MatinsMixin:
                 if rubrics_title:
                     try:
                         res = self.get_text(rubrics_title)
-                        res_val = res.get("title") if isinstance(res, dict) else res
+                        res_val = res.get("title") if isinstance(res, Mapping) else res
                         if res_val:
                             s_name = res_val
                     except Exception:
@@ -1932,7 +1933,7 @@ class MatinsMixin:
                 
                 gospel_text = "Luke 10:16-21"  # Default fallback
                 if readings_data:
-                    r_list = readings_data.get("readings", []) if isinstance(readings_data, dict) else readings_data
+                    r_list = readings_data.get("readings", []) if isinstance(readings_data, Mapping) else readings_data
                     for r in r_list:
                         g = r.get("gospel", {})
                         if g.get("source") == "menaion" or "saint" in g.get("ref_key", ""):
@@ -2051,7 +2052,7 @@ class MatinsMixin:
                  rank <= 3
                  or context.get("dolnytsky_rank_code") in ("[6 SM]", "[GT DOX]", "[POL]", "[VIGIL]")
                  or any(
-                     isinstance(s, dict) and (
+                     isinstance(s, Mapping) and (
                          parse_rank_integer(s.get("rank", 5)) <= 3
                          or s.get("rank_code") in ("[6 SM]", "[GT DOX]", "[POL]", "[VIGIL]")
                          or s.get("has_exapostilarion")
@@ -2180,7 +2181,7 @@ class MatinsMixin:
             not is_sunday
             and (
                 context.get("has_matins_aposticha_doxastikon")
-                or any(isinstance(s, dict) and s.get("has_matins_aposticha_doxastikon") for s in context.get("saints", []))
+                or any(isinstance(s, Mapping) and s.get("has_matins_aposticha_doxastikon") for s in context.get("saints", []))
             )
         )
         if has_note2_aposticha:
@@ -2565,13 +2566,13 @@ class MatinsMixin:
         """
         overridden = context.get("variables", {}).get("matins_canon_distribution")
         if overridden:
-            if isinstance(overridden, dict):
+            if isinstance(overridden, Mapping):
                 dist = overridden.get("distribution") or overridden.get("canons") or []
                 if not dist and overridden.get("source"):
                     dist = [{"source": overridden.get("source"), "type": overridden.get("type", "feast"), "qty": overridden.get("qty", overridden.get("total_count", 14))}]
             else:
                 dist = overridden
-            total = sum(d.get("qty", d.get("count", 0)) for d in dist) if isinstance(dist, list) else 14
+            total = sum(d.get("qty", d.get("count", 0)) for d in dist) if isinstance(dist, (list, tuple)) else 14
             return {"total": total, "distribution": dist}
 
         day_of_week = context.get('day_of_week', 1)
@@ -2613,7 +2614,7 @@ class MatinsMixin:
         """
         if hasattr(self, 'resolve_katavasia'):
             res = self.resolve_katavasia(context)
-            if isinstance(res, dict):
+            if isinstance(res, Mapping):
                 return res.get("katavasia_id") or res.get("id") or "katavasia_generic"
             if isinstance(res, str):
                 return res
@@ -2817,7 +2818,7 @@ class MatinsMixin:
             feast_prok = rubrics.get("variables", {}).get("matins_prokeimenon") or rubrics.get("overrides", {}).get("matins_prokeimenon")
             
         if feast_prok:
-            if isinstance(feast_prok, dict):
+            if isinstance(feast_prok, Mapping):
                 return feast_prok
             safe_tone = tone_val if isinstance(tone_val, int) else 4
             return {"tone": safe_tone, "text": str(feast_prok)}
@@ -2868,7 +2869,7 @@ class MatinsMixin:
 
         if context.get("day_of_week", 0) != 0 and (context.get("feast_level") not in ("lord", "theotokos") or has_poly):
             saints = context.get("saints", [])
-            if saints and isinstance(saints[0], dict):
+            if saints and isinstance(saints[0], Mapping):
                 s0 = saints[0]
                 s_meta = f"{s0.get('title', '')} {s0.get('category', '')} {s0.get('name', '')}".lower()
                 if "apostle" in s_meta or "evangelist" in s_meta:

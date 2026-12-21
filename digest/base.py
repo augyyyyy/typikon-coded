@@ -1,3 +1,4 @@
+from collections.abc import Mapping
 import json
 import os
 import re
@@ -27,7 +28,7 @@ class DigestGeneratorBase:
     def _is_missing(self, item):
         if not item:
             return True
-        if isinstance(item, dict):
+        if isinstance(item, Mapping):
             if item.get("is_missing"):
                 return True
             for k in ("content", "text"):
@@ -318,7 +319,7 @@ class DigestGeneratorBase:
             return "the Saint"
         s = saints[index]
         all_ps = s.get("all_parsed_saints", [])
-        if isinstance(all_ps, list) and len(all_ps) > 1:
+        if isinstance(all_ps, (list, tuple)) and len(all_ps) > 1:
             def _is_group_saint(ps):
                 nm = ps.get("name", "").strip()
                 if nm.lower().startswith(("those ", "his ", "her ", "their ")):
@@ -402,7 +403,7 @@ class DigestGeneratorBase:
             return ""
         if context is None:
             context = getattr(self, "current_context", None)
-        if isinstance(key, dict):
+        if isinstance(key, Mapping):
             key = key.get('source', key.get('ref_key', ''))
         key = str(key).strip()
         
@@ -1573,7 +1574,7 @@ class DigestGeneratorBase:
             notes = collision_rule["rubric"]["notes"]
             if notes:
                 digest.append("## NOTES & FOOTNOTES")
-                if isinstance(notes, list):
+                if isinstance(notes, (list, tuple)):
                     for idx, note in enumerate(notes):
                         digest.append(f"{idx+1}. {note}  ")
                 else:
@@ -1705,7 +1706,7 @@ class DigestGeneratorBase:
     def _get_kathisma_display(self, res):
         if not res:
             return ""
-        if isinstance(res, dict):
+        if isinstance(res, Mapping):
             if res.get("type") == "lenten_hours":
                 return str(res.get("kathisma_number"))
             val = res.get("id") or res.get("ref_key") or ""
@@ -2140,7 +2141,7 @@ class DigestGeneratorBase:
                 try:
                     readings_res = self.engine.resolve_vespers_readings_logic(enriched)
                     if readings_res:
-                        paremias = [r for r in readings_res if isinstance(r, dict) and r.get("type") == "reading"]
+                        paremias = [r for r in readings_res if isinstance(r, Mapping) and r.get("type") == "reading"]
                         if paremias:
                             digest.append("**Old Testament Readings (Paremias):**  ")
                             for idx, p in enumerate(paremias, 1):
@@ -2519,7 +2520,7 @@ class DigestGeneratorBase:
                         digest.append("")
                         _ode3_resolved = self.engine.resolve_canon_interludes(3, enriched)
                         _ode3_line = self._format_canon_interludes_ode_3(enriched)
-                        if not _ode3_line and isinstance(_ode3_resolved, dict) and _ode3_resolved.get("components"):
+                        if not _ode3_line and isinstance(_ode3_resolved, Mapping) and _ode3_resolved.get("components"):
                             _ode3_notes = "; ".join(
                                 str(c.get("note") or c.get("id") or "") for c in _ode3_resolved["components"] if c
                             )
@@ -2529,7 +2530,7 @@ class DigestGeneratorBase:
                             digest.append("")
                         _ode6_resolved = self.engine.resolve_canon_interludes(6, enriched)
                         _ode6_line = self._format_canon_interludes_ode_6(enriched)
-                        if not _ode6_line and isinstance(_ode6_resolved, dict) and _ode6_resolved.get("components"):
+                        if not _ode6_line and isinstance(_ode6_resolved, Mapping) and _ode6_resolved.get("components"):
                             _ode6_notes = "; ".join(
                                 str(c.get("note") or c.get("id") or "") for c in _ode6_resolved["components"] if c
                             )
@@ -2811,7 +2812,7 @@ class DigestGeneratorBase:
             notes = collision_rule["rubric"]["notes"]
             if notes:
                 digest.append("## NOTES & FOOTNOTES")
-                if isinstance(notes, list):
+                if isinstance(notes, (list, tuple)):
                     for idx, note in enumerate(notes):
                         digest.append(f"{idx+1}. {note}  ")
                 else:
@@ -2912,8 +2913,8 @@ class DigestGeneratorBase:
                     if grouped_text:
                         if "rubric" in slot:
                             r = slot["rubric"]
-                            title = r.get('title') if isinstance(r, dict) else r
-                            note = r.get('note') if isinstance(r, dict) else ""
+                            title = r.get('title') if isinstance(r, Mapping) else r
+                            note = r.get('note') if isinstance(r, Mapping) else ""
                             
                             title_lower = title.lower().strip()
                             note_lower = note.lower().strip() if note else ""
@@ -2957,7 +2958,7 @@ class DigestGeneratorBase:
             if "rubric" in slot:
                 r = slot["rubric"]
                 is_trivial = False
-                if not isinstance(r, dict):
+                if not isinstance(r, Mapping):
                     title = str(r)
                     note = ""
                     ordo_ref = ""
@@ -2995,7 +2996,7 @@ class DigestGeneratorBase:
                         pass
                 
                 if not is_trivial:
-                    if isinstance(r, dict):
+                    if isinstance(r, Mapping):
                         parts = []
                         if title and title.lower() != "rubric":
                             parts.append(title)
@@ -3345,7 +3346,7 @@ class DigestGeneratorBase:
                                                     raw_content = asset.get("content")
                                                     if isinstance(raw_content, str):
                                                         text = raw_content
-                                                    elif isinstance(raw_content, dict):
+                                                    elif isinstance(raw_content, Mapping):
                                                         text = raw_content.get("text") or raw_content.get("content")
                                                         if raw_content.get("verses"):
                                                             all_res["verses"] = raw_content["verses"]
@@ -3372,7 +3373,7 @@ class DigestGeneratorBase:
                                             else:
                                                 label = "Alleluia"
                                             
-                                            if verses and isinstance(verses, list):
+                                            if verses and isinstance(verses, (list, tuple)):
                                                 v_str = "\n> ".join(f"*Verse:* \"{v.strip('\"')}\"" for v in verses)
                                                 header = f"{tone_str}:" if tone_str else ""
                                                 digest.append(f"**{label}:**  \n> {header}\n> {v_str}")
@@ -3700,9 +3701,9 @@ class DigestGeneratorBase:
                 # Recurse
                 target_content = content.get("true_content") if result else content.get("false_content")
                 if target_content:
-                    if isinstance(target_content, list):
+                    if isinstance(target_content, (list, tuple)):
                         self._process_skeleton(target_content, context, rubrics, digest)
-                    elif isinstance(target_content, dict):
+                    elif isinstance(target_content, Mapping):
                         self._process_skeleton([target_content], context, rubrics, digest)
                     
             elif slot_type == "structure_ref":
@@ -3982,7 +3983,7 @@ class DigestGeneratorBase:
         if hasattr(self, formatter_name):
             formatter = getattr(self, formatter_name)
             return formatter(result, context)
-        if isinstance(result, dict) and result.get("type") in ("component_ref", "fixed_ref", "fixed_group", "sequence", "complex_structure"):
+        if isinstance(result, Mapping) and result.get("type") in ("component_ref", "fixed_ref", "fixed_group", "sequence", "complex_structure"):
             temp_digest = []
             self._process_skeleton([result], context, {}, temp_digest)
             return "\n".join(temp_digest)
@@ -3996,10 +3997,10 @@ class DigestGeneratorBase:
             return ""
         if isinstance(result, str):
             return f"{self.humanize_key(func_name)}: {result}"
-        if isinstance(result, list):
+        if isinstance(result, (list, tuple)):
             items = []
             for item in result:
-                if isinstance(item, dict):
+                if isinstance(item, Mapping):
                     citation = item.get("citation") or item.get("title") or item.get("id") or item.get("ref_key")
                     if citation:
                         items.append(self.humanize_key(citation))
@@ -4008,7 +4009,7 @@ class DigestGeneratorBase:
                 else:
                     items.append(self.humanize_key(str(item)))
             return f"{self.humanize_key(func_name)}: {'; '.join(items)}"
-        if isinstance(result, dict):
+        if isinstance(result, Mapping):
             title = result.get("title") or result.get("text") or result.get("citation")
             if title:
                 return f"{self.humanize_key(func_name)}: {title}"

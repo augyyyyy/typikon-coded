@@ -1,3 +1,4 @@
+from collections.abc import Mapping
 import json
 import os
 import glob
@@ -42,7 +43,7 @@ class ResolverRegistry:
                     for k, v in cdata.items():
                         if k.startswith("components."):
                             name = k.split("components.", 1)[1]
-                            if name not in self.components or (isinstance(v, dict) and not v.get("_stub")):
+                            if name not in self.components or (isinstance(v, Mapping) and not v.get("_stub")):
                                 self.components[name] = v
             except Exception:
                 pass
@@ -84,18 +85,18 @@ class ResolverRegistry:
         # Helper to extract resolver functions
         def extract_funcs(item):
             funcs = set()
-            if not isinstance(item, dict):
+            if not isinstance(item, Mapping):
                 return funcs
                 
             objs_to_check = [item]
             content = item.get("content")
-            if isinstance(content, dict):
+            if isinstance(content, Mapping):
                 objs_to_check.append(content)
                 
             for obj in objs_to_check:
                 if obj.get("type") == "variable_logic":
                     logic = obj.get("logic", {})
-                    if isinstance(logic, dict) and "function" in logic:
+                    if isinstance(logic, Mapping) and "function" in logic:
                         funcs.add(logic["function"])
                 elif obj.get("type") == "generator":
                     gen_method = obj.get("generator_method")
@@ -138,12 +139,12 @@ class ResolverRegistry:
             links = set()
             comp_refs = set()
             struct_refs = set()
-            if not isinstance(item, dict):
+            if not isinstance(item, Mapping):
                 return links, comp_refs, struct_refs
                 
             objs_to_check = [item]
             content = item.get("content")
-            if isinstance(content, dict):
+            if isinstance(content, Mapping):
                 objs_to_check.append(content)
                 
             for obj in objs_to_check:

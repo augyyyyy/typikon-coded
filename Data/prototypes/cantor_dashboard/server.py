@@ -8,6 +8,7 @@ import sys
 import threading
 import time
 import socket
+from collections.abc import Mapping
 from datetime import datetime, date
 from pathlib import Path
 
@@ -1238,7 +1239,11 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
 
     def send_json_response(self, data, status_code=200):
         try:
-            json_bytes = json.dumps(data, indent=2).encode("utf-8")
+            json_bytes = json.dumps(
+            data,
+            indent=2,
+            default=lambda o: dict(o) if isinstance(o, Mapping) else str(o),
+        ).encode("utf-8")
             self.send_response(status_code)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(json_bytes)))

@@ -1,3 +1,4 @@
+from collections.abc import Mapping
 class HoursFormatterMixin:
     def _format_qr_hours(self, context, rubrics):
         is_weekday = 0 < context.get("day_of_week", 0) <= 5
@@ -107,7 +108,7 @@ class HoursFormatterMixin:
                 
             try:
                 kont_res = self.engine.resolve_hours_kontakion(h_ctx, rubrics)
-                if isinstance(kont_res, dict):
+                if isinstance(kont_res, Mapping):
                     source = kont_res.get("source")
                     if source == "resurrection":
                         kont_str = "Resurrectional kontakion"
@@ -206,7 +207,7 @@ class HoursFormatterMixin:
                 parts.append(f"Resurrectional (Tone {t.get('tone')})")
             elif t.get("type") == "glory":
                 targ = t.get('target', {})
-                name = targ.get('name', targ) if isinstance(targ, dict) else targ
+                name = targ.get('name', targ) if isinstance(targ, Mapping) else targ
                 parts.append(f"Glory... Troparion of {self.humanize_key(name)}")
             elif t.get("type") == "both_now":
                 parts.append("Both now... Theotokion of the Hour")

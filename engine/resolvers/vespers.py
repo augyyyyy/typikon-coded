@@ -1,3 +1,4 @@
+from collections.abc import Mapping
 from engine.core import liturgical_source
 from engine.utils.type_utils import parse_rank_integer
 """
@@ -135,7 +136,7 @@ class VespersMixin:
             or context.get("lord_i_call_stichera_distribution")
             or context.get("variables", {}).get("lord_i_call_stichera_distribution")
         )
-        if overridden_dist and isinstance(overridden_dist, dict):
+        if overridden_dist and isinstance(overridden_dist, Mapping):
             vespers_logic = overridden_dist
             count = vespers_logic.get("total_count", 0)
             if "logic_switch" in vespers_logic:
@@ -446,7 +447,7 @@ class VespersMixin:
              return expanded
 
         vespers_logic = case_def.get("variables", {}).get("vespers_stichera_distribution", {})
-        if not isinstance(vespers_logic, dict):
+        if not isinstance(vespers_logic, Mapping):
             vespers_logic = {}
     
         # BUG-1 FIX: If matched case (typically Triodion overlay) has no vespers_stichera_distribution,
@@ -633,7 +634,7 @@ class VespersMixin:
         if (
             context.get("compline_type") == "great_compline_vigil"
             or context.get("variables", {}).get("compline_type") == "great_compline_vigil"
-            or (isinstance(rubrics, dict) and rubrics.get("variables", {}).get("compline_type") == "great_compline_vigil")
+            or (isinstance(rubrics, Mapping) and rubrics.get("variables", {}).get("compline_type") == "great_compline_vigil")
         ):
             enriched["force_litiya"] = True
         return self.resolve_litya_content(enriched)
@@ -1078,7 +1079,7 @@ class VespersMixin:
             and context.get("day_of_week", 1) != 0
             and not context.get("is_sunday_vigil")
         )
-        if is_weekday_vigil and isinstance(sv_override, dict):
+        if is_weekday_vigil and isinstance(sv_override, Mapping):
             if sv_override.get("tone") is not None:
                 res["tone"] = sv_override["tone"]
             if sv_override.get("podoben"):
@@ -1548,7 +1549,7 @@ class VespersMixin:
         Resolves the prokeimenon for Vespers.
         """
         res = self.resolve_vespers_readings_logic(context, rubrics)
-        if res and isinstance(res, list) and len(res) > 0:
+        if res and isinstance(res, (list, tuple)) and len(res) > 0:
             return res[0]
             
         # Fallback to daily weekday prokeimenon (Vespers standard)
@@ -1669,8 +1670,8 @@ class VespersMixin:
                 s_name = (context.get("title") or "").lower()
                 s_commem = (context.get("dolnytsky_commemoration") or "").lower()
                 saints_list = context.get("saints", [])
-                s_names = " ".join(s.get("name", "") for s in saints_list if isinstance(s, dict)).lower()
-                s_cats = " ".join(f"{s.get('category', '')} {s.get('title', '')}" for s in saints_list if isinstance(s, dict)).lower()
+                s_names = " ".join(s.get("name", "") for s in saints_list if isinstance(s, Mapping)).lower()
+                s_cats = " ".join(f"{s.get('category', '')} {s.get('title', '')}" for s in saints_list if isinstance(s, Mapping)).lower()
                 combined_info = f"{s_name} {s_commem} {s_names} {s_cats}"
                 if any(w in combined_info for w in ["hierarch", "bishop", "chrysostom", "basil", "nicholas", "spyridon", "wonderworker", "merciful"]) and "hieromartyr" not in s_cats:
                     r_overrides = ["proverbs_10_7_3_13_16", "proverbs_10_31_11_12", "wisdom_4_7_15"]
@@ -1714,7 +1715,7 @@ class VespersMixin:
                          title_str = formatted
                      else:
                          title_str = key.replace("_", " ").title()
-                 if text_item and not (isinstance(text_item, dict) and text_item.get("is_missing")):
+                 if text_item and not (isinstance(text_item, Mapping) and text_item.get("is_missing")):
                      content_str = text_item.get("content", "")
                      if text_item.get("title"):
                          title_str = text_item.get("title")
@@ -1769,7 +1770,7 @@ class VespersMixin:
             cases = self.general_cases.get("logic_definitions", {})
             target_case = None
             for c_k, c_v in cases.items():
-                if isinstance(c_v, dict) and (c_v.get("id") == target_id or c_k == target_id):
+                if isinstance(c_v, Mapping) and (c_v.get("id") == target_id or c_k == target_id):
                     target_case = c_v
                     break
             if target_case:

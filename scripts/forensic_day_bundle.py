@@ -521,7 +521,7 @@ def extract_dolnytsky_part2_and_part3(target_date: date, general_case_id: str, d
     return result
 
 
-COHORT_STATE_PATH = PROJECT_ROOT / "reports" / "reports/audit_results" / "forensic_ledger" / "cohort_state.json"
+COHORT_STATE_PATH = PROJECT_ROOT / "reports" / "audit_results" / "forensic_ledger" / "cohort_state.json"
 
 
 def load_cohort_state() -> dict:
@@ -783,7 +783,7 @@ def generate_forensic_bundle(target_date: date, save_to_disk: bool = True) -> di
     }
 
     if save_to_disk:
-        ledger_dir = PROJECT_ROOT / "reports" / "reports/audit_results" / "forensic_ledger"
+        ledger_dir = PROJECT_ROOT / "reports" / "audit_results" / "forensic_ledger"
         ledger_dir.mkdir(parents=True, exist_ok=True)
         json_path = ledger_dir / f"{target_date.isoformat()}_bundle.json"
         md_path = ledger_dir / f"{target_date.isoformat()}_bundle.md"

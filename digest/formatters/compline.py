@@ -1,7 +1,8 @@
+from collections.abc import Mapping
 class ComplineFormatterMixin:
     def _format_resolve_compline_troparia(self, res, context):
         if not res: return ""
-        if isinstance(res, dict) and res.get("type") == "troparia_stack":
+        if isinstance(res, Mapping) and res.get("type") == "troparia_stack":
             comps = self._format_troparia_stack_components(res.get("components", []), context)
             if "Glory..." in comps:
                 # Replace comma before Glory... with semicolon

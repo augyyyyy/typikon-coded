@@ -16,6 +16,7 @@ Verifies:
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 import importlib.util
 import json
 import socketserver
@@ -99,11 +100,11 @@ def test_do06_calendar_regime_selection_and_http_resolve():
     # Verify typikon_2010 preserves 13 synodal overrides & 5 lviv_1899_transfer_to_sunday rules
     synodal_count = sum(
         1 for v in eng_typikon.dolnytsky_fixed.values()
-        if isinstance(v, dict) and "ugcc_synodal_override" in v
+        if isinstance(v, Mapping) and "ugcc_synodal_override" in v
     )
     transfer_count = sum(
         1 for v in eng_typikon.dolnytsky_fixed.values()
-        if isinstance(v, dict) and "lviv_1899_transfer_to_sunday" in v
+        if isinstance(v, Mapping) and "lviv_1899_transfer_to_sunday" in v
     )
     assert synodal_count == 13, f"Expected 13 synodal overrides in typikon_2010, got {synodal_count}"
     assert transfer_count == 5, f"Expected 5 lviv_1899_transfer_to_sunday rules, got {transfer_count}"
@@ -111,7 +112,8 @@ def test_do06_calendar_regime_selection_and_http_resolve():
     # Verify ugcc_official actually loaded calendar_ugcc_official.json (distinct from calendar_typikon.json)
     expected_ugcc = json.loads((REPO_ROOT / "json_db" / "calendar_ugcc_official.json").read_text(encoding="utf-8"))
     assert len(eng_ugcc.dolnytsky_fixed) == len(expected_ugcc)
-    assert eng_ugcc.dolnytsky_fixed["1-4"]["entries"] == expected_ugcc["1-4"]["entries"]
+    from engine.immutable_store import thaw_to_plain
+    assert thaw_to_plain(eng_ugcc.dolnytsky_fixed["1-4"]["entries"]) == expected_ugcc["1-4"]["entries"]
     assert eng_ugcc.dolnytsky_fixed["1-4"]["entries"] != eng_typikon.dolnytsky_fixed["1-4"]["entries"]
 
     # Live HTTP /api/resolve verification for both full and booklet_only modes

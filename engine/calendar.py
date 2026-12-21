@@ -644,7 +644,7 @@ class CalendarMixin:
                                 flags=re.IGNORECASE,
                             ).strip(" ;.")
                             context[title_k] = cleaned_t
-                    if isinstance(context.get("saints"), list):
+                    if isinstance(context.get("saints"), (list, tuple)):
                         context["saints"] = [
                             s for s in context["saints"]
                             if "apodosis" not in str(s.get("name", "")).lower()

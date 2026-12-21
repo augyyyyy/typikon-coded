@@ -2,6 +2,7 @@
 Service Card Formatter Mixin
 Implements Universal 6-Tier Service Card Schema according to canonical_maximalist_digest_standard.md.
 """
+from collections.abc import Mapping
 
 from datetime import datetime
 
@@ -15,7 +16,7 @@ class ServiceCardFormatterMixin:
         Returns a dictionary with tier_1 through tier_6 conforming to
         canonical_maximalist_digest_standard.md.
         """
-        if isinstance(service_def_or_name, dict):
+        if isinstance(service_def_or_name, Mapping):
             service_name = service_def_or_name.get("name", "Service")
             root_id = service_def_or_name.get("root", "")
             type_key = service_def_or_name.get("type_key", "")
@@ -72,8 +73,8 @@ class ServiceCardFormatterMixin:
         # ----------------------------------------------------
         canon_format = self.engine.resolve_canonical_format_number(context)
 
-        rv = rubrics.get("variables", {}) if isinstance(rubrics, dict) else {}
-        ro = rubrics.get("overrides", {}) if isinstance(rubrics, dict) else {}
+        rv = rubrics.get("variables", {}) if isinstance(rubrics, Mapping) else {}
+        ro = rubrics.get("overrides", {}) if isinstance(rubrics, Mapping) else {}
         v_type = str(rv.get("vespers_type") or ro.get("vespers_type") or "")
         m_type = str(rv.get("matins_type") or ro.get("matins_type") or "")
         l_type = str(rv.get("liturgy_type") or ro.get("liturgy_type") or "")
@@ -481,7 +482,7 @@ class ServiceCardFormatterMixin:
         Formats a Universal 6-Tier Service Card into standard markdown.
         Strictly enforces tier headers and labels per canonical_maximalist_digest_standard.md.
         """
-        if not card_data or not isinstance(card_data, dict):
+        if not card_data or not isinstance(card_data, Mapping):
             return ""
 
         t1 = card_data.get("tier_1", {})
@@ -515,7 +516,7 @@ class ServiceCardFormatterMixin:
         # TIER 3
         lines.append("### [TIER 3] PSALMODY & KATHISMA DETERMINATION")
         k_list = t3.get("kathismata_numbers", [])
-        k_str = "; ".join(k_list) if isinstance(k_list, list) and k_list else (str(k_list) if k_list else "None")
+        k_str = "; ".join(k_list) if isinstance(k_list, (list, tuple)) and k_list else (str(k_list) if k_list else "None")
         lines.append(f"- **Kathismata**: {k_str}")
         lines.append(f"- **Sessional Hymns**: {t3.get('sessional_hymns', 'None')}")
         lines.append(f"- **Kathisma Omissions**: {t3.get('kathisma_omissions', 'None')}")
@@ -524,7 +525,7 @@ class ServiceCardFormatterMixin:
         # TIER 4
         lines.append("### [TIER 4] CORE HYMN STACK & PROPORTIONAL RATIOS")
         s_dist = t4.get("stichera_distribution", {})
-        if isinstance(s_dist, dict) and s_dist:
+        if isinstance(s_dist, Mapping) and s_dist:
             s_str = ", ".join(f"{k.replace('_', ' ').title()}: {v}" for k, v in s_dist.items())
         else:
             s_str = str(s_dist) if s_dist else "None"
@@ -538,13 +539,13 @@ class ServiceCardFormatterMixin:
         # TIER 5
         lines.append("### [TIER 5] SCRIPTURE READINGS & LITANIES")
         prok = t5.get("prokeimena", [])
-        prok_str = "; ".join(prok) if isinstance(prok, list) and prok else (str(prok) if prok else "None")
+        prok_str = "; ".join(prok) if isinstance(prok, (list, tuple)) and prok else (str(prok) if prok else "None")
         lines.append(f"- **Prokeimena**: {prok_str}")
         readings = t5.get("scripture_readings", [])
-        read_str = "; ".join(readings) if isinstance(readings, list) and readings else (str(readings) if readings else "None")
+        read_str = "; ".join(readings) if isinstance(readings, (list, tuple)) and readings else (str(readings) if readings else "None")
         lines.append(f"- **Scripture Readings**: {read_str}")
         litanies = t5.get("litanies_sequence", [])
-        lit_str = " -> ".join(litanies) if isinstance(litanies, list) and litanies else (str(litanies) if litanies else "None")
+        lit_str = " -> ".join(litanies) if isinstance(litanies, (list, tuple)) and litanies else (str(litanies) if litanies else "None")
         lines.append(f"- **Litanies Sequence**: {lit_str}")
         lines.append("")
 

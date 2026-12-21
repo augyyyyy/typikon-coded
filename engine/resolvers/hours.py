@@ -1,3 +1,4 @@
+from collections.abc import Mapping
 from engine.core import liturgical_source
 """
 Ruthenian Engine - HoursMixin
@@ -216,7 +217,7 @@ class HoursMixin:
         # Check for explicit override in variables
         overridden = context.get("hours_kontakion")
         if overridden:
-            if isinstance(overridden, dict):
+            if isinstance(overridden, Mapping):
                 hour = str(context.get("hour"))
                 source = overridden.get(hour)
                 if source:

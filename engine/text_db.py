@@ -3,11 +3,14 @@ Ruthenian Engine - TextDBMixin
 Extracted from ruthenian_engine.py during Phase 1 modularization.
 """
 
+from collections.abc import Mapping
+import copy
+from datetime import date, timedelta
 import json
 import os
 import re
-from datetime import date, timedelta
-import copy
+
+from engine.immutable_store import EMPTY_MAPPING, freeze_top_level, get_corpus_store
 
 from engine.genome_bridge import (
     ALL_VALID_DOT_BOOKS,
@@ -271,7 +274,7 @@ def humanize_key(key):
     """
     if not key:
         return ""
-    if isinstance(key, dict):
+    if isinstance(key, Mapping):
         key = key.get("title") or key.get("source") or key.get("ref_key", "")
     key = str(key).strip()
 
@@ -314,7 +317,7 @@ class TextDBMixin:
             # Deep-copy small mutable logic files (< 256 KB); shallow-copy large asset dictionaries
             if stat.st_size < 262144:
                 return copy.deepcopy(cached)
-            return dict(cached) if isinstance(cached, dict) else list(cached)
+            return dict(cached) if isinstance(cached, Mapping) else list(cached)
         except Exception as e:
             print(f"ERROR loading JSON {path_to_json}: {e}")
             return {}
@@ -363,7 +366,7 @@ class TextDBMixin:
         for fname in ordered_files:
             rel_path = f"{rec_dir}/{fname}"
             data = self._load_json(rel_path)
-            if not isinstance(data, dict):
+            if not isinstance(data, Mapping):
                 continue
             combined_db.update(data)
             lower_name = fname.lower()
@@ -400,7 +403,7 @@ class TextDBMixin:
                         with open(path, 'r', encoding='utf-8') as f:
                             data = json.load(f)
                             # If it's a bulk file (dict of ID -> Asset), update all
-                            if isinstance(data, dict):
+                            if isinstance(data, Mapping):
                                 # Check if it's a single asset (has "id" and "content") or a collection
                                 if "id" in data and "content" in data:
                                     self.text_db[data["id"]] = data
@@ -425,7 +428,7 @@ class TextDBMixin:
         if specific_path:
              # Direct load mode
              data = self._load_json(specific_path)
-             if isinstance(data, dict):
+             if isinstance(data, Mapping):
                  target_db.update(data)
              return
 
@@ -459,7 +462,7 @@ class TextDBMixin:
                             asset_data = json.load(f)
                         
                         # Get original ID from asset or from ID map
-                        if isinstance(asset_data, dict) and '_original_id' in asset_data:
+                        if isinstance(asset_data, Mapping) and '_original_id' in asset_data:
                             asset_id = asset_data['_original_id']
                         else:
                             # Fallback: use filename hash to lookup in ID map
@@ -482,9 +485,13 @@ class TextDBMixin:
         98,435 runtime-verified entries across Shards 01..05) into self.atomic_corpus_db and
         self.atomic_corpus_aliases, while keeping the 879,540-entry hub_slot_alias_index.json
         isolated in lazy _BACKBONE_ALIAS_CACHE so curated Royal Doors keys are never hijacked.
+
+        DO-11 / Locked G3: Freezes atomic_corpus_db & atomic_corpus_aliases at top-level
+        MappingProxyType via process-singleton ImmutableCorpusStore to avoid multi-second
+        recursive freezing latency on 83k+ entries.
         """
-        self.atomic_corpus_db = {}
-        self.atomic_corpus_aliases = {}
+        self.atomic_corpus_db = EMPTY_MAPPING
+        self.atomic_corpus_aliases = EMPTY_MAPPING
         fast_index_path = os.path.abspath(
             os.path.join(self.base_dir, "..", "Shared_Lexicon", "atomic_corpus", "00_core_primitives_index.json")
         )
@@ -499,80 +506,92 @@ class TextDBMixin:
             cache_key = (corpus_path, stat.st_mtime)
             if cache_key in _ATOMIC_CORPUS_CACHE:
                 cached_db, cached_aliases = _ATOMIC_CORPUS_CACHE[cache_key]
-                self.atomic_corpus_db = dict(cached_db)
-                self.atomic_corpus_aliases = dict(cached_aliases)
+                self.atomic_corpus_db = freeze_top_level(cached_db)
+                self.atomic_corpus_aliases = freeze_top_level(cached_aliases)
                 return
 
-            with open(corpus_path, "r", encoding="utf-8") as f:
-                master_data = json.load(f)
-            entries = master_data.get("entries", {})
-            alias_counts: dict[str, int] = {}
-            for sid, entry in entries.items():
-                canon = entry.get("canonical_text", {})
-                rationale = entry.get("adjudication_rationale") or {}
-                text_val = canon.get("text") if canon.get("text") is not None else (canon.get("gap_marker") or "")
-                record = {
-                    "id": sid,
-                    "structural_id": sid,
-                    "content": text_val,
-                    "slavonic_incipit": entry.get("slavonic_incipit"),
-                    "greek_incipit": entry.get("greek_incipit"),
-                    "codex_domain": entry.get("codex_domain"),
-                    "corpus_division": entry.get("corpus_division"),
-                    "tone": entry.get("tone"),
-                    "gap_marker": canon.get("gap_marker"),
-                    "provenance": canon.get("provenance"),
-                    "recension_witnesses": entry.get("recension_witnesses") or entry.get("english_reception_witnesses") or {},
-                    "podoben_id": rationale.get("podoben_id"),
-                    "parent_heirmos_id": rationale.get("parent_heirmos_id"),
-                    "canonical_slot_id": rationale.get("canonical_slot_id"),
-                    "attesting_codex_ids": rationale.get("attesting_codex_ids") or [],
-                    "slavonic_witnesses_stacked": rationale.get("slavonic_witnesses_stacked") or {},
-                    "source": f"Shared Atomic Corpus ({entry.get('corpus_division', 'MASTER')})",
-                }
-                self.atomic_corpus_db[sid] = record
-                c_slot = rationale.get("canonical_slot_id")
-                if c_slot:
-                    self.atomic_corpus_aliases.setdefault(c_slot, sid)
-                for alias in set(rationale.get("hub_key_aliases", [])):
-                    alias_counts[alias] = alias_counts.get(alias, 0) + 1
-                    self.atomic_corpus_aliases[alias] = sid
-            # Evict all multi-entry collided / composite group aliases and cross-service mis-mapped
-            # aliases (e.g., `.vespers.` pointing to `-LITTLE_VESPERS-` / `-LITURGY-` / `-MATINS-`).
-            for collided_alias, cnt in alias_counts.items():
-                if cnt > 1:
-                    self.atomic_corpus_aliases.pop(collided_alias, None)
-            for a_key, a_sid in list(self.atomic_corpus_aliases.items()):
-                if ".vespers." in a_key and "little_vespers" not in a_key and any(
-                    bad_svc in a_sid for bad_svc in ("-LITTLE_VESPERS-", "-LITURGY-", "-MATINS-", "-THIRD_HOUR-", "-SIXTH_HOUR-")
+            def _build_raw_atomic_corpus():
+                raw_db = {}
+                raw_aliases = {}
+                with open(corpus_path, "r", encoding="utf-8") as f:
+                    master_data = json.load(f)
+                entries = master_data.get("entries", {})
+                alias_counts: dict[str, int] = {}
+                for sid, entry in entries.items():
+                    canon = entry.get("canonical_text", {})
+                    rationale = entry.get("adjudication_rationale") or {}
+                    text_val = canon.get("text") if canon.get("text") is not None else (canon.get("gap_marker") or "")
+                    record = {
+                        "id": sid,
+                        "structural_id": sid,
+                        "content": text_val,
+                        "slavonic_incipit": entry.get("slavonic_incipit"),
+                        "greek_incipit": entry.get("greek_incipit"),
+                        "codex_domain": entry.get("codex_domain"),
+                        "corpus_division": entry.get("corpus_division"),
+                        "tone": entry.get("tone"),
+                        "gap_marker": canon.get("gap_marker"),
+                        "provenance": canon.get("provenance"),
+                        "recension_witnesses": entry.get("recension_witnesses") or entry.get("english_reception_witnesses") or {},
+                        "podoben_id": rationale.get("podoben_id"),
+                        "parent_heirmos_id": rationale.get("parent_heirmos_id"),
+                        "canonical_slot_id": rationale.get("canonical_slot_id"),
+                        "attesting_codex_ids": rationale.get("attesting_codex_ids") or [],
+                        "slavonic_witnesses_stacked": rationale.get("slavonic_witnesses_stacked") or {},
+                        "source": f"Shared Atomic Corpus ({entry.get('corpus_division', 'MASTER')})",
+                    }
+                    raw_db[sid] = record
+                    c_slot = rationale.get("canonical_slot_id")
+                    if c_slot:
+                        raw_aliases.setdefault(c_slot, sid)
+                    for alias in set(rationale.get("hub_key_aliases", [])):
+                        alias_counts[alias] = alias_counts.get(alias, 0) + 1
+                        raw_aliases[alias] = sid
+                # Evict all multi-entry collided / composite group aliases and cross-service mis-mapped
+                # aliases (e.g., `.vespers.` pointing to `-LITTLE_VESPERS-` / `-LITURGY-` / `-MATINS-`).
+                for collided_alias, cnt in alias_counts.items():
+                    if cnt > 1:
+                        raw_aliases.pop(collided_alias, None)
+                for a_key, a_sid in list(raw_aliases.items()):
+                    if ".vespers." in a_key and "little_vespers" not in a_key and any(
+                        bad_svc in a_sid for bad_svc in ("-LITTLE_VESPERS-", "-LITURGY-", "-MATINS-", "-THIRD_HOUR-", "-SIXTH_HOUR-")
+                    ):
+                        raw_aliases.pop(a_key, None)
+                    elif ".matins." in a_key and any(
+                        bad_svc in a_sid for bad_svc in ("-LITTLE_VESPERS-", "-VESPERS-", "-LITURGY-")
+                    ):
+                        raw_aliases.pop(a_key, None)
+                for hub_key, sid in ATOMIC_CORPUS_HUB_ALIASES.items():
+                    resolved_sid = sid if sid in raw_db else raw_aliases.get(sid)
+                    if resolved_sid and resolved_sid in raw_db:
+                        raw_aliases[hub_key] = resolved_sid
+                for legacy_key, new_key in LEGACY_KEY_ALIASES.items():
+                    if new_key in raw_aliases:
+                        raw_aliases.setdefault(legacy_key, raw_aliases[new_key])
+                for ext_key, new_key in EXTENDED_KEY_ALIASES.items():
+                    if new_key in raw_aliases:
+                        raw_aliases.setdefault(ext_key, raw_aliases[new_key])
+                for skip_alias in (
+                    "horologion.litany_great",
+                    "horologion.vespers.great_litany",
+                    "horologion.litany_fervent",
+                    "horologion.vespers.fervent_litany",
+                    "menaion.0914.troparion",
+                    "menaion.09_14.troparion",
+                    "menaion.0914.liturgy.troparion",
+                    "menaion.0914.vespers.troparion",
                 ):
-                    self.atomic_corpus_aliases.pop(a_key, None)
-                elif ".matins." in a_key and any(
-                    bad_svc in a_sid for bad_svc in ("-LITTLE_VESPERS-", "-VESPERS-", "-LITURGY-")
-                ):
-                    self.atomic_corpus_aliases.pop(a_key, None)
-            for hub_key, sid in ATOMIC_CORPUS_HUB_ALIASES.items():
-                resolved_sid = sid if sid in self.atomic_corpus_db else self.atomic_corpus_aliases.get(sid)
-                if resolved_sid and resolved_sid in self.atomic_corpus_db:
-                    self.atomic_corpus_aliases[hub_key] = resolved_sid
-            for legacy_key, new_key in LEGACY_KEY_ALIASES.items():
-                if new_key in self.atomic_corpus_aliases:
-                    self.atomic_corpus_aliases.setdefault(legacy_key, self.atomic_corpus_aliases[new_key])
-            for ext_key, new_key in EXTENDED_KEY_ALIASES.items():
-                if new_key in self.atomic_corpus_aliases:
-                    self.atomic_corpus_aliases.setdefault(ext_key, self.atomic_corpus_aliases[new_key])
-            for skip_alias in (
-                "horologion.litany_great",
-                "horologion.vespers.great_litany",
-                "horologion.litany_fervent",
-                "horologion.vespers.fervent_litany",
-                "menaion.0914.troparion",
-                "menaion.09_14.troparion",
-                "menaion.0914.liturgy.troparion",
-                "menaion.0914.vespers.troparion",
-            ):
-                self.atomic_corpus_aliases.pop(skip_alias, None)
-            _ATOMIC_CORPUS_CACHE[cache_key] = (dict(self.atomic_corpus_db), dict(self.atomic_corpus_aliases))
+                    raw_aliases.pop(skip_alias, None)
+                return raw_db, raw_aliases
+
+            frozen_db, frozen_aliases = get_corpus_store().get_or_load_atomic_corpus(
+                corpus_path,
+                stat.st_mtime,
+                _build_raw_atomic_corpus,
+            )
+            self.atomic_corpus_db = frozen_db
+            self.atomic_corpus_aliases = frozen_aliases
+            _ATOMIC_CORPUS_CACHE[cache_key] = (frozen_db, frozen_aliases)
         except Exception as e:
             print(f"Warning: Failed to load Shared Atomic Corpus at {corpus_path}: {e}")
 
@@ -943,8 +962,8 @@ class TextDBMixin:
         if cache_key not in _BACKBONE_ALIAS_CACHE:
             with open(alias_path, "r", encoding="utf-8") as f:
                 raw = json.load(f)
-            aliases = raw.get("aliases", raw) if isinstance(raw, dict) else {}
-            _BACKBONE_ALIAS_CACHE[cache_key] = dict(aliases) if isinstance(aliases, dict) else {}
+            aliases = raw.get("aliases", raw) if isinstance(raw, Mapping) else {}
+            _BACKBONE_ALIAS_CACHE[cache_key] = dict(aliases) if isinstance(aliases, Mapping) else {}
         return _BACKBONE_ALIAS_CACHE[cache_key]
 
     def _ensure_backbone_reverse_alias_map(self) -> dict:
@@ -1108,8 +1127,8 @@ class TextDBMixin:
         if cache_key not in _BACKBONE_ALIAS_CACHE:
             with open(bb_path, "r", encoding="utf-8") as f:
                 raw = json.load(f)
-            slots = raw.get("slots", raw) if isinstance(raw, dict) else {}
-            _BACKBONE_ALIAS_CACHE[cache_key] = set(slots.keys()) if isinstance(slots, dict) else set()
+            slots = raw.get("slots", raw) if isinstance(raw, Mapping) else {}
+            _BACKBONE_ALIAS_CACHE[cache_key] = set(slots.keys()) if isinstance(slots, Mapping) else set()
         return _BACKBONE_ALIAS_CACHE[cache_key]
 
     @staticmethod
@@ -1432,11 +1451,11 @@ class TextDBMixin:
             with open(cube_path, "r", encoding="utf-8") as f:
                 cube_data = json.load(f)
             units = cube_data.get("stage1a_units") or []
-            if not units and isinstance(cube_data.get("rolling_shards"), list):
+            if not units and isinstance(cube_data.get("rolling_shards"), (list, tuple)):
                 cube_dir = os.path.dirname(cube_path)
                 hydrated_units: list = []
                 for shard_meta in cube_data["rolling_shards"]:
-                    if isinstance(shard_meta, dict) and shard_meta.get("file"):
+                    if isinstance(shard_meta, Mapping) and shard_meta.get("file"):
                         sp = os.path.join(cube_dir, str(shard_meta["file"]))
                         if os.path.isfile(sp):
                             with open(sp, "r", encoding="utf-8") as sf:
@@ -1807,9 +1826,9 @@ class TextDBMixin:
             shard_rationale = self._load_shard_entry_collation(entry_rec.get("corpus_division"), resolved_sid)
             wcm = (shard_rationale or {}).get("witness_collation_matrix") or {}
             for _cid, cinfo in (wcm.get("notated_codices") or {}).items():
-                if isinstance(cinfo, dict):
+                if isinstance(cinfo, Mapping):
                     for ws_item in cinfo.get("witness_stack") or []:
-                        if isinstance(ws_item, dict):
+                        if isinstance(ws_item, Mapping):
                             ws_cuid = ws_item.get("chant_unit_id")
                             if ws_cuid and ws_cuid in by_cuid:
                                 _add_indices(by_cuid[ws_cuid])
@@ -1947,7 +1966,7 @@ class TextDBMixin:
         if "royal_doors" not in recension_witnesses and (not strict_active or active_ver == "royal_doors"):
             for rk in rec_lookup_keys:
                 rd_val = rd_map.get(rk)
-                if isinstance(rd_val, dict) and rd_val.get("content") and not self._is_stub_record(rd_val):
+                if isinstance(rd_val, Mapping) and rd_val.get("content") and not self._is_stub_record(rd_val):
                     recension_witnesses["royal_doors"] = {"text": rd_val["content"], "source": "Royal Doors"}
                     break
         if "stamford_2014" not in recension_witnesses and "stamford_or_1988_source" not in recension_witnesses and (
@@ -1955,7 +1974,7 @@ class TextDBMixin:
         ):
             for rk in rec_lookup_keys:
                 st_val = st_map.get(rk)
-                if isinstance(st_val, dict) and st_val.get("content") and not self._is_stub_record(st_val):
+                if isinstance(st_val, Mapping) and st_val.get("content") and not self._is_stub_record(st_val):
                     recension_witnesses["stamford_2014"] = {"text": st_val["content"], "source": "Stamford 2014"}
                     break
 
@@ -1982,9 +2001,9 @@ class TextDBMixin:
             wcm_out = (shard_rationale or {}).get("witness_collation_matrix") or {}
             flat_ws = []
             for codex_k, codex_v in (wcm_out.get("notated_codices") or {}).items():
-                if isinstance(codex_v, dict):
+                if isinstance(codex_v, Mapping):
                     for ws_it in codex_v.get("witness_stack") or []:
-                        if isinstance(ws_it, dict):
+                        if isinstance(ws_it, Mapping):
                             item_copy = dict(ws_it)
                             item_copy.setdefault("codex_key", codex_k)
                             flat_ws.append(item_copy)
@@ -1996,9 +2015,9 @@ class TextDBMixin:
         """Returns True if a text database entry contains an unhydrated '[STUB]' placeholder or '[GAP' marker."""
         if not val:
             return False
-        if isinstance(val, dict):
+        if isinstance(val, Mapping):
             raw = val.get("content", val.get("text", ""))
-            if isinstance(raw, dict):
+            if isinstance(raw, Mapping):
                 raw = raw.get("text", raw.get("en", ""))
             raw_str = str(raw)
         else:
@@ -2010,9 +2029,9 @@ class TextDBMixin:
         """Returns True only if a record is empty or an unpopulated '[GAP_...]' marker without text."""
         if not val:
             return True
-        if isinstance(val, dict):
+        if isinstance(val, Mapping):
             raw = val.get("content", val.get("text", ""))
-            if isinstance(raw, dict):
+            if isinstance(raw, Mapping):
                 raw = raw.get("text", raw.get("en", ""))
             raw_str = str(raw).strip()
         else:
@@ -2107,8 +2126,8 @@ class TextDBMixin:
             getattr(self, "st_sergius_propers_db", None),
             getattr(self, "sheptytsky_propers_db", None),
         )
-        in_ord = any(isinstance(d, dict) and (tid in d or raw_tid in d) for d in ord_dbs if d)
-        in_prop = any(isinstance(d, dict) and (tid in d or raw_tid in d) for d in prop_dbs if d)
+        in_ord = any(isinstance(d, Mapping) and (tid in d or raw_tid in d) for d in ord_dbs if d)
+        in_prop = any(isinstance(d, Mapping) and (tid in d or raw_tid in d) for d in prop_dbs if d)
         if in_ord:
             return "ordinaries"
         if in_prop:
@@ -2209,7 +2228,7 @@ class TextDBMixin:
                     return out
             for w_key in ("stamford_2014", "stamford_or_1988_source"):
                 w_obj = witnesses.get(w_key)
-                if isinstance(w_obj, dict) and w_obj.get("text") and not self._is_stub_record(w_obj.get("text")):
+                if isinstance(w_obj, Mapping) and w_obj.get("text") and not self._is_stub_record(w_obj.get("text")):
                     out = copy.deepcopy(entry_rec)
                     out["id"] = text_id
                     out["content"] = w_obj["text"]
@@ -2221,7 +2240,7 @@ class TextDBMixin:
 
         if norm_rec == "st_sergius":
             w_obj = witnesses.get("st_sergius")
-            if isinstance(w_obj, dict) and w_obj.get("text") and not self._is_stub_record(w_obj.get("text")):
+            if isinstance(w_obj, Mapping) and w_obj.get("text") and not self._is_stub_record(w_obj.get("text")):
                 out = copy.deepcopy(entry_rec)
                 out["id"] = text_id
                 out["content"] = w_obj["text"]
@@ -2233,7 +2252,7 @@ class TextDBMixin:
 
         if norm_rec in ("sheptytsky_2021", "sheptytsky", "sheptytsky_printed"):
             w_obj = witnesses.get("sheptytsky_2021")
-            if isinstance(w_obj, dict) and w_obj.get("text") and not self._is_stub_record(w_obj.get("text")):
+            if isinstance(w_obj, Mapping) and w_obj.get("text") and not self._is_stub_record(w_obj.get("text")):
                 out = copy.deepcopy(entry_rec)
                 out["id"] = text_id
                 out["content"] = w_obj["text"]
@@ -2618,7 +2637,7 @@ class TextDBMixin:
         resolved_lookup_key = str(text_id or "")
 
         def _attach_opt_in_witness_summary(res_obj):
-            if not include_witness_summary or not isinstance(res_obj, dict):
+            if not include_witness_summary or not isinstance(res_obj, Mapping):
                 return res_obj
             if "witness_summary" in res_obj:
                 return res_obj
@@ -2736,7 +2755,7 @@ class TextDBMixin:
                 verses = []
                 for it in indexed_items:
                     part = it.get("content", "")
-                    if isinstance(part, dict):
+                    if isinstance(part, Mapping):
                         part = part.get("en") or part.get("text") or ""
                     if "verse" in it:
                         v = it['verse']
@@ -2953,7 +2972,7 @@ class TextDBMixin:
         # -1. Explicit Custom In-Memory Overlay Lookup (Highest Priority)
         if context and not item:
             custom_overlay = context.get("custom_overlay") or context.get("overlay_db")
-            if isinstance(custom_overlay, dict):
+            if isinstance(custom_overlay, Mapping):
                 cand = db_get(custom_overlay, text_id)
                 if cand:
                     if isinstance(cand, str):
@@ -3087,7 +3106,7 @@ class TextDBMixin:
         if not item and context:
             resolved_val = self._resolve_variable_ref(text_id, context, logic_requirement=logic_requirement)
             if resolved_val:
-                if isinstance(resolved_val, dict):
+                if isinstance(resolved_val, Mapping):
                     if "_unresolved_concrete_key" in resolved_val:
                         resolved_lookup_key = str(resolved_val["_unresolved_concrete_key"])
                     else:
@@ -3109,7 +3128,7 @@ class TextDBMixin:
             item = copy.deepcopy(item)
             if isinstance(item, str):
                 item = {"id": text_id, "content": item, "source": "System Logic"}
-            elif isinstance(item, dict) and not item.get("id") and not item.get("is_missing"):
+            elif isinstance(item, Mapping) and not item.get("id") and not item.get("is_missing"):
                 item["id"] = resolved_lookup_key or text_id
             
             # Attach fallback provenance pill when resolved from a fallback recension
@@ -3129,12 +3148,12 @@ class TextDBMixin:
                 item.setdefault("is_fallback", False)
 
             # 1.1 Content Processing
-            if isinstance(item, dict) and "content" in item:
+            if isinstance(item, Mapping) and "content" in item:
                 raw_text = item["content"]
-                if isinstance(raw_text, dict):
+                if isinstance(raw_text, Mapping):
                     if "text" in raw_text:
                         inner = raw_text["text"]
-                        if isinstance(inner, dict):
+                        if isinstance(inner, Mapping):
                             raw_text = inner.get("en") or next(iter(inner.values())) if inner else ""
                         else:
                             raw_text = str(inner)
@@ -3156,7 +3175,7 @@ class TextDBMixin:
                 # Store segments for musical phrasing
                 item["_segments"] = [s.strip() for s in clean_content.split("*") if s.strip()]
                 item["content"] = self._normalize_ugcc_text(clean_content.replace("*", "").replace("  ", " ")) # Spoken text
-            if isinstance(item, dict):
+            if isinstance(item, Mapping):
                 if "title" in item and isinstance(item["title"], str):
                     item["title"] = self._normalize_ugcc_text(item["title"])
                 if "rubric" in item and isinstance(item["rubric"], str):
@@ -3171,7 +3190,7 @@ class TextDBMixin:
             if context:
                 saint_class_str = context.get("saint_class", "") or ""
                 st_name = context.get("st_name") or context.get("feast_title") or "Saint"
-                if not saint_class_str and isinstance(context.get("dolnytsky_data"), dict):
+                if not saint_class_str and isinstance(context.get("dolnytsky_data"), Mapping):
                     dd = context["dolnytsky_data"]
                     saint_class_str = dd.get("category") or dd.get("saint_class") or ""
                     st_name = dd.get("title") or st_name
@@ -3363,7 +3382,7 @@ class TextDBMixin:
 
     def _find_fuzzy_key(self, container, prefix):
         """Helper to find a key in container starting with prefix."""
-        if not isinstance(container, dict):
+        if not isinstance(container, Mapping):
             return None
         for k in container.keys():
             if k.startswith(prefix):
@@ -3380,7 +3399,7 @@ class TextDBMixin:
             valid_cands = [ck for ck in cand_keys if ck and ck != ref_key]
             for ck in valid_cands:
                 res_item = self.get_text(ck, logic_requirement=logic_requirement, context=context)
-                if isinstance(res_item, dict) and not res_item.get("is_missing"):
+                if isinstance(res_item, Mapping) and not res_item.get("is_missing"):
                     if not res_item.get("id"):
                         res_item["id"] = ck
                     return res_item
@@ -3457,7 +3476,7 @@ class TextDBMixin:
                 ]
                 for t_ck in tri_cands:
                     res_t = self.get_text(t_ck, logic_requirement=logic_requirement, context=context)
-                    if isinstance(res_t, dict) and not res_t.get("is_missing"):
+                    if isinstance(res_t, Mapping) and not res_t.get("is_missing"):
                         res_t.setdefault("id", t_ck)
                         return res_t
 
@@ -3498,11 +3517,11 @@ class TextDBMixin:
                         if (tri_slugs and ref_key in tri_slot_map)
                         else ref_key
                     )
-                    if isinstance(result, list):
+                    if isinstance(result, (list, tuple)):
                         return {"id": fallback_tri_id, "content": "\n\n".join(result), "title": "Triodion Prop"}
                     if isinstance(result, str):
                         return {"id": fallback_tri_id, "content": result, "title": "Triodion Prop"}
-                    if isinstance(result, dict):
+                    if isinstance(result, Mapping):
                         out_tri = copy.deepcopy(result)
                         out_tri.setdefault("id", fallback_tri_id)
                         return out_tri

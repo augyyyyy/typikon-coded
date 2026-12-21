@@ -2,6 +2,7 @@
 Ruthenian Engine - RubricsMixin
 Extracted from ruthenian_engine.py during Phase 1 modularization.
 """
+from collections.abc import Mapping
 
 import json
 import os
@@ -803,19 +804,19 @@ class RubricsMixin:
             
             # High rank triggers (Vigil, Polyeleos, Great Doxology)
             rank_trigger = triggers.get("rank_id", [])
-            if not isinstance(rank_trigger, list):
+            if not isinstance(rank_trigger, (list, tuple)):
                 rank_trigger = [rank_trigger]
             is_high_rank = any(r in ["rank_vigil", "rank_polyeleos", "rank_doxology"] for r in rank_trigger)
             
             # Feast type triggers (Lord/Theotokos)
             type_trigger = triggers.get("type", [])
-            if not isinstance(type_trigger, list):
+            if not isinstance(type_trigger, (list, tuple)):
                 type_trigger = [type_trigger]
             is_feast_type = any(t in ["lord", "theotokos"] for t in type_trigger)
             
             # Feast period triggers
             period_trigger = triggers.get("period", [])
-            if not isinstance(period_trigger, list):
+            if not isinstance(period_trigger, (list, tuple)):
                 period_trigger = [period_trigger]
             is_feast_period = any(p in ["feast", "forefeast", "afterfeast", "apodosis"] for p in period_trigger)
             
@@ -868,7 +869,7 @@ class RubricsMixin:
             # Check Offset (Exact)
             if "pascha_offset" in triggers:
                 val = triggers["pascha_offset"]
-                if isinstance(val, list):
+                if isinstance(val, (list, tuple)):
                     if p_offset not in val: continue
                 else:
                     if p_offset != val: continue
@@ -881,7 +882,7 @@ class RubricsMixin:
             # Check Period
             if "period" in triggers:
                 p_trigger = triggers["period"]
-                if isinstance(p_trigger, list):
+                if isinstance(p_trigger, (list, tuple)):
                     if period not in p_trigger: continue
                 else:
                     if period != p_trigger: continue
@@ -889,7 +890,7 @@ class RubricsMixin:
             # Check Day
             if "day_of_week" in triggers:
                 dow_trigger = triggers["day_of_week"]
-                if isinstance(dow_trigger, list):
+                if isinstance(dow_trigger, (list, tuple)):
                     if day_of_week not in dow_trigger: continue
                 else:
                     if day_of_week != dow_trigger: continue
@@ -897,7 +898,7 @@ class RubricsMixin:
             # Check Rank
             if "rank_id" in triggers:
                 r_trigger = triggers["rank_id"]
-                if isinstance(r_trigger, list):
+                if isinstance(r_trigger, (list, tuple)):
                     if rank_id not in r_trigger and match_rank_id not in r_trigger: continue
                 else:
                     if rank_id != r_trigger and match_rank_id != r_trigger: continue
@@ -906,7 +907,7 @@ class RubricsMixin:
             if "type" in triggers:
                 t_trigger = triggers["type"]
                 ctx_type = context.get("feast_level", "unknown")
-                if isinstance(t_trigger, list):
+                if isinstance(t_trigger, (list, tuple)):
                     if ctx_type not in t_trigger: continue
                 else:
                     if ctx_type != t_trigger: continue
@@ -1097,7 +1098,7 @@ class RubricsMixin:
             # Check day of week
             if "day_of_week" in triggers:
                 dow_trigger = triggers["day_of_week"]
-                if isinstance(dow_trigger, list):
+                if isinstance(dow_trigger, (list, tuple)):
                     if day_of_week not in dow_trigger: continue
                 else:
                     if day_of_week != dow_trigger: continue
@@ -1105,12 +1106,12 @@ class RubricsMixin:
             # Check rank — be lenient: if no rank matches, try broadening
             if "rank_id" in triggers:
                 r_trigger = triggers["rank_id"]
-                if isinstance(r_trigger, list):
+                if isinstance(r_trigger, (list, tuple)):
                     if rank_id not in r_trigger:
                         # For Triodion Sundays, the underlying saint rank may not match.
                         # Accept the first Sunday case as fallback regardless of rank.
                         dow_list = triggers.get("day_of_week", [])
-                        if day_of_week == 0 and (0 == dow_list or (isinstance(dow_list, list) and 0 in dow_list)):
+                        if day_of_week == 0 and (0 == dow_list or (isinstance(dow_list, (list, tuple)) and 0 in dow_list)):
                             pass  # Accept this match
                         else:
                             continue
@@ -1120,7 +1121,7 @@ class RubricsMixin:
             # Check period — force to 'normal' (we want the base paradigm)
             if "period" in triggers:
                 p_trigger = triggers["period"]
-                if isinstance(p_trigger, list):
+                if isinstance(p_trigger, (list, tuple)):
                     if "normal" not in p_trigger: continue
                 else:
                     if "normal" != p_trigger: continue
@@ -1609,7 +1610,7 @@ class RubricsMixin:
                 if base_id and hasattr(self, "general_cases"):
                     logic_defs = self.general_cases.get("logic_definitions", {})
                     for c_key, c_val in logic_defs.items():
-                        if isinstance(c_val, dict) and (c_key == base_id or c_val.get("id") == base_id):
+                        if isinstance(c_val, Mapping) and (c_key == base_id or c_val.get("id") == base_id):
                             # Verify that base_id triggers actually match current context!
                             c_triggers = c_val.get("triggers", {})
                             c_period = c_triggers.get("period")
@@ -1628,7 +1629,7 @@ class RubricsMixin:
                             parent_id = c_val.get("base_template")
                             if parent_id:
                                 for p_key, p_val in logic_defs.items():
-                                    if isinstance(p_val, dict) and (p_key == parent_id or p_val.get("id") == parent_id):
+                                    if isinstance(p_val, Mapping) and (p_key == parent_id or p_val.get("id") == parent_id):
                                         base_vars.update(copy.deepcopy(p_val.get("variables", {})))
                                         break
                             base_vars.update(copy.deepcopy(c_val.get("variables", {})))
@@ -1889,14 +1890,14 @@ class RubricsMixin:
         # e.g., vespers_liturgy_logic_switch & hours_logic_switch
         days_map = {"Sunday": 0, "Monday": 1, "Tuesday": 2, "Wednesday": 3, "Thursday": 4, "Friday": 5, "Saturday": 6}
         switch = rubrics.get("variables", {}).get("vespers_liturgy_logic_switch")
-        if isinstance(switch, dict):
+        if isinstance(switch, Mapping):
             is_match = False
             if "if_day" in switch:
                 allowed_days = [days_map.get(d, -1) for d in switch["if_day"]]
                 if context.get("day_of_week") in allowed_days:
                     is_match = True
             target = switch.get("then") if is_match else switch.get("else")
-            if target and isinstance(target, dict):
+            if target and isinstance(target, Mapping):
                 if "merge_logic" in target:
                     rubrics["overrides"]["liturgy_type"] = target["merge_logic"]
                     rubrics["overrides"]["vespers_type"] = "structure_suppressed"
@@ -1914,7 +1915,7 @@ class RubricsMixin:
                 rubrics["variables"]["vespers_liturgy_logic_switch"] = target
 
         hours_switch = rubrics.get("variables", {}).get("hours_logic_switch")
-        if isinstance(hours_switch, dict):
+        if isinstance(hours_switch, Mapping):
             is_match = False
             if "if_day" in hours_switch:
                 allowed_days = [days_map.get(d, -1) for d in hours_switch["if_day"]]
@@ -1963,7 +1964,7 @@ class RubricsMixin:
             )
             for k, v in gc_vars.items():
                 cur_dist = rubrics["variables"].get("vespers_stichera_distribution") or {}
-                cur_dist_items = cur_dist.get("distribution") if isinstance(cur_dist, dict) else []
+                cur_dist_items = cur_dist.get("distribution") if isinstance(cur_dist, Mapping) else []
                 missing_afterfeast_in_vespers = (
                     k == "vespers_stichera_distribution"
                     and context.get("is_afterfeast")

@@ -54,7 +54,7 @@ class FootnoteResolverMixin:
             matched = False
             pascha_off = context.get("pascha_offset")
             if pascha_triggers is not None and pascha_off is not None:
-                if (isinstance(pascha_triggers, list) and pascha_off in pascha_triggers) or pascha_off == pascha_triggers:
+                if (isinstance(pascha_triggers, (list, tuple)) and pascha_off in pascha_triggers) or pascha_off == pascha_triggers:
                     matched = True
             if menaion_triggers:
                 if menaion_key and menaion_key in menaion_triggers:

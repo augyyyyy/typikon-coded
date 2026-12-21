@@ -1,3 +1,4 @@
+from collections.abc import Mapping
 from engine.core import liturgical_source
 """
 Ruthenian Engine - LiturgyMixin
@@ -76,9 +77,9 @@ class LiturgyMixin:
             return default_text
         try:
             asset = self.get_text(ref_key, context=context)
-            if isinstance(asset, dict) and not asset.get("is_missing") and asset.get("content"):
+            if isinstance(asset, Mapping) and not asset.get("is_missing") and asset.get("content"):
                 content = asset["content"]
-                if isinstance(content, dict):
+                if isinstance(content, Mapping):
                     content = content.get("en") or content.get("text") or ""
                 if isinstance(content, str) and content.strip() and not content.strip().startswith("[STUB]"):
                     return content.strip()
@@ -229,7 +230,7 @@ class LiturgyMixin:
         date_str = context.get("date", "")
         season = context.get("season_id", "")
         
-        if rubrics and isinstance(rubrics, dict):
+        if rubrics and isinstance(rubrics, Mapping):
             explicit_lt = rubrics.get("overrides", {}).get("liturgy_type") or rubrics.get("variables", {}).get("liturgy_type")
             if explicit_lt:
                 return {"type": explicit_lt, "citation": "Resolved rubrics liturgy_type"}
@@ -558,7 +559,7 @@ class LiturgyMixin:
                     rank_numeric <= 3
                     or context.get("dolnytsky_rank_code") in ("[GT DOX]", "[POL]", "[VIGIL]")
                     or any(
-                        isinstance(s, dict) and (
+                        isinstance(s, Mapping) and (
                             parse_rank_integer(s.get("rank", 5)) <= 3
                             or s.get("rank_code") in ("[GT DOX]", "[POL]", "[VIGIL]")
                         )
@@ -681,7 +682,7 @@ class LiturgyMixin:
             actual_saints and (
                 rank_numeric <= 3
                 or context.get("dolnytsky_rank_code") in ("[GT DOX]", "[POL]", "[VIGIL]")
-                or any(isinstance(s, dict) and s.get("rank_code") in ("[GT DOX]", "[POL]", "[VIGIL]") for s in saints)
+                or any(isinstance(s, Mapping) and s.get("rank_code") in ("[GT DOX]", "[POL]", "[VIGIL]") for s in saints)
             )
         )
         suppress_sunday_saint_hymns = (day == 0 and is_real_calendar_context and not has_sunday_liturgy_saint)
@@ -995,7 +996,7 @@ class LiturgyMixin:
             return default_str
 
         def resolve_str_hymn(key, source="feast"):
-            if isinstance(key, list):
+            if isinstance(key, (list, tuple)):
                 items = [resolve_str_hymn(k, source) for k in key if k]
                 return {
                     "type": "communion_hymn",
@@ -1004,7 +1005,7 @@ class LiturgyMixin:
                     "ref_key": items[0].get("ref_key", "") if items else "",
                     "source": source
                 }
-            if isinstance(key, dict):
+            if isinstance(key, Mapping):
                 return {
                     "type": "communion_hymn",
                     "text": key.get("text", ""),
@@ -1043,7 +1044,7 @@ class LiturgyMixin:
                 }
             try:
                 asset = self.get_text(key, context=context)
-                if asset and isinstance(asset, dict) and "content" in asset:
+                if asset and isinstance(asset, Mapping) and "content" in asset:
                     return {
                         "type": "communion_hymn",
                         "text": asset["content"],
@@ -1086,7 +1087,7 @@ class LiturgyMixin:
             and not context.get("is_forefeast")
             and not context.get("is_fore_or_afterfeast")
             and not any(
-                isinstance(s, dict) and s.get("rank_code") in ("[4 A+G]", "[6 SM]", "[GT DOX]", "[POL]", "[VIGIL]")
+                isinstance(s, Mapping) and s.get("rank_code") in ("[4 A+G]", "[6 SM]", "[GT DOX]", "[POL]", "[VIGIL]")
                 for s in context.get("saints", [])
             )
         )
@@ -1094,11 +1095,11 @@ class LiturgyMixin:
         if not is_eucharist_period and not is_no_reading_weekday_saint:
             # 1. Check if nested inside liturgy_readings override
             l_readings = overrides.get("liturgy_readings")
-            if l_readings and isinstance(l_readings, list) and len(l_readings) > 0:
+            if l_readings and isinstance(l_readings, (list, tuple)) and len(l_readings) > 0:
                 first_r = l_readings[0]
-                if isinstance(first_r, dict) and "communion_hymn" in first_r:
+                if isinstance(first_r, Mapping) and "communion_hymn" in first_r:
                     c_h = first_r["communion_hymn"]
-                    if isinstance(c_h, dict):
+                    if isinstance(c_h, Mapping):
                         return {
                             "type": "communion_hymn",
                             "text": c_h.get("text", ""),
@@ -1110,7 +1111,7 @@ class LiturgyMixin:
             # 2. Check for direct communion_hymn override
             c_h = overrides.get("communion_hymn")
             if c_h:
-                if isinstance(c_h, dict):
+                if isinstance(c_h, Mapping):
                     res_h = {
                         "type": "communion_hymn",
                         "text": c_h.get("text", ""),
@@ -1132,7 +1133,7 @@ class LiturgyMixin:
                         has_sunday_saint_comm = (
                             rank <= 3
                             or context.get("dolnytsky_rank_code") in ("[GT DOX]", "[POL]", "[VIGIL]")
-                            or any(isinstance(s, dict) and s.get("rank_code") in ("[GT DOX]", "[POL]", "[VIGIL]") for s in saints_list)
+                            or any(isinstance(s, Mapping) and s.get("rank_code") in ("[GT DOX]", "[POL]", "[VIGIL]") for s in saints_list)
                         )
                         sunday_text = _comm_text("praise_the_lord", "Praise the Lord from the heavens, praise Him in the highest.")
                         if not has_sunday_saint_comm:
@@ -1490,7 +1491,7 @@ class LiturgyMixin:
         
         # Add paremias
         for p in readings.get("paremias", []):
-            p_key = f"vesperal.{vesperal_id}.paremia_{p.get('number', 1)}" if isinstance(p, dict) else str(p)
+            p_key = f"vesperal.{vesperal_id}.paremia_{p.get('number', 1)}" if isinstance(p, Mapping) else str(p)
             components.append({"type": "reading", "source": "paremia", "ref_key": p_key, "data": p})
              
         # Add Epistle Prokeimenon
@@ -1580,18 +1581,18 @@ class LiturgyMixin:
         Handles multiple readings for Sunday + Saint, etc.
         """
         def _hydrate_all_readings(res_obj):
-            if not isinstance(res_obj, dict) or "readings" not in res_obj:
+            if not isinstance(res_obj, Mapping) or "readings" not in res_obj:
                 return res_obj
             for r in res_obj["readings"]:
-                if not isinstance(r, dict):
+                if not isinstance(r, Mapping):
                     continue
-                if "epistle" in r and isinstance(r["epistle"], dict):
+                if "epistle" in r and isinstance(r["epistle"], Mapping):
                     ep = r["epistle"]
                     if not ep.get("text") and ep.get("ref_key"):
                         s_val = self._format_scripture_key(ep["ref_key"])
                         if s_val and s_val.lower() not in ("epistle", "feast epistle"):
                             ep["text"] = s_val
-                if "gospel" in r and isinstance(r["gospel"], dict):
+                if "gospel" in r and isinstance(r["gospel"], Mapping):
                     g = r["gospel"]
                     if not g.get("text") and g.get("ref_key"):
                         s_val = self._format_scripture_key(g["ref_key"])
@@ -1600,7 +1601,7 @@ class LiturgyMixin:
                 def _build_reading_combined_info(ref_k_val):
                     s_name = (context.get("title") or "").lower()
                     s_commem = (context.get("dolnytsky_commemoration") or "").lower()
-                    saints_list = [s for s in context.get("saints", []) if isinstance(s, dict)]
+                    saints_list = [s for s in context.get("saints", []) if isinstance(s, Mapping)]
                     if ref_k_val.startswith("menaion.") and saints_list:
                         matched_s = next(
                             (s for s in saints_list if s.get("rank_code") in ("[4 A+G]", "[6 SM]", "[GT DOX]", "[POL]", "[VIGIL]")),
@@ -1664,7 +1665,7 @@ class LiturgyMixin:
                 }
                 wap = context.get("weeks_after_pentecost")
 
-                if "epistle" in r and isinstance(r["epistle"], dict):
+                if "epistle" in r and isinstance(r["epistle"], Mapping):
                     ep = r["epistle"]
                     if not ep.get("text") and ep.get("ref_key"):
                         s_val = self._format_scripture_key(ep["ref_key"])
@@ -1701,7 +1702,7 @@ class LiturgyMixin:
                             else:
                                 ep["text"] = "Galatians 5:22–6:2"
 
-                if "gospel" in r and isinstance(r["gospel"], dict):
+                if "gospel" in r and isinstance(r["gospel"], Mapping):
                     g = r["gospel"]
                     if not g.get("text") and g.get("ref_key"):
                         s_val = self._format_scripture_key(g["ref_key"])
@@ -1738,11 +1739,11 @@ class LiturgyMixin:
                             else:
                                 g["text"] = "Matthew 11:27–30"
 
-                if "prokeimenon" in r and isinstance(r["prokeimenon"], dict):
+                if "prokeimenon" in r and isinstance(r["prokeimenon"], Mapping):
                     p = r["prokeimenon"]
                     if not p.get("text") and p.get("ref_key"):
                         asset = self.get_text(p["ref_key"], context=context)
-                        if asset and not (isinstance(asset, dict) and asset.get("is_missing")):
+                        if asset and not (isinstance(asset, Mapping) and asset.get("is_missing")):
                             p["text"] = asset.get("content")
                             if asset.get("tone") and not p.get("tone"):
                                 p["tone"] = asset["tone"]
@@ -1873,15 +1874,15 @@ class LiturgyMixin:
                             p["tone"] = 8
                         else:
                             p["tone"] = 7
-                if "alleluia" in r and isinstance(r["alleluia"], dict):
+                if "alleluia" in r and isinstance(r["alleluia"], Mapping):
                     a = r["alleluia"]
                     if not a.get("text") and a.get("ref_key"):
                         asset = self.get_text(a["ref_key"], context=context)
-                        if asset and not (isinstance(asset, dict) and asset.get("is_missing")):
+                        if asset and not (isinstance(asset, Mapping) and asset.get("is_missing")):
                             raw_c = asset.get("content")
                             if isinstance(raw_c, str):
                                 a["text"] = raw_c
-                            elif isinstance(raw_c, dict):
+                            elif isinstance(raw_c, Mapping):
                                 a["text"] = raw_c.get("text") or raw_c.get("content")
                                 if raw_c.get("verses"):
                                     a["verses"] = raw_c["verses"]
@@ -2050,7 +2051,7 @@ class LiturgyMixin:
 
         if context.get("_almanac_used"):
             readings_val = context.get("readings")
-            if isinstance(readings_val, dict):
+            if isinstance(readings_val, Mapping):
                 return _hydrate_all_readings(copy.deepcopy(readings_val))
             
             # If readings key was overwritten by a string key in the variables merge,
@@ -2063,7 +2064,7 @@ class LiturgyMixin:
                 almanac = self._get_almanac(year)
                 if almanac and date_str in almanac.get("days", {}):
                     orig_readings = almanac["days"][date_str].get("readings")
-                    if isinstance(orig_readings, dict):
+                    if isinstance(orig_readings, Mapping):
                         return _hydrate_all_readings(copy.deepcopy(orig_readings))
 
         day_of_week = context.get("day_of_week", 0)
@@ -2099,7 +2100,7 @@ class LiturgyMixin:
         # Normalize l_readings if it exists
         normalized_readings = None
         if l_readings and l_readings not in (["day_current"], "day_current"):
-            if isinstance(l_readings, list):
+            if isinstance(l_readings, (list, tuple)):
                 if l_readings and isinstance(l_readings[0], str):
                     s_id = feast_id
                     if not s_id and saints:
@@ -2191,7 +2192,7 @@ class LiturgyMixin:
                         "ref_key": ""
                     }
                 }]
-            elif isinstance(l_readings, dict):
+            elif isinstance(l_readings, Mapping):
                 if "readings" in l_readings:
                     normalized_readings = l_readings["readings"]
                 else:
@@ -2245,12 +2246,12 @@ class LiturgyMixin:
         has_proper_saint_readings = (
             rank <= 3
             or context.get("dolnytsky_rank_code") in ("[4 A+G]", "[6 SM]", "[GT DOX]", "[POL]", "[VIGIL]")
-            or any(isinstance(s, dict) and s.get("rank_code") in ("[4 A+G]", "[6 SM]", "[GT DOX]", "[POL]", "[VIGIL]") for s in saints)
+            or any(isinstance(s, Mapping) and s.get("rank_code") in ("[4 A+G]", "[6 SM]", "[GT DOX]", "[POL]", "[VIGIL]") for s in saints)
         )
         has_sunday_liturgy_saint = (
             rank <= 3
             or context.get("dolnytsky_rank_code") in ("[GT DOX]", "[POL]", "[VIGIL]")
-            or any(isinstance(s, dict) and s.get("rank_code") in ("[GT DOX]", "[POL]", "[VIGIL]") for s in saints)
+            or any(isinstance(s, Mapping) and s.get("rank_code") in ("[GT DOX]", "[POL]", "[VIGIL]") for s in saints)
         )
         is_fore_or_after = bool(
             context.get("is_afterfeast") or
@@ -2561,8 +2562,8 @@ class LiturgyMixin:
                 # Dolnytsky §2.20:1772 & §3.3.4:2340: Weekday Apodosis takes the Feast readings alone
                 ep_obj = normalized_readings[0].get("epistle", {})
                 gosp_obj = normalized_readings[0].get("gospel", {})
-                ep_k = ep_obj.get("ref_key", "") if isinstance(ep_obj, dict) else str(ep_obj)
-                gosp_k = gosp_obj.get("ref_key", "") if isinstance(gosp_obj, dict) else str(gosp_obj)
+                ep_k = ep_obj.get("ref_key", "") if isinstance(ep_obj, Mapping) else str(ep_obj)
+                gosp_k = gosp_obj.get("ref_key", "") if isinstance(gosp_obj, Mapping) else str(gosp_obj)
                 result["readings"].append({
                     "prokeimenon": {
                         "source": p_source,
@@ -2618,13 +2619,13 @@ class LiturgyMixin:
             has_proper_saint_readings = (
                 rank <= 3
                 or context.get("dolnytsky_rank_code") in ("[4 A+G]", "[6 SM]", "[GT DOX]", "[POL]", "[VIGIL]")
-                or any(isinstance(s, dict) and s.get("rank_code") in ("[4 A+G]", "[6 SM]", "[GT DOX]", "[POL]", "[VIGIL]") for s in saints)
+                or any(isinstance(s, Mapping) and s.get("rank_code") in ("[4 A+G]", "[6 SM]", "[GT DOX]", "[POL]", "[VIGIL]") for s in saints)
             )
             if normalized_readings:
                 result["readings"].extend(normalized_readings)
             elif saints and has_proper_saint_readings:
                 reading_saint = next(
-                    (s for s in saints if isinstance(s, dict) and s.get("rank_code") in ("[4 A+G]", "[6 SM]", "[GT DOX]", "[POL]", "[VIGIL]")),
+                    (s for s in saints if isinstance(s, Mapping) and s.get("rank_code") in ("[4 A+G]", "[6 SM]", "[GT DOX]", "[POL]", "[VIGIL]")),
                     saints[0],
                 )
                 saint_id = reading_saint.get("id", "saint")

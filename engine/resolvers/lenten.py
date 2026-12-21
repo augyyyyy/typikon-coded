@@ -2,6 +2,7 @@
 Ruthenian Engine - LentenMixin
 Extracted from ruthenian_engine.py during Phase 1 modularization.
 """
+from collections.abc import Mapping
 
 import json
 import os
@@ -755,7 +756,7 @@ class LentenMixin:
                 try:
                     vesp_readings = self.resolve_vespers_readings_logic(context) or []
                     for vr in vesp_readings:
-                        if isinstance(vr, dict) and vr.get("type") == "reading":
+                        if isinstance(vr, Mapping) and vr.get("type") == "reading":
                             ref_k = vr.get("ref_key", "")
                             result["sequence"].append({
                                 "id": ref_k or "feast_paremia",

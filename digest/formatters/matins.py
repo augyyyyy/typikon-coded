@@ -1,3 +1,4 @@
+from collections.abc import Mapping
 import re
 
 class MatinsFormatterMixin:
@@ -126,7 +127,7 @@ class MatinsFormatterMixin:
         if is_weekday and is_simple:
             return ""
             
-        if isinstance(res, dict):
+        if isinstance(res, Mapping):
             text = res.get("text") or res.get("content")
             if self._is_missing(text):
                 text = None
@@ -180,7 +181,7 @@ class MatinsFormatterMixin:
         if is_sunday:
             comps.append(f"Holy Is the Lord in Tone {tone_rom}")
         for c in res["components"]:
-            if isinstance(c, dict):
+            if isinstance(c, Mapping):
                 c_type = c.get("type", "")
                 ref = c.get("ref_key") or c.get("source") or ""
                 chorus = c.get("chorus")
@@ -214,7 +215,7 @@ class MatinsFormatterMixin:
 
 
     def _format_resolve_praises_stichera(self, res, context):
-        if not res or not isinstance(res, list):
+        if not res or not isinstance(res, (list, tuple)):
             return ""
         
         stichera_counts = {}
@@ -546,12 +547,12 @@ class MatinsFormatterMixin:
                     return f"**Exapostilarion:** Exapostilarion of the day from the Octoechos; Glory: of {s1}, if appointed; Both now: {theotokion_lbl}."
                 return f"**Exapostilarion:** Exapostilarion of the day from the Octoechos; Glory, Both now: {theotokion_lbl}."
             return ""
-        if isinstance(res, dict) and "components" in res:
+        if isinstance(res, Mapping) and "components" in res:
             return self._format_resolve_exapostilarion_matins(res, context)
-        if isinstance(res, list):
+        if isinstance(res, (list, tuple)):
             parts = []
             for item in res:
-                if isinstance(item, dict):
+                if isinstance(item, Mapping):
                     c_type = item.get("type", "")
                     ref = item.get("ref_key") or item.get("source")
                     if ref == "saint":
@@ -563,7 +564,7 @@ class MatinsFormatterMixin:
                         parts.append("Both now: Stavrotheotokion")
                     elif ref in ("feast.exapostilarion", "feast_exapostilarion"):
                         fname = self._get_feast_display_name(context, form="short")
-                        has_prior_glory_exap = any(isinstance(x, dict) and x.get("type") == "glory_exapostilarion" for x in res)
+                        has_prior_glory_exap = any(isinstance(x, Mapping) and x.get("type") == "glory_exapostilarion" for x in res)
                         if len(res) == 1:
                             parts.append(f"Exapostilarion of {fname} (thrice)")
                         else:

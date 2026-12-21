@@ -1,2 +1,4 @@
-requests
-python-dotenv
+# Typikon Coded Cantor Dashboard & Engine runtime uses Python standard library only.
+# Zero third-party runtime dependencies are required for Data/prototypes/cantor_dashboard/server.py,
+# engine/, digest/, ruthenian_engine.py, or typikon_digest_generator.py (verified via AST scan).
+# Development and test packages (pytest, hypothesis, playwright) are managed in .venv separately.

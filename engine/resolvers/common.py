@@ -2,6 +2,7 @@
 Ruthenian Engine - CommonResolverMixin
 Extracted from ruthenian_engine.py during Phase 1 modularization.
 """
+from collections.abc import Mapping
 
 from engine.core import liturgical_source
 from engine.utils.type_utils import parse_rank_integer
@@ -92,9 +93,9 @@ class CommonResolverMixin:
         if saints:
             names = []
             for s in saints:
-                if isinstance(s, dict):
+                if isinstance(s, Mapping):
                     t = s.get("title")
-                    if isinstance(t, dict):
+                    if isinstance(t, Mapping):
                         name = t.get("en") or s.get("name") or "Saint"
                     elif isinstance(t, str):
                         name = t or s.get("name") or "Saint"
@@ -229,9 +230,9 @@ class CommonResolverMixin:
             saints = context.get("saints", [])
             names = []
             for s in saints:
-                if isinstance(s, dict):
+                if isinstance(s, Mapping):
                     t = s.get("title")
-                    if isinstance(t, dict):
+                    if isinstance(t, Mapping):
                         names.append(t.get("en") or s.get("name") or "Saint")
                     elif isinstance(t, str):
                         names.append(t or s.get("name") or "Saint")
@@ -394,7 +395,7 @@ class CommonResolverMixin:
                 except Exception:
                     pass
         if overridden_dist:
-            if isinstance(overridden_dist, dict):
+            if isinstance(overridden_dist, Mapping):
                 # Ode-specific Triodion structures (Saturdays 2/3/4 of Lent, Thursday of Great Canon)
                 if "odes_1_3_4_5" in overridden_dist and "odes_6_7_8_9" in overridden_dist:
                     if ode_number in (6, 7, 8, 9):
@@ -438,7 +439,7 @@ class CommonResolverMixin:
                     dist = overridden_dist.get("distribution") or overridden_dist.get("canons") or []
                     if not dist and overridden_dist.get("source"):
                         dist = [{"source": overridden_dist.get("source"), "type": overridden_dist.get("type", "feast"), "qty": overridden_dist.get("qty", overridden_dist.get("total_count", 14)), "irmos": True}]
-            elif isinstance(overridden_dist, list):
+            elif isinstance(overridden_dist, (list, tuple)):
                 dist = overridden_dist
             else:
                 dist = []
@@ -1896,7 +1897,7 @@ class CommonResolverMixin:
         # 3. Default Matins / Ordinary Kathisma:
         try:
             matins_kathismas = self.resolve_matins_kathisma(context)
-            if matins_kathismas and isinstance(matins_kathismas, list):
+            if matins_kathismas and isinstance(matins_kathismas, (list, tuple)):
                 idx = num - 1
                 if 0 <= idx < len(matins_kathismas):
                     k_id = matins_kathismas[idx]
@@ -1967,7 +1968,7 @@ class CommonResolverMixin:
     def resolve_sessional(self, context, num=1, **kwargs):
         try:
             matins_kathismas = self.resolve_matins_kathisma(context)
-            if matins_kathismas and isinstance(matins_kathismas, list):
+            if matins_kathismas and isinstance(matins_kathismas, (list, tuple)):
                 if num > len(matins_kathismas):
                     return None
         except Exception:
@@ -1976,7 +1977,7 @@ class CommonResolverMixin:
         # Check for explicit override in variables
         overridden = context.get("sessional_hymns_override")
         if overridden:
-            if isinstance(overridden, dict):
+            if isinstance(overridden, Mapping):
                 sessional_id = overridden.get(str(num)) or overridden.get(num)
                 if sessional_id:
                     return {"type": "sessional_group", "id": sessional_id}

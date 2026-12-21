@@ -12,6 +12,7 @@ and primary liturgical source texts:
 - Data/Service Books/Recensions/Stamford Divine Office/JSON/assets/text_horologion.json
 Eliminates free-form manual authoring and hardcoded prose arrays in Python.
 """
+from collections.abc import Mapping
 
 import json
 import re
@@ -88,7 +89,7 @@ class ServiceBookCompiler:
             .get("great_vespers_vigil", {})
             .get("sequence", [])
         )
-        known_struct_ids = {step.get("id") for step in vigil_seq if isinstance(step, dict)}
+        known_struct_ids = {step.get("id") for step in vigil_seq if isinstance(step, Mapping)}
 
         for sid in station.get("struct_ids", []):
             if sid not in known_struct_ids:
@@ -194,7 +195,7 @@ class ServiceBookCompiler:
         """Extract stichera distribution fields directly from json_db/02a_logic_general.json."""
         case_def = None
         for _, val in self.logic_general.items():
-            if isinstance(val, dict) and val.get("id") == paradigm_id:
+            if isinstance(val, Mapping) and val.get("id") == paradigm_id:
                 case_def = val
                 break
 

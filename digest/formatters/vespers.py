@@ -1,3 +1,4 @@
+from collections.abc import Mapping
 import re
 
 
@@ -55,7 +56,7 @@ class VespersFormatterMixin:
     def _format_resolve_small_vespers_prokeimenon(self, res, context):
         if not res:
             return ""
-        if isinstance(res, dict):
+        if isinstance(res, Mapping):
             tone = res.get("tone")
             tone_str = f", in Tone {self._roman_tone(tone)}" if tone else ""
             text = res.get("text") or res.get("content")
@@ -70,7 +71,7 @@ class VespersFormatterMixin:
         if not res:
             return ""
         if context.get("pascha_offset") == -17 and context.get("feast_level") not in ("lord", "theotokos"):
-            total_st = res.get("total_count", 29) if isinstance(res, dict) else 29
+            total_st = res.get("total_count", 29) if isinstance(res, Mapping) else 29
             return (
                 f"**At Lord, I Call:** We sing {total_st} Stichera: 24 Alphabetical Stichera of the Great Canon from the Triodion, "
                 "3 Stichera of the Triodion (2 Idiomela repeated + 1 Martyricon), and 2 Prosomoia Stichera to St. Mary of Egypt "
@@ -251,7 +252,7 @@ class VespersFormatterMixin:
     def _format_resolve_vespers_prokeimenon(self, res, context):
         if not res:
             return ""
-        if isinstance(res, dict):
+        if isinstance(res, Mapping):
             if hasattr(self, "_format_resolve_prokeimenon"):
                 p_text = self._format_resolve_prokeimenon(res, context)
                 if p_text:
@@ -269,20 +270,20 @@ class VespersFormatterMixin:
 
 
     def _format_resolve_vespers_entrance(self, res, context):
-        if isinstance(res, dict) and res.get("type") == "component_ref":
+        if isinstance(res, Mapping) and res.get("type") == "component_ref":
             return "Entrance with the censer."
         return ""
 
 
     def _format_resolve_vespers_readings_logic(self, res, context):
-        if not res or not isinstance(res, list):
+        if not res or not isinstance(res, (list, tuple)):
             return ""
         
         parts = []
         
         # 1. Format the Prokeimenon if present
         for item in res:
-            if isinstance(item, dict) and item.get("type") in ("prokeimenon", "sunday_prokeimenon", "daily_prokeimenon", "festal_prokeimenon"):
+            if isinstance(item, Mapping) and item.get("type") in ("prokeimenon", "sunday_prokeimenon", "daily_prokeimenon", "festal_prokeimenon"):
                 p_text = self._format_resolve_prokeimenon(item, context)
                 if p_text:
                     parts.append(p_text)
@@ -291,7 +292,7 @@ class VespersFormatterMixin:
         # 2. Format the Readings
         readings = []
         for r in res:
-            if isinstance(r, dict) and r.get('type') in ('reading', 'ot_reading'):
+            if isinstance(r, Mapping) and r.get('type') in ('reading', 'ot_reading'):
                 citation = r.get('citation') or r.get('title') or r.get('ref_key')
                 if citation:
                     if ":" in citation:

@@ -2,6 +2,7 @@
 Ruthenian Engine - GenerationMixin
 Extracted from ruthenian_engine.py during Phase 1 modularization.
 """
+from collections.abc import Mapping
 
 import json
 import os
@@ -493,7 +494,7 @@ class GenerationMixin:
                             
                         # Recurse into nested sequence if it exists
                         nested_seq = slot.get("sequence") or content.get("sequence")
-                        if nested_seq and isinstance(nested_seq, list) and slot_type != "sequence":
+                        if nested_seq and isinstance(nested_seq, (list, tuple)) and slot_type != "sequence":
                             process_sequence(nested_seq, depth + 1)
 
                 process_sequence(skeleton)
@@ -538,55 +539,143 @@ class GenerationMixin:
         return self.generate_typikon_digest(context, rubrics, mode="maximalist")
 
     def _sanitize_digest_output(self, text):
+        """
+        G2 / DO-09: Post-process digest output without silently dropping lines or
+        silently rewriting leaked database/internal keys.
+
+        - Preserves canonical Roman numeral Tone formatting (`Tone_1` -> `Tone I`).
+        - Never drops `.json` or `.txt:l` lines; records them in `self._last_unresolved_refs`.
+        - Never silently rewrites raw database or snake_case internal keys; records
+          every leak in `self._last_unresolved_refs` (consumed by ResolvedDayAST & CI).
+        - In `strict_corpus_mode=True`, renders explicit `[UNRESOLVED_REF: <key>]` badges.
+        - In default parish mode, renders a humanized label + subtle `[ref-warning]` tag.
+        """
+        self._last_unresolved_refs = []
         if not text:
             return ""
+
+        strict_mode = bool(getattr(self, "strict_corpus_mode", False))
+        unresolved_refs = []
         lines = text.splitlines()
         clean_lines = []
+
+        # Patterns for explicit canonical markers that must NOT be re-flagged as raw leaks
+        canonical_marker_rx = re.compile(
+            r"\[(?:TYPED_CORPUS_GAP|UNRESOLVED_CANONICAL_GAP|UNRESOLVED_REF):[^\]]*\]"
+        )
+        file_path_rx = re.compile(
+            r"(?:[A-Za-z0-9_./\\-]+\.(?:json|txt)(?::l\d+)?)",
+            re.IGNORECASE,
+        )
+        db_key_rx = re.compile(
+            r"\b(?:menaion|triodion|pentecostarion|octoechos|horologion|general)\.[a-zA-Z0-9_.]+\b"
+        )
+        snake_key_rx = re.compile(r"\b[a-zA-Z]+_[a-zA-Z0-9_]+\b")
+
+        def _roman_replace(match):
+            num = int(match.group(1))
+            roman = {
+                1: "I", 2: "II", 3: "III", 4: "IV",
+                5: "V", 6: "VI", 7: "VII", 8: "VIII",
+            }.get(num, str(num))
+            return f"Tone {roman}"
+
         for line in lines:
             line_strip = line.strip()
-            
-            # Skip useless developer rubrics
+
+            # Skip empty developer placeholder rubrics
             if line_strip.lower() in [
                 "rubric: rubric", "rubric: description", "rubric:",
-                "> **rubric**: rubric", "> **rubric**: description", "> **rubric**:"
+                "> **rubric**: rubric", "> **rubric**: description", "> **rubric**:",
             ]:
                 continue
-                
-            # Skip lines that look like file/line paths or parser reference logs
-            if ".txt:l" in line_strip.lower() or ".json" in line_strip.lower():
-                continue
-                
-            # Sanitize internal keys / raw variables
-            sanitized_line = line
-            
-            # Replace Tone_X or Tone_x with Roman numerals
-            def roman_replace(match):
-                num = int(match.group(1))
-                roman = {1: 'I', 2: 'II', 3: 'III', 4: 'IV', 5: 'V', 6: 'VI', 7: 'VII', 8: 'VIII'}.get(num, str(num))
-                return f"Tone {roman}"
-            sanitized_line = re.sub(r'\bTone[_\s]+([1-8])\b', roman_replace, sanitized_line, flags=re.IGNORECASE)
-            
-            # Replace generic internal keys like Eothinon_1_theotokion, saint_1, etc.
-            # Convert snake_case identifiers to title case/human readable text
-            def key_replace(match):
+
+            # Temporarily shield already-explicit canonical gap/unresolved markers
+            shields = []
+
+            def _shield(match):
+                idx = len(shields)
+                shields.append(match.group(0))
+                return f"\x00SHIELD{idx}\x00"
+
+            sanitized_line = canonical_marker_rx.sub(_shield, line)
+
+            # Canonical liturgical Roman numeral Tone formatting (Tone_1 -> Tone I)
+            sanitized_line = re.sub(
+                r"\bTone[_\s]+([1-8])\b", _roman_replace, sanitized_line, flags=re.IGNORECASE
+            )
+
+            # 1. File/line path leaks (.json, .txt:l...) — NEVER silently drop the line
+            if ".txt:l" in sanitized_line.lower() or ".json" in sanitized_line.lower():
+                def _file_path_replace(match):
+                    raw_path = match.group(0)
+                    unresolved_refs.append({
+                        "kind": "file_path",
+                        "raw": raw_path,
+                        "line": line_strip,
+                    })
+                    if strict_mode:
+                        return f"[UNRESOLVED_REF: {raw_path}]"
+                    base_label = raw_path.replace("\\", "/").split("/")[-1]
+                    return f"{base_label} [ref-warning]"
+
+                if file_path_rx.search(sanitized_line):
+                    sanitized_line = file_path_rx.sub(_file_path_replace, sanitized_line)
+                else:
+                    unresolved_refs.append({
+                        "kind": "file_path",
+                        "raw": line_strip,
+                        "line": line_strip,
+                    })
+                    if strict_mode:
+                        sanitized_line = f"[UNRESOLVED_REF: {line_strip}]"
+                    else:
+                        sanitized_line = f"{sanitized_line} [ref-warning]"
+
+            # Shield any badges just emitted before key scans
+            sanitized_line = canonical_marker_rx.sub(_shield, sanitized_line)
+
+            # 2. Raw dot-separated database keys (e.g. menaion.oct_01.aposticha_1)
+            def _db_key_replace(match):
                 key = match.group(0)
-                if "_" in key:
-                    parts = key.split("_")
-                    return " ".join(p.capitalize() for p in parts)
-                return key
-            sanitized_line = re.sub(r'\b[a-zA-Z]+_[a-zA-Z0-9_]+\b', key_replace, sanitized_line)
-            
-            # Sanitize raw dot-separated database keys (e.g. menaion.oct_01.aposticha_1)
-            def db_key_replace(match):
-                key = match.group(0)
+                unresolved_refs.append({
+                    "kind": "db_key",
+                    "raw": key,
+                    "line": line_strip,
+                })
+                if strict_mode:
+                    return f"[UNRESOLVED_REF: {key}]"
                 from engine.text_db import TextDBMixin
-                return TextDBMixin.canonical_humanize_key(key)
-            sanitized_line = re.sub(r'\b(?:menaion|triodion|pentecostarion|octoechos|horologion|general)\.[a-zA-Z0-9_.]+\b', db_key_replace, sanitized_line)
-            
-            sanitized_line = re.sub(r'(?<!\.)\.\.(?!\.)', '.', sanitized_line)
-            
+                humanized = TextDBMixin.canonical_humanize_key(key)
+                return f"{humanized} [ref-warning]"
+
+            sanitized_line = db_key_rx.sub(_db_key_replace, sanitized_line)
+            sanitized_line = canonical_marker_rx.sub(_shield, sanitized_line)
+
+            # 3. Raw snake_case internal keys (e.g. Eothinon_1_theotokion, saint_1)
+            def _snake_key_replace(match):
+                key = match.group(0)
+                unresolved_refs.append({
+                    "kind": "internal_key",
+                    "raw": key,
+                    "line": line_strip,
+                })
+                if strict_mode:
+                    return f"[UNRESOLVED_REF: {key}]"
+                parts = key.split("_")
+                humanized = " ".join(p.capitalize() for p in parts if p)
+                return f"{humanized} [ref-warning]"
+
+            sanitized_line = snake_key_rx.sub(_snake_key_replace, sanitized_line)
+
+            # Restore shielded canonical markers
+            for idx, orig in enumerate(shields):
+                sanitized_line = sanitized_line.replace(f"\x00SHIELD{idx}\x00", orig)
+
+            sanitized_line = re.sub(r"(?<!\.)\.\.(?!\.)", ".", sanitized_line)
             clean_lines.append(sanitized_line)
-            
+
+        self._last_unresolved_refs = unresolved_refs
         return "\n".join(clean_lines)
 
 
@@ -608,7 +697,7 @@ class GenerationMixin:
                 if "rubric" in slot:
                     r = slot["rubric"]
                     title = r
-                    if isinstance(r, dict):
+                    if isinstance(r, Mapping):
                         # Try commonly used keys
                         title = r.get('title') or r.get('description') or r.get('text')
                         if not title:
@@ -763,9 +852,9 @@ class GenerationMixin:
             # 1. Prokeimenon
             if func_name == "resolve_prokeimenon" or "prokeimenon" in func_name:
                 lines = []
-                if isinstance(result, dict): result = [result]
+                if isinstance(result, Mapping): result = [result]
                 for p in result:
-                     if isinstance(p, dict):
+                     if isinstance(p, Mapping):
                          ref = p.get('ref_key', p.get('source', 'Unknown'))
                          lines.append(f"Prokeimenon: {ref.split('.')[-1]}")
                 return lines
@@ -783,7 +872,7 @@ class GenerationMixin:
             # 3. Readings
             if "readings" in func_name:
                 lines = ["Readings:"]
-                if isinstance(result, list):
+                if isinstance(result, (list, tuple)):
                     for r in result:
                         citation = r.get('citation', '')
                         if not citation and "source" in r: citation = r.get('source')
@@ -793,7 +882,7 @@ class GenerationMixin:
             # 4. Troparia (Generic)
             if "troparia" in func_name:
                 lines = ["Troparia:"]
-                if isinstance(result, dict):
+                if isinstance(result, Mapping):
                     if "components" in result:
                         for c in result["components"]:
                              lines.append(f"- {c.get('id', c.get('type'))}")
@@ -878,10 +967,10 @@ class GenerationMixin:
                  output.append(f"      Kontakion: {result.get('kontakion_winner')}")
                  return output
 
-            if isinstance(result, list):
+            if isinstance(result, (list, tuple)):
                 # Check if it's a list of components/dicts
                 for idx, item in enumerate(result):
-                    if isinstance(item, dict):
+                    if isinstance(item, Mapping):
                         # Try to find a human readable label
                         label = item.get("type", "item")
                         if "ref_key" in item: label += f" ({item['ref_key']})"
@@ -890,7 +979,7 @@ class GenerationMixin:
                     else:
                         output.append(f"      {idx+1}. {item}")
                         
-            elif isinstance(result, dict):
+            elif isinstance(result, Mapping):
                  # Flatten simple dicts
                  if "type" in result: output.append(f"      Type: {result['type']}")
                  if "gradual_type" in result: output.append(f"      Type: {result['gradual_type'].upper()}")
@@ -946,7 +1035,7 @@ class GenerationMixin:
         if not ref_key:
             return ""
         title = None
-        if item and isinstance(item, dict):
+        if item and isinstance(item, Mapping):
             title = item.get("title")
         if not title or title == ref_key or "." in str(title) or "_" in str(title):
             if hasattr(self, "canonical_humanize_key"):
@@ -957,7 +1046,7 @@ class GenerationMixin:
         return title
 
     def _format_booklet_item_badges(self, item):
-        if not isinstance(item, dict):
+        if not isinstance(item, Mapping):
             return ""
         badges = []
         if item.get("provenance_pill"):
@@ -1001,7 +1090,7 @@ class GenerationMixin:
         output_lines = []
         if "rubric" in slot:
             r = slot["rubric"]
-            if isinstance(r, dict):
+            if isinstance(r, Mapping):
                 title = r.get("title", "")
                 sources = []
                 if "source_ref" in r:
@@ -1180,7 +1269,7 @@ class GenerationMixin:
                     if res and "readings" in res:
                         # Iterate through each reading set
                         for r_set in res["readings"]:
-                            if not isinstance(r_set, dict):
+                            if not isinstance(r_set, Mapping):
                                 continue
                             
                             # Determine what part of the reading set we need
@@ -1308,7 +1397,7 @@ class GenerationMixin:
                     
                     call_kwargs = {}
                     args_data = logic_data.get("args", {})
-                    if isinstance(args_data, dict):
+                    if isinstance(args_data, Mapping):
                         for k, v in args_data.items():
                             if k in sig.parameters:
                                 call_kwargs[k] = v
@@ -1360,7 +1449,7 @@ class GenerationMixin:
         if not content:
             return []
         # Support both string and dictionary structures if they leak into content
-        if isinstance(content, dict):
+        if isinstance(content, Mapping):
             content = content.get("content", "") or content.get("text", "")
         content_str = str(content)
         lines = [line.strip() for line in content_str.split("\n") if line.strip()]
@@ -1378,11 +1467,11 @@ class GenerationMixin:
         output = []
         
         # Case 1: Result is a canon block
-        if isinstance(result, dict) and result.get("type") == "canon_block":
+        if isinstance(result, Mapping) and result.get("type") == "canon_block":
             return self._format_canon_block(result, context)
             
         # Case 2: Result is a dictionary representing a structured chant group (like stichera or aposticha)
-        elif isinstance(result, dict) and ("items" in result or "components" in result):
+        elif isinstance(result, Mapping) and ("items" in result or "components" in result):
             raw_items = result.get("items") or result.get("components") or []
             
             title = result.get("type", "Stichera").title()
@@ -1397,7 +1486,7 @@ class GenerationMixin:
             glory_both_now_entry = None
             
             for item in raw_items:
-                if isinstance(item, dict):
+                if isinstance(item, Mapping):
                     t = item.get("type")
                     if t == "glory":
                         glory_entry = item.get("id") or item.get("ref_key")
@@ -1412,7 +1501,7 @@ class GenerationMixin:
                 
             flat_items = []
             for item in hymn_items:
-                if isinstance(item, dict):
+                if isinstance(item, Mapping):
                     c = item.get("count", 1)
                     ref = item.get("id") or item.get("ref_key")
                     if not ref and "type" in item:
@@ -1474,9 +1563,9 @@ class GenerationMixin:
             return "\n\n".join(output)
             
         # Case 3: Result is a list of objects (like readings)
-        elif isinstance(result, list):
+        elif isinstance(result, (list, tuple)):
             for res_item in result:
-                if isinstance(res_item, dict):
+                if isinstance(res_item, Mapping):
                     ref_key = res_item.get("ref_key", "")
                     content_val = res_item.get("content", "")
                     title = res_item.get("title")
@@ -1511,10 +1600,10 @@ class GenerationMixin:
             return "\n\n".join(output)
 
         # Case 3.5: Result is a readings container (like liturgy_readings)
-        elif isinstance(result, dict) and "readings" in result:
+        elif isinstance(result, Mapping) and "readings" in result:
             readings_list = result["readings"]
             for r_set in readings_list:
-                if isinstance(r_set, dict):
+                if isinstance(r_set, Mapping):
                     # Prokeimenon
                     pk = r_set.get("prokeimenon", {})
                     if pk:
@@ -1573,7 +1662,7 @@ class GenerationMixin:
             return "\n\n".join(output)
 
         # Case 3.6: Result is Presanctified Readings (OT Paremias, Light of Christ, and Feast Readings)
-        elif isinstance(result, dict) and result.get("type") == "presanctified_readings":
+        elif isinstance(result, Mapping) and result.get("type") == "presanctified_readings":
             output.append('<div class="title-medium">Presanctified Readings & Paremias</div>')
             for r_item in result.get("sequence", []):
                 r_type = r_item.get("type")
@@ -1582,7 +1671,7 @@ class GenerationMixin:
                     text_item = self.get_text(ref_key, context=context) if ref_key else None
                     human_title = self._get_humanized_title(text_item, ref_key)
                     badges_html = self._format_booklet_item_badges(text_item) if text_item else ""
-                    content = (text_item.get("content", "") if isinstance(text_item, dict) else "") or r_item.get("text", "")
+                    content = (text_item.get("content", "") if isinstance(text_item, Mapping) else "") or r_item.get("text", "")
                     output.extend(self._split_and_wrap(f'<strong>Prokeimenon</strong> ({human_title}){badges_html}: ', content or human_title))
                 elif r_type == "exclamation":
                     excl_text = r_item.get("text", "The Light of Christ illumines all!")
@@ -1594,7 +1683,7 @@ class GenerationMixin:
                     badges_html = self._format_booklet_item_badges(text_item) if text_item else ""
                     content = (
                         r_item.get("content")
-                        or (text_item.get("content", "") if isinstance(text_item, dict) else "")
+                        or (text_item.get("content", "") if isinstance(text_item, Mapping) else "")
                         or r_item.get("text", "")
                     )
                     if book and human_ref and human_ref.lower() not in str(book).lower():
@@ -1612,7 +1701,7 @@ class GenerationMixin:
                     ep_item = self.get_text(ep_ref, context=context) if ep_ref else None
                     ep_label = ep.get("text") or self._get_humanized_title(ep_item, ep_ref)
                     ep_badges = self._format_booklet_item_badges(ep_item) if ep_item else ""
-                    ep_body = (ep_item.get("content", "") if isinstance(ep_item, dict) else "") or ep_label
+                    ep_body = (ep_item.get("content", "") if isinstance(ep_item, Mapping) else "") or ep_label
                     output.extend(self._split_and_wrap(f'<strong>Epistle ({ep_label})</strong>{ep_badges}: ', ep_body))
                 gs = fr.get("gospel", {})
                 if gs:
@@ -1620,12 +1709,12 @@ class GenerationMixin:
                     gs_item = self.get_text(gs_ref, context=context) if gs_ref else None
                     gs_label = gs.get("text") or self._get_humanized_title(gs_item, gs_ref)
                     gs_badges = self._format_booklet_item_badges(gs_item) if gs_item else ""
-                    gs_body = (gs_item.get("content", "") if isinstance(gs_item, dict) else "") or gs_label
+                    gs_body = (gs_item.get("content", "") if isinstance(gs_item, Mapping) else "") or gs_label
                     output.extend(self._split_and_wrap(f'<strong>Gospel ({gs_label})</strong>{gs_badges}: ', gs_body))
             return "\n\n".join(output)
             
         # Case 4: Result has 'sequence' or 'troparia_sequence' (like troparia/kontakia stacking)
-        elif isinstance(result, dict) and ("sequence" in result or "troparia_sequence" in result):
+        elif isinstance(result, Mapping) and ("sequence" in result or "troparia_sequence" in result):
             tone = result.get('tone', '?')
             tone_str = f" (Tone {tone})" if tone != '?' else ""
             output.append(f'<div class="title-medium">Troparia & Kontakia{tone_str}</div>')
@@ -1635,7 +1724,7 @@ class GenerationMixin:
             
             for item in seq_items:
                 content_key = item.get("content") or item.get("target") or item.get("id")
-                if isinstance(content_key, dict):
+                if isinstance(content_key, Mapping):
                     content_key = content_key.get("content") or content_key.get("target") or content_key.get("id") or content_key.get("name")
                 if content_key:
                     content_str = str(content_key)
@@ -1662,7 +1751,7 @@ class GenerationMixin:
             return "\n\n".join(output)
 
         # Case 4.1: Result is Litiya content structure
-        elif isinstance(result, dict) and result.get("prayer") == "horologion.litiya_prayer":
+        elif isinstance(result, Mapping) and result.get("prayer") == "horologion.litiya_prayer":
             output.append('<div class="title-large">Litiya</div>')
             
             # Format stichera
@@ -1722,7 +1811,7 @@ class GenerationMixin:
             return "\n\n".join(output)
 
         # Case 4.2: Result is Artoklasia content structure
-        elif isinstance(result, dict) and result.get("prayer") == "horologion.artoklasia_prayer":
+        elif isinstance(result, Mapping) and result.get("prayer") == "horologion.artoklasia_prayer":
             output.append('<div class="title-large">Blessing of Loaves (Artoklasia)</div>')
             
             # Rubric
@@ -1777,7 +1866,7 @@ class GenerationMixin:
             return "\n\n".join(output)
 
         # Case 4.3: Result is a Psalms / Kathisma / Polyeleos block
-        elif isinstance(result, dict) and result.get("type") in ("psalms", "kathisma", "polyeleos"):
+        elif isinstance(result, Mapping) and result.get("type") in ("psalms", "kathisma", "polyeleos"):
             k_id = result.get("ref_key") or result.get("id", "")
             if result.get("type") == "polyeleos":
                 k_id = "horologion.polyeleos"
@@ -1809,7 +1898,7 @@ class GenerationMixin:
             return "\n\n".join(output)
 
         # Case 4.4: Result is a Sessional Hymn / group
-        elif isinstance(result, dict) and result.get("type") in ("sessional", "sessional_group"):
+        elif isinstance(result, Mapping) and result.get("type") in ("sessional", "sessional_group"):
             s_id = result.get("id", "")
             title = "Sessional Hymns"
             
@@ -1835,7 +1924,7 @@ class GenerationMixin:
             return "\n\n".join(output)
 
         # Case 4.45: Result is a Megalynarion / Zadostoynyk block
-        elif isinstance(result, dict) and result.get("type") in ("megalynarion", "zadostoinyk", "zadostoynyk"):
+        elif isinstance(result, Mapping) and result.get("type") in ("megalynarion", "zadostoinyk", "zadostoynyk"):
             ref_key = result.get("ref_key", "")
             title = result.get("title") or "Megalynarion"
             text_val = result.get("text") or result.get("content") or ""
@@ -1856,7 +1945,7 @@ class GenerationMixin:
             return "\n\n".join(output)
 
         # Case 4.5: Result is a Fixed Reference block
-        elif isinstance(result, dict) and result.get("type") == "fixed_ref":
+        elif isinstance(result, Mapping) and result.get("type") == "fixed_ref":
             ref_key = result.get("ref_key")
             item = self.get_text(ref_key, context=context)
             if item:
@@ -1880,7 +1969,7 @@ class GenerationMixin:
             return "\n\n".join(output)
 
         # Case 4.6: Result is a Prayer block
-        elif isinstance(result, dict) and result.get("type") == "prayer":
+        elif isinstance(result, Mapping) and result.get("type") == "prayer":
             ref_key = result.get("ref_key")
             item = self.get_text(ref_key, context=context)
             if item:
@@ -1898,7 +1987,7 @@ class GenerationMixin:
             return "\n\n".join(output)
 
         # Case 4.7: Result is a Daily Prokeimenon
-        elif isinstance(result, dict) and result.get("type") == "daily_prokeimenon":
+        elif isinstance(result, Mapping) and result.get("type") == "daily_prokeimenon":
             tone = result.get("tone")
             text = result.get("text", "")
             verse = result.get("verse", "")
@@ -1909,14 +1998,14 @@ class GenerationMixin:
             return "\n\n".join(output)
 
         # Case 4.8: Result is a Canon descriptor
-        elif isinstance(result, dict) and result.get("type") == "canon":
+        elif isinstance(result, Mapping) and result.get("type") == "canon":
             subject = result.get("subject", "").capitalize()
             book = result.get("book", "").capitalize()
             output.append(f'<p class="rubric">[Canon to the {subject} ({book})]</p>')
             return "\n\n".join(output)
 
         # Case 4.9: Result is a Weekday Dismissal Theotokion / Stavrotheotokion
-        elif isinstance(result, dict) and result.get("type") in ("weekday_dismissal_theotokion", "weekday_dismissal_stavrotheotokion"):
+        elif isinstance(result, Mapping) and result.get("type") in ("weekday_dismissal_theotokion", "weekday_dismissal_stavrotheotokion"):
             ref_key = result.get("ref_key")
             item = self.get_text(ref_key, context=context)
             if item:
@@ -1934,7 +2023,7 @@ class GenerationMixin:
             return "\n\n".join(output)
 
         # Case 4.10: Result is a Standard structured text
-        elif isinstance(result, dict) and result.get("type") == "standard":
+        elif isinstance(result, Mapping) and result.get("type") == "standard":
             ref_key = result.get("ref_key", "")
             text = result.get("text", "")
             title = result.get("title", ref_key.split(".")[-1].replace("_", " ").title() if ref_key else "Prayer")
@@ -1951,7 +2040,7 @@ class GenerationMixin:
             return "\n\n".join(output)
 
         # Case 4.105: Result is Praises / Lord of Hosts
-        elif isinstance(result, dict) and result.get("type") == "praises":
+        elif isinstance(result, Mapping) and result.get("type") == "praises":
             ref_key = result.get("ref_key", "")
             title = result.get("title") or "Lord of Hosts"
             text_val = result.get("text") or ""
@@ -1968,7 +2057,7 @@ class GenerationMixin:
             return "\n\n".join(output)
 
         # Case 4.11: Result is a dynamic Generator block
-        elif isinstance(result, dict) and result.get("type") == "generator":
+        elif isinstance(result, Mapping) and result.get("type") == "generator":
             method = result.get("generator_method")
             args = result.get("args", {})
             if method == "generate_antiphons":
@@ -1993,7 +2082,7 @@ class GenerationMixin:
             return f'<p class="rubric">[Generator: {method} ({str(args)})]</p>'
 
         # Case 4.12: Result has troparia/kontakia lists
-        elif isinstance(result, dict) and ("troparia" in result or "kontakia" in result):
+        elif isinstance(result, Mapping) and ("troparia" in result or "kontakia" in result):
             troparia = result.get("troparia", [])
             for item in troparia:
                 t_id = item.get("troparion_id") or item.get("id") or item.get("ref_key")
@@ -2028,7 +2117,7 @@ class GenerationMixin:
             return "\n\n".join(output)
 
         # Case 4.13: Result is a Communion Hymn dict
-        elif isinstance(result, dict) and result.get("type") == "communion_hymn":
+        elif isinstance(result, Mapping) and result.get("type") == "communion_hymn":
             text = result.get("text") or ""
             ref_key = result.get("ref_key")
             source_name = ""
@@ -2045,7 +2134,7 @@ class GenerationMixin:
             return "\n\n".join(output)
 
         # Case 4.14: Result is a Post-Communion Hymn dict
-        elif isinstance(result, dict) and result.get("type") == "post_communion":
+        elif isinstance(result, Mapping) and result.get("type") == "post_communion":
             hymn = result.get("hymn") or ""
             ref_key = result.get("ref_key")
             source_name = ""
@@ -2062,7 +2151,7 @@ class GenerationMixin:
             return "\n\n".join(output)
 
         # Case 4.15: Result is a replacement block (like Trisagion replacements)
-        elif isinstance(result, dict) and result.get("type") == "replacement":
+        elif isinstance(result, Mapping) and result.get("type") == "replacement":
             text = result.get("text") or ""
             ref_key = result.get("ref_key")
             badges_html = ""
@@ -2076,7 +2165,7 @@ class GenerationMixin:
             return "\n\n".join(output)
 
         # Case 4.155: Result is an Entrance Hymn (Isodikon) block
-        elif isinstance(result, dict) and result.get("type") == "isodikon":
+        elif isinstance(result, Mapping) and result.get("type") == "isodikon":
             ref_key = result.get("ref_key", "")
             verse = result.get("verse", "")
             refrain = result.get("refrain", "")
@@ -2093,7 +2182,7 @@ class GenerationMixin:
             return "\n\n".join(output)
 
         # Case 5: Result has 'vestments' (ceremonial vesting set)
-        elif isinstance(result, dict) and "vestments" in result:
+        elif isinstance(result, Mapping) and "vestments" in result:
             v_list = result.get("vestments", [])
             note = result.get("note", "")
             ordo = result.get("ordo_ref", "")
@@ -2103,13 +2192,13 @@ class GenerationMixin:
             return "\n\n".join(output)
             
         # Case 6: Standard dictionary with 'content' (like fasting rule)
-        elif isinstance(result, dict) and "content" in result:
+        elif isinstance(result, Mapping) and "content" in result:
             badges_html = self._format_booklet_item_badges(result)
             output.append(f'<p>{result["content"]}{badges_html}</p>')
             return "\n\n".join(output)
             
         # Case 7.1: Result is a hymn or hymn group
-        elif isinstance(result, dict) and result.get("type") in ("hymn", "hymn_group"):
+        elif isinstance(result, Mapping) and result.get("type") in ("hymn", "hymn_group"):
             h_id = result.get("id") or result.get("ref_key", "")
             text_item = self.get_text(h_id, context=context) or self.get_text(f"horologion.{h_id}", context=context)
             if text_item and not text_item.get("is_missing"):
@@ -2124,7 +2213,7 @@ class GenerationMixin:
             return "\n\n".join(output)
 
         # Case 7.2: Result is a Lenten aposticha block
-        elif isinstance(result, dict) and (result.get("type") == "lenten_aposticha_triodion" or ("stichera" in result and "rubric_note" in result)):
+        elif isinstance(result, Mapping) and (result.get("type") == "lenten_aposticha_triodion" or ("stichera" in result and "rubric_note" in result)):
             stichera_list = result.get("stichera", [])
             output.append('<div class="title-medium">Aposticha</div>')
             for s in stichera_list:
@@ -2141,7 +2230,7 @@ class GenerationMixin:
 
         # Case 8: Simple string or fallback
         else:
-            if isinstance(result, dict):
+            if isinstance(result, Mapping):
                 ref_key = result.get("ref_key") or result.get("id") or result.get("title") or result.get("hymn")
                 if ref_key:
                     title = self.humanize_key(str(ref_key))
@@ -2286,7 +2375,7 @@ class GenerationMixin:
 
         # 6. Troparia (Vespers/Matins general)
         elif "troparia" in func_name and "hour" not in func_name:
-            if isinstance(result, dict) and result.get("gradual_type") == "alleluia":
+            if isinstance(result, Mapping) and result.get("gradual_type") == "alleluia":
                  explanation = "Lenten/Aliturgical: Alleluia replaces God is the Lord."
             else:
                 day = context.get("day_of_week")
@@ -2325,7 +2414,7 @@ class GenerationMixin:
 
 
     def _resolve_logical_chant_key(self, item_key, context, rubrics=None):
-        if not isinstance(item_key, dict):
+        if not isinstance(item_key, Mapping):
             return item_key
             
         c_type = item_key.get("type")

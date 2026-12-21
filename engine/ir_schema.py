@@ -12,6 +12,7 @@ DO-07 / G1:
 """
 
 from __future__ import annotations
+from collections.abc import Mapping
 
 import html as html_lib
 import re
@@ -668,7 +669,7 @@ def _resolve_service_combination(engine: Any, context: dict[str, Any], rubrics: 
 
     parish_profile = getattr(engine, "parish_profile", None) or {}
     vigil_profile = bool(
-        (isinstance(parish_profile, dict) and (parish_profile.get("vigil_profile") or parish_profile.get("all_night_vigil")))
+        (isinstance(parish_profile, Mapping) and (parish_profile.get("vigil_profile") or parish_profile.get("all_night_vigil")))
         or context.get("vigil_profile")
         or variables.get("vigil_profile")
         or overrides.get("vigil_profile")
@@ -751,7 +752,7 @@ def _resolve_katavasia_policy(context: dict[str, Any], katavasia: Any) -> dict[s
     if isinstance(katavasia, str):
         incipit = katavasia
         kat_id = katavasia.lower()
-    elif isinstance(katavasia, dict):
+    elif isinstance(katavasia, Mapping):
         incipit = str(katavasia.get("seasonal_text") or katavasia.get("text") or katavasia.get("content") or "")
         kat_id = str(katavasia.get("id") or katavasia.get("katavasia_id") or "").lower()
         raw_tone = katavasia.get("seasonal_tone")
@@ -878,13 +879,13 @@ def _extract_ode_interludes(engine: Any, context: dict[str, Any], digest_text: s
 
     if not ode_3_line and hasattr(engine, "resolve_canon_interludes"):
         r3 = engine.resolve_canon_interludes(3, context)
-        if isinstance(r3, dict) and r3.get("components"):
+        if isinstance(r3, Mapping) and r3.get("components"):
             ode_3_line = "; ".join(
                 str(c.get("note") or c.get("id") or "") for c in r3["components"] if c
             )
     if not ode_6_line and hasattr(engine, "resolve_canon_interludes"):
         r6 = engine.resolve_canon_interludes(6, context)
-        if isinstance(r6, dict) and r6.get("components"):
+        if isinstance(r6, Mapping) and r6.get("components"):
             ode_6_line = "; ".join(
                 str(c.get("note") or c.get("id") or "") for c in r6["components"] if c
             )
@@ -998,13 +999,13 @@ def build_resolved_day_ast(
     sections, synodal_footnotes, digest_vestment, digest_fasting = _parse_digest_sections(digest)
 
     vestment_line = digest_vestment or ""
-    if not vestment_line and isinstance(vestment, dict):
+    if not vestment_line and isinstance(vestment, Mapping):
         v_color = vestment.get("color") or vestment.get("name") or ""
         v_reason = vestment.get("reason") or vestment.get("note") or ""
         vestment_line = f"{v_color} ({v_reason})" if v_color and v_reason else str(v_color)
 
     fasting_summary = digest_fasting or ""
-    if not fasting_summary and isinstance(fasting, dict):
+    if not fasting_summary and isinstance(fasting, Mapping):
         f_title = fasting.get("title") or fasting.get("level") or ""
         f_desc = fasting.get("description") or fasting.get("rule") or ""
         fasting_summary = f"{f_title}: {f_desc}" if f_title and f_desc else str(f_title or f_desc)

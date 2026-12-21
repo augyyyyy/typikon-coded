@@ -1,3 +1,4 @@
+from collections.abc import Mapping
 import re
 
 class CommonFormatterMixin:
@@ -316,9 +317,9 @@ class CommonFormatterMixin:
 
 
     def _format_resolve_post_gospel_stichera(self, res, context):
-        if not res or not isinstance(res, list):
+        if not res or not isinstance(res, (list, tuple)):
             return ""
-        raw_str = " ".join(str(r.get("ref_key", r)) if isinstance(r, dict) else str(r) for r in res).lower()
+        raw_str = " ".join(str(r.get("ref_key", r)) if isinstance(r, Mapping) else str(r) for r in res).lower()
         if "open_to_me" in raw_str:
             return "**After Psalm 50:** Glory: *\"Open to me the doors of repentance, O Giver of Life...\"*; Both now: *\"Prepare for me the ways of salvation, O Theotokos...\"*; *\"Have mercy on me, O God...\"*; *\"When I think upon the multitude of evil things I have done...\"*"
         if "glory_apostles" in raw_str or "jesus_having_risen" in raw_str:
@@ -576,7 +577,7 @@ class CommonFormatterMixin:
     def _format_troparia_stack_components(self, components, context):
         parts = []
         for c in components:
-            if not isinstance(c, dict):
+            if not isinstance(c, Mapping):
                 parts.append(self.humanize_key(str(c), context))
                 continue
                 
@@ -699,7 +700,7 @@ class CommonFormatterMixin:
             
             if ref_key in self.engine.text_db:
                 val = self.engine.text_db[ref_key]
-                title = val.get("title") or val.get("metadata", {}).get("title") if isinstance(val, dict) else ref_key
+                title = val.get("title") or val.get("metadata", {}).get("title") if isinstance(val, Mapping) else ref_key
                 parts.append(self.humanize_key(title) + tone_str)
             else:
                 parts.append(self.humanize_key(ref_key) + tone_str)
@@ -709,7 +710,7 @@ class CommonFormatterMixin:
 
     def _format_resolve_midnight_troparia(self, res, context):
         if not res: return ""
-        if isinstance(res, dict) and res.get("type") == "troparia_stack":
+        if isinstance(res, Mapping) and res.get("type") == "troparia_stack":
             components = res.get("components", [])
             if any(c.get("id") in ("midnight_afterfeast_1", "midnight_afterfeast_2") or "After the 1st Trisagion" in str(c.get("id", "")) for c in components):
                 fname = self._get_feast_display_name(context, form="full")

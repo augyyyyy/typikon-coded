@@ -2,6 +2,7 @@
 Ruthenian Engine - CeremonialMixin
 Extracted from ruthenian_engine.py during Phase 1 modularization.
 """
+from collections.abc import Mapping
 
 import json
 import os
@@ -238,7 +239,7 @@ class CeremonialMixin:
         d_title = context.get("dolnytsky_title", "").lower()
         d_commem = context.get("dolnytsky_commemoration", "").lower()
         s_titles = " ".join(
-            str(s.get("title", "")) for s in context.get("saints", []) if isinstance(s, dict)
+            str(s.get("title", "")) for s in context.get("saints", []) if isinstance(s, Mapping)
         ).lower()
         full_text = f"{d_title} {d_commem} {s_titles}"
         
@@ -479,8 +480,8 @@ class CeremonialMixin:
         title_text = cleanLiturgicalText(context.get("dolnytsky_title") or context.get("raw_paradigm_title") or "")
         p_id = context.get("paradigm_id") or ""
         sms = context.get("specific_menaion_sunday")
-        sms_id = sms.get("id") if isinstance(sms, dict) else None
-        sms_name = sms.get("name") if isinstance(sms, dict) else None
+        sms_id = sms.get("id") if isinstance(sms, Mapping) else None
+        sms_name = sms.get("name") if isinstance(sms, Mapping) else None
 
         if context.get("day_of_week") == 0 and sms_id in (
             "sunday_fathers_six_councils",
@@ -1505,7 +1506,7 @@ class CeremonialMixin:
             for k, val in v_data.items():
                 if k == "§_range":
                     continue
-                if isinstance(val, dict) and (val.get("moment") == moment or k == moment):
+                if isinstance(val, Mapping) and (val.get("moment") == moment or k == moment):
                     matched_para = k
                     matched_text = val.get("deacon") or val.get("priest") or val.get("rule", "")
                     break
@@ -1519,7 +1520,7 @@ class CeremonialMixin:
                 if k == "§_range":
                     continue
                 matched_para = k
-                if isinstance(val, dict):
+                if isinstance(val, Mapping):
                     matched_text = val.get("deacon") or val.get("priest") or val.get("rule", "")
                 elif isinstance(val, str):
                     matched_text = val
@@ -2094,18 +2095,24 @@ class CeremonialMixin:
     def get_ceremonial_monument_index(self):
         """
         Returns the precomputed 10-monument Ceremonial State Machine index
-        from Data/databases/json_db/02l_monument_ceremonial_index.json.
+        from Data/databases/json_db/02l_monument_ceremonial_index.json without
+        mutating the frozen `self.monument_ceremonial_index` corpus store.
         """
-        idx = getattr(self, "monument_ceremonial_index", None)
-        if not idx and hasattr(self, "_load_json"):
-            idx = self._load_json("json_db/02l_monument_ceremonial_index.json")
-            self.monument_ceremonial_index = idx
-        if not idx:
+        cached_view = getattr(self, "_ceremonial_monument_index_view", None)
+        if cached_view is not None:
+            return cached_view
+        raw_idx = getattr(self, "monument_ceremonial_index", None)
+        if not raw_idx and hasattr(self, "_load_json"):
+            raw_idx = self._load_json("json_db/02l_monument_ceremonial_index.json")
+            self.monument_ceremonial_index = raw_idx
+        if not raw_idx:
             return {}
+        idx = dict(raw_idx)
         if "summary" not in idx and "totals" in idx:
             idx["summary"] = idx["totals"]
-        sm = idx.get("ceremonial_state_machine", {})
-        if sm and "by_monument" not in sm:
+        raw_sm = idx.get("ceremonial_state_machine", {})
+        if raw_sm and "by_monument" not in raw_sm:
+            sm = dict(raw_sm)
             target_monuments = sm.get("target_monuments", {})
             cond_idx = sm.get("conditional_rubrics_index", {})
             actors_idx = sm.get("actors_index", {})
@@ -2137,6 +2144,8 @@ class CeremonialMixin:
                     "realia_index": mon_realia,
                 }
             sm["by_monument"] = by_mon
+            idx["ceremonial_state_machine"] = sm
+        self._ceremonial_monument_index_view = idx
         return idx
 
     def resolve_monument_ceremonial_rubrics(

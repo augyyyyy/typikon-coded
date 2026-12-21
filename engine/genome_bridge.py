@@ -287,7 +287,7 @@ def _standalone_verify_packet_untainted(
     dots_raw = obj.get("dot") or (obj.get("payload") or {}).get("dot") or []
     if isinstance(dots_raw, str):
         dots_raw = [dots_raw]
-    if isinstance(dots_raw, list) and dots_raw:
+    if isinstance(dots_raw, (list, tuple)) and dots_raw:
         books_seen = {str(d).split(".", 1)[0] for d in dots_raw if "." in str(d)}
         if len(books_seen) > 1:
             return False, f"CELL_MEMBRANE_QUARANTINE: multi-book spray detected {sorted(books_seen)}"
