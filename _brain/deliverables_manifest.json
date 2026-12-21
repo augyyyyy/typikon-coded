@@ -3,7 +3,7 @@
   "project_name": "Typikon Coded",
   "spoke_uuid": "44e7dbeb",
   "role": "Stage 4 Central Liturgical Logic Hub & Cross-Spoke Event Bus",
-  "updated_at": "2026-12-21T19:46:26+00:00",
+  "updated_at": "2026-12-21T22:03:00+00:00",
   "canonical_deliverables": [
     {
       "id": "HUB-ENGINE-CORE",
@@ -122,6 +122,41 @@
       "size_bytes": 101851,
       "sha256": "239a1d2c9ec09b48047637384c69a144f341e17d767e3cabc91cb55cceeba96c",
       "description": "Complete 26-day (Dec 20, 2026 - Jan 14, 2027) maximal UGCC parish liturgical schedule across both Paschalions with Ordo/Dolnytsky citations and Stage 2 gap appendix"
+    },
+    {
+      "id": "HUB-NORMATIVE-GOLDEN-HELIUM-365-35",
+      "path": "reports/audit_results/helium_365_35_normative_golden.json",
+      "size_bytes": 178806,
+      "sha256": "d2d65e1ea8e46702d504718a820bd10f8b68ff9822992a4e1177597b6cebbc4e",
+      "description": "Immutable HD-08 (G4) NORMATIVE_GOLDEN 651-date Helium fingerprint lock & 12-anchor canonical audit baseline"
+    },
+    {
+      "id": "HUB-HANDOFF-20261221-RESIDUAL-1-SEAM1",
+      "path": "reports/handoffs/HANDOFF_20261221_RESIDUAL_1_SEAM1_TRANSLATION_DIFF.md",
+      "size_bytes": 4421,
+      "sha256": "f153ce95610e07868a5f7b67a0e3e02c4bc847bbccc0c6250fb46e1d960dff7d",
+      "description": "Forensic Audit 85b5c04b Residual Handoff 1: Seam-1 upstream UKR->ENG translation fidelity audit of Final_Dolnytsky_part1..5*.md vs 2010 Lviv Typikon"
+    },
+    {
+      "id": "HUB-HANDOFF-20261221-RESIDUAL-2-T1",
+      "path": "reports/handoffs/HANDOFF_20261221_RESIDUAL_2_T1_SILENT_EXCEPT_BURNDOWN.md",
+      "size_bytes": 3254,
+      "sha256": "64a52259a88747132dcd7e1d4114eca8a8a8400dea99c10c0516a182b01eed35",
+      "description": "Forensic Audit 85b5c04b Residual Handoff 2: T1 legacy silent-except burn-down (66/201 remaining) and DO-09 AST ratchet tightening"
+    },
+    {
+      "id": "HUB-HANDOFF-20261221-RESIDUAL-3-T2",
+      "path": "reports/handoffs/HANDOFF_20261221_RESIDUAL_3_T2_STRUCTURAL_ORACLE_AND_HEIRMOS_HYGIENE.md",
+      "size_bytes": 3862,
+      "sha256": "921f8d1f079d9ebedb59f64bf14ef3d3edea5fbbe6b30bf1db239b8a8f49cc51",
+      "description": "Forensic Audit 85b5c04b Residual Handoff 3: T2 structural oracle invariants in surface_comparator.py and 18 raw Heirmos literal cleanup in digest/base.py"
+    },
+    {
+      "id": "HUB-HANDOFF-20261221-RESIDUAL-4-T6",
+      "path": "reports/handoffs/HANDOFF_20261221_RESIDUAL_4_T6_NON_STAMFORD_CORPUS_HYDRATION.md",
+      "size_bytes": 4228,
+      "sha256": "514577803a435cabf3b049f1cd59ada1ee60fe7fc4988fc35d7980725f6c4384",
+      "description": "Forensic Audit 85b5c04b Residual Handoff 4: T6 non-Stamford corpus hydration (Royal Doors horologion stubs, json_db/lviv, sheptytsky_2021)"
     }
   ]
 }
