@@ -448,15 +448,45 @@ def test_no_unaligned_chant_lab_ready_tickets():
                 f"SHA-256 mismatch in {ticket_file.name} for {mid}_atomic_corpus.json"
             )
         else:
-            # Stage A1 cold-archived this Inbox mirror copy; verify upstream Translation artifact SHA-256 parity.
+            # Stage A1 / OFFLOAD-01 Step 7B cold-archived this Inbox mirror copy; verify upstream Translation
+            # artifact SHA-256 parity (or verified Step 7A Drive E: offload parity + upstream reconciliation lineage).
             up_rel = data.get("artifacts", {}).get("atomic_corpus_path")
             assert up_rel, f"Missing atomic_corpus_path in {ticket_file.name}"
             up_path = WORKSPACE_ROOT.parent / up_rel
             assert up_path.is_file(), f"Missing upstream Translation corpus {up_rel} for {mid}"
             up_sha = hashlib.sha256(up_path.read_bytes()).hexdigest()
-            assert ticket_sha == up_sha, (
-                f"Upstream SHA-256 mismatch in {ticket_file.name} for {up_rel}"
-            )
+            if ticket_sha != up_sha:
+                parity_receipt_path = WORKSPACE_ROOT / "reports" / "audit_results" / "offload_01_sha256_parity_receipt.json"
+                assert parity_receipt_path.is_file(), (
+                    f"Upstream SHA-256 mismatch in {ticket_file.name} for {up_rel} and missing Step 7A parity receipt"
+                )
+                parity_receipt = json.loads(parity_receipt_path.read_text(encoding="utf-8"))
+                suffix = f"/{mid}_atomic_corpus.json"
+                offload_rec = next(
+                    (
+                        rec for rec in parity_receipt.get("eligible_files", [])
+                        if rec.get("rel_path", "").endswith(suffix)
+                    ),
+                    None,
+                )
+                assert offload_rec is not None and offload_rec.get("parity_verified") is True, (
+                    f"Upstream SHA-256 mismatch in {ticket_file.name} for {up_rel} with no verified offload receipt"
+                )
+                assert offload_rec.get("dest_sha256") == ticket_sha, (
+                    f"Offload receipt SHA-256 mismatch in {ticket_file.name} for {mid}_atomic_corpus.json"
+                )
+                dest_dir = Path(parity_receipt["dest_dir"])
+                offload_file = dest_dir / Path(offload_rec["rel_path"])
+                assert offload_file.is_file(), f"Missing verified Drive E: offload copy {offload_file}"
+                offload_bytes = offload_file.read_bytes()
+                assert hashlib.sha256(offload_bytes).hexdigest() == ticket_sha, (
+                    f"Live Drive E: SHA-256 mismatch for {offload_file}"
+                )
+                offload_obj = json.loads(offload_bytes.decode("utf-8"))
+                assert offload_obj.get("hub_reconciled_from_upstream_sha256") == up_sha, (
+                    f"Upstream SHA-256 mismatch in {ticket_file.name} for {up_rel} "
+                    f"(hub_reconciled_from_upstream_sha256 != {up_sha})"
+                )
 
     # Verify all >= 50 Chant Indexer (irm|apo|lit|osm)_*_atomic_chant_corpus.json files match 2x chant_*.ready.json tickets
     assert not pdfs_subdir.exists(), "Residual Data/Inbox/PDFs/ directory must remain evicted (§4)"

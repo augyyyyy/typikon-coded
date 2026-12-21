@@ -15,7 +15,7 @@
 2. **Hub Inbox Sweep & Promotion (`25 -> 40` Codices, `0` Residual `Data/Inbox/PDFs/`)**:
    - Refreshed `40 / 40` `Translation` `v5.0.0` (`230,030`-unit) Inbox mirrors in `Data/Inbox/<Monument>/*_atomic_corpus.json` (`100%` SHA-256 parity with `translation_*.ready.json`).
    - Promoted `40 / 40` `(irm|apo)_*_parsed.json` into `Data/` and `40 / 40` `evidence_manifest_(irm|apo)_*.json` into `Data/Service Books/Codex_Dossiers/` (`reorg_manifest.json` updated).
-   - LIFO-evicted all `10` duplicate `1629_Lavra_Irmologion` PDFs from `Data/Inbox/PDFs/` (`pdf_deduplicate_evict_internal` total `222`, `909.9 MiB` deduplicated, `0` residual files) and archived [`HANDOFF_CHANT_INDEXER_STOP_INBOX_PDFS_SUBDIR.md`](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/Data/archive/consumed_dispatches/HANDOFF_CHANT_INDEXER_STOP_INBOX_PDFS_SUBDIR.md).
+   - LIFO-evicted all `10` duplicate `1629_Lavra_Irmologion` PDFs from `Data/Inbox/PDFs/` (`pdf_deduplicate_evict_internal` total `222`, `909.9 MiB` deduplicated, `0` residual files) and archived [`HANDOFF_CHANT_INDEXER_STOP_INBOX_PDFS_SUBDIR.md`](file:///E:/Google%20Drive/Google%20Antigravity%20-%20Output/Projects%20-%20Output/Typikon%20Coded%20-%20Output/offload_01_2026_12_21/Data/archive/consumed_dispatches/HANDOFF_CHANT_INDEXER_STOP_INBOX_PDFS_SUBDIR.md) (cold-archived via OFFLOAD-01 Step 7B).
 
 ---
 

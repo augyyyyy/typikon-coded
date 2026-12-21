@@ -3,7 +3,7 @@
   "project_name": "Typikon Coded",
   "spoke_uuid": "44e7dbeb",
   "role": "Stage 4 Central Liturgical Logic Hub & Cross-Spoke Event Bus",
-  "updated_at": "2026-12-21T19:15:00+00:00",
+  "updated_at": "2026-12-21T19:46:26+00:00",
   "canonical_deliverables": [
     {
       "id": "HUB-ENGINE-CORE",
@@ -77,8 +77,8 @@
     {
       "id": "HUB-REPORT-CHAT-RETIREMENT-69B392CE",
       "path": "reports/CHAT_RETIREMENT_HANDOFF_69b392ce.md",
-      "size_bytes": 8672,
-      "sha256": "e79a6ab8af107b7b3e27de6a23661ec5424e362f65a9ab8aec524cb1f45bc614",
+      "size_bytes": 8878,
+      "sha256": "077878580fd80b59f6ef2ed74bdc4ffd0553a3ff81e16456e9a27498a9a9c3a0",
       "description": "Archival Chat Retirement Handoff Report (Session 69b392ce)"
     },
     {
@@ -91,15 +91,15 @@
     {
       "id": "HUB-REPORT-CHAT-RETIREMENT-A7287EB8",
       "path": "reports/CHAT_RETIREMENT_HANDOFF_a7287eb8.md",
-      "size_bytes": 9070,
-      "sha256": "6d40ba2fcbe63eb10225e9f13f6c5bb60349c29d5158c96a6419fc91e721f83a",
+      "size_bytes": 9184,
+      "sha256": "d530a0032e61d85c7b1f98deaa5fcd218f823697467477a7b04875a3a1d214e1",
       "description": "Archival Chat Retirement Handoff Report (Session a7287eb8)"
     },
     {
       "id": "HUB-HANDOFF-20261124-WAVE1-SHARD06-40",
       "path": "reports/handoffs/HANDOFF_20261124_WAVE1_SHARD06_40_INGEST_SYNC.md",
-      "size_bytes": 4997,
-      "sha256": "4252ce411e81e549b1533b2c0ab8d9674ec2dcd7715a14c9fab103abdb3d5d6d",
+      "size_bytes": 5090,
+      "sha256": "644bc311d9910c90cb182f137d98582a6cdc1f63074dd38f4484a0a39f4e2be9",
       "description": "Wave-1 40-Corpus Shard 06 Ingest, 120 Tryzub Sidecars, Inbox Sweep & Parent Hub Sync Handoff"
     },
     {
