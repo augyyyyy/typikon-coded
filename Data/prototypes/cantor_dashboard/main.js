@@ -1,24 +1,329 @@
 /**
- * CANTOR DASHBOARD — FRONT-END INTERACTIVE APPLICATION
+ * CANTOR DASHBOARD — THIN DECLARATIVE RESOLVED-DAY-AST VIEW SHELL
+ *
+ * Renders server-computed ResolvedDayAST payloads via declarative DOM primitives
+ * (document.createElement, textContent, classList, setAttribute, replaceChildren).
  */
 
 document.addEventListener("DOMContentLoaded", () => {
-    // Global Application State
+    /* ==========================================================================
+       DECLARATIVE DOM BUILDER HELPERS
+       ========================================================================== */
+    function createEl(tag, opts, ...children) {
+        const node = document.createElement(tag);
+        if (opts) {
+            if (opts.className) node.className = opts.className;
+            if (opts.id) node.id = opts.id;
+            if (opts.title) node.title = opts.title;
+            if (opts.value !== undefined) node.value = opts.value;
+            if (opts.type) node.type = opts.type;
+            if (opts.open) node.open = true;
+            if (opts.text !== undefined && opts.text !== null) {
+                node.textContent = String(opts.text);
+            }
+            if (opts.style) {
+                Object.entries(opts.style).forEach(([k, v]) => {
+                    node.style[k] = v;
+                });
+            }
+            if (opts.attrs) {
+                Object.entries(opts.attrs).forEach(([k, v]) => {
+                    if (v !== undefined && v !== null) {
+                        node.setAttribute(k, String(v));
+                    }
+                });
+            }
+        }
+        children.forEach(child => {
+            if (child === null || child === undefined || child === false) return;
+            if (typeof child === "string" || typeof child === "number") {
+                node.appendChild(document.createTextNode(String(child)));
+            } else if (Array.isArray(child)) {
+                child.forEach(nested => {
+                    if (nested !== null && nested !== undefined && nested !== false) {
+                        node.appendChild(
+                            typeof nested === "string" || typeof nested === "number"
+                                ? document.createTextNode(String(nested))
+                                : nested
+                        );
+                    }
+                });
+            } else {
+                node.appendChild(child);
+            }
+        });
+        return node;
+    }
+
+    function setChildren(parent, ...children) {
+        if (!parent) return;
+        const nodes = [];
+        children.forEach(child => {
+            if (child === null || child === undefined || child === false) return;
+            if (Array.isArray(child)) {
+                child.forEach(nested => {
+                    if (nested !== null && nested !== undefined && nested !== false) {
+                        nodes.push(
+                            typeof nested === "string" || typeof nested === "number"
+                                ? document.createTextNode(String(nested))
+                                : nested
+                        );
+                    }
+                });
+            } else if (typeof child === "string" || typeof child === "number") {
+                nodes.push(document.createTextNode(String(child)));
+            } else {
+                nodes.push(child);
+            }
+        });
+        parent.replaceChildren(...nodes);
+    }
+
+    function renderPlaceholder(parent, message, styleObj) {
+        if (!parent) return;
+        setChildren(parent, createEl("p", { className: "placeholder-text", text: message, style: styleObj }));
+    }
+
+    /* ==========================================================================
+       DECLARATIVE RESOLVED-DAY-AST SPAN & BLOCK RENDERERS
+       ========================================================================== */
+    function renderAstSpans(spans) {
+        const frag = document.createDocumentFragment();
+        if (!Array.isArray(spans)) return frag;
+
+        spans.forEach(span => {
+            if (!span) return;
+            const t = span.type;
+            if (t === "text") {
+                frag.appendChild(document.createTextNode(span.text || ""));
+            } else if (t === "rubric") {
+                const elSpan = createEl("span", { className: "rubric" });
+                if (Array.isArray(span.spans) && span.spans.length > 0) {
+                    elSpan.appendChild(renderAstSpans(span.spans));
+                } else {
+                    elSpan.textContent = span.text || "";
+                }
+                frag.appendChild(elSpan);
+            } else if (t === "sung_text") {
+                frag.appendChild(createEl("span", { className: "sung-text", text: span.text || "" }));
+            } else if (t === "actor") {
+                frag.appendChild(createEl("span", { className: "actor", text: span.text || "" }));
+            } else if (t === "provenance_pill") {
+                frag.appendChild(createEl("span", { className: "provenance-pill", text: span.text || "" }));
+            } else if (t === "corpus_gap") {
+                const label = span.text || `[${span.kind || "TYPED_CORPUS_GAP"}: ${span.key || ""}]`;
+                const gapTip = span.key ? `Corpus gap (${span.kind || "TYPED_CORPUS_GAP"}): ${span.key}` : label;
+                frag.appendChild(createEl("span", {
+                    className: "badge-corpus-gap",
+                    title: gapTip,
+                    text: label
+                }));
+            } else if (t === "citation") {
+                frag.appendChild(createEl("sup", {
+                    className: "citation-sup",
+                    title: span.title || `Source Authority: ${span.text || ""}`,
+                    text: span.text || ""
+                }));
+            } else if (t === "strong") {
+                frag.appendChild(createEl("strong", { text: span.text || "" }));
+            } else if (t === "em") {
+                frag.appendChild(createEl("em", { text: span.text || "" }));
+            } else if (t === "br") {
+                frag.appendChild(document.createElement("br"));
+            } else if (t === "cross_icon") {
+                frag.appendChild(createEl("span", {
+                    className: "cross-icon",
+                    style: { fontSize: "inherit" },
+                    text: span.text || "✚"
+                }));
+            } else if (span.text) {
+                frag.appendChild(document.createTextNode(String(span.text)));
+            }
+        });
+
+        return frag;
+    }
+
+    function renderAstBlocks(blocks, opts = {}) {
+        const frag = document.createDocumentFragment();
+        if (!Array.isArray(blocks)) return frag;
+
+        let allowDropCap = opts.dropCap === true;
+
+        blocks.forEach(block => {
+            if (!block) return;
+            const bType = block.type;
+
+            if (bType === "hr") {
+                frag.appendChild(document.createElement("hr"));
+            } else if (bType === "title_large") {
+                const div = createEl("div", { className: "title-large" });
+                if (Array.isArray(block.spans) && block.spans.length > 0) {
+                    div.appendChild(renderAstSpans(block.spans));
+                } else {
+                    div.textContent = block.text || "";
+                }
+                frag.appendChild(div);
+                if (opts.dropCap) allowDropCap = true;
+            } else if (bType === "title_medium") {
+                const div = createEl("div", { className: "title-medium" });
+                if (Array.isArray(block.spans) && block.spans.length > 0) {
+                    div.appendChild(renderAstSpans(block.spans));
+                } else {
+                    div.textContent = block.text || "";
+                }
+                frag.appendChild(div);
+            } else if (bType === "heading") {
+                const lvl = Math.min(3, Math.max(1, parseInt(block.level, 10) || 3));
+                const h = createEl(`h${lvl}`);
+                if (Array.isArray(block.spans) && block.spans.length > 0) {
+                    h.appendChild(renderAstSpans(block.spans));
+                } else {
+                    h.textContent = block.text || "";
+                }
+                frag.appendChild(h);
+            } else if (bType === "readings_group") {
+                const rg = createEl("div", { className: "readings-group" });
+                (block.items || []).forEach(item => {
+                    rg.appendChild(createEl("span", { className: "readings-label", text: item.label || "" }));
+                    rg.appendChild(document.createTextNode(" "));
+                    rg.appendChild(createEl("span", { className: "readings-value", text: item.value || "" }));
+                });
+                frag.appendChild(rg);
+            } else if (bType === "verse") {
+                const bq = createEl("blockquote", { className: "verse" });
+                bq.appendChild(renderAstSpans(block.spans));
+                frag.appendChild(bq);
+            } else if (bType === "alert") {
+                const alertEl = createEl("div", { className: "markdown-alert" },
+                    createEl("div", { className: "markdown-alert-title", text: `✦ ${block.title || "Note"}` }),
+                    createEl("p", null,
+                        createEl("strong", { text: block.label || "Rubric" }),
+                        ": ",
+                        renderAstSpans(block.spans)
+                    )
+                );
+                frag.appendChild(alertEl);
+            } else if (bType === "synodal_callout") {
+                const badgeClass = block.badge_class || "badge-synodal-alt";
+                const callout = createEl("div", { className: "synodal-callout" },
+                    createEl("div", { className: "synodal-callout-header" },
+                        createEl("span", { className: "synodal-callout-icon", text: "💡" }),
+                        createEl("span", { className: "synodal-callout-title" },
+                            "Dolnytsky Note ",
+                            createEl("sup", { className: "citation-sup", text: `[^${block.number || ""}]` })
+                        ),
+                        createEl("span", {
+                            className: `badge-footnote-category ${badgeClass}`,
+                            text: block.category || ""
+                        })
+                    ),
+                    createEl("div", { className: "synodal-callout-body" }, renderAstSpans(block.spans))
+                );
+                frag.appendChild(callout);
+            } else if (bType === "synodal_footnote_item") {
+                const badgeClass = block.badge_class || "badge-synodal-alt";
+                const fnItem = createEl("div", { className: "synodal-footnote-item" },
+                    createEl("div", { className: "footnote-item-header" },
+                        createEl("span", { className: "footnote-item-num", text: `[^${block.number || ""}]` }),
+                        createEl("span", {
+                            className: `badge-footnote-category ${badgeClass}`,
+                            text: block.category || ""
+                        }),
+                        createEl("span", { className: "footnote-item-part", text: block.part || "" })
+                    ),
+                    createEl("div", { className: "footnote-item-text" }, renderAstSpans(block.spans))
+                );
+                frag.appendChild(fnItem);
+            } else if (bType === "table") {
+                const theadRow = createEl("tr");
+                (block.headers || []).forEach(cellSpans => {
+                    theadRow.appendChild(createEl("th", null, renderAstSpans(cellSpans)));
+                });
+                const tbody = createEl("tbody");
+                (block.rows || []).forEach(rowCells => {
+                    const tr = createEl("tr");
+                    rowCells.forEach(cellSpans => {
+                        tr.appendChild(createEl("td", null, renderAstSpans(cellSpans)));
+                    });
+                    tbody.appendChild(tr);
+                });
+                frag.appendChild(createEl("table", null,
+                    createEl("thead", null, theadRow),
+                    tbody
+                ));
+            } else if (bType === "list") {
+                const ul = createEl("ul");
+                (block.items || []).forEach(itemSpans => {
+                    ul.appendChild(createEl("li", null, renderAstSpans(itemSpans)));
+                });
+                frag.appendChild(ul);
+            } else if (bType === "blockquote") {
+                frag.appendChild(createEl("blockquote", null, renderAstSpans(block.spans)));
+            } else if (bType === "corpus_gap") {
+                const label = block.badge || block.text || `[${block.kind || "TYPED_CORPUS_GAP"}: ${block.key || ""}]`;
+                frag.appendChild(createEl("div", { className: "corpus-gap-block" },
+                    createEl("span", {
+                        className: "badge-corpus-gap",
+                        title: block.key ? `Corpus gap (${block.kind || "TYPED_CORPUS_GAP"}): ${block.key}` : label,
+                        text: label
+                    })
+                ));
+            } else if (bType === "rubric") {
+                const isCantorial = block.variant === "cantorial-directive";
+                const tag = isCantorial ? "p" : "span";
+                const cls = isCantorial ? "rubric cantorial-directive" : "rubric";
+                const rubNode = createEl(tag, { className: cls });
+                if (Array.isArray(block.spans) && block.spans.length > 0) {
+                    rubNode.appendChild(renderAstSpans(block.spans));
+                } else {
+                    rubNode.textContent = block.text || "";
+                }
+                frag.appendChild(rubNode);
+            } else if (bType === "sung_text") {
+                frag.appendChild(createEl("span", { className: "sung-text", text: block.text || "" }));
+            } else if (bType === "paragraph") {
+                const spans = Array.isArray(block.spans) ? block.spans : [];
+                const firstSpan = spans[0];
+                const firstText = firstSpan && firstSpan.type === "text" ? String(firstSpan.text || "") : "";
+                const startsActor = firstSpan && firstSpan.type === "actor";
+                const isMetaLine = firstText.startsWith("DATE:") || firstText.startsWith("FEAST:") || firstText.startsWith("NOTE:") || firstText.startsWith("[");
+                const useDropCap = allowDropCap && !startsActor && !isMetaLine && firstText.trim().length > 0;
+                const p = createEl("p", useDropCap ? { className: "drop-cap" } : null);
+                p.appendChild(renderAstSpans(spans));
+                frag.appendChild(p);
+                if (useDropCap) {
+                    allowDropCap = false;
+                }
+            }
+        });
+
+        return frag;
+    }
+
+    /* ==========================================================================
+       GLOBAL APPLICATION STATE
+       ========================================================================== */
     const state = {
         activeTab: "calendar",
-        selectedDate: new Date().toISOString().split('T')[0],
+        selectedDate: new Date().toISOString().split("T")[0],
         selectedBookFilename: "",
         selectedKey: "",
         booksData: [],
-        keyToFileMap: {}, // key -> filename map
+        keyToFileMap: {},
         linterReport: null,
         activeLinterFile: "",
         currentBookletText: "",
         currentDigestText: "",
+        currentAst: null,
+        currentAstSections: [],
+        currentBookletSections: [],
+        groupedBookletSections: {},
         currentRawKeyData: null,
         currentCleanKeyData: null,
         // Overrides settings state
         paschalion: localStorage.getItem("cantor-opt-paschalion") || "gregorian",
+        calendarRegime: localStorage.getItem("cantor-opt-calendar-regime") || "typikon_2010",
         version: (() => {
             const v = localStorage.getItem("cantor-opt-version") || "royal_doors";
             return v === "lviv" ? "royal_doors" : v;
@@ -49,7 +354,6 @@ document.addEventListener("DOMContentLoaded", () => {
         activeProfile: localStorage.getItem("cantor-active-profile") || "default",
         // Collapsible reference panel state
         referenceOpen: localStorage.getItem("cantor-reference-open") !== "false",
-        parsedServices: null,
         // Roadmap state
         roadmapData: null,
         activeFeastDayIndex: null
@@ -61,7 +365,7 @@ document.addEventListener("DOMContentLoaded", () => {
         navBtns: document.querySelectorAll(".nav-btn"),
         tabPanels: document.querySelectorAll(".tab-panel"),
         themeToggleBtn: document.getElementById("theme-toggle-btn"),
-        
+
         // Tab 1: Calendar
         liturgicalDateInput: document.getElementById("liturgical-date-input"),
         resolveDateBtn: document.getElementById("resolve-date-btn"),
@@ -73,6 +377,7 @@ document.addEventListener("DOMContentLoaded", () => {
         docPanels: document.querySelectorAll(".doc-panel"),
         bookletContent: document.getElementById("booklet-content"),
         bookletServiceSelect: document.getElementById("booklet-service-select"),
+        calendarRegimeSelect: document.getElementById("calendar-regime-select"),
         bookletRecensionSelect: document.getElementById("booklet-recension-select"),
         chkSplitRecension: document.getElementById("chk-split-recension"),
         splitRecensionControls: document.getElementById("split-recension-controls"),
@@ -96,7 +401,7 @@ document.addEventListener("DOMContentLoaded", () => {
         copyBtns: document.querySelectorAll(".copy-btn"),
         btnToggleReference: document.getElementById("btn-toggle-reference"),
         btnCloseReference: document.getElementById("btn-close-reference"),
-        
+
         // Tab 2: Book Browser
         bookSelect: document.getElementById("book-select"),
         keySearchInput: document.getElementById("key-search-input"),
@@ -108,7 +413,7 @@ document.addEventListener("DOMContentLoaded", () => {
         copyCleanBtn: document.getElementById("copy-clean-btn"),
         diffOriginalContent: document.getElementById("diff-original-content"),
         diffStandardizedContent: document.getElementById("diff-standardized-content"),
-        
+
         // Tab 3: Linter
         statTotal: document.getElementById("stat-total").querySelector(".stat-num"),
         statTerminology: document.getElementById("stat-terminology").querySelector(".stat-num"),
@@ -116,51 +421,45 @@ document.addEventListener("DOMContentLoaded", () => {
         statHieratic: document.getElementById("stat-hieratic").querySelector(".stat-num"),
         linterFileList: document.getElementById("linter-file-list"),
         linterIssueDetails: document.getElementById("linter-issue-details"),
-        
+
         // Toast
         toast: document.getElementById("toast")
     };
 
-    // API Base URL
     const API_BASE = "";
-
-    // Set today's date in picker as default
     el.liturgicalDateInput.value = state.selectedDate;
 
     /* ==========================================================================
        THEMING SYSTEM
        ========================================================================== */
-    function initTheme() {
-        const savedTheme = localStorage.getItem("cantor-dashboard-theme");
+    function renderThemeButton(isDark) {
         const mobileThemeBtn = document.getElementById("mobile-theme-toggle-btn");
-        if (savedTheme === "dark") {
-            document.body.classList.remove("light-theme");
-            document.body.classList.add("dark-theme");
-            if (el.themeToggleBtn) el.themeToggleBtn.innerHTML = '<span class="toggle-icon">☀️</span> Light Mode';
-            if (mobileThemeBtn) mobileThemeBtn.textContent = '☀️';
-        } else {
-            document.body.classList.remove("dark-theme");
-            document.body.classList.add("light-theme");
-            if (el.themeToggleBtn) el.themeToggleBtn.innerHTML = '<span class="toggle-icon">🌙</span> Dark Mode';
-            if (mobileThemeBtn) mobileThemeBtn.textContent = '🌙';
+        if (el.themeToggleBtn) {
+            setChildren(
+                el.themeToggleBtn,
+                createEl("span", { className: "toggle-icon", text: isDark ? "☀️" : "🌙" }),
+                isDark ? " Light Mode" : " Dark Mode"
+            );
+        }
+        if (mobileThemeBtn) {
+            mobileThemeBtn.textContent = isDark ? "☀️" : "🌙";
         }
     }
 
+    function initTheme() {
+        const savedTheme = localStorage.getItem("cantor-dashboard-theme");
+        const isDark = savedTheme === "dark";
+        document.body.classList.toggle("dark-theme", isDark);
+        document.body.classList.toggle("light-theme", !isDark);
+        renderThemeButton(isDark);
+    }
+
     function toggleTheme() {
-        const mobileThemeBtn = document.getElementById("mobile-theme-toggle-btn");
-        if (document.body.classList.contains("dark-theme")) {
-            document.body.classList.remove("dark-theme");
-            document.body.classList.add("light-theme");
-            if (el.themeToggleBtn) el.themeToggleBtn.innerHTML = '<span class="toggle-icon">🌙</span> Dark Mode';
-            if (mobileThemeBtn) mobileThemeBtn.textContent = '🌙';
-            localStorage.setItem("cantor-dashboard-theme", "light");
-        } else {
-            document.body.classList.remove("light-theme");
-            document.body.classList.add("dark-theme");
-            if (el.themeToggleBtn) el.themeToggleBtn.innerHTML = '<span class="toggle-icon">☀️</span> Light Mode';
-            if (mobileThemeBtn) mobileThemeBtn.textContent = '☀️';
-            localStorage.setItem("cantor-dashboard-theme", "dark");
-        }
+        const isDark = !document.body.classList.contains("dark-theme");
+        document.body.classList.toggle("dark-theme", isDark);
+        document.body.classList.toggle("light-theme", !isDark);
+        renderThemeButton(isDark);
+        localStorage.setItem("cantor-dashboard-theme", isDark ? "dark" : "light");
     }
 
     if (el.themeToggleBtn) {
@@ -176,36 +475,19 @@ document.addEventListener("DOMContentLoaded", () => {
        ========================================================================== */
     function switchTab(tabId) {
         state.activeTab = tabId.replace("tab-", "");
-        
-        // Toggle Desktop Nav Buttons
+
         el.navBtns.forEach(btn => {
-            if (btn.getAttribute("data-target") === tabId) {
-                btn.classList.add("active");
-            } else {
-                btn.classList.remove("active");
-            }
+            btn.classList.toggle("active", btn.getAttribute("data-target") === tabId);
         });
 
-        // Toggle Mobile Bottom Nav Buttons
-        const mobileNavBtns = document.querySelectorAll(".mobile-nav-btn");
-        mobileNavBtns.forEach(btn => {
-            if (btn.getAttribute("data-target") === tabId) {
-                btn.classList.add("active");
-            } else {
-                btn.classList.remove("active");
-            }
+        document.querySelectorAll(".mobile-nav-btn").forEach(btn => {
+            btn.classList.toggle("active", btn.getAttribute("data-target") === tabId);
         });
 
-        // Toggle Panels
         el.tabPanels.forEach(panel => {
-            if (panel.id === tabId) {
-                panel.classList.add("active");
-            } else {
-                panel.classList.remove("active");
-            }
+            panel.classList.toggle("active", panel.id === tabId);
         });
 
-        // Run hooks for specific tabs
         if (state.activeTab === "browser" && state.booksData.length === 0) {
             loadBooks();
         } else if (state.activeTab === "linter" && !state.linterReport) {
@@ -221,35 +503,25 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    const mobileNavBtns = document.querySelectorAll(".mobile-nav-btn");
-    mobileNavBtns.forEach(btn => {
+    document.querySelectorAll(".mobile-nav-btn").forEach(btn => {
         btn.addEventListener("click", () => {
             switchTab(btn.getAttribute("data-target"));
         });
     });
 
-    // Document Tabs Switcher (Liturgical Calendar booklet vs digest)
     el.docTabBtns.forEach(btn => {
         btn.addEventListener("click", () => {
             const targetId = btn.getAttribute("data-doc-target");
-            
-            // Toggle active tab buttons
             el.docTabBtns.forEach(b => b.classList.remove("active"));
             btn.classList.add("active");
-            
-            // Toggle active panels
             el.docPanels.forEach(panel => {
-                if (panel.id === targetId) {
-                    panel.classList.add("active");
-                } else {
-                    panel.classList.remove("active");
-                }
+                panel.classList.toggle("active", panel.id === targetId);
             });
         });
     });
 
     /* ==========================================================================
-       NOTIFICATION TOAST HELPER
+       NOTIFICATION TOAST & CLIPBOARD HELPERS
        ========================================================================== */
     let toastTimeout;
     function showToast(message) {
@@ -271,42 +543,53 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Bind document booklet copy buttons
+    function filterAstSectionsByOffice(sections, selectedOffice) {
+        if (!Array.isArray(sections) || sections.length === 0) return [];
+        if (selectedOffice === "all") return sections;
+
+        const exactMatches = sections.filter(sec => sec.title === selectedOffice);
+        if (exactMatches.length > 0) return exactMatches;
+
+        return sections.filter(sec => {
+            const g = sec.generic_name || sec.title || "";
+            if (g === selectedOffice) return true;
+            if (selectedOffice === "Hours" && g.includes("Hour")) return true;
+            if ((selectedOffice === "Vespers" || selectedOffice === "Divine Liturgy") && g === "Vesperal Liturgy") {
+                return true;
+            }
+            return false;
+        });
+    }
+
+    function getBookletCardCopyText(serviceKey) {
+        if (serviceKey === "All Services") {
+            return state.currentBookletText || "";
+        }
+        const secs = state.groupedBookletSections[serviceKey] || [];
+        return secs
+            .map(sec => (sec.title && sec.title !== "Booklet Header" ? `--- ${sec.title} ---\n\n${sec.raw_text || ""}` : (sec.raw_text || "")))
+            .filter(Boolean)
+            .join("\n\n")
+            .trim();
+    }
+
     el.copyBtns.forEach(btn => {
         btn.addEventListener("click", () => {
             const sourceId = btn.getAttribute("data-clipboard-source");
             if (sourceId === "booklet-content") {
                 copyTextToClipboard(state.currentBookletText, "Booklet text copied!");
             } else if (sourceId === "service-digest-content" || sourceId === "digest-content") {
-                const serviceSelect = document.getElementById("service-digest-select");
-                const selectedService = serviceSelect ? serviceSelect.value : "all";
+                const selectedService = el.serviceDigestSelect ? el.serviceDigestSelect.value : "all";
                 if (selectedService === "all") {
                     copyTextToClipboard(state.currentDigestText, "Full Digest copied!");
                 } else {
-                    let combinedText = "";
-                    let found = false;
-                    if (state.parsedServices) {
-                        if (state.parsedServices[selectedService]) {
-                            found = true;
-                            combinedText = state.parsedServices[selectedService];
-                        } else {
-                            Object.entries(state.parsedServices).forEach(([key, text]) => {
-                                const genericName = getGenericServiceName(key);
-                                let matches = false;
-                                if (genericName === selectedService || (selectedService === "Hours" && genericName.includes("Hour")) ||
-                                    (selectedService === "Vespers" && genericName === "Vesperal Liturgy") ||
-                                    (selectedService === "Divine Liturgy" && genericName === "Vesperal Liturgy")) {
-                                    matches = true;
-                                }
-                                if (matches) {
-                                    found = true;
-                                    combinedText += `## ${key}\n\n${text}\n\n`;
-                                }
-                            });
-                        }
-                    }
-                    if (found) {
-                        copyTextToClipboard(combinedText.trim(), `${selectedService} text copied!`);
+                    const matched = filterAstSectionsByOffice(state.currentAstSections, selectedService);
+                    if (matched.length > 0) {
+                        const combined = matched
+                            .map(sec => `## ${sec.title}\n\n${sec.raw_text || ""}`)
+                            .join("\n\n")
+                            .trim();
+                        copyTextToClipboard(combined, `${selectedService} text copied!`);
                     } else {
                         showToast(`No text found for ${selectedService}`);
                     }
@@ -324,19 +607,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (el.bookletServiceSelect) {
         el.bookletServiceSelect.addEventListener("change", () => {
             const selected = el.bookletServiceSelect.value;
-            const cards = el.bookletContent.querySelectorAll(".service-card");
-            cards.forEach(card => {
+            el.bookletContent.querySelectorAll(".service-card").forEach(card => {
                 const key = card.getAttribute("data-service-key");
-                if (selected === "all" || selected === key) {
-                    card.style.display = "";
-                } else {
-                    card.style.display = "none";
-                }
+                card.style.display = (selected === "all" || selected === key) ? "" : "none";
             });
         });
     }
 
-    // Modal close and copy/print bindings
     if (el.modalCloseBtn) {
         el.modalCloseBtn.addEventListener("click", closeServiceFocusModal);
     }
@@ -355,9 +632,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (el.modalCopyBtn) {
         el.modalCopyBtn.addEventListener("click", () => {
-            if (state.currentFocusService && state.parsedBookletServices) {
-                const text = state.parsedBookletServices[state.currentFocusService] || "";
-                copyTextToClipboard(text, `${state.currentFocusService} text copied!`);
+            if (state.currentFocusService) {
+                const text = getBookletCardCopyText(state.currentFocusService);
+                if (text) {
+                    copyTextToClipboard(text, `${state.currentFocusService} text copied!`);
+                }
             }
         });
     }
@@ -366,11 +645,11 @@ document.addEventListener("DOMContentLoaded", () => {
             window.print();
         });
     }
-
-    // Print booklet view
-    el.printBookletBtn.addEventListener("click", () => {
-        window.print();
-    });
+    if (el.printBookletBtn) {
+        el.printBookletBtn.addEventListener("click", () => {
+            window.print();
+        });
+    }
 
     /* ==========================================================================
        DATE RESOLVER PANEL & CENTER PANEL RECENSION HOT-SWAP
@@ -412,6 +691,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const paramsObj = {
                 date: dateStr,
                 paschalion: state.paschalion,
+                calendar_regime: state.calendarRegime,
                 version: state.version,
                 strict_corpus_mode: String(state.strictCorpusMode === true),
                 booklet_only: "true",
@@ -437,11 +717,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            // Update ONLY the Center Panel booklet in place (preserving active Office filter & leaving Left/Right panels untouched)
-            state.currentBookletText = data.booklet;
+            state.currentBookletText = data.booklet || "";
+            state.currentBookletSections = Array.isArray(data.booklet_sections) ? data.booklet_sections : [];
             renderBookletGrid();
 
-            // If Focus Modal is open, refresh its content in place too
             if (el.cardFocusModal && !el.cardFocusModal.classList.contains("hidden") && state.currentFocusService) {
                 openServiceFocusModal(state.currentFocusService);
             }
@@ -458,21 +737,21 @@ document.addEventListener("DOMContentLoaded", () => {
     async function resolveDate(dateStr) {
         state.selectedDate = dateStr;
         el.liturgicalDateInput.value = dateStr;
-        
-        // Show Spinner
+
         el.contextSpinner.classList.remove("hidden");
-        el.contextContent.innerHTML = "";
-        el.traceContent.innerHTML = '<p class="placeholder-text">Loading trace logs...</p>';
-        el.bookletContent.innerHTML = '<p class="placeholder-text">Loading Cantor booklet...</p>';
+        setChildren(el.contextContent);
+        renderPlaceholder(el.traceContent, "Loading trace logs...");
+        renderPlaceholder(el.bookletContent, "Loading Cantor booklet...");
         if (el.serviceDigestContent) {
-            el.serviceDigestContent.innerHTML = '<p class="placeholder-text">Loading Service rubrics...</p>';
+            renderPlaceholder(el.serviceDigestContent, "Loading Service rubrics...");
         }
-        
+
         try {
             const profilePayload = buildParishProfilePayload();
             const paramsObj = {
                 date: dateStr,
                 paschalion: state.paschalion,
+                calendar_regime: state.calendarRegime,
                 version: state.version,
                 strict_corpus_mode: String(state.strictCorpusMode === true),
                 calendar_source: state.calendarSource,
@@ -493,28 +772,35 @@ document.addEventListener("DOMContentLoaded", () => {
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
             const data = await response.json();
-            
+
             if (data.error) {
                 renderErrorState(data.error, data.traceback);
                 return;
             }
 
+            const ast = data.resolved_day_ast || null;
+            state.currentAst = ast;
+            state.currentAstSections = (ast && Array.isArray(ast.sections)) ? ast.sections : [];
+            state.currentBookletSections = (ast && Array.isArray(ast.booklet_sections)) ? ast.booklet_sections : [];
             state.lastSeasonalRepertoire = data.seasonal_repertoire || null;
-            renderLiturgicalContext(data.context, data.rubrics, data.fasting, data.ceremonial, data.katavasia, data.seasonal_repertoire);
-            renderTraceLogs(data.rubrics.trace);
-            
             state.lastContext = data.context;
             state.lastRubrics = data.rubrics;
-            state.currentBookletText = data.booklet;
-            state.currentDigestText = data.digest;
-            
+            state.currentBookletText = data.booklet || "";
+            state.currentDigestText = data.digest || "";
+
+            renderLiturgicalContext(
+                data.context,
+                data.rubrics,
+                data.fasting,
+                data.ceremonial,
+                data.seasonal_repertoire,
+                ast
+            );
+            renderTraceLogs(data.rubrics ? data.rubrics.trace : []);
             renderBookletGrid();
-            
-            state.parsedServices = parseServiceDigest(data.digest);
             renderServiceDigestDropdown();
             renderServiceDigestContent();
             updateReferenceLayout();
-            
         } catch (err) {
             console.error("Error resolving date: ", err);
             renderErrorState(err.message, err.stack);
@@ -524,26 +810,37 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function renderErrorState(message, traceback) {
-        el.contextContent.innerHTML = `
-            <div style="color: var(--rubric-color); font-weight: bold; padding: 12px 0;">
-                ⚠ Error Resolving Date
-            </div>
-            <p style="font-size: 0.85rem; line-height: 1.4;">${message}</p>
-        `;
-        el.traceContent.innerHTML = traceback ? 
-            `<div class="trace-line warn">${traceback}</div>` : 
-            `<div class="trace-line warn">Failed to communicate with local Typikon backend engine. Make sure python server is running on port 8080.</div>`;
-        el.bookletContent.innerHTML = '<p class="placeholder-text" style="color: var(--rubric-color);">Propers could not be resolved due to engine error.</p>';
+        setChildren(
+            el.contextContent,
+            createEl("div", {
+                style: { color: "var(--rubric-color)", fontWeight: "bold", padding: "12px 0" },
+                text: "⚠ Error Resolving Date"
+            }),
+            createEl("p", {
+                style: { fontSize: "0.85rem", lineHeight: "1.4" },
+                text: message || "Unknown resolution error"
+            })
+        );
+        setChildren(
+            el.traceContent,
+            createEl("div", {
+                className: "trace-line warn",
+                text: traceback || "Failed to communicate with local Typikon backend engine. Make sure python server is running on port 8080."
+            })
+        );
+        renderPlaceholder(el.bookletContent, "Propers could not be resolved due to engine error.", { color: "var(--rubric-color)" });
         if (el.serviceDigestContent) {
-            el.serviceDigestContent.innerHTML = '<p class="placeholder-text" style="color: var(--rubric-color);">Service digest generation failed.</p>';
+            renderPlaceholder(el.serviceDigestContent, "Service digest generation failed.", { color: "var(--rubric-color)" });
         }
-        state.parsedServices = null;
+        state.currentAst = null;
+        state.currentAstSections = [];
+        state.currentBookletSections = [];
         renderServiceDigestDropdown();
     }
 
     function formatHumanDate(dateStr) {
         if (!dateStr) return "N/A";
-        const parts = dateStr.split('-');
+        const parts = dateStr.split("-");
         if (parts.length !== 3) return dateStr;
         const months = [
             "January", "February", "March", "April", "May", "June",
@@ -555,169 +852,125 @@ document.addEventListener("DOMContentLoaded", () => {
         const year = parseInt(parts[0], 10);
         const monthObj = parseInt(parts[1], 10) - 1;
         const day = parseInt(parts[2], 10);
-        const date = new Date(Date.UTC(year, monthObj, day));
-        const dayName = days[date.getUTCDay()];
-        const monthName = months[date.getUTCMonth()];
-        return `${dayName}, ${monthName} ${day}, ${year}`;
-    }
-
-    function translateParadigmId(id, ctx) {
-        if (ctx && ctx.paradigm_title) return ctx.paradigm_title;
-        if (!id) return "Unknown Case";
-        const map = {
-            "CASE_01": "Case 1 — Sunday with Simple Saint",
-            "CASE_02": "Case 2 — Weekday with Simple Saint",
-            "CASE_03": "Case 3 — Saturday with Simple Saint",
-            "CASE_04": "Case 4 — Sunday with Polyeleos Saint",
-            "CASE_05": "Case 5 — Weekday with Polyeleos Saint",
-            "CASE_06": "Case 6 — Sunday with Vigil Saint",
-            "CASE_07": "Case 7 — Weekday with Vigil Saint",
-            "CASE_08": "Case 8 — Sunday in Forefeast/Afterfeast",
-            "CASE_09": "Case 9 — Weekday in Forefeast/Afterfeast",
-            "CASE_10": "Case 10 — Great Feast of the Lord",
-            "CASE_11": "Case 11 — Great Feast of the Theotokos on Sunday",
-            "CASE_12": "Case 12 — Great Feast of the Theotokos on Weekday",
-            "CASE_13": "Case 13 — Sunday after Feast with Simple Saint",
-            "CASE_14": "Case 14 — Weekday after Feast with Simple Saint",
-            "CASE_15": "Case 15 — Sunday after Feast with Polyeleos Saint",
-            "CASE_16": "Case 16 — Weekday after Feast with Polyeleos Saint",
-            "CASE_17": "Case 17 — Sunday after Feast with Vigil Saint",
-            "CASE_18": "Case 18 — Weekday after Feast with Vigil Saint",
-            "CASE_19": "Case 19 — Sunday of Apodosis",
-            "CASE_20": "Case 20 — Weekday of Apodosis",
-            "CASE_21": "Case 21 — Sunday of Forefathers/Ancestors",
-            "CASE_22": "Case 22 — Saturday of Forefathers/Ancestors",
-            "SPECIAL_VIGIL_OVERRIDE": "Case 7 — Special Vigil Override (Dolnytsky §3.10.2)",
-            "sunday_publican_pharisee": "Format 23 — Sunday of the Publican and the Pharisee",
-            "sunday_prodigal_son": "Format 23 — Sunday of the Prodigal Son",
-            "saturday_meatfare": "Format 22 — Saturday of Souls (Meatfare)",
-            "sunday_meatfare": "Format 23 — Sunday of Meatfare (Last Judgment)",
-            "cheesefare_week_general": "Format 2 — Cheesefare Week",
-            "sunday_cheesefare": "Format 23 — Sunday of Cheesefare (Forgiveness)",
-            "great_lent_clean_week": "Format 21 — Clean Week",
-            "lent_general_weekday": "Format 21 — Lenten Weekday",
-            "lent_wednesday_friday_presanctified": "Format 21 — Lenten Presanctified Day",
-            "saturday_lent_1": "Format 22 — Saturday of St. Theodore the Recruit",
-            "sunday_lent_1": "Format 23 — Sunday of Orthodoxy",
-            "saturday_lent_2_3_4": "Format 22 — Saturday of the Great Fast",
-            "sunday_lent_2": "Format 23 — 2nd Sunday of the Great Fast",
-            "sunday_2_of_lent": "Format 23 — 2nd Sunday of the Great Fast",
-            "sunday_lent_3": "Format 23 — Sunday of the Veneration of the Cross",
-            "sunday_lent_4": "Format 23 — 4th Sunday of the Great Fast",
-            "sunday_4_of_lent": "Format 23 — 4th Sunday of the Great Fast",
-            "thursday_great_canon": "Format 21 — Thursday of the Great Canon",
-            "saturday_akathist": "Format 22 — Saturday of the Akathist",
-            "sunday_lent_5": "Format 23 — 5th Sunday of the Great Fast",
-            "sunday_5_of_lent": "Format 23 — 5th Sunday of the Great Fast",
-            "saturday_lazarus": "Format 22 — Saturday of Lazarus",
-            "sunday_palm": "Format 11 — Palm Sunday",
-            "holy_monday_tuesday_wednesday": "Format 21 — Holy Monday, Tuesday, Wednesday",
-            "holy_thursday": "Format 12 — Great and Holy Thursday",
-            "holy_friday": "Format 21 — Great and Holy Friday",
-            "holy_saturday": "Format 22 — Great and Holy Saturday",
-            "pascha": "Format 25 — The Resurrection of Our Lord (Pascha)",
-            "bright_week": "Format 24 — Bright Week",
-            "sunday_thomas": "Format 25 — Sunday of St. Thomas",
-            "sunday_myrrhbearers": "Format 25 — Sunday of the Myrrh-bearing Women",
-            "sunday_paralytic": "Format 25 — Sunday of the Paralytic",
-            "sunday_samaritan": "Format 25 — Sunday of the Samaritan Woman",
-            "sunday_blind_man": "Format 25 — Sunday of the Blind Man",
-            "pentecostarion_general_weekday": "Format 24 — Pentecostarion Weekday",
-            "pentecostarion_polyeleos_weekday": "Format 26 — Pentecostarion Polyeleos Weekday",
-            "pentecostarion_vigil_weekday": "Format 26 — Pentecostarion Vigil Weekday",
-            "mid_pentecost": "Format 12 — Mid-Pentecost",
-            "apodosis_pascha": "Format 24 — Apodosis of Pascha (Resurrection)",
-            "ascension": "Format 12 — Ascension of Our Lord",
-            "sunday_fathers_1st_council": "Format 25 — Sunday of the Holy Fathers of the 1st Council",
-            "saturday_soul_pentecost": "Format 17 — Saturday of Souls (Pentecost)",
-            "pentecost": "Format 11 — Pentecost (Sunday of the Holy Trinity)",
-            "monday_holy_spirit": "Format 12 — Monday of the Holy Spirit",
-            "sunday_all_saints": "Format 1 — Sunday of All Saints",
-            "feast_of_eucharist": "Format 12 — Feast of the Most Holy Eucharist (Corpus Christi)",
-            "sunday_octave_eucharist": "Format 25 — Sunday in the Octave of the Most Holy Eucharist",
-            "co_suffering_theotokos": "Format 14 — Friday of the Co-suffering of the Most Holy Theotokos"
-        };
-        if (map[id]) return map[id];
-        return String(id).replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-    }
-
-    function translateRankCode(code) {
-        if (!code) return '<span class="badge badge-rank rank-minor">N/A</span>';
-        const cleanCode = code.trim();
-        const map = {
-            "[LORD]": "Class I — Great Feast of the Lord",
-            "[MOG]": "Class I — Great Feast of the Theotokos",
-            "[VIGIL]": "Class II — Vigil",
-            "[POL]": "Class III — Polyeleos",
-            "[GT DOX]": "Class IV — Great Doxology",
-            "[6 SM]": "Class V — Six-Stichera",
-            "[ALLELUIA]": "All-Souls / Lenten Saturday (Alleluia)",
-            "[4 A+G]": "Simple (Apostle & Gospel)",
-            "[4 TR]": "Simple (with Troparion)",
-            "[4 NO]": "Simple (Without Sign — General Menaion Troparion)"
-        };
-        const desc = map[cleanCode];
-        const isMajor = ["[LORD]", "[MOG]", "[VIGIL]", "[POL]", "[GT DOX]"].includes(cleanCode);
-        const badgeClass = isMajor ? "rank-major" : "rank-minor";
-        
-        if (desc) {
-            return `<span class="badge-rank ${badgeClass}" title="Dolnytsky Typik Part III: ${desc}">${cleanCode}</span>`;
-        }
-        return `<span class="badge-rank rank-minor">${cleanCode}</span>`;
+        const d = new Date(Date.UTC(year, monthObj, day));
+        return `${days[d.getUTCDay()]}, ${months[d.getUTCMonth()]} ${day}, ${year}`;
     }
 
     function cleanLiturgicalText(text) {
         if (!text) return "";
-        let clean = text.trim();
-        if (clean.endsWith('.')) {
-            clean = clean.slice(0, -1);
-        }
-        return clean;
+        const clean = String(text).trim();
+        return clean.endsWith(".") ? clean.slice(0, -1) : clean;
     }
 
     function formatOutlines(outlines) {
         if (!outlines) return "Default";
         if (Array.isArray(outlines)) {
-            return outlines.map(o => typeof o === 'string' ? o.replace(/"/g, '') : o).join(', ');
+            return outlines.map(o => (typeof o === "string" ? o.replace(/"/g, "") : o)).join(", ");
         }
-        if (typeof outlines === 'string') {
-            return outlines.replace(/"/g, '');
+        if (typeof outlines === "string") {
+            return outlines.replace(/"/g, "");
         }
-        return JSON.stringify(outlines).replace(/"/g, '');
+        return JSON.stringify(outlines).replace(/"/g, "");
     }
 
-    function formatFastingBadge(fasting) {
-        if (!fasting) return '<span class="badge-fast fast-no_fast">No Fast</span>';
+    function createContextRow(label, valueContent, titleTooltip, valStyle) {
+        const valSpan = createEl("span", { className: "context-val", style: valStyle });
+        if (typeof valueContent === "string" || typeof valueContent === "number") {
+            valSpan.textContent = String(valueContent);
+        } else if (valueContent) {
+            valSpan.appendChild(valueContent);
+        }
+        return createEl("div", { className: "context-row", title: titleTooltip },
+            createEl("span", { className: "context-label", text: label }),
+            valSpan
+        );
+    }
+
+    function buildRankBadgeNode(ast, ctx) {
+        const rb = ast && ast.rank_badge;
+        if (rb && rb.code) {
+            return createEl("span", {
+                className: `badge-rank ${rb.css_class || "rank-minor"}`,
+                title: rb.tooltip || "",
+                text: rb.code
+            });
+        }
+        const fallbackCode = (ctx && (ctx.rank_code || ctx.dolnytsky_rank_code || ctx.fixed_rank_code)) || "N/A";
+        return createEl("span", {
+            className: "badge-rank rank-minor",
+            text: fallbackCode
+        });
+    }
+
+    function buildFastingBadgeNode(fasting, ast) {
+        if (!fasting) {
+            return createEl("span", {
+                className: "badge-fast fast-no_fast",
+                title: (ast && ast.fasting_summary) || "No fasting restrictions",
+                text: "No Fast"
+            });
+        }
         const type = fasting.type || "no_fast";
-        const note = fasting.note || "No fasting restrictions";
+        const note = fasting.note || (ast && ast.fasting_summary) || "No fasting restrictions";
         const citation = fasting.citation || "";
-        let typeLabel = type.replace(/_/g, ' ');
-        typeLabel = typeLabel.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+        const typeLabel = type
+            .replace(/_/g, " ")
+            .split(" ")
+            .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+            .join(" ");
         const titleText = citation ? `${note} (${citation})` : note;
-        return `<span class="badge-fast fast-${type}" title="${titleText}">${typeLabel}</span>`;
+        return createEl("span", {
+            className: `badge-fast fast-${type}`,
+            title: titleText,
+            text: typeLabel
+        });
     }
 
-    function formatColorBadge(vestment) {
-        if (!vestment) return '<span class="badge-color color-gold">Gold</span>';
+    function buildColorBadgeNode(vestment, ast) {
+        if (!vestment) {
+            return createEl("span", {
+                className: "badge-color color-gold",
+                title: (ast && ast.vestment_line) || "",
+                text: "Gold"
+            });
+        }
         const color = vestment.color || "gold";
         const alt = vestment.alt || "";
-        const citation = vestment.citation || "";
-        let label = color.replace(/_/g, ' ');
-        label = label.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+        const citation = vestment.citation || (ast && ast.vestment_line) || "";
+        let label = color
+            .replace(/_/g, " ")
+            .split(" ")
+            .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+            .join(" ");
         if (alt) {
-            let altLabel = alt.replace(/_/g, ' ');
-            altLabel = altLabel.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+            const altLabel = alt
+                .replace(/_/g, " ")
+                .split(" ")
+                .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+                .join(" ");
             label += ` / ${altLabel}`;
         }
-        return `<span class="badge-color color-${color}" title="${citation}">${label}</span>`;
+        return createEl("span", {
+            className: `badge-color color-${color}`,
+            title: citation,
+            text: label
+        });
     }
 
-    function formatProstrations(prostrations) {
-        if (!prostrations) return "Allowed";
+    function buildProstrationsNode(prostrations) {
+        if (!prostrations) return document.createTextNode("Allowed");
         if (prostrations.forbidden) {
-            return `<span style="color: var(--text-muted); font-size: 0.85rem;" title="${prostrations.reason}">Forbidden</span>`;
+            return createEl("span", {
+                style: { color: "var(--text-muted)", fontSize: "0.85rem" },
+                title: prostrations.reason || "",
+                text: "Forbidden"
+            });
         }
-        return `<span style="color: var(--text-primary); font-weight: 500; font-size: 0.85rem;" title="${prostrations.reason}">Allowed</span>`;
+        return createEl("span", {
+            style: { color: "var(--text-primary)", fontWeight: "500", fontSize: "0.85rem" },
+            title: prostrations.reason || "",
+            text: "Allowed"
+        });
     }
 
     function getLiturgicalBookInfo(ctx) {
@@ -728,180 +981,117 @@ document.addEventListener("DOMContentLoaded", () => {
         };
     }
 
-    function formatServiceKey(key) {
-        if (!key) return "";
-        let cleaned = key.replace(/_/g, ' ');
-        cleaned = cleaned.replace(/structure /i, "");
-        cleaned = cleaned.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-        return cleaned;
-    }
+    function renderLiturgicalContext(ctx, rubrics, fasting, ceremonial, seasonalRepertoire, ast) {
+        const nodes = [];
 
-    function getLiturgicalCombination(rubrics) {
-        const vars = (rubrics && rubrics.variables) || {};
-        const overs = (rubrics && rubrics.overrides) || {};
-        
-        const vType = overs.vespers_type || vars.vespers_type || "daily_vespers";
-        const mType = overs.matins_type || vars.matins_type || "daily_matins";
-        const lType = overs.liturgy_type || vars.liturgy_type || "liturgy_chrysostom";
-        const hType = overs.hours_type || vars.hours_type || "structure_standard";
-        
-        const vespersMap = {
-            "daily_vespers": "Daily Vespers",
-            "great_vespers": "Great Vespers",
-            "great_vespers_simple": "Great Vespers",
-            "great_vespers_vigil": "Great Vespers (Vigil)",
-            "lenten_vespers": "Lenten Vespers",
-            "lenten_vespers_presanctified": "Lenten Vespers (Presanctified)",
-            "presanctified_vespers": "Presanctified Vespers",
-            "vespers_with_vigil": "Great Vespers (Vigil)",
-            "paschal_vespers": "Paschal Vespers",
-            "kneeling_vespers": "Kneeling Vespers",
-            "structure_suppressed": "Vespers (Merged)"
-        };
-        
-        const matinsMap = {
-            "daily_matins": "Daily Matins",
-            "great_matins": "Great Matins",
-            "great_matins_simple": "Great Matins",
-            "great_matins_vigil": "Great Matins (Vigil)",
-            "lenten_matins": "Lenten Matins",
-            "lenten_matins_weekday": "Lenten Matins",
-            "bridegroom_matins": "Bridegroom Matins",
-            "passion_matins": "Passion Matins",
-            "tomb_matins": "Tomb Matins",
-            "bright_matins": "Bright Matins"
-        };
-        
-        const liturgyMap = {
-            "liturgy_chrysostom": "St. John Chrysostom",
-            "liturgy_basil": "St. Basil the Great",
-            "liturgy_presanctified": "Presanctified Liturgy",
-            "presanctified_liturgy": "Presanctified Liturgy",
-            "presanctified": "Presanctified Liturgy",
-            "vesperal_merge_logic": "Vesperal Divine Liturgy",
-            "structure_suppressed": "Aliturgical (No Liturgy)",
-            "aliturgical": "Aliturgical (No Liturgy)"
-        };
-        
-        const hoursMap = {
-            "structure_standard": "Standard Hours",
-            "structure_lenten": "Lenten Hours",
-            "lenten_hours": "Lenten Hours",
-            "structure_royal": "Royal Hours",
-            "royal_hours": "Royal Hours",
-            "structure_paschal": "Paschal Hours"
-        };
-        
-        const vLabel = vespersMap[vType] || formatServiceKey(vType);
-        const mLabel = matinsMap[mType] || formatServiceKey(mType);
-        const lLabel = liturgyMap[lType] || formatServiceKey(lType);
-        const hLabel = hoursMap[hType] || formatServiceKey(hType);
-        
-        // Check if it's an All-Night Vigil (Great Vespers + Great Matins combined)
-        const isVigil = (vType === "great_vespers" || vType === "great_vespers_vigil" || vType === "vespers_with_vigil") && 
-                        (mType === "great_matins" || mType === "great_matins_vigil");
-        
-        if (isVigil) {
-            return `All-Night Vigil (${lLabel})`;
-        }
-        
-        return `${vLabel} + ${mLabel} + ${lLabel}`;
-    }
+        // Calendar Instance
+        nodes.push(createEl("div", { className: "context-section-header", text: "Calendar Instance" }));
+        nodes.push(createContextRow(
+            "Civil Date",
+            formatHumanDate(ctx.date),
+            "Standard civil calendar date (Gregorian) used to map the fixed Menaion cycle."
+        ));
 
-    function formatKatavasiaBadge(katavasia, ctx) {
-        if (!katavasia) return '<span style="color: var(--text-muted);">None</span>';
-        
-        let text = "";
-        let id = "";
-        let toneStr = "";
-        let seasonWindow = "Appointed Seasonal Katavasia";
-        let citation = "Dolnytsky Typikon Part I §11 & Parts IV–V";
-        let afterfeastNote = "";
-        
-        if (typeof katavasia === "string") {
-            id = katavasia.toLowerCase();
-            text = katavasia;
-        } else if (typeof katavasia === "object") {
-            text = katavasia.seasonal_text || katavasia.text || katavasia.content || "";
-            id = (katavasia.id || katavasia.katavasia_id || "").toLowerCase();
-            const tone = (katavasia.seasonal_tone !== undefined && katavasia.seasonal_tone !== null) ? katavasia.seasonal_tone : katavasia.tone;
-            toneStr = (tone !== undefined && tone !== null && tone !== 0) ? ` (Tone ${tone})` : "";
-            if (katavasia.season_label) {
-                seasonWindow = katavasia.season_label;
-            }
-            if (katavasia.citation) {
-                citation = katavasia.citation;
-            }
-            if (id === "irmos_last_canon") {
-                afterfeastNote = "\nNote: Simple weekday in Afterfeast — Irmos of the last canon sung after Odes 3, 6, 8, and 9.";
-            }
-        }
-        
-        const incipit = text ? `"${text}"${toneStr}` : "Seasonal Katavasia";
-        const titleTooltip = `${citation}:\nSeason: ${seasonWindow}\nIncipit: ${incipit}${afterfeastNote}`.replace(/"/g, '&quot;');
-        
-        return `<span class="badge-katavasia" style="cursor: help;" title="${titleTooltip}">${incipit}</span>`;
-    }
-
-    function renderLiturgicalContext(ctx, rubrics, fasting, ceremonial, katavasia, seasonalRepertoire) {
-        let html = "";
-        
-        // General Info
-        html += `<div class="context-section-header">Calendar Instance</div>`;
-        html += `<div class="context-row" title="Standard civil calendar date (Gregorian) used to map the fixed Menaion cycle."><span class="context-label">Civil Date</span><span class="context-val">${formatHumanDate(ctx.date)}</span></div>`;
-        
         const seasonVal = ctx.season || "ordinary";
-        const seasonClean = seasonVal.replace('_', ' ');
-        html += `<div class="context-row" title="Dolnytsky Typik Part V: Represents the seasonal periods of the liturgical year (Ordinary, Lenten, Paschal/Floral)."><span class="context-label">Liturgical Season</span><span class="context-val"><span class="badge-season season-${seasonVal}">${seasonClean}</span></span></div>`;
-        
-        // Seasonal Katavasia Row (Conditional Line Item: Only on Sundays and Class III+ / Festal days)
-        const isSunday = ctx.day_of_week === 0;
-        const rankCode = ctx.rank_code || ctx.dolnytsky_rank_code || ctx.fixed_rank_code || "";
-        const isMajorRank = ["[LORD]", "[MOG]", "[VIGIL]", "[POL]"].includes(rankCode);
-        const isAfterfeastOrFeast = ctx.is_afterfeast || ctx.is_fore_or_afterfeast || ctx.period === "afterfeast" || ctx.period === "feast";
-        const hasAppointedKatavasia = isSunday || isMajorRank || isAfterfeastOrFeast;
-        
-        if (hasAppointedKatavasia && katavasia) {
-            html += `<div class="context-row" title="Dolnytsky Typik Part I §11 & Parts IV–V: Appointed Seasonal Katavasia for Sunday / Festal Matins."><span class="context-label">Seasonal Katavasia</span><span class="context-val">${formatKatavasiaBadge(katavasia, ctx)}</span></div>`;
+        const seasonClean = seasonVal.replace("_", " ");
+        nodes.push(createContextRow(
+            "Liturgical Season",
+            createEl("span", { className: `badge-season season-${seasonVal}`, text: seasonClean }),
+            "Dolnytsky Typik Part V: Represents the seasonal periods of the liturgical year (Ordinary, Lenten, Paschal/Floral)."
+        ));
+
+        // Seasonal Katavasia Row (driven exclusively by server-side ast.katavasia_policy)
+        const katPolicy = ast && ast.katavasia_policy;
+        if (katPolicy && katPolicy.appointed) {
+            nodes.push(createContextRow(
+                "Seasonal Katavasia",
+                createEl("span", {
+                    className: "badge-katavasia",
+                    style: { cursor: "help" },
+                    title: katPolicy.tooltip || "",
+                    text: katPolicy.display_label || "Seasonal Katavasia"
+                }),
+                "Dolnytsky Typik Part I §11 & Parts IV–V: Appointed Seasonal Katavasia for Sunday / Festal Matins."
+            ));
         }
-        
-        const toneVal = (ctx.tone !== undefined && ctx.tone !== null) ? `Tone ${ctx.tone}` : "None";
-        const toneHtml = (ctx.tone !== undefined && ctx.tone !== null) ? `<span class="badge-tone">${toneVal}</span>` : `<span style="color: var(--text-muted);">None</span>`;
-        html += `<div class="context-row" title="Ordo §14: The weekly Resurrection Tone from the Octoechos (8-tone cycle) used to select service music."><span class="context-label">Octoechos Tone</span><span class="context-val">${toneHtml}</span></div>`;
-        
-        const eothVal = ctx.eothinon_number ? `Eothinon ${ctx.eothinon_number}` : "None";
-        const eothHtml = ctx.eothinon_number ? `<span class="badge-eothinon">${eothVal}</span>` : `<span style="color: var(--text-muted);">None</span>`;
-        html += `<div class="context-row" title="Ordo §78 / Orthros: The Resurrection Gospel readings assigned sequentially to Sunday Matins."><span class="context-label">Eothinon Gospel</span><span class="context-val">${eothHtml}</span></div>`;
-        
-        // Fasting Discipline Row
-        html += `<div class="context-row" title="Particular Law of the UGCC (Can. 115): Fasting regulations and abstinence for the eparchy (Stamford recension)."><span class="context-label">Fasting Discipline</span><span class="context-val">${formatFastingBadge(fasting)}</span></div>`;
-        
-        // Liturgical Source Books & Classification
-        html += `<div class="context-section-header">Source Books & Classification</div>`;
+
+        const toneNode = (ctx.tone !== undefined && ctx.tone !== null)
+            ? createEl("span", { className: "badge-tone", text: `Tone ${ctx.tone}` })
+            : createEl("span", { style: { color: "var(--text-muted)" }, text: "None" });
+        nodes.push(createContextRow(
+            "Octoechos Tone",
+            toneNode,
+            "Ordo §14: The weekly Resurrection Tone from the Octoechos (8-tone cycle) used to select service music."
+        ));
+
+        const eothNode = ctx.eothinon_number
+            ? createEl("span", { className: "badge-eothinon", text: `Eothinon ${ctx.eothinon_number}` })
+            : createEl("span", { style: { color: "var(--text-muted)" }, text: "None" });
+        nodes.push(createContextRow(
+            "Eothinon Gospel",
+            eothNode,
+            "Ordo §78 / Orthros: The Resurrection Gospel readings assigned sequentially to Sunday Matins."
+        ));
+
+        nodes.push(createContextRow(
+            "Fasting Discipline",
+            buildFastingBadgeNode(fasting, ast),
+            (ast && ast.fasting_summary)
+                ? `Particular Law of the UGCC (Can. 115): ${ast.fasting_summary}`
+                : "Particular Law of the UGCC (Can. 115): Fasting regulations and abstinence for the eparchy."
+        ));
+
+        // Source Books & Classification
+        nodes.push(createEl("div", { className: "context-section-header", text: "Source Books & Classification" }));
         const bookInfo = getLiturgicalBookInfo(ctx);
         if (bookInfo.triodion !== "N/A") {
-            html += `<div class="context-row" title="Dolnytsky Typik Part III / Lenten and Floral Books: The movable cycle service book used for Lent (Lenten Triodion) or Eastertide (Pentecostarion/Floral)."><span class="context-label">Triodion</span><span class="context-val">${bookInfo.triodion}</span></div>`;
+            nodes.push(createContextRow(
+                "Triodion",
+                bookInfo.triodion,
+                "Dolnytsky Typik Part III / Lenten and Floral Books: Movable cycle service book."
+            ));
         }
-        html += `<div class="context-row" title="Dolnytsky Typik Part III: The book source containing the fixed cycle saint commemorations (General vs Festal Menaion)."><span class="context-label">Menaion</span><span class="context-val">${bookInfo.menaion}</span></div>`;
-        
+        nodes.push(createContextRow(
+            "Menaion",
+            bookInfo.menaion,
+            "Dolnytsky Typik Part III: Fixed cycle saint commemorations (General vs Festal Menaion)."
+        ));
 
-        
-        // Rank & Commemoration
-        html += `<div class="context-section-header">Commemoration & Class</div>`;
-        const code = ctx.rank_code || ctx.dolnytsky_rank_code || ctx.fixed_rank_code || "";
-        html += `<div class="context-row" title="Dolnytsky Typik Part III: The canonical rank code indicating the liturgical solemnity of the saint (e.g. [4 TR] = simple weekday with troparion)."><span class="context-label">Rank Code</span><span class="context-val">${translateRankCode(code)}</span></div>`;
-        html += `<div class="context-row" title="UGCC Liturgical Directory: The solemnity class (Class I-V) governing the structure of Vespers, Matins, and Liturgy."><span class="context-label">Class</span><span class="context-val">${bookInfo.menaionDetail}</span></div>`;
-        
-        const caseLabel = translateParadigmId(ctx.paradigm_id, ctx);
-        html += `<div class="context-row" title="The resolved collision paradigm from Dolnytsky Part V, governing how the Octoechos and Menaion parts are combined on this specific day."><span class="context-label">Rubrics Case</span><span class="context-val">${caseLabel}</span></div>`;
-        
+        // Commemoration & Class
+        nodes.push(createEl("div", { className: "context-section-header", text: "Commemoration & Class" }));
+        nodes.push(createContextRow(
+            "Rank Code",
+            buildRankBadgeNode(ast, ctx),
+            "Dolnytsky Typik Part III: Canonical rank code indicating the liturgical solemnity of the saint."
+        ));
+        nodes.push(createContextRow(
+            "Class",
+            bookInfo.menaionDetail,
+            "UGCC Liturgical Directory: Solemnity class (Class I-V) governing Vespers, Matins, and Liturgy."
+        ));
+
+        const caseLabel = (ast && ast.paradigm_label) || ctx.paradigm_title || String(ctx.paradigm_id || "Standard");
+        nodes.push(createContextRow(
+            "Rubrics Case",
+            caseLabel,
+            "Resolved collision paradigm from Dolnytsky Part V governing Octoechos and Menaion combination."
+        ));
+
         const commVal = cleanLiturgicalText(ctx.dolnytsky_commemoration || "None");
         const titleVal = ctx.service_title || "Standard Daily Services";
-        
-        html += `<div class="context-row" title="Dolnytsky Typik Part V: The official liturgical title of the day's celebration."><span class="context-label">Service Title</span><span class="context-val" style="max-width: 65%; word-break: break-word;">${titleVal}</span></div>`;
-        
+        nodes.push(createContextRow(
+            "Service Title",
+            titleVal,
+            "Dolnytsky Typik Part V: Official liturgical title of the day's celebration.",
+            { maxWidth: "65%", wordBreak: "break-word" }
+        ));
+
         if (commVal === "None") {
-            html += `<div class="context-row" title="Menaion Fixed Cycle: The list of saints commemorated today."><span class="context-label">Commemorations</span><span class="context-val" style="color: var(--text-muted);">None</span></div>`;
+            nodes.push(createContextRow(
+                "Commemorations",
+                createEl("span", { style: { color: "var(--text-muted)" }, text: "None" }),
+                "Menaion Fixed Cycle: List of saints commemorated today."
+            ));
         } else {
             const parts = (ctx.commemoration_parts && ctx.commemoration_parts.length > 0)
                 ? ctx.commemoration_parts
@@ -909,70 +1099,137 @@ document.addEventListener("DOMContentLoaded", () => {
                     .split(/;|(?<!\bSt)(?<!\bSts)(?<!\bVen)(?<!\bBp)(?<!\bAp)(?<!\bAps)(?<!\bMetr)(?<!\bArchbp)(?<!\bPatr)(?<!\bMart)(?<!\bProp)\.\s+/i)
                     .map(p => p.trim())
                     .filter(p => p.length > 0);
-            
+
             const count = parts.length;
-            const label = count > 1 ? "Commemorations" : "Commemoration";
             const getCat = (idx) => (ctx.saint_categories && ctx.saint_categories[idx]) || "Saint";
-            
-            // Row 1: Commemoration(s) | Count
-            html += `<div class="context-row" title="The total count of active saint commemorations resolved for this service."><span class="context-label">${label}</span><span class="context-val">${count}</span></div>`;
-            
-            // Row 2: Primary | First Saint
-            if (count >= 1) {
-                const cat = getCat(0);
-                html += `<div class="context-row" title="The primary saint commemoration of the day. This saint takes liturgical precedence (e.g. Troparion sung first, primary Matins canon)."><span class="context-label">Primary</span><span class="context-val" style="max-width: 65%; word-break: break-word; display: flex; align-items: center; justify-content: flex-end;"><span>${parts[0]}</span><span class="badge badge-category">${cat}</span></span></div>`;
-            }
-            
-            // Row 3: Secondary | Second Saint (if applicable)
-            if (count >= 2) {
-                const cat = getCat(1);
-                html += `<div class="context-row" title="The secondary saint commemoration of the day. Appended after the primary commemoration."><span class="context-label">Secondary</span><span class="context-val" style="max-width: 65%; word-break: break-word; display: flex; align-items: center; justify-content: flex-end;"><span>${parts[1]}</span><span class="badge badge-category">${cat}</span></span></div>`;
-            }
-            
-            // Support for third saint if they exist (though Dolnytsky limit is 2, just in case)
-            for (let i = 2; i < count; i++) {
-                const cat = getCat(i);
-                html += `<div class="context-row" title="Additional saint commemoration."><span class="context-label">Saint ${i+1}</span><span class="context-val" style="max-width: 65%; word-break: break-word; display: flex; align-items: center; justify-content: flex-end;"><span>${parts[i]}</span><span class="badge badge-category">${cat}</span></span></div>`;
-            }
+
+            nodes.push(createContextRow(
+                count > 1 ? "Commemorations" : "Commemoration",
+                String(count),
+                "Total count of active saint commemorations resolved for this service."
+            ));
+
+            parts.forEach((partName, idx) => {
+                const rowLabel = idx === 0 ? "Primary" : (idx === 1 ? "Secondary" : `Saint ${idx + 1}`);
+                const rowTip = idx === 0
+                    ? "Primary saint commemoration of the day."
+                    : (idx === 1 ? "Secondary saint commemoration of the day." : "Additional saint commemoration.");
+                const frag = document.createDocumentFragment();
+                frag.appendChild(createEl("span", { text: partName }));
+                frag.appendChild(createEl("span", { className: "badge badge-category", text: getCat(idx) }));
+                nodes.push(createContextRow(rowLabel, frag, rowTip, {
+                    maxWidth: "65%",
+                    wordBreak: "break-word",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "flex-end"
+                }));
+            });
         }
-        
+
         // Ceremonial Settings
         if (ceremonial) {
-            html += `<div class="context-section-header">Ceremonial Settings</div>`;
-            html += `<div class="context-row" title="Ordo §22–§24 / Dolnytsky Part I, Ch. 5: Canonical vestment color (e.g., Red for Martyrs, Gold/White for Hierarchs/Saints)."><span class="context-label">Liturgical Color</span><span class="context-val">${formatColorBadge(ceremonial.vestment)}</span></div>`;
-            html += `<div class="context-row" title="Ordo §12 / Dolnytsky Part I, Ch. 12: Regulates full bows. Prostrations are forbidden on Sundays, Great Feasts, and during Eastertide."><span class="context-label">Prostrations</span><span class="context-val">${formatProstrations(ceremonial.prostrations)}</span></div>`;
+            nodes.push(createEl("div", { className: "context-section-header", text: "Ceremonial Settings" }));
+            nodes.push(createContextRow(
+                "Liturgical Color",
+                buildColorBadgeNode(ceremonial.vestment, ast),
+                (ast && ast.vestment_line)
+                    ? `Ordo §22–§24 / Dolnytsky Part I, Ch. 5: ${ast.vestment_line}`
+                    : "Ordo §22–§24 / Dolnytsky Part I, Ch. 5: Canonical vestment color."
+            ));
+            nodes.push(createContextRow(
+                "Prostrations",
+                buildProstrationsNode(ceremonial.prostrations),
+                "Ordo §12 / Dolnytsky Part I, Ch. 12: Regulates full bows."
+            ));
             const variantLabel = ceremonial.clergy_variant ? ceremonial.clergy_variant.label : "Standard";
-            const variantRef = ceremonial.clergy_variant ? `Ordo ${ceremonial.clergy_variant.ordo_ref}${ceremonial.clergy_variant.ordo_range ? ' (' + ceremonial.clergy_variant.ordo_range + ')' : ''}` : "";
-            const clergyTooltip = `Ordo §28: Normative liturgical variant. Simple Class V weekdays are served by a single priest and deacon, without concelebrating priests. Reference: ${variantRef}`;
-            html += `<div class="context-row" title="${clergyTooltip}"><span class="context-label">Clergy Variant</span><span class="context-val" style="font-size: 0.85rem;">${variantLabel}</span></div>`;
+            const variantRef = ceremonial.clergy_variant
+                ? `Ordo ${ceremonial.clergy_variant.ordo_ref}${ceremonial.clergy_variant.ordo_range ? ` (${ceremonial.clergy_variant.ordo_range})` : ""}`
+                : "";
+            nodes.push(createContextRow(
+                "Clergy Variant",
+                variantLabel,
+                `Ordo §28: Normative liturgical variant. Reference: ${variantRef}`,
+                { fontSize: "0.85rem" }
+            ));
         }
 
         // Seasonal Chant Repertoire (WO-01 to WO-05)
+        let jumpRepBtn = null;
         if (seasonalRepertoire && seasonalRepertoire.cycle_id) {
-            html += `<div class="context-section-header">Seasonal Chant Repertoire</div>`;
-            const cid = escapeHtml(seasonalRepertoire.cycle_id);
-            const cname = escapeHtml(seasonalRepertoire.cycle_name || cid);
+            nodes.push(createEl("div", { className: "context-section-header", text: "Seasonal Chant Repertoire" }));
+            const cid = seasonalRepertoire.cycle_id;
+            const cname = seasonalRepertoire.cycle_name || cid;
             const pnum = seasonalRepertoire.primary_phase || 1;
-            const pname = escapeHtml(seasonalRepertoire.primary_phase_name || `Phase ${pnum}`);
+            const pname = seasonalRepertoire.primary_phase_name || `Phase ${pnum}`;
             const countVal = seasonalRepertoire.appointed_items_count || 0;
-            html += `<div class="context-row" title="Canonical Kyivan/Galician seasonal chant cycle resolved for this liturgical date."><span class="context-label">Chant Cycle</span><span class="context-val"><span class="badge-tone" title="${cname}">${cid}</span></span></div>`;
-            html += `<div class="context-row" title="Liturgical phase within ${cid} (${cname})."><span class="context-label">Seasonal Phase</span><span class="context-val" style="max-width: 65%; text-align: right; font-size: 0.82rem;">${pname}</span></div>`;
+
+            nodes.push(createContextRow(
+                "Chant Cycle",
+                createEl("span", { className: "badge-tone", title: cname, text: cid }),
+                "Canonical Kyivan/Galician seasonal chant cycle resolved for this liturgical date."
+            ));
+            nodes.push(createContextRow(
+                "Seasonal Phase",
+                pname,
+                `Liturgical phase within ${cid} (${cname}).`,
+                { maxWidth: "65%", textAlign: "right", fontSize: "0.82rem" }
+            ));
             if (seasonalRepertoire.dogmatikon_of_the_tone) {
                 const dogm = seasonalRepertoire.dogmatikon_of_the_tone;
-                const dogmLabel = `${escapeHtml(dogm.title_en)} (${escapeHtml(dogm.title_cyr)})`;
-                html += `<div class="context-row" title="The Master Octoechos Dogmatikon of St. John Damascene appointed for the weekly Tone."><span class="context-label">Tone Dogmatikon</span><span class="context-val" style="max-width: 65%; text-align: right; font-size: 0.82rem;">${dogmLabel}</span></div>`;
+                nodes.push(createContextRow(
+                    "Tone Dogmatikon",
+                    `${dogm.title_en} (${dogm.title_cyr})`,
+                    "Master Octoechos Dogmatikon of St. John Damascene appointed for the weekly Tone.",
+                    { maxWidth: "65%", textAlign: "right", fontSize: "0.82rem" }
+                ));
             }
-            html += `<div class="context-row" title="Total canonical chants appointed for this seasonal phase and Tone."><span class="context-label">Appointed Chants</span><span class="context-val" style="display: flex; align-items: center; gap: 8px;"><span>${countVal} Chants</span><button class="btn btn-secondary btn-sm" id="btn-jump-seasonal-repertoire" data-cycle="${cid}" data-phase="${pnum}" style="padding: 2px 8px; font-size: 0.75rem;">Explore ▶</button></span></div>`;
+            jumpRepBtn = createEl("button", {
+                className: "btn btn-secondary btn-sm",
+                id: "btn-jump-seasonal-repertoire",
+                attrs: { "data-cycle": cid, "data-phase": String(pnum) },
+                style: { padding: "2px 8px", fontSize: "0.75rem" },
+                text: "Explore ▶"
+            });
+            const chantsFrag = document.createDocumentFragment();
+            chantsFrag.appendChild(createEl("span", { text: `${countVal} Chants` }));
+            chantsFrag.appendChild(jumpRepBtn);
+            nodes.push(createContextRow(
+                "Appointed Chants",
+                chantsFrag,
+                "Total canonical chants appointed for this seasonal phase and Tone.",
+                { display: "flex", alignItems: "center", gap: "8px" }
+            ));
         }
 
-        // Rubrics Resolution Outputs
-        html += `<div class="context-section-header">Rubrics Outcomes</div>`;
-        const outlinesVal = formatOutlines(rubrics.overrides.outlines || rubrics.variables.outlines || getLiturgicalCombination(rubrics));
-        html += `<div class="context-row" title="Engine Resolvers: The structural outlines chosen by the rubric engine to generate this service booklet."><span class="context-label">Selected Outlines</span><span class="context-val" style="font-family: var(--font-mono); font-size: 0.8rem;">${outlinesVal}</span></div>`;
-        
-        el.contextContent.innerHTML = html;
+        // Rubrics Resolution Outcomes (driven by server-side ast.service_combination & slot_provenance_summary)
+        nodes.push(createEl("div", { className: "context-section-header", text: "Rubrics Outcomes" }));
+        const comboLabel = (ast && ast.service_combination && ast.service_combination.label)
+            || formatOutlines((rubrics && rubrics.overrides && rubrics.overrides.outlines) || (rubrics && rubrics.variables && rubrics.variables.outlines));
+        nodes.push(createContextRow(
+            "Selected Outlines",
+            comboLabel,
+            "Server-resolved canonical service combination and structural outlines.",
+            { fontFamily: "var(--font-mono)", fontSize: "0.8rem" }
+        ));
 
-        const jumpRepBtn = document.getElementById("btn-jump-seasonal-repertoire");
+        const provSummary = ast && ast.slot_provenance_summary;
+        if (provSummary && provSummary.typed_corpus_gap_count > 0) {
+            const gapKeys = Array.isArray(provSummary.typed_corpus_gap_keys) ? provSummary.typed_corpus_gap_keys : [];
+            const previewList = gapKeys.slice(0, 8).join("\n") + (gapKeys.length > 8 ? `\n… +${gapKeys.length - 8} more` : "");
+            nodes.push(createContextRow(
+                "Corpus Gaps",
+                createEl("span", {
+                    className: "badge-corpus-gap",
+                    title: previewList || "Unresolved canonical corpus gaps",
+                    text: `${provSummary.typed_corpus_gap_count} Gaps`
+                }),
+                "Slots with explicit typed corpus gaps in the active recension."
+            ));
+        }
+
+        setChildren(el.contextContent, nodes);
+
         if (jumpRepBtn) {
             jumpRepBtn.addEventListener("click", async () => {
                 const targetCycle = jumpRepBtn.getAttribute("data-cycle") || "ALL";
@@ -989,25 +1246,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function renderTraceLogs(trace) {
         if (!trace || trace.length === 0) {
-            el.traceContent.innerHTML = '<p class="placeholder-text">No engine trace logs emitted for this resolution.</p>';
+            renderPlaceholder(el.traceContent, "No engine trace logs emitted for this resolution.");
             return;
         }
 
-        let html = "";
-        trace.forEach(line => {
+        const nodes = trace.map(line => {
             let className = "info";
-            const lower = line.toLowerCase();
+            const lower = String(line).toLowerCase();
             if (lower.includes("warn") || lower.includes("fail") || lower.includes("error")) {
                 className = "warn";
             } else if (lower.includes("debug") || lower.includes("resolving") || lower.includes("loading")) {
                 className = "debug";
             }
-            html += `<div class="trace-line ${className}">${escapeHtml(line)}</div>`;
+            return createEl("div", { className: `trace-line ${className}`, text: String(line) });
         });
-        el.traceContent.innerHTML = html;
+        setChildren(el.traceContent, nodes);
         el.traceContent.scrollTop = 0;
     }
 
+    /* ==========================================================================
+       CANTOR SERVICE BOOKLET 4x2 GRID & FOCUS MODAL (DECLARATIVE AST)
+       ========================================================================== */
     const SERVICE_CARD_DEFS = [
         { key: "General Info", title: "General Info", defaultBadge: "Propers" },
         { key: "Vespers", title: "Vespers", defaultBadge: "Evening" },
@@ -1019,258 +1278,160 @@ document.addEventListener("DOMContentLoaded", () => {
         { key: "All Services", title: "All Services", defaultBadge: "Full Cycle" }
     ];
 
-    function parseBookletServices(bookletText) {
-        const services = {
-            "General Info": "",
-            "Vespers": "",
-            "Compline": "",
-            "Midnight Office": "",
-            "Matins": "",
-            "Hours": "",
-            "Divine Liturgy": "",
-            "All Services": bookletText || ""
-        };
-        if (!bookletText) return services;
-
-        const lines = bookletText.split(/\r?\n/);
-        let currentService = "General Info";
-        let serviceLines = {
+    function groupBookletSections(bookletSections) {
+        const grouped = {
             "General Info": [],
             "Vespers": [],
             "Compline": [],
             "Midnight Office": [],
             "Matins": [],
             "Hours": [],
-            "Divine Liturgy": []
+            "Divine Liturgy": [],
+            "All Services": []
         };
+        if (!Array.isArray(bookletSections)) return grouped;
 
-        for (let line of lines) {
-            const trimmed = line.trim();
-            if (trimmed.startsWith("---") && trimmed.endsWith("---")) {
-                const header = trimmed.replace(/^-+\s*/, "").replace(/\s*-+$/, "").toUpperCase();
-                if (header.startsWith("LITURGY") || header.includes("DIVINE LITURGY")) {
-                    currentService = "Divine Liturgy";
-                } else if (header.includes("VESPERS") || header.includes("VESPERAL")) {
-                    currentService = "Vespers";
-                } else if (header.includes("COMPLINE")) {
-                    currentService = "Compline";
-                } else if (header.includes("MIDNIGHT")) {
-                    currentService = "Midnight Office";
-                } else if (header.includes("MATINS")) {
-                    currentService = "Matins";
-                } else if (header.includes("HOUR") || header.includes("HOURS")) {
-                    currentService = "Hours";
-                } else if (header.includes("LITURGY")) {
-                    currentService = "Divine Liturgy";
-                } else {
-                    currentService = "General Info";
-                }
+        bookletSections.forEach(sec => {
+            const cardKey = sec.service_card_key || "General Info";
+            if (!grouped[cardKey]) {
+                grouped[cardKey] = [];
             }
-            if (!serviceLines[currentService]) {
-                serviceLines[currentService] = [];
-            }
-            serviceLines[currentService].push(line);
-        }
-
-        for (let k in serviceLines) {
-            services[k] = serviceLines[k].join("\n").trim();
-        }
-        services["All Services"] = bookletText.trim();
-        return services;
+            grouped[cardKey].push(sec);
+            grouped["All Services"].push(sec);
+        });
+        return grouped;
     }
 
-    function formatBookletSectionHtml(text) {
-        if (!text || text.trim() === "") return "";
+    function renderBookletSectionsFragment(sectionsList) {
+        const frag = document.createDocumentFragment();
+        if (!Array.isArray(sectionsList) || sectionsList.length === 0) return frag;
 
-        const paragraphs = text.split(/\r?\n\r?\n/);
-        let html = "";
-        let isFirstParagraph = true;
-
-        paragraphs.forEach((p) => {
-            p = p.trim();
-            if (!p) return;
-
-            const leadingHeaderMatch = p.match(/^---\s*(.+?)\s*---\r?\n([\s\S]+)$/);
-            if (leadingHeaderMatch) {
-                html += `<div class="title-large">${escapeHtml(leadingHeaderMatch[1].trim())}</div>`;
-                isFirstParagraph = true;
-                p = leadingHeaderMatch[2].trim();
-                if (!p) return;
+        sectionsList.forEach(sec => {
+            if (sec.title && sec.title !== "Booklet Header") {
+                frag.appendChild(createEl("div", { className: "title-large", text: sec.title }));
             }
-
-            if (p.startsWith("<")) {
-                if (p.includes('class="title-large"')) {
-                    isFirstParagraph = true;
-                }
-                html += p;
-                return;
-            }
-
-            if (p.startsWith("---") && p.endsWith("---")) {
-                const headerText = p.replace(/^-+\s*/, "").replace(/\s*-+$/, "");
-                html += `<div class="title-large">${escapeHtml(headerText)}</div>`;
-                isFirstParagraph = true;
-                return;
-            }
-
-            if (p.startsWith("==") && p.endsWith("==")) {
-                const titleText = p.replace(/^==\s*/, "").replace(/\s*==$/, "");
-                html += `<div class="title-medium">${escapeHtml(titleText)}</div>`;
-                return;
-            }
-            
-            if (p.startsWith(">>>") && p.endsWith("<<<")) {
-                const rubricText = p.replace(/^>>>\s*RUBRIC:\s*/i, "").replace(/\s*<<<$/, "");
-                html += `<span class="rubric">${escapeHtml(rubricText)}</span>`;
-                return;
-            }
-            if (p.includes(">>> RUBRIC:")) {
-                let cleaned = escapeHtml(p);
-                cleaned = cleaned.replace(/&gt;&gt;&gt;\s*RUBRIC:(.*?)&lt;&lt;&lt;/gi, '<span class="rubric">$1</span>');
-                html += `<p>${cleaned}</p>`;
-                return;
-            }
-
-            let escapedP = escapeHtml(p);
-            escapedP = escapedP.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-            escapedP = escapedP.replace(/\*(.*?)\*/g, '<em>$1</em>');
-
-            const actorRegex = /^\[([A-Z0-9_ -]+)\]:/i;
-            const match = escapedP.match(actorRegex);
-            if (match) {
-                const actorName = match[1];
-                const restText = escapedP.substring(match[0].length).trim();
-                escapedP = `<span class="actor">${actorName}</span> ${restText}`;
-            }
-
-            escapedP = escapedP.replace(/\n/g, "<br>");
-            escapedP = escapedP.replace(/✚/g, '<span class="cross-icon" style="font-size:inherit;">✚</span>');
-
-            if (isFirstParagraph && !match && !p.startsWith("DATE:") && !p.startsWith("FEAST:") && !p.startsWith("<") && !p.startsWith("[")) {
-                html += `<p class="drop-cap">${escapedP}</p>`;
-                isFirstParagraph = false;
-            } else {
-                html += `<p>${escapedP}</p>`;
+            if (Array.isArray(sec.blocks) && sec.blocks.length > 0) {
+                frag.appendChild(renderAstBlocks(sec.blocks, { dropCap: true }));
+            } else if (sec.raw_text) {
+                frag.appendChild(createEl("p", { text: sec.raw_text }));
             }
         });
+        return frag;
+    }
 
-        return html;
+    function getSubtypeBadgeLabel(serviceKey, defaultBadge) {
+        const combo = state.currentAst && state.currentAst.service_combination;
+        if (serviceKey === "General Info" && state.lastContext && state.lastContext.tone) {
+            return `Tone ${state.lastContext.tone}`;
+        }
+        if (combo) {
+            if (serviceKey === "Vespers" && combo.vespers_label) return combo.vespers_label;
+            if (serviceKey === "Matins" && combo.matins_label) return combo.matins_label;
+            if (serviceKey === "Hours" && combo.hours_label) return combo.hours_label;
+            if (serviceKey === "Divine Liturgy" && combo.liturgy_label) return combo.liturgy_label;
+        }
+        return defaultBadge;
     }
 
     function renderBookletGrid() {
         if (!el.bookletContent) return;
-        if (!state.currentBookletText) {
-            el.bookletContent.innerHTML = '<p class="placeholder-text">Propers and service texts will load here...</p>';
+        const hasSections = Array.isArray(state.currentBookletSections) && state.currentBookletSections.length > 0;
+        if (!hasSections && !state.currentBookletText) {
+            renderPlaceholder(el.bookletContent, "Propers and service texts will load here...");
             return;
         }
 
-        state.parsedBookletServices = parseBookletServices(state.currentBookletText);
-        const selectedFilter = el.bookletServiceSelect ? el.bookletServiceSelect.value : "all";
+        const effectiveSections = hasSections
+            ? state.currentBookletSections
+            : [{ id: "booklet", title: "Booklet", service_card_key: "General Info", raw_text: state.currentBookletText, blocks: [] }];
 
-        let gridHtml = `<div class="booklet-grid" id="booklet-cards-grid">`;
+        state.groupedBookletSections = groupBookletSections(effectiveSections);
+        const selectedFilter = el.bookletServiceSelect ? el.bookletServiceSelect.value : "all";
+        const gridEl = createEl("div", { className: "booklet-grid", id: "booklet-cards-grid" });
 
         SERVICE_CARD_DEFS.forEach(def => {
             const serviceKey = def.key;
-            const rawText = state.parsedBookletServices[serviceKey] || "";
-            const formattedHtml = formatBookletSectionHtml(rawText);
-            
-            const isSuppressed = !rawText || rawText.trim() === "";
+            const secs = state.groupedBookletSections[serviceKey] || [];
+            const hasContent = secs.some(s => (Array.isArray(s.blocks) && s.blocks.length > 0) || Boolean(s.raw_text));
+            const isSuppressed = !hasContent;
             const statusBadgeText = isSuppressed ? "Suppressed" : "Appointed";
             const statusBadgeClass = isSuppressed ? "status-suppressed" : "status-appointed";
-            
-            let subtypeBadge = def.defaultBadge;
-            if (state.lastContext) {
-                if (serviceKey === "General Info" && state.lastContext.tone) {
-                    subtypeBadge = `Tone ${state.lastContext.tone}`;
-                } else if (serviceKey === "Vespers" && state.lastRubrics) {
-                    const vType = state.lastRubrics.overrides?.vespers_type || state.lastRubrics.variables?.vespers_type || "Daily Vespers";
-                    subtypeBadge = formatServiceKey(vType);
-                } else if (serviceKey === "Matins" && state.lastRubrics) {
-                    const mType = state.lastRubrics.overrides?.matins_type || state.lastRubrics.variables?.matins_type || "Daily Matins";
-                    subtypeBadge = formatServiceKey(mType);
-                } else if (serviceKey === "Divine Liturgy" && state.lastRubrics) {
-                    const lType = state.lastRubrics.overrides?.liturgy_type || state.lastRubrics.variables?.liturgy_type || "Chrysostom";
-                    subtypeBadge = formatServiceKey(lType);
-                }
-            }
+            const subtypeBadge = getSubtypeBadgeLabel(serviceKey, def.defaultBadge);
 
-            let bodyContent = formattedHtml;
-            if (isSuppressed) {
-                bodyContent = `<p class="placeholder-text">${def.title} is not appointed or is suppressed on this day.</p>`;
-            }
-
-            const isVisible = (selectedFilter === "all" || selectedFilter === serviceKey);
-            const cardDisplay = isVisible ? "" : 'style="display: none;"';
-
-            gridHtml += `
-                <div class="service-card glass-container ${isSuppressed ? 'suppressed' : ''}" data-service-key="${serviceKey}" ${cardDisplay}>
-                    <div class="service-card-header">
-                        <div class="service-card-title-group">
-                            <span class="cross-icon" style="font-size: 0.95rem;">✚</span>
-                            <h4 class="service-card-title">${def.title}</h4>
-                        </div>
-                        <div class="service-card-badges">
-                            <span class="service-badge">${subtypeBadge}</span>
-                        </div>
-                        <div class="service-card-actions">
-                            <button class="btn btn-secondary btn-sm btn-card-focus" data-service="${serviceKey}" title="Focus Service View">Focus</button>
-                            <button class="btn btn-secondary btn-sm btn-card-copy" data-service="${serviceKey}" title="Copy Service Text">Copy</button>
-                        </div>
-                    </div>
-                    <div class="service-card-body scrollable">
-                        ${bodyContent}
-                    </div>
-                    <div class="service-card-footer">
-                        <span class="footer-tag">${def.title}</span>
-                        <span class="service-badge ${statusBadgeClass}">${statusBadgeText}</span>
-                    </div>
-                </div>
-            `;
-        });
-
-        gridHtml += `</div>`;
-        el.bookletContent.innerHTML = gridHtml;
-        el.bookletContent.scrollTop = 0;
-
-        attachCardActionListeners();
-    }
-
-    function attachCardActionListeners() {
-        if (!el.bookletContent) return;
-
-        el.bookletContent.querySelectorAll(".btn-card-focus").forEach(btn => {
-            btn.addEventListener("click", (e) => {
+            const focusBtn = createEl("button", {
+                className: "btn btn-secondary btn-sm btn-card-focus",
+                attrs: { "data-service": serviceKey },
+                title: "Focus Service View",
+                text: "Focus"
+            });
+            focusBtn.addEventListener("click", (e) => {
                 e.stopPropagation();
-                const serviceKey = btn.getAttribute("data-service");
                 openServiceFocusModal(serviceKey);
             });
-        });
 
-        el.bookletContent.querySelectorAll(".btn-card-copy").forEach(btn => {
-            btn.addEventListener("click", (e) => {
+            const copyBtn = createEl("button", {
+                className: "btn btn-secondary btn-sm btn-card-copy",
+                attrs: { "data-service": serviceKey },
+                title: "Copy Service Text",
+                text: "Copy"
+            });
+            copyBtn.addEventListener("click", (e) => {
                 e.stopPropagation();
-                const serviceKey = btn.getAttribute("data-service");
-                if (state.parsedBookletServices && state.parsedBookletServices[serviceKey]) {
-                    copyTextToClipboard(state.parsedBookletServices[serviceKey], `${serviceKey} text copied!`);
+                const copyText = getBookletCardCopyText(serviceKey);
+                if (copyText) {
+                    copyTextToClipboard(copyText, `${serviceKey} text copied!`);
                 } else {
                     showToast(`No text available for ${serviceKey}`);
                 }
             });
+
+            const bodyEl = createEl("div", { className: "service-card-body scrollable" });
+            if (isSuppressed) {
+                bodyEl.appendChild(createEl("p", {
+                    className: "placeholder-text",
+                    text: `${def.title} is not appointed or is suppressed on this day.`
+                }));
+            } else {
+                bodyEl.appendChild(renderBookletSectionsFragment(secs));
+            }
+
+            const isVisible = selectedFilter === "all" || selectedFilter === serviceKey;
+            const cardEl = createEl("div", {
+                className: `service-card glass-container${isSuppressed ? " suppressed" : ""}`,
+                attrs: { "data-service-key": serviceKey },
+                style: isVisible ? null : { display: "none" }
+            },
+                createEl("div", { className: "service-card-header" },
+                    createEl("div", { className: "service-card-title-group" },
+                        createEl("span", { className: "cross-icon", style: { fontSize: "0.95rem" }, text: "✚" }),
+                        createEl("h4", { className: "service-card-title", text: def.title })
+                    ),
+                    createEl("div", { className: "service-card-badges" },
+                        createEl("span", { className: "service-badge", text: subtypeBadge })
+                    ),
+                    createEl("div", { className: "service-card-actions" }, focusBtn, copyBtn)
+                ),
+                bodyEl,
+                createEl("div", { className: "service-card-footer" },
+                    createEl("span", { className: "footer-tag", text: def.title }),
+                    createEl("span", { className: `service-badge ${statusBadgeClass}`, text: statusBadgeText })
+                )
+            );
+
+            cardEl.addEventListener("dblclick", () => {
+                openServiceFocusModal(serviceKey);
+            });
+
+            gridEl.appendChild(cardEl);
         });
 
-        el.bookletContent.querySelectorAll(".service-card").forEach(card => {
-            card.addEventListener("dblclick", () => {
-                const serviceKey = card.getAttribute("data-service-key");
-                if (serviceKey) {
-                    openServiceFocusModal(serviceKey);
-                }
-            });
-        });
+        setChildren(el.bookletContent, gridEl);
+        el.bookletContent.scrollTop = 0;
     }
 
     function openServiceFocusModal(serviceKey) {
         if (!el.cardFocusModal) return;
-        
+
         const def = SERVICE_CARD_DEFS.find(d => d.key === serviceKey) || {
             key: serviceKey,
             title: serviceKey,
@@ -1278,14 +1439,17 @@ document.addEventListener("DOMContentLoaded", () => {
         };
 
         state.currentFocusService = serviceKey;
-        const rawText = state.parsedBookletServices ? (state.parsedBookletServices[serviceKey] || "") : "";
-        const formattedHtml = formatBookletSectionHtml(rawText);
+        const secs = (state.groupedBookletSections && state.groupedBookletSections[serviceKey]) || [];
 
         if (el.focusModalTitle) el.focusModalTitle.textContent = `${def.title} — Cantor Service Booklet`;
-        if (el.focusModalBadge) el.focusModalBadge.textContent = def.defaultBadge;
-        
+        if (el.focusModalBadge) el.focusModalBadge.textContent = getSubtypeBadgeLabel(serviceKey, def.defaultBadge);
+
         if (el.focusModalContent) {
-            el.focusModalContent.innerHTML = formattedHtml || `<p class="placeholder-text">${def.title} is not appointed or suppressed on this day.</p>`;
+            if (secs.length > 0) {
+                setChildren(el.focusModalContent, renderBookletSectionsFragment(secs));
+            } else {
+                renderPlaceholder(el.focusModalContent, `${def.title} is not appointed or suppressed on this day.`);
+            }
             el.focusModalContent.scrollTop = 0;
         }
 
@@ -1298,364 +1462,85 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    function parseServiceDigest(digestText) {
-        const services = {};
-        if (!digestText) return services;
-        
-        const lines = digestText.split("\n");
-        let currentService = "General Info";
-        services[currentService] = [];
-        
-        for (let line of lines) {
-            const match = line.match(/^##\s*(.*?)$/);
-            if (match) {
-                currentService = match[1].trim();
-                services[currentService] = [];
-            } else {
-                services[currentService].push(line);
-            }
-        }
-        
-        // Clean up empty lines
-        for (let key in services) {
-            let arr = services[key];
-            while (arr.length > 0 && arr[0].trim() === "") {
-                arr.shift();
-            }
-            while (arr.length > 0 && arr[arr.length - 1].trim() === "") {
-                arr.pop();
-            }
-            if (arr.length === 0) {
-                delete services[key];
-            } else {
-                services[key] = arr.join("\n");
-            }
-        }
-        
-        return services;
-    }
-
-    function getGenericServiceName(title) {
-        const t = title.toUpperCase();
-        if (t.includes("FOOTNOTE") || t.includes("SYNODAL") || t.includes("NOTES")) return "Synodal Footnotes";
-        if (t.includes("VESPERAL LITURGY")) return "Vesperal Liturgy";
-        if (t.includes("VESPERS") || t.includes("VESPERAL")) return "Vespers";
-        if (t.includes("COMPLINE")) return "Compline";
-        if (t.includes("MIDNIGHT")) return "Midnight Office";
-        if (t.includes("MATINS")) return "Matins";
-        if (t.includes("FIRST HOUR")) return "First Hour";
-        if (t.includes("THIRD HOUR")) return "Third Hour";
-        if (t.includes("SIXTH HOUR")) return "Sixth Hour";
-        if (t.includes("NINTH HOUR")) return "Ninth Hour";
-        if (t.includes("HOURS")) return "Hours";
-        if (t.includes("LITURGY")) return "Divine Liturgy";
-        return title;
-    }
-
-    function getServiceOrderWeight(title) {
-        const generic = getGenericServiceName(title);
-        const order = [
-            "General Info",
-            "Vespers",
-            "Vesperal Liturgy",
-            "Compline",
-            "Midnight Office",
-            "Matins",
-            "First Hour",
-            "Third Hour",
-            "Sixth Hour",
-            "Ninth Hour",
-            "Hours",
-            "Divine Liturgy"
-        ];
-        order.push("Synodal Footnotes");
-        const index = order.indexOf(generic);
-        return index !== -1 ? index : 99;
-    }
-
+    /* ==========================================================================
+       SERVICE RUBRICS DIGEST PANEL (DECLARATIVE AST)
+       ========================================================================== */
     function renderServiceDigestDropdown() {
-        // Dropdown options are statically defined in index.html to preserve selection.
         if (!el.serviceDigestSelect) return;
         if (!el.serviceDigestSelect.value) {
             el.serviceDigestSelect.value = "all";
         }
     }
 
-    function extractMetadata(text) {
-        if (!text) return { cleanText: "", vestment: null, fasting: null };
-        let cleanText = text;
-        let vestment = null;
-        let fasting = null;
-
-        // Extract Vestment color
-        const vestmentRegex = /^(?:-|\*|\*\*|\s)*Vestment colou?r:\s*(.*?)(?:\r?\n|$)/mi;
-        const vestmentMatch = cleanText.match(vestmentRegex);
-        if (vestmentMatch) {
-            vestment = vestmentMatch[1].trim();
-            cleanText = cleanText.replace(vestmentRegex, "").trim();
+    function createDigestSectionCard(sec) {
+        const badgeNodes = [];
+        if (sec.vestment) {
+            badgeNodes.push(createEl("span", { className: "metadata-badge vestment", text: `Vestment: ${sec.vestment}` }));
         }
-
-        // Extract Fasting rule
-        const fastingRegex = /^(?:-|\*|\*\*|\s)*Fasting (?:Rule)?:\s*(.*?)(?:\r?\n|$)/mi;
-        const fastingMatch = cleanText.match(fastingRegex);
-        if (fastingMatch) {
-            fasting = fastingMatch[1].trim();
-            cleanText = cleanText.replace(fastingRegex, "").trim();
+        if (sec.fasting) {
+            badgeNodes.push(createEl("span", { className: "metadata-badge fasting", text: `Fasting: ${sec.fasting}` }));
         }
+        const badgeRow = badgeNodes.length > 0
+            ? createEl("div", { className: "metadata-badge-container" }, badgeNodes)
+            : null;
 
-        return { cleanText, vestment, fasting };
+        const bodyEl = createEl("div", { className: "service-section-body" });
+        bodyEl.appendChild(renderAstBlocks(sec.blocks || []));
+
+        return createEl("div", {
+            className: "service-digest-section glass-container",
+            style: { marginBottom: "24px", padding: "20px", borderRadius: "8px" }
+        },
+            createEl("h4", {
+                className: "service-section-title",
+                style: {
+                    fontFamily: "var(--font-heading)",
+                    color: "var(--gold-accent)",
+                    borderBottom: "1px solid var(--card-border)",
+                    paddingBottom: "8px",
+                    marginBottom: "12px",
+                    fontSize: "1.1rem",
+                    textTransform: "uppercase"
+                },
+                text: sec.title || "General Info"
+            }),
+            badgeRow,
+            bodyEl
+        );
     }
 
     function renderServiceDigestContent() {
         if (!el.serviceDigestSelect || !el.serviceDigestContent) return;
-        
+
         const selected = el.serviceDigestSelect.value;
-        
-        if (selected === "all") {
-            if (!state.parsedServices || Object.keys(state.parsedServices).length === 0) {
-                el.serviceDigestContent.innerHTML = '<p class="placeholder-text">No service rubrics found.</p>';
-                return;
-            }
-            
-            let html = "";
-            Object.entries(state.parsedServices).forEach(([serviceName, text]) => {
-                const { cleanText, vestment, fasting } = extractMetadata(text);
-                let badgesHtml = "";
-                if (vestment || fasting) {
-                    badgesHtml = `<div class="metadata-badge-container">`;
-                    if (vestment) {
-                        badgesHtml += `<span class="metadata-badge vestment">Vestment: ${vestment}</span>`;
-                    }
-                    if (fasting) {
-                        badgesHtml += `<span class="metadata-badge fasting">Fasting: ${fasting}</span>`;
-                    }
-                    badgesHtml += `</div>`;
-                }
-                html += `
-                    <div class="service-digest-section glass-container" style="margin-bottom: 24px; padding: 20px; border-radius: 8px;">
-                        <h4 class="service-section-title" style="font-family: var(--font-heading); color: var(--gold-accent); border-bottom: 1px solid var(--card-border); padding-bottom: 8px; margin-bottom: 12px; font-size: 1.1rem; text-transform: uppercase;">${serviceName}</h4>
-                        ${badgesHtml}
-                        <div class="service-section-body">${formatMarkdownHtml(cleanText)}</div>
-                    </div>
-                `;
+        const matched = filterAstSectionsByOffice(state.currentAstSections, selected);
+
+        if (matched.length === 0) {
+            const emptyMsg = selected === "all"
+                ? "No service rubrics found."
+                : (selected === "Synodal Footnotes"
+                    ? "No Synodal footnotes or collision notes are appointed on this day."
+                    : `${selected} is not served on this day.`);
+            renderPlaceholder(el.serviceDigestContent, emptyMsg, selected === "all" ? null : {
+                fontFamily: "var(--font-heading)",
+                color: "var(--text-secondary)",
+                textAlign: "center",
+                marginTop: "40px",
+                fontSize: "1.1rem"
             });
-            el.serviceDigestContent.innerHTML = html;
-        } else {
-            let html = "";
-            let found = false;
-            
-            if (state.parsedServices) {
-                // First check if there is an exact key match (e.g. "General Info")
-                if (state.parsedServices[selected]) {
-                    found = true;
-                    const { cleanText, vestment, fasting } = extractMetadata(state.parsedServices[selected]);
-                    let badgesHtml = "";
-                    if (vestment || fasting) {
-                        badgesHtml = `<div class="metadata-badge-container">`;
-                        if (vestment) {
-                            badgesHtml += `<span class="metadata-badge vestment">Vestment: ${vestment}</span>`;
-                        }
-                        if (fasting) {
-                            badgesHtml += `<span class="metadata-badge fasting">Fasting: ${fasting}</span>`;
-                        }
-                        badgesHtml += `</div>`;
-                    }
-                    html += `
-                        <div class="service-digest-section glass-container" style="margin-bottom: 24px; padding: 20px; border-radius: 8px;">
-                            <h4 class="service-section-title" style="font-family: var(--font-heading); color: var(--gold-accent); border-bottom: 1px solid var(--card-border); padding-bottom: 8px; margin-bottom: 12px; font-size: 1.1rem; text-transform: uppercase;">${selected}</h4>
-                            ${badgesHtml}
-                            <div class="service-section-body">${formatMarkdownHtml(cleanText)}</div>
-                        </div>
-                    `;
-                } else {
-                    // Iterate and match based on generic name mapping
-                    Object.entries(state.parsedServices).forEach(([serviceName, text]) => {
-                        const genericName = getGenericServiceName(serviceName);
-                        let matches = false;
-                        
-                        if (genericName === selected) {
-                            matches = true;
-                        } else if (selected === "Hours" && genericName.includes("Hour")) {
-                            matches = true;
-                        } else if (selected === "Vespers" && genericName === "Vesperal Liturgy") {
-                            matches = true;
-                        } else if (selected === "Divine Liturgy" && genericName === "Vesperal Liturgy") {
-                            matches = true;
-                        }
-                        
-                        if (matches) {
-                            found = true;
-                            const { cleanText, vestment, fasting } = extractMetadata(text);
-                            let badgesHtml = "";
-                            if (vestment || fasting) {
-                                badgesHtml = `<div class="metadata-badge-container">`;
-                                if (vestment) {
-                                    badgesHtml += `<span class="metadata-badge vestment">Vestment: ${vestment}</span>`;
-                                }
-                                if (fasting) {
-                                    badgesHtml += `<span class="metadata-badge fasting">Fasting: ${fasting}</span>`;
-                                }
-                                badgesHtml += `</div>`;
-                            }
-                            html += `
-                                <div class="service-digest-section glass-container" style="margin-bottom: 24px; padding: 20px; border-radius: 8px;">
-                                    <h4 class="service-section-title" style="font-family: var(--font-heading); color: var(--gold-accent); border-bottom: 1px solid var(--card-border); padding-bottom: 8px; margin-bottom: 12px; font-size: 1.1rem; text-transform: uppercase;">${serviceName}</h4>
-                                    ${badgesHtml}
-                                    <div class="service-section-body">${formatMarkdownHtml(cleanText)}</div>
-                                </div>
-                            `;
-                        }
-                    });
-                }
-            }
-            
-            if (!found) {
-                const emptyMsg = selected === "Synodal Footnotes" ? "No Synodal footnotes or collision notes are appointed on this day." : `${selected} is not served on this day.`;
-                el.serviceDigestContent.innerHTML = `<p class="placeholder-text" style="font-family: var(--font-heading); color: var(--text-secondary); text-align: center; margin-top: 40px; font-size: 1.1rem;">${emptyMsg}</p>`;
-                return;
-            }
-            
-            el.serviceDigestContent.innerHTML = html;
+            return;
         }
+
+        const cards = matched.map(sec => createDigestSectionCard(sec));
+        setChildren(el.serviceDigestContent, cards);
         el.serviceDigestContent.scrollTop = 0;
     }
 
-    // Markdown-to-HTML parser for Typikon Digest
-    function formatMarkdownHtml(mdText) {
-        if (!mdText) return "";
-        let headerHtml = "";
-        let bodyText = mdText;
-        const h2Index = mdText.indexOf("##");
-        if (h2Index !== -1) {
-            const headerText = mdText.substring(0, h2Index);
-            bodyText = mdText.substring(h2Index);
-            headerHtml = `<div class="digest-header">${formatMarkdownHtmlInner(headerText)}</div>`;
-        }
-        return headerHtml + formatMarkdownHtmlInner(bodyText);
-    }
-
-    function formatMarkdownHtmlInner(mdText) {
-        let html = escapeHtml(mdText);
-        
-        // Restore approved liturgical styling HTML tags after escaping
-        html = html.replace(/&lt;span class=&quot;rubric&quot;&gt;(.*?)&lt;\/span&gt;/gi, '<span class="rubric">$1</span>');
-        html = html.replace(/&lt;span class=&quot;sung-text&quot;&gt;(.*?)&lt;\/span&gt;/gi, '<span class="sung-text">$1</span>');
-        html = html.replace(/&lt;blockquote class=&quot;verse&quot;&gt;(.*?)&lt;\/blockquote&gt;/gi, '<blockquote class="verse">$1</blockquote>');
-        
-        // Restore readings group styling tags after escaping
-        html = html.replace(/&lt;div class=&quot;readings-group&quot;&gt;/gi, '<div class="readings-group">');
-        html = html.replace(/&lt;\/div&gt;/gi, '</div>');
-        html = html.replace(/&lt;span class=&quot;readings-label&quot;&gt;(.*?)&lt;\/span&gt;/gi, '<span class="readings-label">$1</span>');
-        html = html.replace(/&lt;span class=&quot;readings-value&quot;&gt;(.*?)&lt;\/span&gt;/gi, '<span class="readings-value">$1</span>');
-        
-        // Parse citations like [Dolnytsky §12] into superscript elements
-        html = html.replace(/\[([^\]]*?(?:Dolnytsky|Ordo|Typikon|Rubric|Note|Rule|§)[^\]]*?)\]/gi, '<sup class="citation-sup" title="Source Authority: $1">$1</sup>');
-
-        // Parse GitHub-style alert blocks before other markdown replacements
-        html = html.replace(/&gt;\s*\[!NOTE\]\r?\n&gt;\s*\*\*Rubric\*\*:\s*(.*?)(?=\r?\n|$)/g, '<div class="markdown-alert"><div class="markdown-alert-title">✦ Note</div><p><strong>Rubric</strong>: $1</p></div>');
-        
-        // Parse Dolnytsky Synodal Footnote Callouts into dedicated, elegant callout cards
-        html = html.replace(/&gt;\s*💡\s*\*\*Dolnytsky Note\s*\[\^?(\d+)\]\s*\((.*?)\):\*\*\s*([\s\S]*?)(?=(?:\r?\n&gt;|\r?\n\r?\n|$))/gi, function(match, num, cat, text) {
-            const cleanCat = cat.trim();
-            const badgeClass = cleanCat.toLowerCase().includes("parish") ? "badge-parish-custom" : "badge-synodal-alt";
-            return `<div class="synodal-callout"><div class="synodal-callout-header"><span class="synodal-callout-icon">💡</span><span class="synodal-callout-title">Dolnytsky Note <sup class="citation-sup">[^${num}]</sup></span><span class="badge-footnote-category ${badgeClass}">${cleanCat}</span></div><div class="synodal-callout-body">${text.trim()}</div></div>`;
-        });
-
-        // Parse End-of-Digest Footnotes list items into structured cards
-        html = html.replace(/\*\*\[\^?(\d+)\]\s*\((.*?)\s*-\s*(.*?)\):\*\*\s*([^\n\r]+)/gi, function(match, num, cat, part, text) {
-            const cleanCat = cat.trim();
-            const badgeClass = cleanCat.toLowerCase().includes("parish") ? "badge-parish-custom" : "badge-synodal-alt";
-            return `<div class="synodal-footnote-item"><div class="footnote-item-header"><span class="footnote-item-num">[^${num}]</span><span class="badge-footnote-category ${badgeClass}">${cleanCat}</span><span class="footnote-item-part">${part.trim()}</span></div><div class="footnote-item-text">${text.trim()}</div></div>`;
-        });
-        
-        // Headings
-        html = html.replace(/^# (.*?)$/gm, '<h1>$1</h1>');
-        html = html.replace(/^## (.*?)$/gm, '<h2>$1</h2>');
-        html = html.replace(/^### (.*?)$/gm, '<h3>$1</h3>');
-        
-        // Bold
-        html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-        
-        // Italic
-        html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
-        
-        // Blockquotes
-        html = html.replace(/^&gt; (.*?)$/gm, '<blockquote>$1</blockquote>');
-        
-        // Tables
-        let lines = html.split('\n');
-        let inTable = false;
-        for (let i = 0; i < lines.length; i++) {
-            let line = lines[i].trim();
-            if (line.startsWith('|') && line.endsWith('|')) {
-                if (line.includes('---')) {
-                    lines[i] = '';
-                    continue;
-                }
-                let cells = line.split('|').map(c => c.trim()).filter((c, idx, arr) => idx > 0 && idx < arr.length - 1);
-                let rowHtml = cells.map(c => `<td>${c}</td>`).join('');
-                if (!inTable) {
-                    lines[i] = '<table><thead><tr>' + cells.map(c => `<th>${c}</th>`).join('') + '</tr></thead><tbody>';
-                    inTable = true;
-                } else {
-                    lines[i] = `<tr>${rowHtml}</tr>`;
-                }
-            } else {
-                if (inTable) {
-                    lines[i] = '</tbody></table>' + lines[i];
-                    inTable = false;
-                }
-            }
-        }
-        if (inTable) {
-            lines[lines.length - 1] += '</tbody></table>';
-        }
-        
-        // Unordered lists
-        let inList = false;
-        for (let i = 0; i < lines.length; i++) {
-            let line = lines[i].trim();
-            if (line.startsWith('- ') || line.startsWith('* ')) {
-                let content = line.substring(2);
-                if (!inList) {
-                    lines[i] = '<ul><li>' + content + '</li>';
-                    inList = true;
-                } else {
-                    lines[i] = '<li>' + content + '</li>';
-                }
-            } else {
-                if (inList && !line.startsWith('<li>') && !line.startsWith('<ul>')) {
-                    lines[i] = '</ul>' + lines[i];
-                    inList = false;
-                }
-            }
-        }
-        if (inList) {
-            lines[lines.length - 1] += '</ul>';
-        }
-        
-        html = lines.join('\n');
-
-        // Paragraph breaks
-        let paragraphs = html.split('\n\n');
-        html = paragraphs.map(p => {
-            p = p.trim();
-            if (!p) return '';
-            if (p.startsWith('<h') || p.startsWith('<table') || p.startsWith('<ul') || p.startsWith('<block') || p.startsWith('<div')) {
-                return p;
-            }
-            return `<p>${p.replace(/\n/g, '<br>')}</p>`;
-        }).join('');
-        
-        return html;
-    }
-
-    // Resolve date button click
+    // Resolve date button & quick jump clicks
     el.resolveDateBtn.addEventListener("click", () => {
         resolveDate(el.liturgicalDateInput.value);
     });
 
-    // Quick jump date clicks
     el.quickBtns.forEach(btn => {
         btn.addEventListener("click", () => {
             const targetDate = btn.getAttribute("data-date");
@@ -1663,7 +1548,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Run resolution on load
+    // Run initialization & initial resolution
     initSettings();
     initProfiles();
     initReferencePanel();
@@ -1674,15 +1559,13 @@ document.addEventListener("DOMContentLoaded", () => {
        TAB 2: BOOK BROWSER & KEY INSPECTOR
        ========================================================================== */
     async function loadBooks() {
-        el.bookSelect.innerHTML = "<option>Loading books...</option>";
+        setChildren(el.bookSelect, createEl("option", { value: "", text: "Loading books..." }));
         try {
             const response = await fetch(`${API_BASE}/api/books`);
             if (!response.ok) throw new Error("Failed to fetch books list");
             const data = await response.json();
-            
+
             state.booksData = data;
-            
-            // Build index mapping key -> file
             state.keyToFileMap = {};
             data.forEach(book => {
                 book.keys.forEach(kObj => {
@@ -1690,36 +1573,40 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
             });
 
-            // Populate Book Select Dropdown
-            let selectHtml = '<option value="">-- Choose a Liturgical Book --</option>';
+            const opts = [createEl("option", { value: "", text: "-- Choose a Liturgical Book --" })];
             data.forEach(book => {
-                selectHtml += `<option value="${book.filename}">${book.name} (${book.key_count} keys)</option>`;
+                opts.push(createEl("option", {
+                    value: book.filename,
+                    text: `${book.name} (${book.key_count} keys)`
+                }));
             });
-            el.bookSelect.innerHTML = selectHtml;
-
+            setChildren(el.bookSelect, opts);
         } catch (err) {
             console.error("Error loading books: ", err);
-            el.bookSelect.innerHTML = "<option value=''>Error loading books</option>";
+            setChildren(el.bookSelect, createEl("option", { value: "", text: "Error loading books" }));
         }
     }
 
     function renderKeysList() {
         const bookFilename = el.bookSelect.value;
         const searchQuery = el.keySearchInput.value.toLowerCase().trim();
-        
-        el.keyList.innerHTML = "";
+
+        setChildren(el.keyList);
         state.selectedBookFilename = bookFilename;
 
         if (!bookFilename) {
             el.keyCount.textContent = "0";
-            el.keyList.innerHTML = '<li class="placeholder-text" style="padding:20px 0;">Please select a liturgical book above.</li>';
+            setChildren(el.keyList, createEl("li", {
+                className: "placeholder-text",
+                style: { padding: "20px 0" },
+                text: "Please select a liturgical book above."
+            }));
             return;
         }
 
         const book = state.booksData.find(b => b.filename === bookFilename);
         if (!book) return;
 
-        // Filter keys
         const filteredKeys = book.keys.filter(kObj => {
             const matchesKey = kObj.key.toLowerCase().includes(searchQuery);
             const matchesTitle = kObj.title.toLowerCase().includes(searchQuery);
@@ -1727,114 +1614,117 @@ document.addEventListener("DOMContentLoaded", () => {
             return matchesKey || matchesTitle || matchesPreview;
         });
 
-        el.keyCount.textContent = filteredKeys.length;
+        el.keyCount.textContent = String(filteredKeys.length);
 
         if (filteredKeys.length === 0) {
-            el.keyList.innerHTML = '<li class="placeholder-text" style="padding:20px 0;">No matching keys found.</li>';
+            setChildren(el.keyList, createEl("li", {
+                className: "placeholder-text",
+                style: { padding: "20px 0" },
+                text: "No matching keys found."
+            }));
             return;
         }
 
-        let listHtml = "";
-        filteredKeys.forEach(kObj => {
-            const isActive = state.selectedKey === kObj.key ? "active" : "";
-            listHtml += `
-                <li class="key-item ${isActive}" data-key="${kObj.key}">
-                    <div class="key-item-name">${escapeHtml(kObj.key)}</div>
-                    <div class="key-item-preview">${escapeHtml(kObj.preview)}</div>
-                </li>
-            `;
+        const items = filteredKeys.map(kObj => {
+            const isActive = state.selectedKey === kObj.key;
+            const li = createEl("li", {
+                className: `key-item${isActive ? " active" : ""}`,
+                attrs: { "data-key": kObj.key }
+            },
+                createEl("div", { className: "key-item-name", text: kObj.key }),
+                createEl("div", { className: "key-item-preview", text: kObj.preview })
+            );
+            li.addEventListener("click", () => selectKey(kObj.key));
+            return li;
         });
-        el.keyList.innerHTML = listHtml;
+        setChildren(el.keyList, items);
+    }
 
-        // Attach click listeners to key items
-        el.keyList.querySelectorAll(".key-item").forEach(item => {
-            item.addEventListener("click", () => {
-                const key = item.getAttribute("data-key");
-                selectKey(key);
-            });
-        });
+    function buildRubricsBadgesNode(rubrics) {
+        if (!rubrics || rubrics.length === 0) return null;
+        return createEl("div", {
+            style: { marginBottom: "12px", display: "flex", flexWrap: "wrap", gap: "6px" }
+        }, rubrics.map(rubric => createEl("span", {
+            className: "badge",
+            style: {
+                fontSize: "0.7rem",
+                borderColor: "var(--rubric-color)",
+                color: "var(--rubric-color)",
+                background: "rgba(144,0,0,0.05)",
+                textTransform: "none"
+            },
+            text: String(rubric)
+        })));
+    }
+
+    function buildDiffPaneNodes(entry, diffFrag) {
+        const nodes = [];
+        const rubricsNode = buildRubricsBadgesNode(entry._rubrics);
+        if (rubricsNode) nodes.push(rubricsNode);
+        if (entry.title) {
+            nodes.push(createEl("div", {
+                className: "title-medium",
+                style: { textAlign: "left", marginTop: "0" },
+                text: entry.title
+            }));
+        }
+        if (entry.verse) {
+            nodes.push(createEl("div", {
+                style: { fontSize: "0.95rem", fontStyle: "italic", marginBottom: "12px" },
+                text: entry.verse
+            }));
+        }
+        nodes.push(createEl("div", null, diffFrag));
+        if (entry.source) {
+            nodes.push(createEl("div", {
+                style: { fontSize: "0.8rem", color: "var(--text-muted)", marginTop: "16px", fontFamily: "var(--font-ui)" },
+                text: `Source: ${entry.source}`
+            }));
+        }
+        return nodes;
     }
 
     async function selectKey(key) {
         state.selectedKey = key;
-        
-        // Highlight active item in sidebar list
+
         el.keyList.querySelectorAll(".key-item").forEach(item => {
-            if (item.getAttribute("data-key") === key) {
-                item.classList.add("active");
-            } else {
-                item.classList.remove("active");
-            }
+            item.classList.toggle("active", item.getAttribute("data-key") === key);
         });
 
         el.viewerBookBadge.textContent = "Loading...";
         el.viewerKeyId.textContent = key;
-        el.diffOriginalContent.innerHTML = '<div class="spinner"></div>';
-        el.diffStandardizedContent.innerHTML = '<div class="spinner"></div>';
-        
+        setChildren(el.diffOriginalContent, createEl("div", { className: "spinner" }));
+        setChildren(el.diffStandardizedContent, createEl("div", { className: "spinner" }));
+
         try {
-            const response = await fetch(`${API_BASE}/api/text?key=${key}`);
+            const response = await fetch(`${API_BASE}/api/text?key=${encodeURIComponent(key)}`);
             if (!response.ok) throw new Error(`HTTP error ${response.status}`);
             const data = await response.json();
 
             el.viewerBookBadge.textContent = data.filename;
-            
-            const orig = data.original;
-            const std = data.standardized;
-            
+
+            const orig = data.original || {};
+            const std = data.standardized || {};
             state.currentRawKeyData = std;
 
-            // Compute side-by-side diff using word diff helper
-            const diffResult = diffWords(orig.content || "", std.content || "");
-            
-            // Format rubrics display
-            const origRubrics = formatRubricsBadge(orig._rubrics);
-            const stdRubrics = formatRubricsBadge(std._rubrics);
+            const diffResult = diffWordsNodes(orig.content || "", std.content || "");
+            setChildren(el.diffOriginalContent, buildDiffPaneNodes(orig, diffResult.oldFrag));
+            setChildren(el.diffStandardizedContent, buildDiffPaneNodes(std, diffResult.newFrag));
 
-            el.diffOriginalContent.innerHTML = `
-                ${origRubrics}
-                ${orig.title ? `<div class="title-medium" style="text-align:left; margin-top:0;">${escapeHtml(orig.title)}</div>` : ""}
-                ${orig.verse ? `<div style="font-size:0.95rem; font-style:italic; margin-bottom:12px;">${escapeHtml(orig.verse)}</div>` : ""}
-                <div>${diffResult.oldHtml}</div>
-                ${orig.source ? `<div style="font-size:0.8rem; color:var(--text-muted); margin-top:16px; font-family:var(--font-ui);">Source: ${escapeHtml(orig.source)}</div>` : ""}
-            `;
-
-            el.diffStandardizedContent.innerHTML = `
-                ${stdRubrics}
-                ${std.title ? `<div class="title-medium" style="text-align:left; margin-top:0;">${escapeHtml(std.title)}</div>` : ""}
-                ${std.verse ? `<div style="font-size:0.95rem; font-style:italic; margin-bottom:12px;">${escapeHtml(std.verse)}</div>` : ""}
-                <div>${diffResult.newHtml}</div>
-                ${std.source ? `<div style="font-size:0.8rem; color:var(--text-muted); margin-top:16px; font-family:var(--font-ui);">Source: ${escapeHtml(std.source)}</div>` : ""}
-            `;
-
-            // Setup clean text cache
             state.currentCleanKeyData = std.content || "";
-
         } catch (err) {
             console.error("Error loading key content: ", err);
-            el.diffOriginalContent.innerHTML = `<p class="placeholder-text" style="color:var(--rubric-color);">Failed to load draft content.</p>`;
-            el.diffStandardizedContent.innerHTML = `<p class="placeholder-text" style="color:var(--rubric-color);">Failed to load standardized content.</p>`;
+            renderPlaceholder(el.diffOriginalContent, "Failed to load draft content.", { color: "var(--rubric-color)" });
+            renderPlaceholder(el.diffStandardizedContent, "Failed to load standardized content.", { color: "var(--rubric-color)" });
             el.viewerBookBadge.textContent = "Error";
         }
     }
 
-    function formatRubricsBadge(rubrics) {
-        if (!rubrics || rubrics.length === 0) return "";
-        let html = '<div style="margin-bottom: 12px; display:flex; flex-wrap:wrap; gap:6px;">';
-        rubrics.forEach(rubric => {
-            html += `<span class="badge" style="font-size:0.7rem; border-color:var(--rubric-color); color:var(--rubric-color); background:rgba(144,0,0,0.05); text-transform:none;">${escapeHtml(rubric)}</span>`;
-        });
-        html += '</div>';
-        return html;
-    }
-
-    // Select book dropdown change listener
     el.bookSelect.addEventListener("change", () => {
         state.selectedKey = "";
         renderKeysList();
     });
 
-    // Search query key listener with debounce
     let searchTimeout;
     el.keySearchInput.addEventListener("input", () => {
         clearTimeout(searchTimeout);
@@ -1843,11 +1733,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 300);
     });
 
-    // Copy viewer buttons
     el.copyRawBtn.addEventListener("click", () => {
         if (!state.currentRawKeyData) return;
-        const rawJson = JSON.stringify(state.currentRawKeyData, null, 2);
-        copyTextToClipboard(rawJson, "Raw JSON object copied!");
+        copyTextToClipboard(JSON.stringify(state.currentRawKeyData, null, 2), "Raw JSON object copied!");
     });
 
     el.copyCleanBtn.addEventListener("click", () => {
@@ -1856,183 +1744,202 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     /* ==========================================================================
-       LCS WORD-LEVEL DIFFERENCE ALGORITHM
+       DECLARATIVE LCS WORD-LEVEL DIFFERENCE ALGORITHM
        ========================================================================== */
-    function diffWords(oldStr, newStr) {
-        if (!oldStr && !newStr) return { oldHtml: "", newHtml: "" };
-        if (!oldStr) return { oldHtml: "", newHtml: `<ins>${escapeHtml(newStr)}</ins>` };
-        if (!newStr) return { oldHtml: `<del>${escapeHtml(oldStr)}</del>`, newHtml: "" };
+    function appendTextWithBreaks(frag, text, wrapperTag) {
+        const lines = String(text).split("\n");
+        lines.forEach((seg, idx) => {
+            if (seg.length > 0) {
+                if (wrapperTag) {
+                    frag.appendChild(createEl(wrapperTag, { text: seg }));
+                } else {
+                    frag.appendChild(document.createTextNode(seg));
+                }
+            }
+            if (idx < lines.length - 1) {
+                frag.appendChild(document.createElement("br"));
+            }
+        });
+    }
 
-        // Split strings by whitespace tokens, preserving spacing
+    function diffWordsNodes(oldStr, newStr) {
+        const oldFrag = document.createDocumentFragment();
+        const newFrag = document.createDocumentFragment();
+        if (!oldStr && !newStr) return { oldFrag, newFrag };
+        if (!oldStr) {
+            appendTextWithBreaks(newFrag, newStr, "ins");
+            return { oldFrag, newFrag };
+        }
+        if (!newStr) {
+            appendTextWithBreaks(oldFrag, oldStr, "del");
+            return { oldFrag, newFrag };
+        }
+
         const oldWords = oldStr.split(/(\s+)/);
         const newWords = newStr.split(/(\s+)/);
-
-        // DP LCS alignment matrix
         const dp = Array(oldWords.length + 1).fill(null).map(() => Array(newWords.length + 1).fill(0));
-        
+
         for (let i = 1; i <= oldWords.length; i++) {
             for (let j = 1; j <= newWords.length; j++) {
-                if (oldWords[i-1] === newWords[j-1]) {
-                    dp[i][j] = dp[i-1][j-1] + 1;
+                if (oldWords[i - 1] === newWords[j - 1]) {
+                    dp[i][j] = dp[i - 1][j - 1] + 1;
                 } else {
-                    dp[i][j] = Math.max(dp[i-1][j], dp[i][j-1]);
+                    dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
                 }
             }
         }
 
-        // Backtrack and compile diff
         let i = oldWords.length;
         let j = newWords.length;
-        const diffOld = [];
-        const diffNew = [];
+        const oldTokens = [];
+        const newTokens = [];
 
         while (i > 0 || j > 0) {
-            if (i > 0 && j > 0 && oldWords[i-1] === newWords[j-1]) {
-                const escaped = escapeHtml(oldWords[i-1]);
-                diffOld.unshift(escaped);
-                diffNew.unshift(escaped);
+            if (i > 0 && j > 0 && oldWords[i - 1] === newWords[j - 1]) {
+                oldTokens.unshift({ text: oldWords[i - 1], tag: null });
+                newTokens.unshift({ text: oldWords[i - 1], tag: null });
                 i--;
                 j--;
-            } else if (j > 0 && (i === 0 || dp[i][j-1] >= dp[i-1][j])) {
-                // Insertions in newWords
-                // If it is just whitespace, don't mark as green tags
-                const word = newWords[j-1];
-                if (word.trim() === "") {
-                    diffNew.unshift(escapeHtml(word));
-                } else {
-                    diffNew.unshift("<ins>" + escapeHtml(word) + "</ins>");
-                }
+            } else if (j > 0 && (i === 0 || dp[i][j - 1] >= dp[i - 1][j])) {
+                const word = newWords[j - 1];
+                newTokens.unshift({ text: word, tag: word.trim() === "" ? null : "ins" });
                 j--;
-            } else if (i > 0 && (j === 0 || dp[i][j-1] < dp[i-1][j])) {
-                // Deletions in oldWords
-                const word = oldWords[i-1];
-                if (word.trim() === "") {
-                    diffOld.unshift(escapeHtml(word));
-                } else {
-                    diffOld.unshift("<del>" + escapeHtml(word) + "</del>");
-                }
+            } else if (i > 0 && (j === 0 || dp[i][j - 1] < dp[i - 1][j])) {
+                const word = oldWords[i - 1];
+                oldTokens.unshift({ text: word, tag: word.trim() === "" ? null : "del" });
                 i--;
             }
         }
 
-        // Wrap newlines with break elements for proper rendering in diff block
-        const cleanOld = diffOld.join('').replace(/\n/g, '<br>');
-        const cleanNew = diffNew.join('').replace(/\n/g, '<br>');
-
-        return {
-            oldHtml: cleanOld,
-            newHtml: cleanNew
-        };
+        oldTokens.forEach(tok => appendTextWithBreaks(oldFrag, tok.text, tok.tag));
+        newTokens.forEach(tok => appendTextWithBreaks(newFrag, tok.text, tok.tag));
+        return { oldFrag, newFrag };
     }
 
     /* ==========================================================================
        TAB 3: LINGUISTIC AUDITOR (LINTER)
        ========================================================================== */
     async function loadLinterReport() {
-        el.linterFileList.innerHTML = '<li><div class="spinner"></div></li>';
-        el.linterIssueDetails.innerHTML = '<p class="placeholder-text">Loading linter report database...</p>';
-        
+        setChildren(el.linterFileList, createEl("li", null, createEl("div", { className: "spinner" })));
+        renderPlaceholder(el.linterIssueDetails, "Loading linter report database...");
+
         try {
             const response = await fetch(`${API_BASE}/api/lint`);
             if (!response.ok) throw new Error("Failed to fetch linter report");
             const data = await response.json();
-            
-            state.linterReport = data;
-            
-            // Populate stats row
-            el.statTotal.textContent = data.summary.total_issues;
-            el.statTerminology.textContent = data.summary.total_terminology_issues;
-            el.statPronoun.textContent = data.summary.total_pronoun_issues;
-            el.statHieratic.textContent = data.summary.total_hieratic_issues;
-            
-            renderLinterFileList();
 
+            state.linterReport = data;
+            el.statTotal.textContent = String(data.summary.total_issues);
+            el.statTerminology.textContent = String(data.summary.total_terminology_issues);
+            el.statPronoun.textContent = String(data.summary.total_pronoun_issues);
+            el.statHieratic.textContent = String(data.summary.total_hieratic_issues);
+
+            renderLinterFileList();
         } catch (err) {
             console.error("Error loading linter report: ", err);
-            el.linterFileList.innerHTML = '<li class="placeholder-text" style="color:var(--rubric-color);">Error loading report.</li>';
-            el.linterIssueDetails.innerHTML = '<p class="placeholder-text" style="color:var(--rubric-color);">Failed to load linguistic deviations from backend.</p>';
+            setChildren(el.linterFileList, createEl("li", {
+                className: "placeholder-text",
+                style: { color: "var(--rubric-color)" },
+                text: "Error loading report."
+            }));
+            renderPlaceholder(el.linterIssueDetails, "Failed to load linguistic deviations from backend.", { color: "var(--rubric-color)" });
         }
     }
 
     function renderLinterFileList() {
-        let html = "";
-        const filesObj = state.linterReport.files;
-        
-        Object.keys(filesObj).forEach(filename => {
+        const filesObj = state.linterReport.files || {};
+        const items = Object.keys(filesObj).map(filename => {
             const fileIssues = filesObj[filename];
-            const issueCount = 
+            const issueCount =
                 (fileIssues.terminology ? fileIssues.terminology.length : 0) +
                 (fileIssues.pronoun ? fileIssues.pronoun.length : 0) +
                 (fileIssues.hieratic ? fileIssues.hieratic.length : 0) +
                 (fileIssues.typography ? fileIssues.typography.length : 0);
-            
-            const badgeClass = issueCount > 0 ? "has-errors" : "clean";
-            const isActive = state.activeLinterFile === filename ? "active" : "";
-            
-            html += `
-                <li class="linter-file-item ${isActive}" data-file="${filename}">
-                    <span class="linter-file-name">${escapeHtml(filename)}</span>
-                    <span class="linter-file-badge ${badgeClass}">${issueCount}</span>
-                </li>
-            `;
-        });
-        
-        el.linterFileList.innerHTML = html;
 
-        // Attach click listeners
-        el.linterFileList.querySelectorAll(".linter-file-item").forEach(item => {
-            item.addEventListener("click", () => {
-                const filename = item.getAttribute("data-file");
-                selectLinterFile(filename);
-            });
+            const badgeClass = issueCount > 0 ? "has-errors" : "clean";
+            const isActive = state.activeLinterFile === filename;
+
+            const li = createEl("li", {
+                className: `linter-file-item${isActive ? " active" : ""}`,
+                attrs: { "data-file": filename }
+            },
+                createEl("span", { className: "linter-file-name", text: filename }),
+                createEl("span", { className: `linter-file-badge ${badgeClass}`, text: String(issueCount) })
+            );
+            li.addEventListener("click", () => selectLinterFile(filename));
+            return li;
         });
+
+        setChildren(el.linterFileList, items);
+    }
+
+    function buildHighlightedSnippetNode(snippet, pronoun) {
+        const box = createEl("div", { className: "issue-ctx-box" });
+        if (!pronoun) {
+            box.textContent = snippet;
+            return box;
+        }
+        const escapedPronoun = String(pronoun).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const reg = new RegExp(`(\\b${escapedPronoun}\\b)`, "gi");
+        const parts = String(snippet).split(reg);
+        parts.forEach((part, idx) => {
+            if (!part) return;
+            if (idx % 2 === 1) {
+                box.appendChild(createEl("del", {
+                    style: { textDecoration: "none", fontWeight: "bold" },
+                    text: part
+                }));
+            } else {
+                box.appendChild(document.createTextNode(part));
+            }
+        });
+        return box;
     }
 
     function selectLinterFile(filename) {
         state.activeLinterFile = filename;
-        
+
         el.linterFileList.querySelectorAll(".linter-file-item").forEach(item => {
-            if (item.getAttribute("data-file") === filename) {
-                item.classList.add("active");
-            } else {
-                item.classList.remove("active");
-            }
+            item.classList.toggle("active", item.getAttribute("data-file") === filename);
         });
 
-        const fileIssues = state.linterReport.files[filename];
-        let html = "";
-        let issueIdx = 0;
+        const fileIssues = state.linterReport.files[filename] || {};
+        const issueNodes = [];
 
-        // Helper to compile lists of issues
         const addIssues = (issuesArray, type) => {
             if (!issuesArray || issuesArray.length === 0) return;
-            
             issuesArray.forEach(issue => {
-                issueIdx++;
-                
-                // Diff details or snippet preview
-                let snippetHtml = "";
-                if (issue.snippet) {
-                    // Highlight the pronoun or match if possible
-                    let cleanSnippet = escapeHtml(issue.snippet);
-                    if (issue.pronoun) {
-                        const reg = new RegExp(`\\b(${issue.pronoun})\\b`, 'gi');
-                        cleanSnippet = cleanSnippet.replace(reg, '<del style="text-decoration:none; font-weight:bold;">$1</del>');
-                    }
-                    snippetHtml = `<div class="issue-ctx-box">${cleanSnippet}</div>`;
-                }
-                
-                html += `
-                    <div class="issue-item">
-                        <div class="issue-header-row">
-                            <span class="issue-key" data-key="${issue.key}" data-file="${filename}">${escapeHtml(issue.key)}</span>
-                            <span class="issue-type-badge">${escapeHtml(type)}</span>
-                        </div>
-                        <div class="issue-description">${escapeHtml(issue.message || "Linguistic deviation detected.")}</div>
-                        ${snippetHtml}
-                        ${issue.confidence ? `<div style="font-size:0.75rem; color:var(--text-muted); font-style:italic;">Confidence: ${escapeHtml(issue.confidence)}</div>` : ""}
-                    </div>
-                `;
+                const keySpan = createEl("span", {
+                    className: "issue-key",
+                    attrs: { "data-key": issue.key, "data-file": filename },
+                    text: issue.key
+                });
+                keySpan.addEventListener("click", () => {
+                    jumpToKeyInBrowser(filename, issue.key);
+                });
+
+                const snippetNode = issue.snippet
+                    ? buildHighlightedSnippetNode(issue.snippet, issue.pronoun)
+                    : null;
+                const confNode = issue.confidence
+                    ? createEl("div", {
+                        style: { fontSize: "0.75rem", color: "var(--text-muted)", fontStyle: "italic" },
+                        text: `Confidence: ${issue.confidence}`
+                    })
+                    : null;
+
+                issueNodes.push(createEl("div", { className: "issue-item" },
+                    createEl("div", { className: "issue-header-row" },
+                        keySpan,
+                        createEl("span", { className: "issue-type-badge", text: type })
+                    ),
+                    createEl("div", {
+                        className: "issue-description",
+                        text: issue.message || "Linguistic deviation detected."
+                    }),
+                    snippetNode,
+                    confNode
+                ));
             });
         };
 
@@ -2041,64 +1948,40 @@ document.addEventListener("DOMContentLoaded", () => {
         addIssues(fileIssues.hieratic, "Holy Object");
         addIssues(fileIssues.typography, "Typography");
 
-        if (issueIdx === 0) {
-            el.linterIssueDetails.innerHTML = '<p class="placeholder-text" style="color:var(--status-ok-text);">✓ This database file contains zero deviations! Completely compliant.</p>';
+        if (issueNodes.length === 0) {
+            renderPlaceholder(
+                el.linterIssueDetails,
+                "✓ This database file contains zero deviations! Completely compliant.",
+                { color: "var(--status-ok-text)" }
+            );
             return;
         }
 
-        el.linterIssueDetails.innerHTML = html;
-
-        // Attach jump to browser clicks
-        el.linterIssueDetails.querySelectorAll(".issue-key").forEach(item => {
-            item.addEventListener("click", () => {
-                const key = item.getAttribute("data-key");
-                const file = item.getAttribute("data-file");
-                jumpToKeyInBrowser(file, key);
-            });
-        });
+        setChildren(el.linterIssueDetails, issueNodes);
     }
 
     function jumpToKeyInBrowser(filename, key) {
-        // 1. Switch to Browser Tab
         switchTab("tab-browser");
-        
-        // 2. Select the file/book in dropdown
         el.bookSelect.value = filename;
         state.selectedBookFilename = filename;
         state.selectedKey = key;
-        
-        // 3. Clear search query to ensure key is visible
         el.keySearchInput.value = "";
-        
-        // 4. Render key list and select key
         renderKeysList();
         selectKey(key);
 
-        // 5. Scroll key list to show the selected active item
         setTimeout(() => {
             const activeItem = el.keyList.querySelector(".key-item.active");
             if (activeItem) {
-                activeItem.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                activeItem.scrollIntoView({ behavior: "smooth", block: "center" });
             }
         }, 100);
-        
+
         showToast(`Jumped to browser for key: ${key}`);
     }
 
     /* ==========================================================================
-       HTML ESCAPING HELPER
+       RECENSION & CALENDAR REGIME TOOLBAR CONTROLS
        ========================================================================== */
-    function escapeHtml(text) {
-        if (!text) return "";
-        return text
-            .toString()
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;")
-            .replace(/'/g, "&#039;");
-    }
-
     function updateRecensionBadge() {
         const badge = document.querySelector(".recension-badge");
         if (!badge) return;
@@ -2122,6 +2005,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const optVersion = document.getElementById("opt-version");
         const lblBookletRecension = document.getElementById("lbl-booklet-recension");
         if (optVersion) optVersion.value = state.version;
+        if (el.calendarRegimeSelect) el.calendarRegimeSelect.value = state.calendarRegime;
         if (el.bookletRecensionSelect) {
             el.bookletRecensionSelect.value = state.version;
             el.bookletRecensionSelect.classList.toggle("hidden", state.splitRecensions);
@@ -2194,6 +2078,16 @@ document.addEventListener("DOMContentLoaded", () => {
         saveRadioSetting("opt-paschalion", "paschalion", "cantor-opt-paschalion");
         saveRadioSetting("opt-digest-mode", "digestMode", "cantor-opt-digest-mode");
 
+        if (el.calendarRegimeSelect) {
+            el.calendarRegimeSelect.addEventListener("change", (e) => {
+                state.calendarRegime = e.target.value || "typikon_2010";
+                localStorage.setItem("cantor-opt-calendar-regime", state.calendarRegime);
+                if (state.selectedDate) {
+                    resolveDate(state.selectedDate);
+                }
+            });
+        }
+
         if (optVersion) {
             optVersion.addEventListener("change", (e) => {
                 state.version = e.target.value;
@@ -2209,7 +2103,6 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         }
 
-        // Center Panel Toolbar Recension Hot-Swap Bindings
         if (el.bookletRecensionSelect) {
             el.bookletRecensionSelect.addEventListener("change", (e) => {
                 state.version = e.target.value;
@@ -2282,7 +2175,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
                 state.templeFeast = val;
                 localStorage.setItem("cantor-opt-temple-feast", val);
-                
+
                 if (val.length === 5 || val.length === 0) {
                     if (state.selectedDate) {
                         resolveDate(state.selectedDate);
@@ -2306,14 +2199,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 state.devMode = e.target.checked;
                 localStorage.setItem("cantor-opt-dev-mode", e.target.checked);
                 document.body.classList.toggle("dev-mode-active", e.target.checked);
-                
+
                 if (!state.devMode && state.activeTab === "linter") {
                     switchTab("tab-calendar");
                 }
             });
         }
 
-        // Parish & Temple Customizer Controls
         const optEparchyPreset = document.getElementById("opt-eparchy-preset");
         const optTempleType = document.getElementById("opt-temple-type");
         const optTempleName = document.getElementById("opt-temple-name");
@@ -2433,25 +2325,28 @@ document.addEventListener("DOMContentLoaded", () => {
     /* ==========================================================================
        ROADMAP & HEALTH EXPLORER
        ========================================================================== */
+    let feastSelectBound = false;
+
     async function loadRoadmapData() {
         const wingsContainer = document.getElementById("wings-progress-container");
         const matrixContainer = document.getElementById("matrix-grid-container");
         const gatesContainer = document.getElementById("gates-table-body");
         const gapsContainer = document.getElementById("gaps-list-container");
         const timelineContainer = document.getElementById("feast-timeline-container");
-        
+
         if (!wingsContainer || !matrixContainer || !gatesContainer || !gapsContainer || !timelineContainer) {
             return;
         }
 
-        wingsContainer.innerHTML = "<p class='placeholder-text'>Loading wings progress...</p>";
-        timelineContainer.innerHTML = "<p class='placeholder-text'>Loading feast timeline...</p>";
+        renderPlaceholder(wingsContainer, "Loading wings progress...");
+        renderPlaceholder(timelineContainer, "Loading feast timeline...");
 
         try {
             const currentYear = state.selectedDate ? new Date(state.selectedDate).getFullYear() : new Date().getFullYear();
             const params = new URLSearchParams({
                 year: currentYear,
                 paschalion: state.paschalion,
+                calendar_regime: state.calendarRegime,
                 version: state.version,
                 calendar_source: state.calendarSource,
                 temple_feast: state.templeFeast
@@ -2463,39 +2358,34 @@ document.addEventListener("DOMContentLoaded", () => {
             const data = await response.json();
             state.roadmapData = data;
 
-            wingsContainer.innerHTML = "";
-            Object.entries(data.wings).forEach(([wing, percent]) => {
+            const wingNodes = Object.entries(data.wings || {}).map(([wing, percent]) => {
                 const wingLabel = wing.charAt(0).toUpperCase() + wing.slice(1);
-                wingsContainer.innerHTML += `
-                    <div class="wing-progress-item">
-                        <div class="wing-progress-label">
-                            <span>${wingLabel} Wing</span>
-                            <span class="percentage">${percent}%</span>
-                        </div>
-                        <div class="progress-bar-bg">
-                            <div class="progress-bar-fill" style="width: ${percent}%;"></div>
-                        </div>
-                    </div>
-                `;
+                return createEl("div", { className: "wing-progress-item" },
+                    createEl("div", { className: "wing-progress-label" },
+                        createEl("span", { text: `${wingLabel} Wing` }),
+                        createEl("span", { className: "percentage", text: `${percent}%` })
+                    ),
+                    createEl("div", { className: "progress-bar-bg" },
+                        createEl("div", { className: "progress-bar-fill", style: { width: `${percent}%` } })
+                    )
+                );
             });
+            setChildren(wingsContainer, wingNodes);
 
-            matrixContainer.innerHTML = "";
-            Object.entries(data.variant_matrix).forEach(([variant, status]) => {
+            const matrixNodes = Object.entries(data.variant_matrix || {}).map(([variant, status]) => {
                 const prettyName = variant.split("_").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
                 let statusClass = "status-incomplete";
                 if (status === "completed") statusClass = "status-success";
                 else if (status === "stubbed") statusClass = "status-warning";
-                
-                matrixContainer.innerHTML += `
-                    <div class="matrix-card-item ${statusClass}">
-                        <div class="matrix-name">${prettyName}</div>
-                        <span class="status-badge">${status.toUpperCase()}</span>
-                    </div>
-                `;
-            });
 
-            gatesContainer.innerHTML = "";
-            data.matins_gates.forEach(gate => {
+                return createEl("div", { className: `matrix-card-item ${statusClass}` },
+                    createEl("div", { className: "matrix-name", text: prettyName }),
+                    createEl("span", { className: "status-badge", text: String(status).toUpperCase() })
+                );
+            });
+            setChildren(matrixContainer, matrixNodes);
+
+            const gateRows = (data.matins_gates || []).map(gate => {
                 let statusClass = "status-incomplete";
                 let icon = "❌";
                 if (gate.status === "completed") {
@@ -2505,28 +2395,25 @@ document.addEventListener("DOMContentLoaded", () => {
                     statusClass = "gate-warning";
                     icon = "⚠️";
                 }
-                
-                gatesContainer.innerHTML += `
-                    <tr class="${statusClass}">
-                        <td>Gate ${gate.gate}</td>
-                        <td>${gate.name}</td>
-                        <td><span class="status-text">${icon} ${gate.status.toUpperCase()}</span></td>
-                    </tr>
-                `;
+                return createEl("tr", { className: statusClass },
+                    createEl("td", { text: `Gate ${gate.gate}` }),
+                    createEl("td", { text: gate.name }),
+                    createEl("td", null,
+                        createEl("span", { className: "status-text", text: `${icon} ${String(gate.status).toUpperCase()}` })
+                    )
+                );
             });
+            setChildren(gatesContainer, gateRows);
 
-            gapsContainer.innerHTML = "";
-            data.unresolved_gaps.forEach(gap => {
-                gapsContainer.innerHTML += `
-                    <div class="gap-item alert-warning">
-                        <span class="gap-icon">⚠️</span>
-                        <span class="gap-text">${gap}</span>
-                    </div>
-                `;
-            });
+            const gapNodes = (data.unresolved_gaps || []).map(gap => createEl("div", { className: "gap-item alert-warning" },
+                createEl("span", { className: "gap-icon", text: "⚠️" }),
+                createEl("span", { className: "gap-text", text: String(gap) })
+            ));
+            setChildren(gapsContainer, gapNodes);
 
             const feastSelect = document.getElementById("feast-cycle-select");
-            if (feastSelect) {
+            if (feastSelect && !feastSelectBound) {
+                feastSelectBound = true;
                 feastSelect.addEventListener("change", () => {
                     state.activeFeastDayIndex = null;
                     renderFeastTimeline();
@@ -2535,10 +2422,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             renderFeastTimeline();
             await loadSeasonalRepertoires();
-
         } catch (err) {
             console.error("Error loading roadmap: ", err);
-            wingsContainer.innerHTML = `<p class="placeholder-text" style="color: var(--rubric-color);">Error loading: ${err.message}</p>`;
+            renderPlaceholder(wingsContainer, `Error loading: ${err.message}`, { color: "var(--rubric-color)" });
         }
     }
 
@@ -2552,14 +2438,14 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!container) return;
 
         if (!state.repertoiresCatalog) {
-            container.innerHTML = "<p class='placeholder-text'>Loading seasonal chant repertoires...</p>";
+            renderPlaceholder(container, "Loading seasonal chant repertoires...");
             try {
                 const res = await fetch(`${API_BASE}/api/repertoires`);
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 state.repertoiresCatalog = await res.json();
             } catch (err) {
                 console.error("Error loading seasonal repertoires:", err);
-                container.innerHTML = `<p class="placeholder-text" style="color: var(--rubric-color);">Error loading seasonal repertoires: ${escapeHtml(err.message)}</p>`;
+                renderPlaceholder(container, `Error loading seasonal repertoires: ${err.message}`, { color: "var(--rubric-color)" });
                 return;
             }
         }
@@ -2602,21 +2488,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const selectedCycle = cycleSelect.value;
         const previousPhase = phaseSelect.value;
-        let html = `<option value="ALL">All Phases (1–6)</option>`;
+        const opts = [createEl("option", { value: "ALL", text: "All Phases (1–6)" })];
 
         if (selectedCycle !== "ALL") {
             const cycleObj = (state.repertoiresCatalog.cycles || []).find(c => c.cycle_id === selectedCycle);
             if (cycleObj && Array.isArray(cycleObj.phases)) {
                 cycleObj.phases.forEach(p => {
-                    html += `<option value="${p.phase}">Phase ${p.phase} — ${escapeHtml(p.phase_name)} (${p.item_count})</option>`;
+                    opts.push(createEl("option", {
+                        value: String(p.phase),
+                        text: `Phase ${p.phase} — ${p.phase_name} (${p.item_count})`
+                    }));
                 });
             }
         } else {
             for (let p = 1; p <= 6; p++) {
-                html += `<option value="${p}">Phase ${p}</option>`;
+                opts.push(createEl("option", { value: String(p), text: `Phase ${p}` }));
             }
         }
-        phaseSelect.innerHTML = html;
+        setChildren(phaseSelect, opts);
         if ([...phaseSelect.options].some(o => o.value === previousPhase)) {
             phaseSelect.value = previousPhase;
         } else {
@@ -2658,116 +2547,129 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         if (summaryBadges) {
-            summaryBadges.innerHTML = `
-                <span class="badge-tone">${matchedItems.length} / ${state.repertoiresCatalog.total_canonical_items || 140} Chants Shown</span>
-                <span class="badge-eothinon">${state.repertoiresCatalog.total_cycles || 5} Cycles (30 Phases)</span>
-            `;
+            setChildren(
+                summaryBadges,
+                createEl("span", {
+                    className: "badge-tone",
+                    text: `${matchedItems.length} / ${state.repertoiresCatalog.total_canonical_items || 140} Chants Shown`
+                }),
+                createEl("span", {
+                    className: "badge-eothinon",
+                    text: `${state.repertoiresCatalog.total_cycles || 5} Cycles (30 Phases)`
+                })
+            );
         }
 
         if (matchedItems.length === 0) {
-            container.innerHTML = "<p class='placeholder-text'>No seasonal chants match the current filter criteria.</p>";
+            renderPlaceholder(container, "No seasonal chants match the current filter criteria.");
             return;
         }
 
-        let html = "";
-        matchedItems.forEach((item, idx) => {
-            const openAttr = idx === 0 && matchedItems.length <= 8 ? " open" : "";
-            const titleEn = escapeHtml(item.title_en || item.id);
-            const titleCyr = escapeHtml(item.title_cyr || "");
-            const genre = escapeHtml(item.genre || "Chant");
-            const tone = escapeHtml(item.tone || "");
-            const station = escapeHtml(item.station || "");
-            const phaseName = escapeHtml(item.phase_name || `Phase ${item.phase}`);
-            const whyPicked = escapeHtml(item.why_picked || "");
-            const typikonRubrics = escapeHtml(item.typikon_rubrics || "");
-            const primaryExemplar = escapeHtml(item.primary_exemplar || "");
-            const parallelWitnesses = escapeHtml(item.parallel_witnesses || "");
-            const printBenchmarks = escapeHtml(item.print_benchmarks || "");
-            const discography = escapeHtml(item.discography_and_scores || "");
-            const epistemicBadge = escapeHtml(item.epistemic_badge || "");
+        const cards = matchedItems.map((item, idx) => {
+            const isOpen = idx === 0 && matchedItems.length <= 8;
+            const phaseName = item.phase_name || `Phase ${item.phase}`;
 
-            html += `
-                <details class="repertoire-item-card"${openAttr}>
-                    <summary class="repertoire-item-summary">
-                        <div class="repertoire-item-title-block">
-                            <span class="badge-rank rank-major">${escapeHtml(item.id)}</span>
-                            <span>${titleEn}</span>
-                            ${titleCyr ? `<span class="repertoire-item-cyr">(${titleCyr})</span>` : ""}
-                        </div>
-                        <div class="repertoire-item-meta-badges">
-                            <span class="badge badge-category">${genre}</span>
-                            ${tone ? `<span class="badge-tone">${tone}</span>` : ""}
-                            <span class="badge-eothinon">Phase ${item.phase}</span>
-                        </div>
-                    </summary>
-                    <div class="repertoire-item-body">
-                        <div><strong>Liturgical Station:</strong> ${station} &mdash; <em>${phaseName}</em></div>
-                        ${whyPicked ? `<div><strong>Selection Rationale:</strong> ${whyPicked}</div>` : ""}
-                        ${epistemicBadge ? `<div><strong>Tradition Witness Category:</strong> ${epistemicBadge}</div>` : ""}
-                        <div class="repertoire-pillar-box">
-                            <div class="repertoire-pillar-title">Pillar 1 — Typikon Rubrics (2010 Lviv &amp; 1899 Dolnytsky)</div>
-                            <div>${typikonRubrics}</div>
-                        </div>
-                        <div class="repertoire-pillar-box">
-                            <div class="repertoire-pillar-title">Pillar 2 — Manuscript Witnesses &amp; Print Benchmarks (1598–1904)</div>
-                            <div><strong>Primary Exemplar:</strong> ${primaryExemplar}</div>
-                            <div><strong>Parallel Witnesses:</strong> ${parallelWitnesses}</div>
-                            <div><strong>Print Benchmarks:</strong> ${printBenchmarks}</div>
-                        </div>
-                        <div class="repertoire-pillar-box">
-                            <div class="repertoire-pillar-title">Pillar 3 — Performance Practice &amp; Reference Editions</div>
-                            <div>${discography}</div>
-                        </div>
-                    </div>
-                </details>
-            `;
+            const bodyChildren = [
+                createEl("div", null,
+                    createEl("strong", { text: "Liturgical Station:" }),
+                    ` ${item.station || ""} — `,
+                    createEl("em", { text: phaseName })
+                )
+            ];
+            if (item.why_picked) {
+                bodyChildren.push(createEl("div", null,
+                    createEl("strong", { text: "Selection Rationale:" }),
+                    ` ${item.why_picked}`
+                ));
+            }
+            if (item.epistemic_badge) {
+                bodyChildren.push(createEl("div", null,
+                    createEl("strong", { text: "Tradition Witness Category:" }),
+                    ` ${item.epistemic_badge}`
+                ));
+            }
+
+            bodyChildren.push(
+                createEl("div", { className: "repertoire-pillar-box" },
+                    createEl("div", { className: "repertoire-pillar-title", text: "Pillar 1 — Typikon Rubrics (2010 Lviv & 1899 Dolnytsky)" }),
+                    createEl("div", { text: item.typikon_rubrics || "" })
+                ),
+                createEl("div", { className: "repertoire-pillar-box" },
+                    createEl("div", { className: "repertoire-pillar-title", text: "Pillar 2 — Manuscript Witnesses & Print Benchmarks (1598–1904)" }),
+                    createEl("div", null, createEl("strong", { text: "Primary Exemplar:" }), ` ${item.primary_exemplar || ""}`),
+                    createEl("div", null, createEl("strong", { text: "Parallel Witnesses:" }), ` ${item.parallel_witnesses || ""}`),
+                    createEl("div", null, createEl("strong", { text: "Print Benchmarks:" }), ` ${item.print_benchmarks || ""}`)
+                ),
+                createEl("div", { className: "repertoire-pillar-box" },
+                    createEl("div", { className: "repertoire-pillar-title", text: "Pillar 3 — Performance Practice & Reference Editions" }),
+                    createEl("div", { text: item.discography_and_scores || "" })
+                )
+            );
+
+            return createEl("details", { className: "repertoire-item-card", open: isOpen },
+                createEl("summary", { className: "repertoire-item-summary" },
+                    createEl("div", { className: "repertoire-item-title-block" },
+                        createEl("span", { className: "badge-rank rank-major", text: item.id || "" }),
+                        createEl("span", { text: item.title_en || item.id || "" }),
+                        item.title_cyr ? createEl("span", { className: "repertoire-item-cyr", text: `(${item.title_cyr})` }) : null
+                    ),
+                    createEl("div", { className: "repertoire-item-meta-badges" },
+                        createEl("span", { className: "badge badge-category", text: item.genre || "Chant" }),
+                        item.tone ? createEl("span", { className: "badge-tone", text: item.tone }) : null,
+                        createEl("span", { className: "badge-eothinon", text: `Phase ${item.phase}` })
+                    )
+                ),
+                createEl("div", { className: "repertoire-item-body" }, bodyChildren)
+            );
         });
-        container.innerHTML = html;
+
+        setChildren(container, cards);
     }
 
     function renderFeastTimeline() {
         const timelineContainer = document.getElementById("feast-timeline-container");
         const detailsPane = document.getElementById("feast-details-pane");
         const feastSelect = document.getElementById("feast-cycle-select");
-        
+
         if (!timelineContainer || !state.roadmapData) return;
 
         const activeFeastKey = feastSelect ? feastSelect.value : "nativity_theotokos";
-        const feastCycle = state.roadmapData.feast_cycles[activeFeastKey];
+        const feastCycle = state.roadmapData.feast_cycles && state.roadmapData.feast_cycles[activeFeastKey];
         if (!feastCycle) return;
 
-        timelineContainer.innerHTML = "";
-        feastCycle.days.forEach((day, index) => {
+        const blocks = (feastCycle.days || []).map((day, index) => {
             const isFeast = day.type === "feast";
-            const doubleBorderClass = isFeast ? "feast-day" : "";
-            const activeClass = state.activeFeastDayIndex === index ? "active" : "";
-            
-            timelineContainer.innerHTML += `
-                <div class="timeline-block ${day.type} ${doubleBorderClass} ${activeClass}" data-index="${index}">
-                    <div class="timeline-label">${day.label}</div>
-                    <div class="timeline-name-short">${day.name.replace("Nativity of the ", "").replace("Apodosis (Leave-taking) of the ", "").replace("Most Holy ", "")}</div>
-                    <div class="timeline-type-badge">${day.type.toUpperCase()}</div>
-                </div>
-            `;
-        });
+            const activeClass = state.activeFeastDayIndex === index ? " active" : "";
+            const shortName = String(day.name || "")
+                .replace("Nativity of the ", "")
+                .replace("Apodosis (Leave-taking) of the ", "")
+                .replace("Most Holy ", "");
 
-        document.querySelectorAll(".timeline-block").forEach(block => {
-            block.addEventListener("click", () => {
-                const index = parseInt(block.getAttribute("data-index"));
+            const blockEl = createEl("div", {
+                className: `timeline-block ${day.type}${isFeast ? " feast-day" : ""}${activeClass}`,
+                attrs: { "data-index": String(index) }
+            },
+                createEl("div", { className: "timeline-label", text: day.label || "" }),
+                createEl("div", { className: "timeline-name-short", text: shortName }),
+                createEl("div", { className: "timeline-type-badge", text: String(day.type || "").toUpperCase() })
+            );
+            blockEl.addEventListener("click", () => {
                 state.activeFeastDayIndex = index;
-                renderFeastTimelineDetails(feastCycle.days[index]);
+                renderFeastTimelineDetails(day);
                 renderFeastTimeline();
             });
+            return blockEl;
         });
+
+        setChildren(timelineContainer, blocks);
 
         if (state.activeFeastDayIndex !== null && feastCycle.days[state.activeFeastDayIndex]) {
             renderFeastTimelineDetails(feastCycle.days[state.activeFeastDayIndex]);
-        } else {
-            detailsPane.innerHTML = `
-                <div class="details-placeholder">
-                    <span class="timeline-finger-icon">👈</span> Click a timeline block above to inspect fixed vs. relative components.
-                </div>
-            `;
+        } else if (detailsPane) {
+            setChildren(detailsPane, createEl("div", { className: "details-placeholder" },
+                createEl("span", { className: "timeline-finger-icon", text: "👈" }),
+                " Click a timeline block above to inspect fixed vs. relative components."
+            ));
         }
     }
 
@@ -2775,41 +2677,47 @@ document.addEventListener("DOMContentLoaded", () => {
         const detailsPane = document.getElementById("feast-details-pane");
         if (!detailsPane) return;
 
-        detailsPane.innerHTML = `
-            <div class="feast-details-content glass-container">
-                <div class="details-header">
-                    <span class="details-badge ${day.type}">${day.type.toUpperCase()}</span>
-                    <h4>${day.name}</h4>
-                    <div class="details-meta">Date: <strong>${day.date}</strong> | Rank: <strong>${day.rank}</strong> | Tone: <strong>${day.tone_override}</strong></div>
-                </div>
-                <div class="details-split-view">
-                    <div class="details-col fixed-col">
-                         <h5>🛡️ Fixed (Festal) Stichera & Canons</h5>
-                         <p class="fixed-desc">These texts belong directly to the feast and remain constant throughout the cycle:</p>
-                         <div class="fixed-content-box">${day.fixed_text}</div>
-                    </div>
-                    <div class="details-col relative-col">
-                         <h5>🔄 Relative (Weekday/Tone) Variables</h5>
-                         <p class="relative-desc">These elements adapt to the specific day of the week, Tone of the week, and other saint intersections:</p>
-                         <div class="relative-content-box">${day.relative_rule}</div>
-                    </div>
-                </div>
-                <div class="details-action-row">
-                    <button class="btn btn-primary btn-sm" id="btn-feast-jump-resolve" data-date="${day.date}">
-                        📅 Resolve Service for ${day.date}
-                    </button>
-                </div>
-            </div>
-        `;
+        const jumpBtn = createEl("button", {
+            className: "btn btn-primary btn-sm",
+            id: "btn-feast-jump-resolve",
+            attrs: { "data-date": day.date },
+            text: `📅 Resolve Service for ${day.date}`
+        });
+        jumpBtn.addEventListener("click", () => {
+            switchTab("tab-calendar");
+            resolveDate(day.date);
+        });
 
-        const jumpBtn = document.getElementById("btn-feast-jump-resolve");
-        if (jumpBtn) {
-            jumpBtn.addEventListener("click", () => {
-                const date = jumpBtn.getAttribute("data-date");
-                switchTab("tab-calendar");
-                resolveDate(date);
-            });
-        }
+        setChildren(detailsPane, createEl("div", { className: "feast-details-content glass-container" },
+            createEl("div", { className: "details-header" },
+                createEl("span", { className: `details-badge ${day.type}`, text: String(day.type || "").toUpperCase() }),
+                createEl("h4", { text: day.name || "" }),
+                createEl("div", { className: "details-meta" },
+                    "Date: ", createEl("strong", { text: day.date || "" }),
+                    " | Rank: ", createEl("strong", { text: day.rank || "" }),
+                    " | Tone: ", createEl("strong", { text: String(day.tone_override || "") })
+                )
+            ),
+            createEl("div", { className: "details-split-view" },
+                createEl("div", { className: "details-col fixed-col" },
+                    createEl("h5", { text: "🛡️ Fixed (Festal) Stichera & Canons" }),
+                    createEl("p", {
+                        className: "fixed-desc",
+                        text: "These texts belong directly to the feast and remain constant throughout the cycle:"
+                    }),
+                    createEl("div", { className: "fixed-content-box", text: day.fixed_text || "" })
+                ),
+                createEl("div", { className: "details-col relative-col" },
+                    createEl("h5", { text: "🔄 Relative (Weekday/Tone) Variables" }),
+                    createEl("p", {
+                        className: "relative-desc",
+                        text: "These elements adapt to the specific day of the week, Tone of the week, and other saint intersections:"
+                    }),
+                    createEl("div", { className: "relative-content-box", text: day.relative_rule || "" })
+                )
+            ),
+            createEl("div", { className: "details-action-row" }, jumpBtn)
+        ));
     }
 
     /* ==========================================================================
@@ -2829,14 +2737,13 @@ document.addEventListener("DOMContentLoaded", () => {
         if (isOpen) {
             refPanel.classList.remove("collapsed");
             refResize.style.display = "block";
-            btnToggleRef.innerHTML = "Reference ▶";
+            btnToggleRef.textContent = "Reference ▶";
             btnToggleRef.title = "Hide Service Rubrics Panel";
             btnToggleRef.classList.add("active");
 
-            // Restore width percentage
             const savedPercent = localStorage.getItem("cantor-reference-percent") || "40";
             const percent = parseFloat(savedPercent);
-            
+
             mainPanel.style.width = (100 - percent) + "%";
             mainPanel.style.maxWidth = (100 - percent) + "%";
             refPanel.style.width = percent + "%";
@@ -2844,7 +2751,7 @@ document.addEventListener("DOMContentLoaded", () => {
         } else {
             refPanel.classList.add("collapsed");
             refResize.style.display = "none";
-            btnToggleRef.innerHTML = "◀ Reference";
+            btnToggleRef.textContent = "◀ Reference";
             btnToggleRef.title = "Show Service Rubrics Panel";
             btnToggleRef.classList.remove("active");
 
@@ -2885,7 +2792,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!sidebarResize || !contextCol) return;
 
-        // Restore saved sidebar width on load
         const savedSidebarWidth = localStorage.getItem("cantor-sidebar-width");
         if (savedSidebarWidth) {
             contextCol.style.width = savedSidebarWidth + "px";
@@ -2893,7 +2799,6 @@ document.addEventListener("DOMContentLoaded", () => {
             contextCol.style.minWidth = "200px";
         }
 
-        // Sidebar dragging
         sidebarResize.addEventListener("mousedown", (e) => {
             e.preventDefault();
             document.body.classList.add("dragging-active");
@@ -2905,10 +2810,8 @@ document.addEventListener("DOMContentLoaded", () => {
             function onMouseMove(moveEvent) {
                 const deltaX = moveEvent.clientX - startX;
                 let newWidth = startWidth + deltaX;
-
                 if (newWidth < 200) newWidth = 200;
                 if (newWidth > 600) newWidth = 600;
-
                 contextCol.style.width = newWidth + "px";
                 contextCol.style.maxWidth = "none";
                 contextCol.style.minWidth = "200px";
@@ -2917,10 +2820,8 @@ document.addEventListener("DOMContentLoaded", () => {
             function onMouseUp() {
                 document.body.classList.remove("dragging-active");
                 sidebarResize.classList.remove("dragging");
-                
                 const finalWidth = contextCol.getBoundingClientRect().width;
                 localStorage.setItem("cantor-sidebar-width", Math.round(finalWidth));
-
                 document.removeEventListener("mousemove", onMouseMove);
                 document.removeEventListener("mouseup", onMouseUp);
             }
@@ -2929,7 +2830,6 @@ document.addEventListener("DOMContentLoaded", () => {
             document.addEventListener("mouseup", onMouseUp);
         });
 
-        // Reference panel dragging
         if (refResize && contentWrapper && mainPanel && refPanel) {
             refResize.addEventListener("mousedown", (e) => {
                 if (!state.referenceOpen) return;
@@ -2945,13 +2845,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 function onMouseMove(moveEvent) {
                     const deltaX = moveEvent.clientX - startX;
                     const newMainWidth = startMainWidth + deltaX;
-                    
                     let mainPercent = (newMainWidth / containerWidth) * 100;
-                    
-                    // Constrain reference panel width between 20% and 50% (main panel between 50% and 80%)
                     if (mainPercent < 50) mainPercent = 50;
                     if (mainPercent > 80) mainPercent = 80;
-
                     const refPercent = 100 - mainPercent;
 
                     mainPanel.style.width = mainPercent + "%";
@@ -2963,10 +2859,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 function onMouseUp() {
                     document.body.classList.remove("dragging-active");
                     refResize.classList.remove("dragging");
-
                     const finalRefPercent = (refPanel.getBoundingClientRect().width / contentWrapper.getBoundingClientRect().width) * 100;
                     localStorage.setItem("cantor-reference-percent", finalRefPercent.toFixed(2));
-
                     document.removeEventListener("mousemove", onMouseMove);
                     document.removeEventListener("mouseup", onMouseUp);
                 }
@@ -2987,19 +2881,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!optProfile || !btnSaveProfile || !btnDeleteProfile) return;
 
-        // Render profile select options
         function renderProfileDropdown() {
-            optProfile.innerHTML = '<option value="default">Default Profile</option>';
+            const opts = [createEl("option", { value: "default", text: "Default Profile" })];
             Object.keys(state.profiles).forEach(pName => {
-                const opt = document.createElement("option");
-                opt.value = pName;
-                opt.textContent = pName;
-                optProfile.appendChild(opt);
+                opts.push(createEl("option", { value: pName, text: pName }));
             });
+            setChildren(optProfile, opts);
             optProfile.value = state.activeProfile;
         }
 
-        // Save active settings to a profile
         btnSaveProfile.addEventListener("click", () => {
             const pName = prompt("Enter a name for this Parish Profile (e.g. St. Nicholas - Julian):");
             if (!pName) return;
@@ -3011,6 +2901,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             state.profiles[cleanName] = {
                 paschalion: state.paschalion,
+                calendarRegime: state.calendarRegime,
                 version: state.version,
                 splitRecensions: state.splitRecensions,
                 ordinariesRecension: state.ordinariesRecension,
@@ -3036,12 +2927,11 @@ document.addEventListener("DOMContentLoaded", () => {
             localStorage.setItem("cantor-profiles", JSON.stringify(state.profiles));
             state.activeProfile = cleanName;
             localStorage.setItem("cantor-active-profile", cleanName);
-            
+
             renderProfileDropdown();
-            showToast(`Profile "${cleanName}" saved successfully!`);
+            showToast(`Profile "${cleanName}" saved.`);
         });
 
-        // Delete profile
         btnDeleteProfile.addEventListener("click", () => {
             if (state.activeProfile === "default") {
                 showToast("Cannot delete the Default Profile.");
@@ -3062,7 +2952,6 @@ document.addEventListener("DOMContentLoaded", () => {
             showToast(`Profile "${oldName}" deleted.`);
         });
 
-        // Swap profile selection
         optProfile.addEventListener("change", (e) => {
             const pName = e.target.value;
             state.activeProfile = pName;
@@ -3070,10 +2959,10 @@ document.addEventListener("DOMContentLoaded", () => {
             applyProfileSettings(pName);
         });
 
-        // Helper to apply profile configuration to state and inputs
         function applyProfileSettings(pName) {
             let config = {
                 paschalion: "gregorian",
+                calendarRegime: "typikon_2010",
                 version: "royal_doors",
                 splitRecensions: false,
                 ordinariesRecension: "royal_doors",
@@ -3104,8 +2993,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 config.version = "royal_doors";
             }
 
-            // Sync state
             state.paschalion = config.paschalion;
+            state.calendarRegime = config.calendarRegime || "typikon_2010";
             state.version = config.version;
             state.splitRecensions = config.splitRecensions === true;
             state.ordinariesRecension = state.splitRecensions ? (config.ordinariesRecension || config.version) : config.version;
@@ -3127,13 +3016,13 @@ document.addEventListener("DOMContentLoaded", () => {
             state.digestMode = config.digestMode || "full";
             state.includeCeremonial = config.includeCeremonial === true;
 
-            // Sync storage
             localStorage.setItem("cantor-opt-paschalion", config.paschalion);
+            localStorage.setItem("cantor-opt-calendar-regime", state.calendarRegime);
             localStorage.setItem("cantor-opt-version", config.version);
-            localStorage.setItem("cantor-split-recensions", String(state.splitRecensions));
-            localStorage.setItem("cantor-ordinaries-recension", state.ordinariesRecension);
-            localStorage.setItem("cantor-propers-recension", state.propersRecension);
-            localStorage.setItem("cantor-strict-corpus-mode", String(state.strictCorpusMode));
+            localStorage.setItem("cantor-opt-split-recension", String(state.splitRecensions));
+            localStorage.setItem("cantor-opt-ordinaries-recension", state.ordinariesRecension);
+            localStorage.setItem("cantor-opt-propers-recension", state.propersRecension);
+            localStorage.setItem("cantor-opt-strict-corpus", String(state.strictCorpusMode));
             localStorage.setItem("cantor-opt-calendar-source", state.calendarSource);
             localStorage.setItem("cantor-opt-temple-feast", state.templeFeast);
             localStorage.setItem("cantor-opt-temple-name", state.templeName);
@@ -3150,7 +3039,6 @@ document.addEventListener("DOMContentLoaded", () => {
             localStorage.setItem("cantor-opt-digest-mode", state.digestMode);
             localStorage.setItem("cantor-opt-include-ceremonial", state.includeCeremonial);
 
-            // Sync UI inputs
             const optPaschalionGreg = document.getElementById("opt-paschalion-gregorian");
             const optPaschalionJul = document.getElementById("opt-paschalion-julian");
             const optVersion = document.getElementById("opt-version");
@@ -3197,11 +3085,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 optIncludeCeremonial.checked = state.includeCeremonial;
             }
 
-            // Sync Center Panel recension controls & badge
             syncRecensionToolbarControls();
             updateRecensionBadge();
 
-            // Trigger resolve Date if date picked
             if (state.selectedDate) {
                 resolveDate(state.selectedDate);
             }
@@ -3228,27 +3114,17 @@ document.addEventListener("DOMContentLoaded", () => {
             document.documentElement.style.setProperty("--font-scale-modifier", currentScale);
             localStorage.setItem("cantor-font-scale", currentScale);
             const text = `${Math.round(currentScale * 100)}%`;
-            if (btnFontReset) {
-                btnFontReset.textContent = text;
-            }
-            if (modalFontReset) {
-                modalFontReset.textContent = text;
-            }
+            if (btnFontReset) btnFontReset.textContent = text;
+            if (modalFontReset) modalFontReset.textContent = text;
         }
 
         const handleDec = () => {
-            if (currentScale > 0.75) {
-                applyScale(currentScale - 0.1);
-            }
+            if (currentScale > 0.75) applyScale(currentScale - 0.1);
         };
         const handleInc = () => {
-            if (currentScale < 1.6) {
-                applyScale(currentScale + 0.1);
-            }
+            if (currentScale < 1.6) applyScale(currentScale + 0.1);
         };
-        const handleReset = () => {
-            applyScale(1.0);
-        };
+        const handleReset = () => applyScale(1.0);
 
         if (btnFontDec) btnFontDec.addEventListener("click", handleDec);
         if (btnFontInc) btnFontInc.addEventListener("click", handleInc);
@@ -3271,10 +3147,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const mobileStandBtn = document.getElementById("mobile-stand-btn");
 
         if (isStand) {
-            if (standBtn) standBtn.innerHTML = "🎚️ Exit Stand";
+            if (standBtn) standBtn.textContent = "🎚️ Exit Stand";
             if (mobileStandBtn) mobileStandBtn.textContent = "✕";
 
-            // Request Screen Wake Lock to prevent screen sleep during divine services
             try {
                 if ("wakeLock" in navigator) {
                     wakeLockSentinel = await navigator.wakeLock.request("screen");
@@ -3288,7 +3163,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             showToast("Klieros Stand Mode active. Screen sleep disabled.");
         } else {
-            if (standBtn) standBtn.innerHTML = "🎚️ Stand Mode";
+            if (standBtn) standBtn.textContent = "🎚️ Stand Mode";
             if (mobileStandBtn) mobileStandBtn.textContent = "🎚️";
 
             if (wakeLockSentinel) {
@@ -3306,14 +3181,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const standBtn = document.getElementById("btn-stand-mode");
         const mobileStandBtn = document.getElementById("mobile-stand-btn");
 
-        if (standBtn) {
-            standBtn.addEventListener("click", toggleStandMode);
-        }
-        if (mobileStandBtn) {
-            mobileStandBtn.addEventListener("click", toggleStandMode);
-        }
+        if (standBtn) standBtn.addEventListener("click", toggleStandMode);
+        if (mobileStandBtn) mobileStandBtn.addEventListener("click", toggleStandMode);
 
-        // Exit stand mode with Escape key
         window.addEventListener("keydown", (e) => {
             if (e.key === "Escape" && document.body.classList.contains("stand-mode")) {
                 toggleStandMode();
@@ -3338,7 +3208,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (resizeHandle) {
                 resizeHandle.classList.toggle("collapsed", !isOpen);
             }
-            btnToggleContext.innerHTML = isOpen ? "◀ Context" : "▶ Context";
+            btnToggleContext.textContent = isOpen ? "◀ Context" : "▶ Context";
             btnToggleContext.title = isOpen ? "Hide Liturgical Context Panel" : "Show Liturgical Context Panel";
             btnToggleContext.classList.toggle("active", isOpen);
             localStorage.setItem("cantor-context-open", isOpen);

@@ -13,6 +13,7 @@ DO-07 / G1:
 
 from __future__ import annotations
 
+import html as html_lib
 import re
 from datetime import date, datetime
 from typing import Any
@@ -103,14 +104,112 @@ _READINGS_PAIR_RE = re.compile(
 _VERSE_BLOCK_RE = re.compile(r'^<blockquote class="verse">(.*?)</blockquote>$', re.IGNORECASE)
 
 _INLINE_TOKEN_RE = re.compile(
-    r'(<span class="rubric">.*?</span>)'
-    r'|(<span class="sung-text">.*?</span>)'
+    r'(<span class="rubric">(?:(?!</span>).)*?</span>)'
+    r'|(<span class="sung-text">(?:(?!</span>).)*?</span>)'
+    r'|(<span class="actor">(?:(?!</span>).)*?</span>)'
+    r'|(<span class="provenance-pill">(?:(?!</span>).)*?</span>)'
+    r'|(<span class="canonical-gap-badge">(?:(?!</span>).)*?</span>)'
+    r'|(<sup class="citation-sup"(?:\s+title="([^"]*)")?>(?:(?!</sup>).)*?</sup>)'
+    r'|(<strong>(?:(?!</strong>).)*?</strong>)'
+    r'|(<em>(?:(?!</em>).)*?</em>)'
+    r'|(<br\s*/?>)'
+    r'|(>>>\s*RUBRIC:\s*.*?\s*<<<)'
     r'|(\[(?:TYPED_CORPUS_GAP|UNRESOLVED_CANONICAL_GAP|UNRESOLVED_REF):[^\]]+\])'
     r'|(\[[^\]]*?(?:Dolnytsky|Ordo|Typikon|Rubric|Note|Rule|§)[^\]]*?\])'
     r'|(\*\*[^*]+?\*\*)'
-    r'|(\*[^*\n]+?\*)',
+    r'|(\*[^*\n]+?\*)'
+    r'|(✚)',
     re.IGNORECASE | re.DOTALL,
 )
+
+_RANK_DESCRIPTIONS: dict[str, str] = {
+    "[LORD]": "Class I — Great Feast of the Lord",
+    "[MOG]": "Class I — Great Feast of the Theotokos",
+    "[VIGIL]": "Class II — Vigil",
+    "[POL]": "Class III — Polyeleos",
+    "[GT DOX]": "Class IV — Great Doxology",
+    "[6 SM]": "Class V — Six-Stichera",
+    "[ALLELUIA]": "All-Souls / Lenten Saturday (Alleluia)",
+    "[4 A+G]": "Simple (Apostle & Gospel)",
+    "[4 TR]": "Simple (with Troparion)",
+    "[4 NO]": "Simple (Without Sign — General Menaion Troparion)",
+}
+
+_MAJOR_RANK_CODES = frozenset({"[LORD]", "[MOG]", "[VIGIL]", "[POL]", "[GT DOX]"})
+
+_PARADIGM_LABELS: dict[str, str] = {
+    "CASE_01": "Case 1 — Sunday with Simple Saint",
+    "CASE_02": "Case 2 — Weekday with Simple Saint",
+    "CASE_03": "Case 3 — Saturday with Simple Saint",
+    "CASE_04": "Case 4 — Sunday with Polyeleos Saint",
+    "CASE_05": "Case 5 — Weekday with Polyeleos Saint",
+    "CASE_06": "Case 6 — Sunday with Vigil Saint",
+    "CASE_07": "Case 7 — Weekday with Vigil Saint",
+    "CASE_08": "Case 8 — Sunday in Forefeast/Afterfeast",
+    "CASE_09": "Case 9 — Weekday in Forefeast/Afterfeast",
+    "CASE_10": "Case 10 — Great Feast of the Lord",
+    "CASE_11": "Case 11 — Great Feast of the Theotokos on Sunday",
+    "CASE_12": "Case 12 — Great Feast of the Theotokos on Weekday",
+    "CASE_13": "Case 13 — Sunday after Feast with Simple Saint",
+    "CASE_14": "Case 14 — Weekday after Feast with Simple Saint",
+    "CASE_15": "Case 15 — Sunday after Feast with Polyeleos Saint",
+    "CASE_16": "Case 16 — Weekday after Feast with Polyeleos Saint",
+    "CASE_17": "Case 17 — Sunday after Feast with Vigil Saint",
+    "CASE_18": "Case 18 — Weekday after Feast with Vigil Saint",
+    "CASE_19": "Case 19 — Sunday of Apodosis",
+    "CASE_20": "Case 20 — Weekday of Apodosis",
+    "CASE_21": "Case 21 — Sunday of Forefathers/Ancestors",
+    "CASE_22": "Case 22 — Saturday of Forefathers/Ancestors",
+    "SPECIAL_VIGIL_OVERRIDE": "Case 7 — Special Vigil Override (Dolnytsky §3.10.2)",
+    "sunday_publican_pharisee": "Format 23 — Sunday of the Publican and the Pharisee",
+    "sunday_prodigal_son": "Format 23 — Sunday of the Prodigal Son",
+    "saturday_meatfare": "Format 22 — Saturday of Souls (Meatfare)",
+    "sunday_meatfare": "Format 23 — Sunday of Meatfare (Last Judgment)",
+    "cheesefare_week_general": "Format 2 — Cheesefare Week",
+    "sunday_cheesefare": "Format 23 — Sunday of Cheesefare (Forgiveness)",
+    "great_lent_clean_week": "Format 21 — Clean Week",
+    "lent_general_weekday": "Format 21 — Lenten Weekday",
+    "lent_wednesday_friday_presanctified": "Format 21 — Lenten Presanctified Day",
+    "saturday_lent_1": "Format 22 — Saturday of St. Theodore the Recruit",
+    "sunday_lent_1": "Format 23 — Sunday of Orthodoxy",
+    "saturday_lent_2_3_4": "Format 22 — Saturday of the Great Fast",
+    "sunday_lent_2": "Format 23 — 2nd Sunday of the Great Fast",
+    "sunday_2_of_lent": "Format 23 — 2nd Sunday of the Great Fast",
+    "sunday_lent_3": "Format 23 — Sunday of the Veneration of the Cross",
+    "sunday_lent_4": "Format 23 — 4th Sunday of the Great Fast",
+    "sunday_4_of_lent": "Format 23 — 4th Sunday of the Great Fast",
+    "thursday_great_canon": "Format 21 — Thursday of the Great Canon",
+    "saturday_akathist": "Format 22 — Saturday of the Akathist",
+    "sunday_lent_5": "Format 23 — 5th Sunday of the Great Fast",
+    "sunday_5_of_lent": "Format 23 — 5th Sunday of the Great Fast",
+    "saturday_lazarus": "Format 22 — Saturday of Lazarus",
+    "sunday_palm": "Format 11 — Palm Sunday",
+    "holy_monday_tuesday_wednesday": "Format 21 — Holy Monday, Tuesday, Wednesday",
+    "holy_thursday": "Format 12 — Great and Holy Thursday",
+    "holy_friday": "Format 21 — Great and Holy Friday",
+    "holy_saturday": "Format 22 — Great and Holy Saturday",
+    "pascha": "Format 25 — The Resurrection of Our Lord (Pascha)",
+    "bright_week": "Format 24 — Bright Week",
+    "sunday_thomas": "Format 25 — Sunday of St. Thomas",
+    "sunday_myrrhbearers": "Format 25 — Sunday of the Myrrh-bearing Women",
+    "sunday_paralytic": "Format 25 — Sunday of the Paralytic",
+    "sunday_samaritan": "Format 25 — Sunday of the Samaritan Woman",
+    "sunday_blind_man": "Format 25 — Sunday of the Blind Man",
+    "pentecostarion_general_weekday": "Format 24 — Pentecostarion Weekday",
+    "pentecostarion_polyeleos_weekday": "Format 26 — Pentecostarion Polyeleos Weekday",
+    "pentecostarion_vigil_weekday": "Format 26 — Pentecostarion Vigil Weekday",
+    "mid_pentecost": "Format 12 — Mid-Pentecost",
+    "apodosis_pascha": "Format 24 — Apodosis of Pascha (Resurrection)",
+    "ascension": "Format 12 — Ascension of Our Lord",
+    "sunday_fathers_1st_council": "Format 25 — Sunday of the Holy Fathers of the 1st Council",
+    "saturday_soul_pentecost": "Format 17 — Saturday of Souls (Pentecost)",
+    "pentecost": "Format 11 — Pentecost (Sunday of the Holy Trinity)",
+    "monday_holy_spirit": "Format 12 — Monday of the Holy Spirit",
+    "sunday_all_saints": "Format 1 — Sunday of All Saints",
+    "feast_of_eucharist": "Format 12 — Feast of the Most Holy Eucharist (Corpus Christi)",
+    "sunday_octave_eucharist": "Format 25 — Sunday in the Octave of the Most Holy Eucharist",
+    "co_suffering_theotokos": "Format 14 — Friday of the Co-suffering of the Most Holy Theotokos",
+}
 
 
 def _format_service_key(key: str) -> str:
@@ -164,7 +263,26 @@ def _slugify(title: str) -> str:
 
 
 def _strip_tags(text: str) -> str:
-    return re.sub(r"<[^>]+>", "", str(text or "")).strip()
+    return html_lib.unescape(re.sub(r"<[^>]+>", "", str(text or ""))).strip()
+
+
+def _booklet_card_key(title: str) -> str:
+    upper = str(title or "").upper()
+    if upper.startswith("LITURGY") or "DIVINE LITURGY" in upper:
+        return "Divine Liturgy"
+    if "VESPERS" in upper or "VESPERAL" in upper:
+        return "Vespers"
+    if "COMPLINE" in upper:
+        return "Compline"
+    if "MIDNIGHT" in upper:
+        return "Midnight Office"
+    if "MATINS" in upper:
+        return "Matins"
+    if "HOUR" in upper:
+        return "Hours"
+    if "LITURGY" in upper:
+        return "Divine Liturgy"
+    return "General Info"
 
 
 def parse_inline_spans(text: str) -> list[dict[str, Any]]:
@@ -175,16 +293,63 @@ def parse_inline_spans(text: str) -> list[dict[str, Any]]:
     pos = 0
     for m in _INLINE_TOKEN_RE.finditer(text):
         if m.start() > pos:
-            plain = text[pos : m.start()]
+            plain = html_lib.unescape(text[pos : m.start()])
             if plain:
                 spans.append({"type": "text", "text": plain})
-        g_rubric, g_sung, g_gap, g_cit, g_bold, g_italic = m.groups()
+        (
+            g_rubric,
+            g_sung,
+            g_actor,
+            g_prov,
+            g_gap_span,
+            g_sup_full,
+            g_sup_title,
+            g_html_strong,
+            g_html_em,
+            g_br,
+            g_inline_rubric,
+            g_gap,
+            g_cit,
+            g_bold,
+            g_italic,
+            g_cross,
+        ) = m.groups()
         if g_rubric is not None:
             inner = re.sub(r'^<span class="rubric">|</span>$', "", g_rubric, flags=re.IGNORECASE)
-            spans.append({"type": "rubric", "text": _strip_tags(inner)})
+            spans.append({"type": "rubric", "text": _strip_tags(inner), "spans": parse_inline_spans(inner)})
         elif g_sung is not None:
             inner = re.sub(r'^<span class="sung-text">|</span>$', "", g_sung, flags=re.IGNORECASE)
             spans.append({"type": "sung_text", "text": _strip_tags(inner)})
+        elif g_actor is not None:
+            inner = re.sub(r'^<span class="actor">|</span>$', "", g_actor, flags=re.IGNORECASE)
+            spans.append({"type": "actor", "text": _strip_tags(inner)})
+        elif g_prov is not None:
+            inner = re.sub(r'^<span class="provenance-pill">|</span>$', "", g_prov, flags=re.IGNORECASE)
+            spans.append({"type": "provenance_pill", "text": _strip_tags(inner)})
+        elif g_gap_span is not None:
+            inner = _strip_tags(re.sub(r'^<span class="canonical-gap-badge">|</span>$', "", g_gap_span, flags=re.IGNORECASE))
+            gm = _GAP_MARKER_RE.search(inner)
+            kind = gm.group(1) if gm else "TYPED_CORPUS_GAP"
+            key = gm.group(2).strip() if gm else inner
+            spans.append({"type": "corpus_gap", "kind": kind, "key": key, "text": inner})
+        elif g_sup_full is not None:
+            sup_inner = re.sub(r'^<sup\b[^>]*>|</sup>$', "", g_sup_full, flags=re.IGNORECASE)
+            spans.append({
+                "type": "citation",
+                "text": _strip_tags(sup_inner),
+                "title": html_lib.unescape(g_sup_title) if g_sup_title else f"Source Authority: {_strip_tags(sup_inner)}",
+            })
+        elif g_html_strong is not None:
+            inner = re.sub(r"^<strong>|</strong>$", "", g_html_strong, flags=re.IGNORECASE)
+            spans.append({"type": "strong", "text": _strip_tags(inner)})
+        elif g_html_em is not None:
+            inner = re.sub(r"^<em>|</em>$", "", g_html_em, flags=re.IGNORECASE)
+            spans.append({"type": "em", "text": _strip_tags(inner)})
+        elif g_br is not None:
+            spans.append({"type": "br"})
+        elif g_inline_rubric is not None:
+            inner = re.sub(r"^>>>\s*RUBRIC:\s*|\s*<<<$", "", g_inline_rubric, flags=re.IGNORECASE)
+            spans.append({"type": "rubric", "text": inner.strip()})
         elif g_gap is not None:
             gm = _GAP_MARKER_RE.match(g_gap)
             kind = gm.group(1) if gm else "TYPED_CORPUS_GAP"
@@ -193,12 +358,14 @@ def parse_inline_spans(text: str) -> list[dict[str, Any]]:
         elif g_cit is not None:
             spans.append({"type": "citation", "text": g_cit[1:-1]})
         elif g_bold is not None:
-            spans.append({"type": "strong", "text": g_bold[2:-2]})
+            spans.append({"type": "strong", "text": html_lib.unescape(g_bold[2:-2])})
         elif g_italic is not None:
-            spans.append({"type": "em", "text": g_italic[1:-1]})
+            spans.append({"type": "em", "text": html_lib.unescape(g_italic[1:-1])})
+        elif g_cross is not None:
+            spans.append({"type": "cross_icon", "text": "✚"})
         pos = m.end()
     if pos < len(text):
-        tail = text[pos:]
+        tail = html_lib.unescape(text[pos:])
         if tail:
             spans.append({"type": "text", "text": tail})
     return spans
@@ -395,17 +562,81 @@ def parse_markdown_to_blocks(md_text: str) -> tuple[list[dict[str, Any]], list[d
             i += 1
             continue
 
-        # Pure standalone rubric line
-        if re.fullmatch(r'<span class="rubric">.*?</span>', stripped, re.IGNORECASE):
+        # Pure standalone rubric line (must be a single span, not multiple spans on one line)
+        if re.fullmatch(r'<span class="rubric">(?:(?!</span>).)*</span>', stripped, re.IGNORECASE):
             inner = re.sub(r'^<span class="rubric">|</span>$', "", stripped, flags=re.IGNORECASE)
-            blocks.append({"type": "rubric", "text": _strip_tags(inner)})
+            blocks.append({"type": "rubric", "text": _strip_tags(inner), "spans": parse_inline_spans(inner)})
             i += 1
             continue
 
         # Pure standalone sung-text line
-        if re.fullmatch(r'<span class="sung-text">.*?</span>', stripped, re.IGNORECASE):
+        if re.fullmatch(r'<span class="sung-text">(?:(?!</span>).)*</span>', stripped, re.IGNORECASE):
             inner = re.sub(r'^<span class="sung-text">|</span>$', "", stripped, flags=re.IGNORECASE)
             blocks.append({"type": "sung_text", "text": _strip_tags(inner)})
+            i += 1
+            continue
+
+        # Booklet semantic HTML titles (<div class="title-large"> / <div class="title-medium">)
+        tl_m = re.fullmatch(r'<div class="title-large">(.*?)</div>', stripped, re.IGNORECASE)
+        if tl_m:
+            inner = tl_m.group(1).strip()
+            blocks.append({"type": "title_large", "text": _strip_tags(inner), "spans": parse_inline_spans(inner)})
+            i += 1
+            continue
+
+        tm_m = re.fullmatch(r'<div class="title-medium">(.*?)</div>', stripped, re.IGNORECASE)
+        if tm_m:
+            inner = tm_m.group(1).strip()
+            blocks.append({"type": "title_medium", "text": _strip_tags(inner), "spans": parse_inline_spans(inner)})
+            i += 1
+            continue
+
+        if stripped.startswith("==") and stripped.endswith("==") and len(stripped) > 4:
+            inner = stripped[2:-2].strip()
+            blocks.append({"type": "title_medium", "text": inner, "spans": parse_inline_spans(inner)})
+            i += 1
+            continue
+
+        if stripped.startswith(">>>") and stripped.endswith("<<<"):
+            inner = re.sub(r"^>>>\s*RUBRIC:\s*|\s*<<<$", "", stripped, flags=re.IGNORECASE).strip()
+            blocks.append({"type": "rubric", "text": inner, "spans": parse_inline_spans(inner)})
+            i += 1
+            continue
+
+        # Booklet <p ...>...</p> blocks (single or multi-line)
+        p_open_m = re.match(r'^<p(?:\s+class="([^"]*)")?\s*>(.*)$', stripped, re.IGNORECASE)
+        if p_open_m:
+            p_class = (p_open_m.group(1) or "").strip()
+            p_chunks = [p_open_m.group(2)]
+            while "</p>" not in p_chunks[-1].lower() and i + 1 < n:
+                i += 1
+                p_chunks.append(lines[i].strip())
+            joined_p = "\n".join(p_chunks)
+            inner_p = re.sub(r"</p>\s*$", "", joined_p, flags=re.IGNORECASE).strip()
+            if "rubric" in p_class.lower():
+                blk: dict[str, Any] = {
+                    "type": "rubric",
+                    "text": _strip_tags(inner_p),
+                    "spans": parse_inline_spans(inner_p),
+                }
+                if "cantorial-directive" in p_class.lower():
+                    blk["variant"] = "cantorial-directive"
+                blocks.append(blk)
+            else:
+                blocks.append({"type": "paragraph", "spans": parse_inline_spans(inner_p)})
+            i += 1
+            continue
+
+        # Plain-text actor prefix line (e.g., [PRIEST]: ...)
+        actor_m = re.match(r"^\[([A-Z0-9_ -]+)\]:\s*(.*)$", stripped, re.IGNORECASE)
+        if actor_m:
+            actor_name = actor_m.group(1).strip()
+            rest_txt = actor_m.group(2).strip()
+            p_spans: list[dict[str, Any]] = [{"type": "actor", "text": actor_name}]
+            if rest_txt:
+                p_spans.append({"type": "text", "text": " "})
+                p_spans.extend(parse_inline_spans(rest_txt))
+            blocks.append({"type": "paragraph", "spans": p_spans})
             i += 1
             continue
 
@@ -622,6 +853,7 @@ def _parse_digest_sections(digest_text: str) -> tuple[list[dict[str, Any]], list
             "title": title,
             "vestment": vest_line,
             "fasting": fast_line,
+            "raw_text": clean_body,
             "blocks": blocks,
         })
 
@@ -691,13 +923,54 @@ def _parse_booklet_sections(booklet_text: str | None) -> list[dict[str, Any]]:
 
     parsed: list[dict[str, Any]] = []
     for title, lines in raw_sections:
-        blocks, _ = parse_markdown_to_blocks("\n".join(lines))
+        raw_body = "\n".join(lines).strip()
+        blocks, _ = parse_markdown_to_blocks(raw_body)
         parsed.append({
             "id": _slugify(title),
             "title": title,
+            "service_card_key": _booklet_card_key(title),
+            "raw_text": raw_body,
             "blocks": blocks,
         })
     return parsed
+
+
+def _resolve_rank_badge(context: dict[str, Any]) -> dict[str, Any]:
+    raw_code = str(
+        context.get("rank_code")
+        or context.get("dolnytsky_rank_code")
+        or context.get("fixed_rank_code")
+        or ""
+    ).strip()
+    if not raw_code:
+        return {
+            "code": "N/A",
+            "description": "",
+            "is_major": False,
+            "css_class": "rank-minor",
+            "tooltip": "",
+        }
+    desc = _RANK_DESCRIPTIONS.get(raw_code, "")
+    is_major = raw_code in _MAJOR_RANK_CODES
+    return {
+        "code": raw_code,
+        "description": desc,
+        "is_major": is_major,
+        "css_class": "rank-major" if is_major else "rank-minor",
+        "tooltip": f"Dolnytsky Typik Part III: {desc}" if desc else "",
+    }
+
+
+def _resolve_paradigm_label(context: dict[str, Any]) -> str:
+    if context.get("paradigm_title"):
+        return str(context["paradigm_title"])
+    pid = context.get("paradigm_id")
+    if not pid:
+        return "Unknown Case"
+    pid_str = str(pid)
+    if pid_str in _PARADIGM_LABELS:
+        return _PARADIGM_LABELS[pid_str]
+    return " ".join(w[:1].upper() + w[1:] for w in pid_str.replace("_", " ").split())
 
 
 def build_resolved_day_ast(
@@ -741,6 +1014,8 @@ def build_resolved_day_ast(
         "corpus_mode": getattr(engine, "corpus_mode", "STANDALONE_GIT_TRACKED"),
         "service_combination": _resolve_service_combination(engine, context, rubrics),
         "katavasia_policy": _resolve_katavasia_policy(context, katavasia),
+        "rank_badge": _resolve_rank_badge(context),
+        "paradigm_label": _resolve_paradigm_label(context),
         "vestment_line": vestment_line,
         "fasting_summary": fasting_summary,
         "ode_interludes": _extract_ode_interludes(engine, context, digest),

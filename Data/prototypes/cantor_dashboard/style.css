@@ -4102,6 +4102,31 @@ body.dark-theme .repertoire-item-card {
     vertical-align: middle;
 }
 
+.badge-corpus-gap {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    margin: 0 3px;
+    border-radius: 4px;
+    background: rgba(185, 28, 28, 0.12);
+    border: 1px solid rgba(185, 28, 28, 0.45);
+    color: #991b1b;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+body.dark-theme .badge-corpus-gap {
+    background: rgba(239, 68, 68, 0.18);
+    border-color: rgba(248, 113, 113, 0.5);
+    color: #fca5a5;
+}
+
+.corpus-gap-block {
+    margin: 6px 0;
+}
+
 p.cantorial-directive {
     border-left: 3px solid var(--gold-accent);
     padding-left: 10px;

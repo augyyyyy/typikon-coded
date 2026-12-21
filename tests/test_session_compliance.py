@@ -481,3 +481,38 @@ def test_no_unaligned_chant_lab_ready_tickets():
         live_sha = hashlib.sha256(cpath.read_bytes()).hexdigest()
         exp_sha = ctk.get("artifact_sha256") or ctk.get("atomic_corpus_sha256") or ctk.get("sha256")
         assert live_sha == exp_sha, f"SHA-256 mismatch in {ctk_file.name}: {live_sha} != {exp_sha}"
+
+
+def test_main_js_declarative_deny_lint():
+    """DO-08 blocking CI deny-lint: Cantor Dashboard main.js must remain a 0-innerHTML declarative AST view shell."""
+    main_js = WORKSPACE_ROOT / "Data" / "prototypes" / "cantor_dashboard" / "main.js"
+    assert main_js.is_file(), f"Missing Cantor Dashboard frontend: {main_js}"
+    src = main_js.read_text(encoding="utf-8")
+
+    forbidden_rules = [
+        # Liturgical rule logic
+        ("liturgical_rule:All-Night Vigil", re.compile(r"All-Night Vigil")),
+        ("liturgical_rule:Polyeleos", re.compile(r"Polyeleos")),
+        ("liturgical_rule:hasAppointedKatavasia", re.compile(r"hasAppointedKatavasia")),
+        ("liturgical_rule:great_vespers_vigil", re.compile(r"great_vespers_vigil")),
+        ("liturgical_rule:[LORD]", re.compile(r'"\[LORD\]"')),
+        ("liturgical_rule:[POL]", re.compile(r'"\[POL\]"')),
+        # Markdown scraping
+        ("markdown_scraping:parseServiceDigest", re.compile(r"parseServiceDigest")),
+        ("markdown_scraping:extractMetadata", re.compile(r"extractMetadata")),
+        ("markdown_scraping:formatMarkdownHtml", re.compile(r"formatMarkdownHtml")),
+        ("markdown_scraping:/^##\\s", re.compile(r"/\^##\\s")),
+        ("markdown_scraping:Vestment colou?r:", re.compile(r"Vestment colou\?r:")),
+        # Unsafe DOM injection
+        ("unsafe_dom:innerHTML_assignment", re.compile(r"\.innerHTML\s*[+]?=")),
+    ]
+
+    violations = []
+    for label, pattern in forbidden_rules:
+        for line_no, line in enumerate(src.splitlines(), 1):
+            if pattern.search(line):
+                violations.append(f"{label} at line {line_no}: {line.strip()[:120]}")
+
+    assert not violations, (
+        "DO-08 Declarative main.js Deny-Lint failed!\n" + "\n".join(violations)
+    )
