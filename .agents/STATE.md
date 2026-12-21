@@ -1,6 +1,6 @@
 # Typikon Coded — Persistent Antigravity State & Handover Ledger
 
-**Last Updated**: 2026-12-14  
+**Last Updated**: 2026-12-21  
 **Milestone Chronicle**: [`CHRONICLE.md`](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/CHRONICLE.md)  
 **Full Forensic Report**: [`reports/audits/FORENSIC_AUDIT_REPORT.md`](file:///c:/Users/augus/Documents/Google%20Antigravity/Projects/Typikon%20Coded/reports/audits/FORENSIC_AUDIT_REPORT.md)
 
@@ -30,7 +30,9 @@
 
 ---
 
-## 2. Verified Engine, Corpus & Ecosystem Metrics (2026-11-24)
+* **Stages 0–8 Wave 2 & Verification Roadmap (`2026-12-21`)**: Completed on `main` across revertible per-stage commits (`1f02648` Stage 0 Wave 1 + Gate 6 heal, `e9ab23b` Stage 1 `DO-06`, `ea64c31` Stage 2 `DO-07` `ResolvedDayAST` + `HD-04/05/06`, `da164d8` Stage 3 `DO-08` 0-`innerHTML` `main.js` + CI deny-lint, `e59edf2` Stage 4 `DO-09/DO-10` sanitizer removal + 365-day zero-leak + perf baseline, `aa89dc3` Stage 5 `G2/G3` hygiene + `ImmutableCorpusStore`, `4f25229` Stage 6 Post-Wave-2 `Helium 365+35` `651/651` + `24/24` Playwright + `12`-anchor spot-check pack, `78f8f98` Stage 7 `OFFLOAD-01` Step 7A `2,402/2,402` Drive E: SHA-256 parity / `1,289.86 MB` reclaimable / `0` local deletions, plus Stage 8 Rule 12 Post-Flight). Open operator sign-off gates: (1) `HD-08` `NORMATIVE_GOLDEN` promotion of `helium_365_35_characterization_baseline.json`; (2) `OFFLOAD-01` Step 7B local cold-archive prune.
+
+## 2. Verified Engine, Corpus & Ecosystem Metrics (2026-12-21)
 
 * **Ecosystem Integrity Auditor (`verify_ecosystem_integrity.py --spoke "Typikon Coded"`)**: **0 violations across Gates 1–6** (`0` Gate 5 advisory items).
 * **Shared Atomic Corpus & Witness Coordinate Cube (`Projects/Shared_Lexicon/atomic_corpus/`)**:

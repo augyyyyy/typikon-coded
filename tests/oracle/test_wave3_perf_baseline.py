@@ -176,9 +176,12 @@ def _run_date_sweep(engine: RuthenianEngine, dates: list[date]) -> dict[str, Any
     }
 
 
-def collect_perf_baseline() -> dict[str, Any]:
-    cold = measure_clean_cold_init()
+def _collect_perf_baseline_in_process() -> dict[str, Any]:
+    """Run cold init, 12-anchor sweep, and 365-day sweep in the current process."""
+    t0 = time.perf_counter()
     eng = RuthenianEngine(base_dir=str(REPO_ROOT), load_atomic_corpus=False)
+    cold_init_ms = round((time.perf_counter() - t0) * 1000.0, 3)
+    cold_init_peak_rss_mb = get_peak_rss_mb()
 
     anchor_metrics = _run_date_sweep(eng, list(ANCHOR_12_DATES))
     days_2026 = [date(2026, 1, 1) + timedelta(days=i) for i in range(365)]
@@ -191,8 +194,8 @@ def collect_perf_baseline() -> dict[str, Any]:
         "corpus_mode": eng.corpus_mode,
         "python_version": platform.python_version(),
         "platform": platform.platform(),
-        "cold_init_ms": cold["cold_init_ms"],
-        "cold_init_peak_rss_mb": cold["cold_init_peak_rss_mb"],
+        "cold_init_ms": cold_init_ms,
+        "cold_init_peak_rss_mb": cold_init_peak_rss_mb,
         "p50_ms": sweep_365["p50_ms"],
         "p95_ms": sweep_365["p95_ms"],
         "max_ms": sweep_365["max_ms"],
@@ -211,6 +214,31 @@ def collect_perf_baseline() -> dict[str, Any]:
             "max_peak_rss_mb": MAX_PEAK_RSS_MB,
         },
     }
+
+
+def collect_perf_baseline() -> dict[str, Any]:
+    """Measure cold init, 12-anchor, and 365-day sweep in a clean subprocess so PeakWorkingSetSize is uncontaminated by earlier pytest tests."""
+    probe = (
+        "import json\n"
+        "from tests.oracle.test_wave3_perf_baseline import _collect_perf_baseline_in_process\n"
+        "print('__PERF_BASELINE_JSON__' + json.dumps(_collect_perf_baseline_in_process()))\n"
+    )
+    env = dict(os.environ)
+    env["PYTHONPATH"] = str(REPO_ROOT)
+    proc = subprocess.run(
+        [sys.executable, "-c", probe],
+        cwd=str(REPO_ROOT),
+        env=env,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=True,
+        timeout=120,
+    )
+    for line in proc.stdout.splitlines():
+        if line.startswith("__PERF_BASELINE_JSON__"):
+            return json.loads(line[len("__PERF_BASELINE_JSON__") :])
+    raise RuntimeError(f"Perf baseline subprocess did not emit __PERF_BASELINE_JSON__: stdout={proc.stdout!r}")
 
 
 def test_wave3_perf_baseline_report_artifact_schema_and_bounds():
