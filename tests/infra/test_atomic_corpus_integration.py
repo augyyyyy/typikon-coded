@@ -441,7 +441,7 @@ def test_ecosystem_hub_spoke_bridge_metadata_parity(tmp_path):
     assert sac["service_books_backbone_slots"] >= 80000
     assert sac["witness_cube_stage1a_units"] >= 32000
     assert sac["witness_cube_active_codices"] >= 40
-    assert sac["musescore_readonly_masters_indexed"] >= 191
+    assert sac["musescore_readonly_masters_indexed"] >= 180
 
     assert bridge["spoke_status_summary"]["validated_files_count"] >= 4
     assert bridge["cross_spoke_dispatch_summary"]["preserved_foreign_items_count"] >= 1

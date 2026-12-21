@@ -55,7 +55,9 @@ from engine.genome_bridge import (  # noqa: E402
 PROJECTS_ROOT = REPO_ROOT.parent
 INBOX_DIR = REPO_ROOT / "Data" / "Inbox"
 DATA_DIR = REPO_ROOT / "Data"
+REPERTOIRES_DIR = DATA_DIR / "databases" / "repertoires"
 CODEX_DOSSIERS_DIR = DATA_DIR / "Service Books" / "Codex_Dossiers"
+BILINGUAL_DOSSIER_RE = re.compile(r"^.+_Scholarly_Study_and_Dossier_(ENG|UKR)\.md$")
 REORG_MANIFEST_PATH = REPO_ROOT / "_dedup_meta" / "reorg_manifest.json"
 RESOLVER_PATH = PROJECTS_ROOT / "Shared_Lexicon" / "atomic_corpus_resolver.py"
 PRIMARY_ANCHOR_PATH = (
@@ -1543,6 +1545,141 @@ def _audit_chant_paratext_dir(
     }, violations
 
 
+def _audit_canonical_promotion_parity(
+    inbox_dir: Path,
+    root_json_files: list[Path],
+    staged_unpromoted_parsed: list[str],
+    sha_cache: dict[Path, str] | None = None,
+) -> dict[str, list[str]]:
+    """
+    Strictly read-only mechanical drift checks for canonical Data/Inbox/ promotion parity:
+    1. repertoire_promotion_parity: every Data/Inbox/WO_0*_Deduplicated_Repertoire.json matches Data/databases/repertoires/<name>.
+    2. chant_parsed_promotion_parity: staged_unpromoted_parsed is empty AND every (irm|apo|lit|osm)_*_parsed.json matches
+       the post-sanitized SHA-256 of Data/<name>.
+    3. bilingual_dossier_promotion_parity: every *_Scholarly_Study_and_Dossier_{ENG,UKR}.md matches Data/Service Books/Codex_Dossiers/<name>.
+    4. typikon_spoke_status_metric_parity: Data/Inbox/spoke_status/typikon_coded.json metrics match live on-disk counts.
+    """
+    from scripts.sync_50_codex_spine import _sanitize_parsed_payload
+
+    violations: dict[str, list[str]] = {}
+
+    # 1. Seasonal repertoire promotion parity
+    rep_errs: list[str] = []
+    for wo_src in sorted(inbox_dir.glob("WO_0*_Deduplicated_Repertoire.json")):
+        wo_dest = REPERTOIRES_DIR / wo_src.name
+        if not wo_dest.is_file():
+            rep_errs.append(f"Missing promoted repertoire '{wo_src.name}' in Data/databases/repertoires/.")
+        else:
+            src_sha = _sha256_file(wo_src, sha_cache)
+            dest_sha = _sha256_file(wo_dest, sha_cache)
+            if src_sha != dest_sha:
+                rep_errs.append(
+                    f"Repertoire SHA-256 drift for '{wo_src.name}': inbox={src_sha[:12]} != dest={dest_sha[:12]}."
+                )
+    if rep_errs:
+        violations["repertoire_promotion_parity"] = rep_errs
+
+    # 2. Parsed codex promotion & post-sanitized SHA-256 parity
+    parsed_errs: list[str] = []
+    if staged_unpromoted_parsed:
+        parsed_errs.append(
+            f"Unpromoted staged parsed codex file(s) in Data/Inbox/: {sorted(staged_unpromoted_parsed)}"
+        )
+    for jpath in root_json_files:
+        if not (jpath.name.startswith(("irm_", "apo_", "lit_", "osm_")) and jpath.name.endswith("_parsed.json")):
+            continue
+        dest_p = DATA_DIR / jpath.name
+        if not dest_p.is_file():
+            if jpath.name not in staged_unpromoted_parsed:
+                parsed_errs.append(f"Missing promoted parsed codex '{jpath.name}' in Data/.")
+            continue
+        try:
+            raw_payload = json.loads(jpath.read_text(encoding="utf-8-sig"))
+            sanitized = _sanitize_parsed_payload(raw_payload, jpath.name)
+            expected_bytes = (json.dumps(sanitized, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+            expected_sha = _sha256_bytes(expected_bytes)
+            dest_sha = _sha256_file(dest_p, sha_cache)
+            if expected_sha != dest_sha:
+                parsed_errs.append(
+                    f"Post-sanitized SHA-256 drift for '{jpath.name}': expected={expected_sha[:12]} != dest={dest_sha[:12]}."
+                )
+        except Exception as exc:
+            parsed_errs.append(f"Error verifying post-sanitized parity for '{jpath.name}': {exc}")
+    if parsed_errs:
+        violations["chant_parsed_promotion_parity"] = parsed_errs
+
+    # 3. Bilingual codex dossier promotion parity
+    dossier_errs: list[str] = []
+    for d_src in sorted(p for p in inbox_dir.iterdir() if p.is_file() and BILINGUAL_DOSSIER_RE.match(p.name)):
+        d_dest = CODEX_DOSSIERS_DIR / d_src.name
+        if not d_dest.is_file():
+            dossier_errs.append(f"Missing promoted bilingual dossier '{d_src.name}' in Codex_Dossiers/.")
+        else:
+            src_sha = _sha256_file(d_src, sha_cache)
+            dest_sha = _sha256_file(d_dest, sha_cache)
+            if src_sha != dest_sha:
+                dossier_errs.append(
+                    f"Bilingual dossier SHA-256 drift for '{d_src.name}': inbox={src_sha[:12]} != dest={dest_sha[:12]}."
+                )
+    if dossier_errs:
+        violations["bilingual_dossier_promotion_parity"] = dossier_errs
+
+    # 4. Typikon spoke_status live metric parity
+    metric_errs: list[str] = []
+    st_path = inbox_dir / "spoke_status" / "typikon_coded.json"
+    if not st_path.is_file():
+        metric_errs.append("Missing Data/Inbox/spoke_status/typikon_coded.json.")
+    else:
+        try:
+            st_obj = json.loads(st_path.read_text(encoding="utf-8-sig"))
+            metrics = st_obj.get("metrics") if isinstance(st_obj, dict) else None
+            if not isinstance(metrics, dict):
+                metric_errs.append("spoke_status/typikon_coded.json missing 'metrics' object.")
+            else:
+                paratext_dir = inbox_dir / "chant_paratext"
+                expected_metrics = {
+                    "promoted_irm_parsed_codices": len(
+                        [
+                            p
+                            for p in DATA_DIR.glob("*_parsed.json")
+                            if p.name.startswith(("irm_", "apo_", "lit_", "osm_"))
+                        ]
+                    ),
+                    "inbox_stage1a_corpora_verified": len(list(inbox_dir.glob("*_atomic_chant_corpus.json"))),
+                    "tryzub_paratext_sidecars_verified": (
+                        len(list(paratext_dir.glob("*.json"))) if paratext_dir.is_dir() else 0
+                    ),
+                    "promoted_repertoires_count": (
+                        len(list(REPERTOIRES_DIR.glob("WO_0*_Deduplicated_Repertoire.json")))
+                        if REPERTOIRES_DIR.is_dir()
+                        else 0
+                    ),
+                    "promoted_bilingual_dossiers_count": (
+                        len(
+                            [
+                                p
+                                for p in CODEX_DOSSIERS_DIR.iterdir()
+                                if p.is_file() and BILINGUAL_DOSSIER_RE.match(p.name)
+                            ]
+                        )
+                        if CODEX_DOSSIERS_DIR.is_dir()
+                        else 0
+                    ),
+                }
+                for m_key, live_val in expected_metrics.items():
+                    recorded_val = metrics.get(m_key)
+                    if recorded_val != live_val:
+                        metric_errs.append(
+                            f"spoke_status/typikon_coded.json metrics['{m_key}']={recorded_val!r} != live {live_val}."
+                        )
+        except Exception as exc:
+            metric_errs.append(f"Error reading spoke_status/typikon_coded.json: {exc}")
+    if metric_errs:
+        violations["typikon_spoke_status_metric_parity"] = metric_errs
+
+    return violations
+
+
 def audit_inbox_directory(
     inbox_dir: Path = INBOX_DIR,
     base_root: Path = PROJECTS_ROOT,
@@ -1715,6 +1852,11 @@ def audit_inbox_directory(
             br_errs = _audit_hub_bridge_manifest(bridge_json, base_root, repo_root=REPO_ROOT, sha_cache=sha_cache)
             if br_errs:
                 violations["ecosystem_hub_bridge/ecosystem_hub_spoke_bridge.json"] = br_errs
+
+        parity_violations = _audit_canonical_promotion_parity(
+            inbox_dir, root_json_files, staged_unpromoted_parsed, sha_cache
+        )
+        violations.update(parity_violations)
 
     paratext_summary: dict[str, Any] = {
         "chant_paratext_epigraphic_files": 0,

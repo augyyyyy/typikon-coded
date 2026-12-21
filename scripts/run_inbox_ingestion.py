@@ -566,7 +566,7 @@ def run_track3_musicology_and_dossiers(ledger: list[dict]) -> dict[str, int]:
         mi_dest = DATA_DIR / "Master_Incipits.json"
         with mi_dest.open("w", encoding="utf-8") as f:
             json.dump(mi_data, f, indent=2, ensure_ascii=False)
-        mi_inbox.unlink()
+            f.write("\n")
         ledger.append(
             {
                 "action_type": "musicology_promote_normalized",
@@ -592,7 +592,7 @@ def run_track3_musicology_and_dossiers(ledger: list[dict]) -> dict[str, int]:
         cel_dest = DATA_DIR / "Canonical_English_Lexicon.json"
         with cel_dest.open("w", encoding="utf-8") as f:
             json.dump(cel_data, f, indent=2, ensure_ascii=False)
-        cel_inbox.unlink()
+            f.write("\n")
         ledger.append(
             {
                 "action_type": "musicology_promote_normalized",
@@ -615,7 +615,7 @@ def run_track3_musicology_and_dossiers(ledger: list[dict]) -> dict[str, int]:
         src_p = INBOX_DIR / db_name
         if src_p.is_file():
             dest_p = DATABASES_DIR / db_name
-            shutil.move(str(src_p), str(dest_p))
+            shutil.copy2(str(src_p), str(dest_p))
             ledger.append(
                 {
                     "action_type": "database_promote",
@@ -627,10 +627,10 @@ def run_track3_musicology_and_dossiers(ledger: list[dict]) -> dict[str, int]:
             )
             stats["core_databases"] += 1
 
-    # 4. Seasonal deduplicated chant repertoires -> Data/databases/repertoires/
+    # 4. Seasonal deduplicated chant repertoires -> Data/databases/repertoires/ (non-destructive copy-promote)
     for wo_path in sorted(INBOX_DIR.glob("WO_*_Deduplicated_Repertoire.json")):
         dest_p = REPERTOIRES_DIR / wo_path.name
-        shutil.move(str(wo_path), str(dest_p))
+        shutil.copy2(str(wo_path), str(dest_p))
         ledger.append(
             {
                 "action_type": "repertoire_promote",
@@ -673,7 +673,7 @@ def run_track3_musicology_and_dossiers(ledger: list[dict]) -> dict[str, int]:
         dest_p = DATA_DIR / p_path.name
         with dest_p.open("w", encoding="utf-8") as f:
             json.dump(pdata, f, indent=2, ensure_ascii=False)
-        p_path.unlink()
+            f.write("\n")
         ledger.append(
             {
                 "action_type": "codex_db_promote",
@@ -690,7 +690,7 @@ def run_track3_musicology_and_dossiers(ledger: list[dict]) -> dict[str, int]:
     if ev76.is_file():
         shutil.copy2(str(ev76), str(DATA_DIR / "No. 76_evidence_manifest.json"))
 
-    # 6. Route markdown codex dossiers, evidence manifests, audit reports, and consumed handoff notes
+    # 6. Non-destructively copy-promote markdown codex dossiers, evidence manifests, and handoff notes
     handoff_notes_dir = CODEX_DOSSIERS_DIR / "handoff_notes"
     handoff_notes_dir.mkdir(parents=True, exist_ok=True)
     for item in sorted(INBOX_DIR.iterdir()):
@@ -700,9 +700,13 @@ def run_track3_musicology_and_dossiers(ledger: list[dict]) -> dict[str, int]:
             continue
         if item.name.startswith("handoff_note"):
             dest_item = handoff_notes_dir / item.name
-        else:
+        elif item.suffix.lower() == ".md" or (
+            item.name.startswith("evidence_manifest_") and item.suffix.lower() == ".json"
+        ):
             dest_item = CODEX_DOSSIERS_DIR / item.name
-        shutil.move(str(item), str(dest_item))
+        else:
+            continue
+        shutil.copy2(str(item), str(dest_item))
         stats["codex_dossiers"] += 1
 
     print(

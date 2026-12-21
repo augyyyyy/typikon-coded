@@ -11169,5 +11169,1440 @@
     "dest": "scripts/archived_pipelines/audit_temple_collisions.py",
     "timestamp": "2026-11-28T06:24:29.089862+00:00",
     "reason": "Wave-1 legacy audit script quarantine"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/irm_1590s_lviv_mv50_parsed.json",
+    "dest": "Data/irm_1590s_lviv_mv50_parsed.json",
+    "sha256": "9633522d5b4ba148eb887c974130f32fa59e4ec29b32097a7835d1c65f4ed5c6",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/irm_1598_suprasl_parsed.json",
+    "dest": "Data/irm_1598_suprasl_parsed.json",
+    "sha256": "d4016299c6f81c5368d16355f3ee126ec3c55e1134c29ad52d5d7ec05811bb3b",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/irm_1625q2_lviv_nd161_parsed.json",
+    "dest": "Data/irm_1625q2_lviv_nd161_parsed.json",
+    "sha256": "613fdcbee9718a3a8d4ce7f75f925220014a6f3f81def7c5811a2ea9688edfa2",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/irm_1625q2_vanevychi_bn12054_parsed.json",
+    "dest": "Data/irm_1625q2_vanevychi_bn12054_parsed.json",
+    "sha256": "feecd28326007d35e112c59032954383c5a51982439b1601a9e7d539e067adc4",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/irm_1625q2_verkhrata_bn12053_parsed.json",
+    "dest": "Data/irm_1625q2_verkhrata_bn12053_parsed.json",
+    "sha256": "008517032a2eac5f4a277f898add7e38d1ed69f092dd78ee60d9fb948af842c6",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/irm_1625q2_warsaw_bn12052_parsed.json",
+    "dest": "Data/irm_1625q2_warsaw_bn12052_parsed.json",
+    "sha256": "144ddfa0288e6090e2d11bc3ff501512f98281a2231216a04906c30034dabc20",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/irm_1629_lavra_parsed.json",
+    "dest": "Data/irm_1629_lavra_parsed.json",
+    "sha256": "b74031aa670db572a408cd5ba6596a8a039f28b0380ff5f021c6d8de78b9b35f",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/irm_1630s_iona_nbb283_parsed.json",
+    "dest": "Data/irm_1630s_iona_nbb283_parsed.json",
+    "sha256": "87887b76eab5728af4bd25f5c8fb2d95db0dbe3bb516a26990338060fc0a34bd",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/irm_1650_univ_f58_parsed.json",
+    "dest": "Data/irm_1650_univ_f58_parsed.json",
+    "sha256": "e8cf025b48fb9129c63d189ab127b06fd1656cda02b573c6e0b2f0d49d960042",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/irm_1674_suprasl_yas0_parsed.json",
+    "dest": "Data/irm_1674_suprasl_yas0_parsed.json",
+    "sha256": "49a943622a3643afabb87e68eef64b5bd03f631c6de0616b5c3cff28cac90165",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/irm_1902_przemysl_polotniuk_parsed.json",
+    "dest": "Data/irm_1902_przemysl_polotniuk_parsed.json",
+    "sha256": "88f32a1be22182b5a1b1da8ad814d77b4350e26aa5d48ac97db40ebd2f8ceccb",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/irm_1906_uzhhorod_bokshai_parsed.json",
+    "dest": "Data/irm_1906_uzhhorod_bokshai_parsed.json",
+    "sha256": "42d25ed47719ee7fd832b0bc9eb07d0b4b0b8736ac6c528a55f2c5b2793c01d5",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1598_suprasl.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1598_suprasl.json",
+    "sha256": "d931db2f2e7b81d006e4f74913f054e48396d0036eaaf126759e6b5829a26be4",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1625q2_minsk_091298.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1625q2_minsk_091298.json",
+    "sha256": "ea2203962cc29d2b9d41197d2efc9efaefdd8147fb6e8c4cda8a6e631b6c3fad",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1629_lavra.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1629_lavra.json",
+    "sha256": "547bd44448b72acafcd2e4084a2935ee34c512464225f8d96c2acb28c18b7390",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1630s_iona_nbb283.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1630s_iona_nbb283.json",
+    "sha256": "403055ae75590cf22cdc71b46151f1d5772090e971c3e7e70cb381ba0d9b325d",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1649_lviv_nd37.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1649_lviv_nd37.json",
+    "sha256": "cc00e8efc79415d295f256742615f83b9f669c019de203bf6bf505ec28333953",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1650_univ_f58.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1650_univ_f58.json",
+    "sha256": "6f2a5fa9852e055b17791bd71e672fd6d04068a66b9844964f0c3513b9e31ef1",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1650q3_rozhniv_ntsh38.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1650q3_rozhniv_ntsh38.json",
+    "sha256": "269b7cbe9396db341845a8dd05af8722a7872acf39c4cabbb83bb9dbb54006ba",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1650s_kyiv_lnbnd109.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1650s_kyiv_lnbnd109.json",
+    "sha256": "645cfcb274e859e033d4f52b8984e6487f27f85756a901a182d903a3d31b3665",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1650s_kyiv_lnbnd116.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1650s_kyiv_lnbnd116.json",
+    "sha256": "f6e0f7ffba26e65451e7b126d041e9ce5b6dd3ca72eb776609cc261edb6aafd1",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1650s_kyiv_lnbnd124.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1650s_kyiv_lnbnd124.json",
+    "sha256": "8cb797e2db533e0e4ced796771c82811ce0980c96b548dc05a198759372ebc3f",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1650s_kyiv_lnbntsh66.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1650s_kyiv_lnbntsh66.json",
+    "sha256": "6a82ac4b5aeacc90cf9640ab70c434a45c2b749b6e0e6e3f67df093fad835625",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1650s_lviv_ntsh291.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1650s_lviv_ntsh291.json",
+    "sha256": "5b111e4d4a5ecf91c93fe451154ba40967d40681668e5f2aa68f016ad2906f49",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1650s_lviv_ntsh469.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1650s_lviv_ntsh469.json",
+    "sha256": "cb4154bf20e75180149c10826c2fec741285f90ad71468f16cfe6d6357a221c9",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1660_irden_rhblukash7.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1660_irden_rhblukash7.json",
+    "sha256": "8dd3f3a814d3fa72ae9faa746af685566a8b9e8fee4260981b9e93a1bbb3824f",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1660s_horbkiv_bn12060.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1660s_horbkiv_bn12060.json",
+    "sha256": "61b35239829fad531f3d12a18f3f538f315cd96e36f0b20ecc619fce230c7f3c",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1663_kyiv_lnbntsh164.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1663_kyiv_lnbntsh164.json",
+    "sha256": "2f31b331d76eeca5782d973d5ee873c02167879a7859143f1fc4329cc0df4706",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1674_liubachiv_lim103.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1674_liubachiv_lim103.json",
+    "sha256": "1e7e228ea3c160a37af72518824fa070aea883dc96a3d14e69f71fd0f58909ac",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1675q4_sambir_f604.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1675q4_sambir_f604.json",
+    "sha256": "b24e03a6d5a3d1b4571803086c51409e366c4c30dae4828a0f574c6f728c9dd7",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1680s_vatican_slav53.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1680s_vatican_slav53.json",
+    "sha256": "d9aaae4e4bc8f5e3c7e4653557a07d071627617386886b1678fc53d0da700411",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1682_novosilky_nd123.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1682_novosilky_nd123.json",
+    "sha256": "8f84006430a4a6ac7cde23f6bf3fa6e4adac6ce9acf6cea2cc5e80753d5ab6da",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1690s_kyiv_bn12088i.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1690s_kyiv_bn12088i.json",
+    "sha256": "278c122f482c6453a1e2fa4a50b2a83c5e06b44f9c31ab9084f38cd5f66f6590",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1690s_kyiv_f30n23.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1690s_kyiv_f30n23.json",
+    "sha256": "2ff138098afd44e9c7665a571b265a4b820adf42854c278c8eecc322eff8f70c",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1690s_kyiv_rhbrazum93.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1690s_kyiv_rhbrazum93.json",
+    "sha256": "24bb65de66b13f09ae87d9874a9af9eff5a06080ab11c728a32c1152627b25cc",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1690s_lviv_lnbmv1296.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1690s_lviv_lnbmv1296.json",
+    "sha256": "f52b3b3ba8ec4965aaee42d4bcdd1bc5eff2e3271b052a970d7b6e9f4d80ffe6",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1690s_lviv_lnbmv27.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1690s_lviv_lnbmv27.json",
+    "sha256": "68738bdd57abfff9a5358ad06773689a49820434d3802752dc715b869bdbfd8f",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1690s_lviv_lnbon236.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1690s_lviv_lnbon236.json",
+    "sha256": "b5b1151a3aa91ad36ae01dabecf1cc9bc2c76d8e9f75361b723b0b05b96e00cd",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1690s_lviv_nd371.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1690s_lviv_nd371.json",
+    "sha256": "aafdce8a34f0cb3e8ab0c744099bacd4b34cb5c0e9f350332c32a385d67f78bc",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1699_domashiv_f613.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1699_domashiv_f613.json",
+    "sha256": "e12fae4ecc558f1c6228b848748b34f23e3ff37bc54f5e7b7cae340fe0823e63",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1700_lviv_first.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1700_lviv_first.json",
+    "sha256": "0a4ef088f4561f368d1af54c8c83b68ab6ee286af15e892b8f777faf74718abe",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1700s_kyiv_limruk85.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1700s_kyiv_limruk85.json",
+    "sha256": "b68ddf9ec9082b0b9779b8a14c6663e7a78228fad7c4fe9879180db65cc3ff54",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1700s_kyiv_lnbon522.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1700s_kyiv_lnbon522.json",
+    "sha256": "08e4942b06dad97e3cc5afb6836d00567d491959ddf64e12e565f533aaae7269",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1700s_kyiv_nmlf556.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1700s_kyiv_nmlf556.json",
+    "sha256": "5edd1330ba467f2fe74c3cc01b2e04df39d3859a8f199a7178a98c9292a94d19",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1700s_kyiv_rhblukash7.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1700s_kyiv_rhblukash7.json",
+    "sha256": "d1ad8f184a1113483148d727be9337bd7779624153e7f134e1a14f89c05a3300",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1700s_kyiv_rhbtykhonr.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1700s_kyiv_rhbtykhonr.json",
+    "sha256": "4bf522ce66f0d6e5f05563438b1cf3d70dc9dab9adef1310be13728edf174474",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1700s_peremyshl_rhblukash7.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1700s_peremyshl_rhblukash7.json",
+    "sha256": "a1eb128d87d009054fa8f8e6b4eb6ccf2153b322aa72c66fe8abcde0f99d1bd2",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1709_lviv_print.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1709_lviv_print.json",
+    "sha256": "efa9328d954e4d0ff38c021c460270297e82694457e4b8ef6a877c4416600c10",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1728_lavra_kpl37.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1728_lavra_kpl37.json",
+    "sha256": "56ad8a08a3e266847b1c9808b817b6fea84295b2b85474e852c761d1db22e670",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1766_pochaiv_print.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1766_pochaiv_print.json",
+    "sha256": "480551e7687de19057f47c700568c4600be2f38f13b54f2ba4677dc385c5cf4a",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1792_kyiv_nbuvf177.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1792_kyiv_nbuvf177.json",
+    "sha256": "1d1970d76f5626c7e6c606acc3498ed0b422d4fc7074be1076f90f35da1295b7",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1794_pochaiv_print.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1794_pochaiv_print.json",
+    "sha256": "75f487193abb206157847bd8e1880193212635afa2b057e25a8e2ca4b1c8556a",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1902_przemysl_polotniuk.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1902_przemysl_polotniuk.json",
+    "sha256": "da61ffc613beae0622e4a660a8676a62a5604e2a08afc2d1f51f90c843f47dc2",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "codex_db_promote",
+    "src": "Data/Inbox/evidence_manifest_irm_1906_uzhhorod_bokshai.json",
+    "dest": "Data/Service Books/Codex_Dossiers/evidence_manifest_irm_1906_uzhhorod_bokshai.json",
+    "sha256": "59cc3dc871a0514cbeca54ba330591ac17fd67f67b798bf764e2b6af8b2321bc",
+    "timestamp": "2026-12-21T03:55:32.113595+00:00"
+  },
+  {
+    "action_type": "repertoire_promote",
+    "src": "Data/Inbox/WO_01_Winter_Pascha_Deduplicated_Repertoire.json",
+    "dest": "Data/databases/repertoires/WO_01_Winter_Pascha_Deduplicated_Repertoire.json",
+    "sha256": "1f85b7d2e5dd0be18b84a576f74de8b7562b81bd5807909b3286cc197eafc016",
+    "timestamp": "2026-12-21T03:55:32.632693+00:00"
+  },
+  {
+    "action_type": "repertoire_promote",
+    "src": "Data/Inbox/WO_02_Great_Lent_Triodion_Deduplicated_Repertoire.json",
+    "dest": "Data/databases/repertoires/WO_02_Great_Lent_Triodion_Deduplicated_Repertoire.json",
+    "sha256": "79592dded1ba05d5061784e6d35a7bff076cc46a936ee6dbfe44bbbee0c5876d",
+    "timestamp": "2026-12-21T03:55:32.632693+00:00"
+  },
+  {
+    "action_type": "repertoire_promote",
+    "src": "Data/Inbox/WO_03_Holy_Week_Deduplicated_Repertoire.json",
+    "dest": "Data/databases/repertoires/WO_03_Holy_Week_Deduplicated_Repertoire.json",
+    "sha256": "0d482d2d7197fcd81f033453e7b91518504289365e7069dcc5eac9ce90c2575d",
+    "timestamp": "2026-12-21T03:55:32.632693+00:00"
+  },
+  {
+    "action_type": "repertoire_promote",
+    "src": "Data/Inbox/WO_04_Pascha_Pentecostarion_Deduplicated_Repertoire.json",
+    "dest": "Data/databases/repertoires/WO_04_Pascha_Pentecostarion_Deduplicated_Repertoire.json",
+    "sha256": "601d76f44ca322dcb8ebfc280456094a3dde59a9846fce337712ff3bf6aca736",
+    "timestamp": "2026-12-21T03:55:32.632693+00:00"
+  },
+  {
+    "action_type": "repertoire_promote",
+    "src": "Data/Inbox/WO_05_Theotokos_Autumn_Deduplicated_Repertoire.json",
+    "dest": "Data/databases/repertoires/WO_05_Theotokos_Autumn_Deduplicated_Repertoire.json",
+    "sha256": "2d499b3696df7f0208d1e56946a13054abdf5b6c539ea3e505d655727dff4ce1",
+    "timestamp": "2026-12-21T03:55:32.632693+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_1629_Lavra_Irmologion_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_1629_Lavra_Irmologion_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "3b8eb7d3f514b9dd379287ccb34913835d366752e129fd2d5265203c28278d4d",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_1629_Lavra_Irmologion_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_1629_Lavra_Irmologion_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "46e58b9a1d963a5e5b786ae09affe3dcfddc72184218f9a10bab53454d531459",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_apo_1600s_warsaw_bn11930_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_apo_1600s_warsaw_bn11930_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "3dedb97c64342d298cf78e24e84ff0ccc2c3034a0460174feb8edd1940389a13",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_apo_1600s_warsaw_bn11930_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_apo_1600s_warsaw_bn11930_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "06a78001326d6b36a57e4ba80c024cb2a53ddd499dd955c60f99d58f5427921a",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_irm_1674_suprasl_yas0_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_irm_1674_suprasl_yas0_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "1d94703aa03470ce1092ee3259f15fbd738a51db116de44ebfceafc2ad55e469",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_irm_1674_suprasl_yas0_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_irm_1674_suprasl_yas0_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "b01ea54c12469ca26e4a716e77d91cbf794a58d55d1a7d2f9360a5919cce06b3",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_irm_1766_pochaiv_print_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_irm_1766_pochaiv_print_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "3d53ea7d85ed5e514df6da2516935533f51c4cbadb7ff52ab3ab3834ee004868",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_irm_1766_pochaiv_print_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_irm_1766_pochaiv_print_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "630d1cf0fc6a79a3376e48a69726cb3d9fa56d316d4d9b0e459d56554389c368",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_irm_1794_pochaiv_print_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_irm_1794_pochaiv_print_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "d4348fed652a285c9ddde52360fef3b2691fdca2457b11f5dde2a71f26429480",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_irm_1794_pochaiv_print_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_irm_1794_pochaiv_print_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "0e8a2739b964a89a0bf7854610a14072de0663db57f4db403bee935bc1b72db7",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_irm_1816_lviv_print_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_irm_1816_lviv_print_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "ca607790f4d0a27d33fbc310b302ccdfc77374b8d9146ce92f77bd2643f2ff2c",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_irm_1816_lviv_print_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_irm_1816_lviv_print_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "f5e36c4ce5ae183d667979c1bf888d076c00d84e4a4650e70f3cdad89830f77c",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_irm_1894_lviv_dolnytsky_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_irm_1894_lviv_dolnytsky_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "48cbc0631350c3e238884ba5a55b7b60e2384a63bf1d9ebc9b7121e107f87b38",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_irm_1894_lviv_dolnytsky_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_irm_1894_lviv_dolnytsky_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "36f72184585aaeae78c2a05a7c0d531024b90383cdedb8ac9ecef0f4b89401ca",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_irm_1902_przemysl_polotniuk_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_irm_1902_przemysl_polotniuk_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "1a3f3e48c128068717ce32d7cf39766d9d47bf07daf598f1dfb6e7b9a3b9c9d7",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_irm_1902_przemysl_polotniuk_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_irm_1902_przemysl_polotniuk_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "b6336d8ee2e5ce8e90762dc4b7ebbb43e145fc224fad26623cc7fd47c5432eee",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_irm_1904_lviv_print_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_irm_1904_lviv_print_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "44a03b003c78aef46f597838bb2bc63e2ef8d24d37861e291bde42eadc3c4afe",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_irm_1904_lviv_print_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_irm_1904_lviv_print_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "c565ff4ed65fd682fe66e2bccf1663c6526cc85758f1934b58347040ffbb8e92",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_irm_1906_uzhhorod_bokshai_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_irm_1906_uzhhorod_bokshai_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "a9ef96858634cdde52e3a44cc5886db8c9eab36dec7d2e7abf22129070d621c3",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_irm_1906_uzhhorod_bokshai_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_irm_1906_uzhhorod_bokshai_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "9e36ef6d153f6ed296d3045bdf790fe6989d07c5a5337fbc14bd688d0d285160",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 100_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 100_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "e9da5e62680833efb5ab3a3de67087730d2dff817539dfd192ced3f974699420",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 100_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 100_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "f40a287e871a11de5aac9a762265e2614000f5a7093334813045e4fd51eb8157",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 108_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 108_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "3e6e5720bc778979fbd393fed9a3ab7ce6534442446b0b356c59375cc550315b",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 108_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 108_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "ff3ca337fd301d4fecc33c9e4f12a0d5ada16890b8daf4a0aa74cf4f9a02ff78",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 112_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 112_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "b2e416b1d8dfccc4a7ca695a8f9ce5ecf828d11e828f068d447d5e201c59e1bb",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 112_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 112_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "20f3913a2c8a2b0b8398036c0aa3552ae9d891f7e40af10424897f6fa235162b",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 1149_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 1149_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "2b4d5e9da087aa4608e5f73bdf6f5be7f19e26b73eeef6c1ea0d8738402d24d4",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 1149_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 1149_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "b3dd9660c9cfe75feab8e07b48b933e72265e1a94b5e7b086371da1c7a92536d",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 114_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 114_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "ecdf6f45a53245c58b627e6601af508d69d1d117078fbcec2d52f9be7b53e0d9",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 114_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 114_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "4fb22d24946a1e8178761913b90a21de4edbbdaca1dfb2da9f645eedb1fc0f82",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 1167_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 1167_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "cc62cde7ad14a9eafeb654d7bd5d7f01f9b0c8efea01347d79b37e6e638602eb",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 1167_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 1167_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "1392f9b346e82499da648faf0657ecf5ca28c3382142aa7d7e83746f63f96ef0",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 116_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 116_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "04b35f69b025181b4af3e8baff53bab154f3f2e70a18e5a1f84bbdbe0e861bab",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 116_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 116_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "b60747fa2a7420c7aa53c340d6663bd13ff36bcbc4c8999b0e9133c91a250c67",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 124_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 124_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "7605d6e02fd4cac0d0b50c1c15ad32ae2cbb55782fe0a09fdff1b104999ea4a2",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 124_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 124_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "f06cf6946a5bf753518c02b94296737ef7f581d46f0add272b5529ae585f9fa9",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 130_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 130_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "c55535fc47fe6bfa25ebc9fedaa36fb268b5aa2594a4d210665e2a2ea8bec5cc",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 130_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 130_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "e887480a8b81c029c6b3d3e97cfb75b79758b622961a3de9278a10ce43831e0c",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 135_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 135_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "273545f810484cb68394c311937c75247273861527aceca224a067b85e31005f",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 135_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 135_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "4e6520d1789df5af83212d5e20a241b5fc43389672a76e285321cb7016bb4e2f",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 136_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 136_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "69a4232b5496a9338d8ed3d804b3c7b011d5f9dacd83aa1254b7d8b5f5c9b877",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 136_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 136_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "7d9f47524b3bec93538ba0d61ab1106f3dbf49258acd0d6cf2fe978163f9e51a",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 143_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 143_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "8b346da232dcab33eefb9ef940eacf9010964dbb01b1218c88823c0b74b34b31",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 143_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 143_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "e10882897d6b8a96f02e67bc49f33d7b328158fd3375efb118f47439614b1eb3",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 148_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 148_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "4d7b73720f20669e600edfecbe3bfefb295d747ab904395966fb35392c7035ec",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 148_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 148_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "af93fdb3afa834255d48be870da714d376c8517883242dd34e37a51bfe0dd93a",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 14_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 14_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "99665151ceac483927a3d2f78d64c807caee9c51515cd8896fad9e6bb5b36dd3",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 14_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 14_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "b63414cbd10a01f28c272ae838e131a5e5c6f4dddf7450ba485dc18cc22ab2e9",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 154_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 154_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "dde0185a14b10f70083174a4e0865069b416b3183a8887f54798170fa6eb14fe",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 154_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 154_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "eb2562ba87061adcad27f4d7c5374a0b5254d6c0d2d17dba94d2f079116bb528",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 155_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 155_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "d2925d09e2edfd3a781115ba223bd7142666df6fc0bae41d53d0b6830e789ef0",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 155_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 155_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "dcbcf7f014b23cf747718b7a0f6fc425ebf2510977bd7c460ded615379b1dc37",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 156_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 156_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "c7571a4a69d3cdcd16286ff905dbee1c69f16736075ed23c13131c16a364ca3f",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 156_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 156_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "6009ec086d29af2e7c1b5fe04db54b90e795ac8d65f05118bce9cb8e8a07b714",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 176_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 176_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "8423cf22ceab6ce8be92601b4827b0629251edbc7bed88d52aa364d9aecf67c4",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 176_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 176_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "39af6b6c230a0816b8dbff52f00f089ab096f2995ff995ad873484ca53a26c32",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 179_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 179_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "caf3f1ceaea199ad72fdcc2d6e73e554e9ba3159d4afa9ced34eb6e90e2ada0d",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 179_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 179_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "ccee5dbe8f82293e5b793e2ae828a2886404c15a847a34dc0d0bea71c0588877",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 192_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 192_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "57ff94e9efbc6fa192ce511db09e6314971f2d32abf4b1b9b6106e7b5daccd6a",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 192_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 192_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "b8d0e4b93efffd7bbd809ea2b1e84d108a6a10b82091d1e4fc2390201f11ca0a",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 202_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 202_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "6ddae328a8b8d3382fdca8f685f2d03bc66c2617d6e29127dbb956b275e1cdc8",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 202_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 202_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "5a84dacdbebe1dc083002eee87e41cb74a82d5062494d8a8be7c8750f8398473",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 209_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 209_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "5af09b52f02a7b89f1b94b6cd170bc11c692873595a0b01f28bad1f08fe95894",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 209_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 209_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "359e19d35a84dfb082e55358d6a9e3bb5e9982324c107b2b58cfb0e53c851027",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 21_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 21_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "d74da55a66b440107949eecf52aaf234e35adafe66d7117bfc450dc5f007f250",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 21_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 21_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "fd87c258ed25df7cc4b881bb6a599ef9a22c1b25dc6c1ed2edca3f28f78b9d02",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 22_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 22_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "9890ab9ff583bb5f092d4d2d0d24a6995dcf74fbd0e9dc6d49956a0bf4ee8197",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 22_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 22_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "d942576c51399d796075d742fe3f6a093ef34af17875a04ec9ba2ec165132fce",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 249_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 249_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "c061297d909dbe635fc5e3d1e8324e38ecdac318c55439dd35a45fd741b9d873",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 249_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 249_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "e3ff2acc4d800fc70955d3bdeb62f98b3d11e2e27fd98cf7173f328fae53bf21",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 2_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 2_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "183dcd17cfa61a2e6280302fc95511653ca804201fb23fcb99e9a9cf4fb1e35f",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 2_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 2_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "2e1175c876766da68c7093eefda378b14aa9de729b427ab53b7a733e7f5ce302",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 307_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 307_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "7bc772a70c2bb5f97b67b14d8f9a296dc5ae72c277da1660572cdca32a941923",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 307_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 307_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "f503860dbf1cd8202711e9ae185fdeb0bd27c764467dd8e4fe2ec1c7730d110a",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 308_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 308_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "ba16597961cf3bbcd45597621730dc7d14e5b3a8162d38c4d6ebe67a0c623bc2",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 308_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 308_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "6e981adf8d52d42df7e882233da710cbb0fac20d508085a09ed0de842d43d5c7",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 30_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 30_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "372cd87c27c3da25df6132d5948b799097e1922ed332dd2422726167c2e0d47a",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 30_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 30_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "ed7063eda2f721f8fb311cf168b89706fa937fd6307f1bab1df613c540829c69",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 31_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 31_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "45568af27ba4f358916cf90c629586bca9188b9f10320ace04f9906d15a25b79",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 31_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 31_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "7431153ea1c2512112017864228b660a28aa83b69a377d0acbf58f382ef96287",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 329_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 329_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "78fc1b40c5cfe943ad9e6d7c7ec73c39a9cad06a4440dde4d81f03d883e9d7f0",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 329_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 329_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "99012a2fb7f6431daaba901ae3db8f8107f4a60a357e3b62e27ba82328cd2c20",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 331_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 331_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "cdbdd8fd3cb82c4e7e10cd78e0467f363f324a19115908b89d8d82d2a0b1558c",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 331_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 331_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "43e18307ac81cdf43e9b040f54f66991f8e728a6d39eb448dbe421e04e875d2d",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 352_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 352_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "659331626472c7303d12f64b340e47f3daf186214e7a35320a1360a6c44a5163",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 352_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 352_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "cd00818af26edb26b9736701b0e7d8b52a93a1e6018e8eb7ca7599ddfba730b9",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 357_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 357_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "08380f94f2fb1334619cccb7c02eef591ae034d7f85e5280f15a1bf76b0b7ce8",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 357_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 357_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "929c827a60fe06055a601cb3ba755ec3a19d44af083b1f7bb121ac2f136fdc35",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 362_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 362_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "765b8b103dd5a397a0bc534768075d2328e948797b5075e6ccd410a0a9084c2d",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 362_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 362_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "4c4aba1e0c596489c63d8f089dd18efb259444cbc761e7fe26f126b752c8629e",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 36_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 36_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "ba12b3ebbb6d72fd495aad9e8dfda543359477c8e4954ec89cfa30e915abaf4d",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 36_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 36_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "8f6830d1237451e7760d0515b9e006982fac53ee516d46a6f52e8d9fcf2c7e34",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 378_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 378_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "f34a58a02f19e65555f608211c8f131146d6149ccc89cac396478990515c4a69",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 378_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 378_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "b43692e710e0830dab2892ce2184fadd40124a906d974cfae02ff844cef894f6",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 37_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 37_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "1129d0ecea2117c1e6346bd4f3a571b08657abb75f6e4fb4d2b6def4c504744d",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 37_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 37_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "f1ccae1371318847eaeefac4077d5f085b08c80620dcf21b115cb534eaf23d48",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 389_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 389_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "e4b709e4969856170e81d1394e01fe63ce161e351eaf79d691881339abb8fd26",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 389_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 389_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "8c08d3a2c041c6406923637a39ef4f9c0008148380386e5a9cf83e0797ff5ac9",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 38_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 38_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "60cff6cb4b18c04b724cf95a405f36d1a27064169a375abbc043addf2c763bb4",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 38_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 38_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "9e6170e319288b3a1fb171aa08be520527c35d47eb6f0fe87ec3e4b538a69779",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 39_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 39_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "4cc594fdb057651affec7ceadb1ca8631cb4a94dd2bb07acb200ab6699fbd234",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 39_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 39_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "26a83d2d003163bd44c1742ff55c14cb27285f3c6def61bda697e3e9d52cb1b8",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 40_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 40_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "55f667a1df722a1e1807c7396b951d1a26ebeb64a6a8dc37b37546db9b54adf9",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 40_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 40_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "94ed5ae915ef9c486435a60e91a93d6a11b94f0c3326af2b08ab8567097f0e69",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 44_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 44_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "e12e025f7055121e07166167efd3f30da4672d147835fc3a515e106cb566e979",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 44_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 44_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "b89efcbc737767b54243c82954bd4fcca1e5bc2123a169b78f647def73692b6d",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 45_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 45_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "6ef62ef34773cac864f7bdba4a0ffe18fd43cd96c920f4ead33852781949f459",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 45_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 45_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "4b381714185e4c363b2464e8104e6fc2b0b0041ab97d397e17b84a589b6916c5",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 47_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 47_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "4bac4319ec38fb2eef79dc11a8622a438af0f407a7838b19c9093e71e8d06d2f",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 47_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 47_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "b956c5725ac392b4955294a410a6e4e85170868474ae53561ccd68a4facb18db",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 50_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 50_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "d8ed89c980bdc0c14e6030649d7e3391af1608c824c83ce3d4f6521a1b5fb074",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 50_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 50_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "a95904e3f9612261192aed5bba980fa4ed20277eb96e6c799766ffe664bd75f7",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 51_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 51_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "3473bb1935abdc8e9d740905d2e16ebce6cf664b3b05ec7d8beab18aad9c59de",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 51_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 51_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "d1852e8a6065bfffffb7bf6b15b060b053e23f4f57abe3dc044bd8269c66ef77",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 52_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 52_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "219f89a77c6f1b189528309d6afccb30c2307577357f4e12a742057b37e4b906",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 52_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 52_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "29e3106f6446c16caacd9e42fe357a01e6152cf66e5002474de5f5c00f7f2f3c",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 53_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 53_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "9440d90b35298d667aa8015d3fd11d4bbe5700d0e6ce7b37306495b1bcc69443",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 53_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 53_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "c2e91a207533a468600dfa160159b6a565e119d80496768d2bbf68bcdfcf341d",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 57_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 57_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "b3c8c564edc3ee228d67207153502b706c01b80ace09903128ccbc0f4154ba96",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 57_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 57_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "e006f7d8cd995bd4824b796a328566ac23307561e5efd3122aae93890c53b53b",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 5_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 5_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "97c73119763eecff6bde9e0cc92d5fd16a2cc8311d4ad280e7b60f7a635a23bb",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 5_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 5_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "3501c6da3dd559274f2b49d5fa86555aa3a0ea88dc6c478b37ab14e491822ceb",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 61_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 61_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "767ac5fea6b539a4b79b04562dd180ab6cfeb614606f8597bda275437af0488e",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 61_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 61_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "73c26d4105ac2f4e33c7edcf8fce28195661699043a8933ae3846a5fb70b8240",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 62_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 62_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "bcfe5c8981ee705ba26c8f41c18073ae1a3a7e8bfd6c5ba871af269165721811",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 62_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 62_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "ea8ee3d8abbf38260ccf535872419fe69a9987cde15edd0da45b11e190fb259b",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 64_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 64_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "01a4c815a3cc5eb94f8f9fa64e5f98bf8143378a199af4b2159f932790d9f1d0",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 64_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 64_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "70e71c7324cb701d840f2ca5bf421b5dfbc5a424d57f6cb7e85a679ef5e6061f",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 704_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 704_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "c35d2b7a12210eacd4f384a2222f9a57dcada3193a0e08a85dc3a81070ed39b8",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 704_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 704_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "a2839c468ee969ffc43768aee9e4eae1f99236c796555d378756f40b93a20ac2",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 719_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 719_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "272ab6bab8f8a87daea6a4a879dc909685c1beea3f979737be45dcb4edc287c8",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 719_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 719_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "3583542c5e64f6cb31d585fcf697fce938eaf4177dc93b10f53b2b2e68311aac",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 76_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 76_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "c9c356596b6b66ccfbe4b564bec5884d27c58132d18dfc66b9cf56de83a00763",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 76_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 76_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "a9fe7510518fd7e1a66098f3db2a9c774c17eb9118fcd1012e57deffa41abab2",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 83_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 83_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "d6e121bb5398523f5e4adec9759534bc6211dba5b2aa0e3a9cc6f5a8e89aba03",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 83_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 83_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "02ad0fd882c246429a24b88ef93e45f86881c8d1a3cb59c3535a82099941fe3d",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 84_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 84_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "9c7a5fc15d81b565e3fc65944981559d37d9b6ad20c4eee2778afb1aca656578",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 84_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 84_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "0cc0ad84243747ad775e610982665c6a8e12e03f01c3d7b3518988807b7948c9",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 89_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 89_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "8d7c446f1344f42b0062ed051c25aabe8060223a7b91d023974426bcb5bfd1dc",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 89_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 89_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "8690d5c512120e500621201637d7c421a2cf6e1efba477e1ec66e4c74d516b49",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 93_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 93_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "b57a0d2e05d07f18376e73f4d7aba49600bc2d5e699132f3f08db162e00735b9",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 93_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 93_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "7349a303c5f0414a0c93f0427fb93ef229e600124c84c328975e956a1a4b346f",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 96_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 96_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "daa985d3578269b8c654dfbd5022e084d6924b2f07710ce84556115af73fe9c1",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_No. 96_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_No. 96_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "703022e8f24eab4a8e68446ccea50196423437ab8516b44424c7451b3d2aa36d",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_osm_1766_pochaiv_print_Scholarly_Study_and_Dossier_ENG.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_osm_1766_pochaiv_print_Scholarly_Study_and_Dossier_ENG.md",
+    "sha256": "600efc43a3248888d548b1387eb08fe98b37bea14da731eaf8fdfb477b311194",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "bilingual_dossier_promote",
+    "src": "Data/Inbox/01_osm_1766_pochaiv_print_Scholarly_Study_and_Dossier_UKR.md",
+    "dest": "Data/Service Books/Codex_Dossiers/01_osm_1766_pochaiv_print_Scholarly_Study_and_Dossier_UKR.md",
+    "sha256": "b9a22c75afd2b74f793bcc6dffd19d4886ccb55deb8d5f9e9d9a58ca02f91534",
+    "timestamp": "2026-12-21T03:55:32.705638+00:00"
   }
 ]

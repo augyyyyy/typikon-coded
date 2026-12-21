@@ -3,7 +3,7 @@
   "project_name": "Typikon Coded",
   "spoke_uuid": "44e7dbeb",
   "role": "Stage 4 Central Liturgical Logic Hub & Cross-Spoke Event Bus",
-  "updated_at": "2026-12-21T01:26:42.443863+00:00",
+  "updated_at": "2026-12-21T04:18:18.424396+00:00",
   "canonical_deliverables": [
     {
       "id": "HUB-ENGINE-CORE",
@@ -13,7 +13,7 @@
     {
       "id": "HUB-TEXT-AND-WITNESS-RESOLVER",
       "path": "engine/text_db.py",
-      "description": "Stage 4 Hub Text & Witness-Stack Resolver connected to the 5-Shard Shared Atomic Corpus (113,265 verified entries), Two-Tier Backbone (264,520 canonical slots), Witness Coordinate Cube (42,628 Stage-1A chant units across 50 active / 51 registered codices, 200 Stage-1C runs, 23 Score Fact KB records), and 150 Tryzub Prong-1B sidecars"
+      "description": "Stage 4 Hub Text & Witness-Stack Resolver connected to the 5-Shard Shared Atomic Corpus (83,026 verified entries), Two-Tier Backbone (83,593 canonical slots), Witness Coordinate Cube (48,227 Stage-1A chant units across 56 active / 89 registered codices, 14 Stage-1C runs, 23 Score Fact KB records), and 180 Tryzub Prong-1B sidecars"
     },
     {
       "id": "HUB-JSON-DB-SHARDS",
@@ -23,7 +23,7 @@
     {
       "id": "HUB-SERVICE-BOOKS-MONUMENTS",
       "path": "Data/Service Books/monument_registry.json",
-      "description": "Promoted 41-Monument Universal Atomic Corpus (40 active Translation v5.0.0 Inbox monuments = 230,030 units staged + 184,023 v4.5 promoted units, 33 propers-bearing monuments, 31 podoben grids, 49 (irm|apo|lit|osm)_*_parsed.json, and 50 evidence_manifest_(irm|apo|lit|osm)_*.json in Codex_Dossiers/)"
+      "description": "Promoted 41-Monument Universal Atomic Corpus (40 active Translation v5.0.0 Inbox monuments = 230,030 units staged + 184,023 v4.5 promoted units, 33 propers-bearing monuments, 31 podoben grids, 51 (irm|apo|lit|osm)_*_parsed.json, 47 evidence_manifest_(irm|apo|lit|osm)_*.json, 146 bilingual codex dossiers in Codex_Dossiers/, and 5 seasonal repertoires in Data/databases/repertoires/)"
     },
     {
       "id": "HUB-ECOSYSTEM-BRIDGE",

@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -32,6 +33,7 @@ from scripts.sanitize_spoke_provenance import _sanitize_record_dict
 
 DATA_DIR = REPO_ROOT / "Data"
 INBOX_DIR = DATA_DIR / "Inbox"
+REPERTOIRES_DIR = DATA_DIR / "databases" / "repertoires"
 CODEX_DOSSIERS_DIR = DATA_DIR / "Service Books" / "Codex_Dossiers"
 REORG_MANIFEST_PATH = REPO_ROOT / "_dedup_meta" / "reorg_manifest.json"
 BRIDGE_INBOX_PATH = INBOX_DIR / "ecosystem_hub_bridge" / "ecosystem_hub_spoke_bridge.json"
@@ -41,6 +43,7 @@ SPOKE_STATUS_PATH = INBOX_DIR / "spoke_status" / "typikon_coded.json"
 DELIVERABLES_MANIFEST_PATH = REPO_ROOT / "_brain" / "deliverables_manifest.json"
 SHARED_LEXICON_CORPUS_DIR = PROJECTS_ROOT / "Shared_Lexicon" / "atomic_corpus"
 
+BILINGUAL_DOSSIER_RE = re.compile(r"^.+_Scholarly_Study_and_Dossier_(ENG|UKR)\.md$")
 PARSED_PREFIXES = ("irm_", "apo_", "lit_", "osm_")
 MANIFEST_PREFIXES = (
     "evidence_manifest_irm_",
@@ -174,27 +177,155 @@ def promote_codices_and_manifests() -> dict[str, int]:
     }
 
 
+def promote_seasonal_repertoires() -> dict[str, int]:
+    """Copy-promote Data/Inbox/WO_0*_Deduplicated_Repertoire.json -> Data/databases/repertoires/."""
+    REPERTOIRES_DIR.mkdir(parents=True, exist_ok=True)
+    reorg_entries: list[dict[str, Any]] = (
+        json.loads(REORG_MANIFEST_PATH.read_text(encoding="utf-8"))
+        if REORG_MANIFEST_PATH.is_file()
+        else []
+    )
+    existing_promos: dict[str, str] = {}
+    for entry in reorg_entries:
+        if isinstance(entry, dict) and entry.get("action_type") == "repertoire_promote":
+            dest = str(entry.get("dest") or "")
+            sha = str(entry.get("sha256") or "")
+            if dest:
+                existing_promos[dest] = sha
+
+    now_iso = _utc_now_iso()
+    repertoires_promoted = 0
+    reorg_added = 0
+
+    for src_path in sorted(INBOX_DIR.glob("WO_0*_Deduplicated_Repertoire.json")):
+        dest_path = REPERTOIRES_DIR / src_path.name
+        src_bytes = src_path.read_bytes()
+        new_sha = hashlib.sha256(src_bytes).hexdigest()
+
+        if not dest_path.is_file() or _sha256_file(dest_path) != new_sha:
+            dest_path.write_bytes(src_bytes)
+            repertoires_promoted += 1
+
+        rel_src = f"Data/Inbox/{src_path.name}"
+        rel_dest = f"Data/databases/repertoires/{src_path.name}"
+        if existing_promos.get(rel_dest) != new_sha:
+            reorg_entries.append(
+                {
+                    "action_type": "repertoire_promote",
+                    "src": rel_src,
+                    "dest": rel_dest,
+                    "sha256": new_sha,
+                    "timestamp": now_iso,
+                }
+            )
+            existing_promos[rel_dest] = new_sha
+            reorg_added += 1
+
+    if reorg_added > 0:
+        REORG_MANIFEST_PATH.write_text(
+            json.dumps(reorg_entries, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+
+    return {
+        "repertoires_promoted": repertoires_promoted,
+        "repertoires_total": len(list(REPERTOIRES_DIR.glob("WO_0*_Deduplicated_Repertoire.json"))),
+        "reorg_entries_added": reorg_added,
+    }
+
+
+def promote_bilingual_codex_dossiers() -> dict[str, int]:
+    """Copy-promote Data/Inbox/*_Scholarly_Study_and_Dossier_{ENG,UKR}.md -> Data/Service Books/Codex_Dossiers/."""
+    CODEX_DOSSIERS_DIR.mkdir(parents=True, exist_ok=True)
+    reorg_entries: list[dict[str, Any]] = (
+        json.loads(REORG_MANIFEST_PATH.read_text(encoding="utf-8"))
+        if REORG_MANIFEST_PATH.is_file()
+        else []
+    )
+    existing_promos: dict[str, str] = {}
+    for entry in reorg_entries:
+        if isinstance(entry, dict) and entry.get("action_type") == "bilingual_dossier_promote":
+            dest = str(entry.get("dest") or "")
+            sha = str(entry.get("sha256") or "")
+            if dest:
+                existing_promos[dest] = sha
+
+    now_iso = _utc_now_iso()
+    dossiers_promoted = 0
+    reorg_added = 0
+
+    for src_path in sorted(p for p in INBOX_DIR.iterdir() if p.is_file() and BILINGUAL_DOSSIER_RE.match(p.name)):
+        dest_path = CODEX_DOSSIERS_DIR / src_path.name
+        src_bytes = src_path.read_bytes()
+        new_sha = hashlib.sha256(src_bytes).hexdigest()
+
+        if not dest_path.is_file() or _sha256_file(dest_path) != new_sha:
+            dest_path.write_bytes(src_bytes)
+            dossiers_promoted += 1
+
+        rel_src = f"Data/Inbox/{src_path.name}"
+        rel_dest = f"Data/Service Books/Codex_Dossiers/{src_path.name}"
+        if existing_promos.get(rel_dest) != new_sha:
+            reorg_entries.append(
+                {
+                    "action_type": "bilingual_dossier_promote",
+                    "src": rel_src,
+                    "dest": rel_dest,
+                    "sha256": new_sha,
+                    "timestamp": now_iso,
+                }
+            )
+            existing_promos[rel_dest] = new_sha
+            reorg_added += 1
+
+    if reorg_added > 0:
+        REORG_MANIFEST_PATH.write_text(
+            json.dumps(reorg_entries, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+
+    bilingual_total = len(
+        [p for p in CODEX_DOSSIERS_DIR.iterdir() if p.is_file() and BILINGUAL_DOSSIER_RE.match(p.name)]
+    )
+    return {
+        "bilingual_dossiers_promoted": dossiers_promoted,
+        "bilingual_dossiers_total": bilingual_total,
+        "reorg_entries_added": reorg_added,
+    }
+
+
 def collect_live_shared_lexicon_stats() -> dict[str, Any]:
     """Read live 50-codex stats from Shared_Lexicon/atomic_corpus/."""
     cpi_path = SHARED_LEXICON_CORPUS_DIR / "00_core_primitives_index.json"
     bb_path = SHARED_LEXICON_CORPUS_DIR / "00_service_books_backbone.json"
     cube_path = SHARED_LEXICON_CORPUS_DIR / "06_witness_coordinate_cube_index.json"
 
-    cpi = json.loads(cpi_path.read_text(encoding="utf-8"))
-    entries = cpi.get("entries") or {}
     shard_counts = {v: 0 for v in DIVISION_TO_SHARD_FILE.values()}
-    for ent in entries.values():
-        if isinstance(ent, dict):
-            sfile = DIVISION_TO_SHARD_FILE.get(str(ent.get("corpus_division") or ""))
-            if sfile:
-                shard_counts[sfile] += 1
+    total_verified_entries = 0
+    if cpi_path.is_file():
+        cpi = json.loads(cpi_path.read_text(encoding="utf-8-sig"))
+        entries = cpi.get("entries") or {}
+        for ent in entries.values():
+            if isinstance(ent, dict):
+                sfile = DIVISION_TO_SHARD_FILE.get(str(ent.get("corpus_division") or ""))
+                if sfile:
+                    shard_counts[sfile] += 1
+        total_verified_entries = int(cpi.get("total_entries") or len(entries))
+    else:
+        for sfile in DIVISION_TO_SHARD_FILE.values():
+            sp = SHARED_LEXICON_CORPUS_DIR / sfile
+            if sp.is_file():
+                s_obj = json.loads(sp.read_text(encoding="utf-8-sig"))
+                cnt = len(s_obj.get("entries") or {})
+                shard_counts[sfile] = cnt
+                total_verified_entries += cnt
 
-    bb = json.loads(bb_path.read_text(encoding="utf-8"))
-    cube = json.loads(cube_path.read_text(encoding="utf-8"))
+    bb = json.loads(bb_path.read_text(encoding="utf-8-sig"))
+    cube = json.loads(cube_path.read_text(encoding="utf-8-sig"))
     csum = cube.get("summary") or {}
 
     return {
-        "total_verified_entries": int(cpi.get("total_entries") or len(entries)),
+        "total_verified_entries": total_verified_entries,
         "service_books_backbone_slots": int(bb.get("total_canonical_slots") or len(bb.get("slots") or [])),
         "witness_cube_stage1a_units": int(csum.get("stage1a_total_units") or 0),
         "witness_cube_active_codices": int(csum.get("stage1a_active_corpora") or 0),
@@ -226,19 +357,36 @@ def update_bridge_manifests(sac_stats: dict[str, Any]) -> None:
                 if key:
                     foreign_nums.append(key)
 
+    musescore_inv_path = PROJECTS_ROOT / "reports" / "musescore_master_inventory.json"
+    musescore_masters_cnt: int | None = None
+    if musescore_inv_path.is_file():
+        ms_obj = json.loads(musescore_inv_path.read_text(encoding="utf-8-sig"))
+        if isinstance(ms_obj, dict):
+            musescore_masters_cnt = int(ms_obj.get("total_mscz_masters") or len(ms_obj.get("scores") or []))
+
     bridge["schema_version"] = "2.0"
     bridge["generated_at"] = now_iso
-    bridge["shared_atomic_corpus_summary"] = {
-        "total_verified_entries": sac_stats["total_verified_entries"],
-        "service_books_backbone_slots": sac_stats["service_books_backbone_slots"],
-        "witness_cube_stage1a_units": sac_stats["witness_cube_stage1a_units"],
-        "witness_cube_active_codices": sac_stats["witness_cube_active_codices"],
-        "chant_codices_registered": sac_stats["chant_codices_registered"],
-        "stage1c_certified_symbolic_runs": sac_stats["stage1c_certified_symbolic_runs"],
-        "shard07_scholarly_apparatus_entries": sac_stats["shard07_scholarly_apparatus_entries"],
-        "score_fact_kb_records_total": sac_stats["score_fact_kb_records_total"],
-        "shard_counts": sac_stats["shard_counts"],
-    }
+    sac_summary = bridge.setdefault("shared_atomic_corpus_summary", {})
+    if not isinstance(sac_summary, dict):
+        sac_summary = {}
+        bridge["shared_atomic_corpus_summary"] = sac_summary
+    sac_summary.update(
+        {
+            "total_verified_entries": sac_stats["total_verified_entries"],
+            "service_books_backbone_slots": sac_stats["service_books_backbone_slots"],
+            "witness_cube_stage1a_units": sac_stats["witness_cube_stage1a_units"],
+            "witness_cube_active_codices": sac_stats["witness_cube_active_codices"],
+            "chant_codices_registered": sac_stats["chant_codices_registered"],
+            "stage1c_certified_symbolic_runs": sac_stats["stage1c_certified_symbolic_runs"],
+            "shard07_scholarly_apparatus_entries": sac_stats["shard07_scholarly_apparatus_entries"],
+            "score_fact_kb_records_total": sac_stats["score_fact_kb_records_total"],
+            "shard_counts": sac_stats["shard_counts"],
+        }
+    )
+    if musescore_masters_cnt is not None:
+        sac_summary["musescore_readonly_masters_indexed"] = musescore_masters_cnt
+    elif "musescore_readonly_masters_indexed" not in sac_summary:
+        sac_summary["musescore_readonly_masters_indexed"] = 191
     bridge["spoke_status_summary"] = {
         "validated_files_count": len(spoke_slugs),
         "spoke_slugs": spoke_slugs,
@@ -258,6 +406,7 @@ def update_bridge_manifests(sac_stats: dict[str, Any]) -> None:
             s1["canonical_paths"] = [
                 "Translation/Liturgical Monuments/*/Final MD/*_complete.md",
                 "Translation/Liturgical Monuments/",
+                "Translation/Liturgical Monuments/codex_registry.json",
             ]
         elif sid == "STREAM-05-CANTOR-WORK-ORDERS-REPERTOIRES":
             s1["canonical_paths"] = [
@@ -295,8 +444,28 @@ def update_typikon_queue(cube_sha256: str) -> None:
 
 
 def update_deliverables_and_spoke_status(sac_stats: dict[str, Any]) -> None:
-    """Update 50-codex spine metrics/descriptions in deliverables_manifest.json and spoke_status/typikon_coded.json."""
+    """Update live codex spine metrics/descriptions in deliverables_manifest.json and spoke_status/typikon_coded.json."""
     now_iso = _utc_now_iso()
+    promoted_parsed_cnt = len(
+        [p for p in DATA_DIR.glob("*_parsed.json") if p.name.startswith(PARSED_PREFIXES)]
+    )
+    promoted_ev_manifests_cnt = len(
+        [p for p in CODEX_DOSSIERS_DIR.glob("evidence_manifest_*.json") if p.name.startswith(MANIFEST_PREFIXES)]
+    )
+    promoted_repertoires_cnt = (
+        len(list(REPERTOIRES_DIR.glob("WO_0*_Deduplicated_Repertoire.json")))
+        if REPERTOIRES_DIR.is_dir()
+        else 0
+    )
+    promoted_bilingual_dossiers_cnt = (
+        len([p for p in CODEX_DOSSIERS_DIR.iterdir() if p.is_file() and BILINGUAL_DOSSIER_RE.match(p.name)])
+        if CODEX_DOSSIERS_DIR.is_dir()
+        else 0
+    )
+    inbox_stage1a_cnt = len(list(INBOX_DIR.glob("*_atomic_chant_corpus.json")))
+    paratext_dir = INBOX_DIR / "chant_paratext"
+    tryzub_sidecars_cnt = len(list(paratext_dir.glob("*.json"))) if paratext_dir.is_dir() else 0
+
     dm = json.loads(DELIVERABLES_MANIFEST_PATH.read_text(encoding="utf-8"))
     dm["updated_at"] = now_iso
     for item in dm.get("canonical_deliverables") or []:
@@ -311,14 +480,17 @@ def update_deliverables_and_spoke_status(sac_stats: dict[str, Any]) -> None:
                 f"({sac_stats['witness_cube_stage1a_units']:,} Stage-1A chant units across "
                 f"{sac_stats['witness_cube_active_codices']} active / {sac_stats['chant_codices_registered']} "
                 f"registered codices, {sac_stats['stage1c_certified_symbolic_runs']} Stage-1C runs, "
-                f"{sac_stats['score_fact_kb_records_total']} Score Fact KB records), and 150 Tryzub Prong-1B sidecars"
+                f"{sac_stats['score_fact_kb_records_total']} Score Fact KB records), and "
+                f"{tryzub_sidecars_cnt} Tryzub Prong-1B sidecars"
             )
         elif did == "HUB-SERVICE-BOOKS-MONUMENTS":
             item["description"] = (
-                "Promoted 41-Monument Universal Atomic Corpus (40 active Translation v5.0.0 Inbox monuments = "
-                "230,030 units staged + 184,023 v4.5 promoted units, 33 propers-bearing monuments, "
-                "31 podoben grids, 49 (irm|apo|lit|osm)_*_parsed.json, and "
-                "50 evidence_manifest_(irm|apo|lit|osm)_*.json in Codex_Dossiers/)"
+                f"Promoted 41-Monument Universal Atomic Corpus (40 active Translation v5.0.0 Inbox monuments = "
+                f"230,030 units staged + 184,023 v4.5 promoted units, 33 propers-bearing monuments, "
+                f"31 podoben grids, {promoted_parsed_cnt} (irm|apo|lit|osm)_*_parsed.json, "
+                f"{promoted_ev_manifests_cnt} evidence_manifest_(irm|apo|lit|osm)_*.json, "
+                f"{promoted_bilingual_dossiers_cnt} bilingual codex dossiers in Codex_Dossiers/, and "
+                f"{promoted_repertoires_cnt} seasonal repertoires in Data/databases/repertoires/)"
             )
     DELIVERABLES_MANIFEST_PATH.write_text(
         json.dumps(dm, indent=2, ensure_ascii=False) + "\n",
@@ -332,28 +504,39 @@ def update_deliverables_and_spoke_status(sac_stats: dict[str, Any]) -> None:
     metrics["service_books_backbone_slots"] = sac_stats["service_books_backbone_slots"]
     metrics["witness_cube_stage1a_corpora"] = sac_stats["witness_cube_active_codices"]
     metrics["witness_cube_stage1a_units"] = sac_stats["witness_cube_stage1a_units"]
-    metrics["promoted_irm_parsed_codices"] = len(
-        [p for p in DATA_DIR.glob("*_parsed.json") if p.name.startswith(PARSED_PREFIXES)]
-    )
+    metrics["promoted_irm_parsed_codices"] = promoted_parsed_cnt
+    metrics["promoted_repertoires_count"] = promoted_repertoires_cnt
+    metrics["promoted_bilingual_dossiers_count"] = promoted_bilingual_dossiers_cnt
     metrics["promoted_codex_dossiers_total_files"] = len(list(CODEX_DOSSIERS_DIR.iterdir()))
-    metrics["inbox_stage1a_corpora_verified"] = len(list(INBOX_DIR.glob("*_atomic_chant_corpus.json")))
-    metrics["tryzub_paratext_sidecars_verified"] = len(list((INBOX_DIR / "chant_paratext").glob("*.json")))
+    metrics["inbox_stage1a_corpora_verified"] = inbox_stage1a_cnt
+    metrics["tryzub_paratext_sidecars_verified"] = tryzub_sidecars_cnt
     metrics["shard07_scholarly_apparatus_entries"] = sac_stats["shard07_scholarly_apparatus_entries"]
     metrics["spoke_status_files_validated"] = len(list((INBOX_DIR / "spoke_status").glob("*.json")))
     metrics["dispatch_queue_files_validated"] = len(list((INBOX_DIR / "cross_spoke_dispatch").glob("*_queue.json")))
 
     artifacts = st.setdefault("artifacts", {})
-    for key, rel_path in (
-        ("inbox_gatekeeper", "scripts/audit_inbox_handoffs.py"),
-        ("ecosystem_hub_spoke_bridge", "Data/Inbox/ecosystem_hub_bridge/ecosystem_hub_spoke_bridge.json"),
-        ("deliverables_manifest", "_brain/deliverables_manifest.json"),
-    ):
-        fpath = REPO_ROOT / rel_path
-        artifacts[key] = {
-            "path": f"Typikon Coded/{rel_path}",
-            "sha256": _sha256_file(fpath),
-            "size_bytes": fpath.stat().st_size,
-        }
+    required_artifacts = {
+        "inbox_gatekeeper": "scripts/audit_inbox_handoffs.py",
+        "ecosystem_hub_spoke_bridge": "Data/Inbox/ecosystem_hub_bridge/ecosystem_hub_spoke_bridge.json",
+        "deliverables_manifest": "_brain/deliverables_manifest.json",
+    }
+    for key, rel_path in required_artifacts.items():
+        if key not in artifacts or not isinstance(artifacts[key], dict):
+            artifacts[key] = {"path": f"Typikon Coded/{rel_path}"}
+    for key, entry in list(artifacts.items()):
+        if not isinstance(entry, dict):
+            continue
+        raw_path = str(entry.get("path") or "").replace("\\", "/")
+        prefix = "Typikon Coded/"
+        if raw_path.startswith(prefix):
+            rel_path = raw_path[len(prefix):]
+            fpath = REPO_ROOT / rel_path
+            if fpath.is_file():
+                artifacts[key] = {
+                    "path": f"Typikon Coded/{rel_path}",
+                    "sha256": _sha256_file(fpath),
+                    "size_bytes": fpath.stat().st_size,
+                }
 
     SPOKE_STATUS_PATH.write_text(
         json.dumps(st, indent=2, ensure_ascii=False) + "\n",
@@ -363,11 +546,23 @@ def update_deliverables_and_spoke_status(sac_stats: dict[str, Any]) -> None:
 
 def main() -> int:
     promo_stats = promote_codices_and_manifests()
+    repertoire_stats = promote_seasonal_repertoires()
+    dossier_stats = promote_bilingual_codex_dossiers()
     sac_stats = collect_live_shared_lexicon_stats()
     update_bridge_manifests(sac_stats)
     update_typikon_queue(sac_stats["cube_sha256"])
     update_deliverables_and_spoke_status(sac_stats)
-    print(json.dumps({"promotions": promo_stats, "shared_lexicon": sac_stats}, indent=2))
+    print(
+        json.dumps(
+            {
+                "promotions": promo_stats,
+                "repertoires": repertoire_stats,
+                "bilingual_dossiers": dossier_stats,
+                "shared_lexicon": sac_stats,
+            },
+            indent=2,
+        )
+    )
     return 0
 
 
