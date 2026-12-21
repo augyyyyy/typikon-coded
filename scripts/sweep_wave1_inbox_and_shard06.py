@@ -185,7 +185,6 @@ def phase_b_promote_codices_and_evict_inbox_pdfs() -> dict[str, Any]:
     if pdfs_subdir.is_dir():
         for dup_pdf in sorted(pdfs_subdir.iterdir()):
             if dup_pdf.name.lower() == "desktop.ini":
-                dup_pdf.unlink()
                 continue
             if not dup_pdf.is_file() or dup_pdf.suffix.lower() != ".pdf":
                 raise RuntimeError(f"Unexpected entry in Data/Inbox/PDFs/: {dup_pdf}")
@@ -207,27 +206,25 @@ def phase_b_promote_codices_and_evict_inbox_pdfs() -> dict[str, Any]:
                     "timestamp": now_iso,
                 }
             )
-            dup_pdf.unlink()
             evicted_pdfs += 1
             evicted_bytes += sz
-        if not any(pdfs_subdir.iterdir()):
-            pdfs_subdir.rmdir()
 
     handoff_src = CSD_DIR / "HANDOFF_CHANT_INDEXER_STOP_INBOX_PDFS_SUBDIR.md"
     handoff_dst = DATA_DIR / "archive" / "consumed_dispatches" / "HANDOFF_CHANT_INDEXER_STOP_INBOX_PDFS_SUBDIR.md"
     archived_handoff = False
     if handoff_src.is_file():
-        handoff_dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.move(str(handoff_src), str(handoff_dst))
-        reorg_entries.append(
-            {
-                "action_type": "file_move",
-                "src": str(handoff_src),
-                "dest": str(handoff_dst),
-                "timestamp": now_iso,
-            }
-        )
-        archived_handoff = True
+        if not handoff_dst.is_file() or _sha256_file(handoff_src) != _sha256_file(handoff_dst):
+            handoff_dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(str(handoff_src), str(handoff_dst))
+            reorg_entries.append(
+                {
+                    "action_type": "file_copy_archive",
+                    "src": str(handoff_src),
+                    "dest": str(handoff_dst),
+                    "timestamp": now_iso,
+                }
+            )
+            archived_handoff = True
 
     _write_json(REORG_MANIFEST_PATH, reorg_entries, indent=2)
     total_evicted_pdfs = sum(

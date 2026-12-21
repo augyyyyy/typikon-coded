@@ -336,3 +336,4 @@ if __name__ == "__main__":
         lines.append("")
     out_path.write_text("\n".join(lines), encoding="utf-8")
     print(f"Wrote full audit report to: {out_path}")
+    sys.exit(0 if report["total_discrepancies"] == 0 else 1)

@@ -309,7 +309,7 @@ def audit_target_path(target: Path) -> List[Dict[str, Any]]:
         try:
             rel = str(fp.resolve().relative_to(PROJECT_ROOT)).replace("\\", "/")
         except ValueError:
-            pass
+            rel = str(fp.resolve()).replace("\\", "/")
 
         if fp.suffix.lower() == ".md":
             txt = fp.read_text(encoding="utf-8", errors="replace")

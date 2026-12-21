@@ -492,6 +492,16 @@ def update_deliverables_and_spoke_status(sac_stats: dict[str, Any]) -> None:
                 f"{promoted_bilingual_dossiers_cnt} bilingual codex dossiers in Codex_Dossiers/, and "
                 f"{promoted_repertoires_cnt} seasonal repertoires in Data/databases/repertoires/)"
             )
+        rel_path = str(item.get("path") or "").strip()
+        target_path = REPO_ROOT / rel_path if rel_path else None
+        if did == "HUB-JSON-DB-SHARDS" or (target_path is not None and target_path.is_dir()):
+            item["type"] = "directory"
+            item.pop("sha256", None)
+        elif did == "HUB-SPOKE-STATUS" or rel_path == "Data/Inbox/spoke_status/typikon_coded.json":
+            item["type"] = "live_status"
+            item.pop("sha256", None)
+        elif target_path is not None and target_path.is_file():
+            item["sha256"] = _sha256_file(target_path)
     DELIVERABLES_MANIFEST_PATH.write_text(
         json.dumps(dm, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",

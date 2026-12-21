@@ -3,56 +3,66 @@
   "project_name": "Typikon Coded",
   "spoke_uuid": "44e7dbeb",
   "role": "Stage 4 Central Liturgical Logic Hub & Cross-Spoke Event Bus",
-  "updated_at": "2026-12-21T04:18:18.424396+00:00",
+  "updated_at": "2026-12-21T12:50:24.870121+00:00",
   "canonical_deliverables": [
     {
       "id": "HUB-ENGINE-CORE",
       "path": "ruthenian_engine.py",
+      "sha256": "aea84cf5658006fc38d6524c4e0cf0288e7cac558e3239be42c3ceaaf3c31736",
       "description": "Deterministic 2010 Lviv Typikon (Dolnytsky Recension) Liturgical Engine"
     },
     {
       "id": "HUB-TEXT-AND-WITNESS-RESOLVER",
       "path": "engine/text_db.py",
+      "sha256": "2fa7af519efe56b16cdaf5b34ddec3d10c75463ef8f0a30d2b7bc6004e6156a5",
       "description": "Stage 4 Hub Text & Witness-Stack Resolver connected to the 5-Shard Shared Atomic Corpus (83,026 verified entries), Two-Tier Backbone (83,593 canonical slots), Witness Coordinate Cube (48,227 Stage-1A chant units across 56 active / 89 registered codices, 14 Stage-1C runs, 23 Score Fact KB records), and 180 Tryzub Prong-1B sidecars"
     },
     {
       "id": "HUB-JSON-DB-SHARDS",
       "path": "Data/databases/json_db/",
+      "type": "directory",
       "description": "Structured Dolnytsky Parts I-V & Liturgical Propers JSON Shards (including 02l_monument_ceremonial_index.json across 41 promoted monuments / 10 ceremonial target monuments)"
     },
     {
       "id": "HUB-SERVICE-BOOKS-MONUMENTS",
       "path": "Data/Service Books/monument_registry.json",
+      "sha256": "21be6646d1515249d9eb110fcecc2f05dbe66d2194139520e9fc3b0384bf95ae",
       "description": "Promoted 41-Monument Universal Atomic Corpus (40 active Translation v5.0.0 Inbox monuments = 230,030 units staged + 184,023 v4.5 promoted units, 33 propers-bearing monuments, 31 podoben grids, 51 (irm|apo|lit|osm)_*_parsed.json, 47 evidence_manifest_(irm|apo|lit|osm)_*.json, 146 bilingual codex dossiers in Codex_Dossiers/, and 5 seasonal repertoires in Data/databases/repertoires/)"
     },
     {
       "id": "HUB-ECOSYSTEM-BRIDGE",
       "path": "Data/Inbox/ecosystem_hub_bridge/ecosystem_hub_spoke_bridge.json",
+      "sha256": "b5d932d0600dc00e818b27834380729e5d60e2e6dca266c22775a8219df2ff17",
       "description": "Schema v2.0 Cross-Spoke Provenance, Spoke Status, & Dispatch Queue Manifest (6 streams linking Chant Indexer, Translation, Kyivan Musicology, Festal Propers Comparisons, Cantor Work Orders, Shared_Lexicon, Chant Laboratory, and Liturgical Aggregator)"
     },
     {
       "id": "HUB-SPOKE-STATUS",
       "path": "Data/Inbox/spoke_status/typikon_coded.json",
+      "type": "live_status",
       "description": "Collision-Free v8.0 SGC-09 Hub Milestone Status & Runtime SGC-02 Artifact Digest Manifest"
     },
     {
       "id": "HUB-CANTOR-DASHBOARD",
       "path": "Data/prototypes/cantor_dashboard/server.py",
+      "sha256": "957fd3f85032f268ae22bed39e08a30def9a523d80f10bfe3c462c9535c2d5f8",
       "description": "Interactive Cantor Dashboard & Liturgical Verification Server (including GET /api/ecosystem_bridge)"
     },
     {
       "id": "HUB-CHRONICLE",
       "path": "CHRONICLE.md",
+      "sha256": "c1f30ca896bdff19c7f41f8673609f9d0f79eab6bb8addce1800b68d9edebdca",
       "description": "Root Milestone & Architectural Chronicle"
     },
     {
       "id": "STAMFORD-SHORT-TYPIKON-SIDECAR",
       "path": "scripts/compile_stamford_office.py",
+      "sha256": "caeaa1ff5011454888102a3d3cbd72f364f806876f810791e67afedbf472108d",
       "description": "Isolated 2014 Stamford Divine Office ('4. Short Typicon') Sidecar Compiler (26 services, _Propers.md & linear _Full.md, zero Hub contamination, 68/68 tests)"
     },
     {
       "id": "HUB-REPO-MAP",
       "path": "_brain/REPO_MAP.md",
+      "sha256": "17cb9bcc7d5228504c62fb7e6f6053b34aa22ef05d99f01103745f0ba91d6abe",
       "description": "Concise 6-Tier Repository Map, Entrypoints, & Data/Inbox/ Hub Contract"
     }
   ],

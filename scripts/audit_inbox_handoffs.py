@@ -818,7 +818,10 @@ def _audit_cross_spoke_dispatch_dir(
         for st_file in sorted(spoke_status_dir.glob("*.json")):
             try:
                 st_obj = json.loads(st_file.read_text(encoding="utf-8-sig"))
-            except Exception:
+            except Exception as exc:
+                violations.setdefault(f"spoke_status/{st_file.name}", []).append(
+                    f"JSON parse error while indexing foreign_staged_dispatch_items: {exc}"
+                )
                 continue
             if isinstance(st_obj, dict):
                 inh = st_obj.get("inbound_handoffs")

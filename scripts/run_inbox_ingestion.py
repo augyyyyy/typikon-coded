@@ -119,40 +119,25 @@ def save_manifest(entries: list[dict]) -> None:
 
 
 def remove_empty_dirs(root_dir: Path) -> None:
-    """Remove empty subdirectories bottom-up without using shutil.rmtree."""
+    """Remove truly empty subdirectories bottom-up without using shutil.rmtree or unlinking files."""
     if not root_dir.is_dir():
         return
     for d in sorted(root_dir.rglob("*"), key=lambda p: len(p.parts), reverse=True):
         if d.is_dir():
-            # Remove desktop.ini if it is the only file left in an otherwise empty directory
             items = list(d.iterdir())
-            if len(items) == 1 and items[0].is_file() and items[0].name.lower() == "desktop.ini":
-                try:
-                    os.chmod(items[0], stat.S_IWRITE)
-                    items[0].unlink()
-                    items = []
-                except OSError:
-                    pass
             if not items:
                 try:
                     os.chmod(d, stat.S_IWRITE)
                     d.rmdir()
-                except OSError:
-                    pass
+                except OSError as exc:
+                    print(f"Warning: unable to remove empty directory {d}: {exc}", file=sys.stderr)
     items = list(root_dir.iterdir())
-    if len(items) == 1 and items[0].is_file() and items[0].name.lower() == "desktop.ini":
-        try:
-            os.chmod(items[0], stat.S_IWRITE)
-            items[0].unlink()
-            items = []
-        except OSError:
-            pass
     if not items and root_dir != INBOX_DIR:
         try:
             os.chmod(root_dir, stat.S_IWRITE)
             root_dir.rmdir()
-        except OSError:
-            pass
+        except OSError as exc:
+            print(f"Warning: unable to remove empty directory {root_dir}: {exc}", file=sys.stderr)
 
 
 def normalize_ugcc_terms(text: str) -> str:
@@ -294,7 +279,8 @@ def run_track1_pdf_and_baseline_cleanup(
             if cand not in e_hash_cache:
                 try:
                     e_hash_cache[cand] = sha256_file(cand)
-                except OSError:
+                except OSError as exc:
+                    print(f"Warning: unable to hash {cand}: {exc}", file=sys.stderr)
                     continue
             if e_hash_cache[cand] == digest:
                 return cand
@@ -328,7 +314,6 @@ def run_track1_pdf_and_baseline_cleanup(
                     "timestamp": now_iso(),
                 }
             )
-            pdf_path.unlink()
             stats["evicted_pdfs"] += 1
             stats["evicted_bytes"] += sz
         else:
@@ -358,7 +343,6 @@ def run_track1_pdf_and_baseline_cleanup(
                         "timestamp": now_iso(),
                     }
                 )
-                pdf_path.unlink()
                 stats["evicted_pdfs"] += 1
                 stats["evicted_bytes"] += sz
             elif sub_cand.is_file() and sha256_file(sub_cand) == digest:
@@ -372,7 +356,6 @@ def run_track1_pdf_and_baseline_cleanup(
                         "timestamp": now_iso(),
                     }
                 )
-                pdf_path.unlink()
                 stats["evicted_pdfs"] += 1
                 stats["evicted_bytes"] += sz
 
@@ -394,13 +377,12 @@ def run_track1_pdf_and_baseline_cleanup(
                             "timestamp": now_iso(),
                         }
                     )
-                    pdf_path.unlink()
                     stats["evicted_pdfs"] += 1
                     stats["evicted_bytes"] += sz
                 else:
                     incoming_v4_dir.mkdir(parents=True, exist_ok=True)
                     dest_path = incoming_v4_dir / pdf_path.name
-                    shutil.move(str(pdf_path), str(dest_path))
+                    shutil.copy2(str(pdf_path), str(dest_path))
                     ledger.append(
                         {
                             "action_type": "pdf_route_to_incoming_inbox",
@@ -414,18 +396,17 @@ def run_track1_pdf_and_baseline_cleanup(
                     stats["routed_to_incoming_pdfs"] += 1
                     stats["evicted_bytes"] += sz
 
-        # Move remaining non-PDF files in Archive/v4_split_suite to Data/archive/legacy_codex_baselines/v4_split_suite
+        # Copy remaining non-PDF files in Archive/v4_split_suite to Data/archive/legacy_codex_baselines/v4_split_suite
         legacy_v4_dest = ARCHIVE_DIR / "legacy_codex_baselines" / "v4_split_suite"
         for item in sorted(v4_dir.rglob("*")):
             if item.is_file() and item.name.lower() != "desktop.ini":
                 rel = item.relative_to(v4_dir)
                 dest_item = legacy_v4_dest / rel
                 dest_item.parent.mkdir(parents=True, exist_ok=True)
-                shutil.move(str(item), str(dest_item))
+                shutil.copy2(str(item), str(dest_item))
                 stats["archived_baseline_files"] += 1
-        remove_empty_dirs(INBOX_DIR / "Archive")
 
-    # 4. Move remaining non-PDF files in Codex_No_*_Archive_v1_Baseline to Data/archive/legacy_codex_baselines/
+    # 4. Copy remaining non-PDF files in Codex_No_*_Archive_v1_Baseline to Data/archive/legacy_codex_baselines/
     for cdir in sorted(INBOX_DIR.glob("Codex_No_*_Archive_v1_Baseline")):
         if not cdir.is_dir():
             continue
@@ -435,11 +416,10 @@ def run_track1_pdf_and_baseline_cleanup(
                 rel = item.relative_to(cdir)
                 dest_item = dest_cdir / rel
                 dest_item.parent.mkdir(parents=True, exist_ok=True)
-                shutil.move(str(item), str(dest_item))
+                shutil.copy2(str(item), str(dest_item))
                 stats["archived_baseline_files"] += 1
-        remove_empty_dirs(cdir)
 
-    # 5. Clean already-consumed loose root files in Data/Inbox/
+    # 5. Audit & copy-archive already-consumed loose root files in Data/Inbox/
     readable_parts_dir = SERVICE_BOOKS_DIR / "Typikon" / "readable_parts"
     for fpath in sorted(INBOX_DIR.glob("Final_*")):
         if fpath.is_file():
@@ -455,13 +435,12 @@ def run_track1_pdf_and_baseline_cleanup(
                         "timestamp": now_iso(),
                     }
                 )
-                fpath.unlink()
                 stats["cleaned_loose_files"] += 1
 
     for cohort_src in sorted(INBOX_DIR.glob("1891_lviv_synod_cohort*_source.txt")):
         dest_cohort = ARCHIVE_DIR / "translation_cohorts" / "1891_Lviv_Provincial_Synod" / cohort_src.name
         dest_cohort.parent.mkdir(parents=True, exist_ok=True)
-        shutil.move(str(cohort_src), str(dest_cohort))
+        shutil.copy2(str(cohort_src), str(dest_cohort))
         stats["cleaned_loose_files"] += 1
 
     for oct_file in ("OCTOECHOS_Tone2.txt", "OCTOECHOS_Tone2_ground_truth.txt", "OCTOECHOS_Tone3.txt"):
@@ -469,7 +448,7 @@ def run_track1_pdf_and_baseline_cleanup(
         if oct_path.is_file():
             dest_oct = ARCHIVE_DIR / "tone2_remediation" / oct_file
             dest_oct.parent.mkdir(parents=True, exist_ok=True)
-            shutil.move(str(oct_path), str(dest_oct))
+            shutil.copy2(str(oct_path), str(dest_oct))
             stats["cleaned_loose_files"] += 1
 
     print(
@@ -497,19 +476,18 @@ def run_track2_translation_monuments(ledger: list[dict]) -> dict[str, int]:
             if not item.is_file():
                 continue
             if item.name.lower() == "desktop.ini":
-                item.unlink()
                 continue
             rel = item.relative_to(src_dir)
             if "cohort" in item.name.lower():
                 target_file = cohort_archive_dir / rel
                 target_file.parent.mkdir(parents=True, exist_ok=True)
-                shutil.move(str(item), str(target_file))
+                shutil.copy2(str(item), str(target_file))
                 stats["archived_cohorts"] += 1
             else:
                 target_file = dest_dir / rel
                 target_file.parent.mkdir(parents=True, exist_ok=True)
                 digest = sha256_file(item)
-                shutil.move(str(item), str(target_file))
+                shutil.copy2(str(item), str(target_file))
                 ledger.append(
                     {
                         "action_type": "monument_ingest",
@@ -522,7 +500,6 @@ def run_track2_translation_monuments(ledger: list[dict]) -> dict[str, int]:
                 )
                 stats["promoted_files"] += 1
 
-        remove_empty_dirs(src_dir)
         stats[category_key] += 1
 
     for m_name in TYPIKON_MONUMENT_FOLDERS:

@@ -14,6 +14,7 @@ Output:
 """
 
 import os
+import sys
 import json
 import re
 from pathlib import Path
@@ -267,4 +268,5 @@ def main():
     return stats
 
 if __name__ == "__main__":
-    main()
+    stats = main()
+    sys.exit(1 if (stats["missing"] > 0 or stats["placeholders"] > 0) else 0)
