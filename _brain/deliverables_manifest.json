@@ -3,7 +3,7 @@
   "project_name": "Typikon Coded",
   "spoke_uuid": "44e7dbeb",
   "role": "Stage 4 Central Liturgical Logic Hub & Cross-Spoke Event Bus",
-  "updated_at": "2026-12-22T02:16:51.822556+00:00",
+  "updated_at": "2026-12-22T02:53:50.888406+00:00",
   "canonical_deliverables": [
     {
       "id": "HUB-ENGINE-CORE",
@@ -50,7 +50,7 @@
     {
       "id": "HUB-CHRONICLE",
       "path": "CHRONICLE.md",
-      "sha256": "44eee34004d00063ad095f6b190500ba353cc6b15ec4610c0373b02f84486954",
+      "sha256": "6f2a67c73f7a8bb8e8122a8d4ffe78bb9486922f36f6bc60361fefaf9eee0353",
       "description": "Root Milestone & Architectural Chronicle"
     },
     {
@@ -126,9 +126,9 @@
     {
       "id": "HUB-NORMATIVE-GOLDEN-HELIUM-365-35",
       "path": "reports/audit_results/helium_365_35_normative_golden.json",
-      "size_bytes": 178806,
-      "sha256": "d2d65e1ea8e46702d504718a820bd10f8b68ff9822992a4e1177597b6cebbc4e",
-      "description": "Immutable HD-08 (G4) NORMATIVE_GOLDEN 651-date Helium fingerprint lock & 12-anchor canonical audit baseline"
+      "size_bytes": 178508,
+      "sha256": "0dffc251a1b0d5bf56ba063f524841b21a47c27f97aa216a65cf8cf39cb2b210",
+      "description": "Immutable HD-08 (G4) NORMATIVE_GOLDEN v2 651-date Helium fingerprint lock & 12-anchor canonical audit baseline (Stage 5 Plan P5 B1)"
     },
     {
       "id": "HUB-HANDOFF-20261221-RESIDUAL-1-SEAM1",

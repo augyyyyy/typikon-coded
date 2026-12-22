@@ -35,8 +35,8 @@ else:
 EXPORT_DIR = PROJECT_ROOT / "Data" / "Output" / "short_typikon_exports"
 SCHEMA_PATH = PROJECT_ROOT / "schemas" / "short_typikon_export.schema.json"
 
-DOL_PART1_REL = "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part1_structure.md"
-DOL_PART2_REL = "Data/Service Books/Typikon/readable_parts/Final_Dolnytsky_part2_general_rubrics.md"
+DOL_PART1_REL = "Data/Service Books/Typikon/Monuments/2010_Lviv_Typikon/Final_Dolnytsky_part1_structure.md"
+DOL_PART2_REL = "Data/Service Books/Typikon/Monuments/2010_Lviv_Typikon/Final_Dolnytsky_part2_general_rubrics.md"
 ORDO_REL = "Data/Service Books/Typikon/Ordo/Ordo_Celebrationis_1996_CLEAN.md"
 
 BANNED_TERMS = (

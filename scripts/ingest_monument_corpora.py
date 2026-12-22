@@ -12,6 +12,7 @@ Ceremonial State Machine Index at Data/databases/json_db/02l_monument_ceremonial
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import shutil
@@ -853,7 +854,135 @@ def ingest_all_monuments() -> dict[str, Any]:
     return compiled_index["totals"]
 
 
-def main() -> int:
+def verify_02l_integrity(max_drift_pct: float = 5.0) -> dict[str, Any]:
+    """Read-only D8b integrity audit of 02l_monument_ceremonial_index.json across all 10 target monuments."""
+    if not CEREMONIAL_INDEX_PATH.is_file():
+        raise FileNotFoundError(f"Missing ceremonial index: {CEREMONIAL_INDEX_PATH}")
+
+    idx_doc = load_json_bom_safe(CEREMONIAL_INDEX_PATH)
+    reg = idx_doc.get("monument_registry", {})
+    records = idx_doc.get("ceremonial_state_machine", {}).get("conditional_rubrics_index", {}).get("records", [])
+
+    records_by_monument: dict[str, list[str]] = defaultdict(list)
+    for rec in records:
+        mid = rec.get("monument_id")
+        cid = rec.get("corpus_id")
+        if mid and cid:
+            records_by_monument[mid].append(str(cid))
+
+    per_monument: dict[str, dict[str, Any]] = {}
+    failed_monuments: list[str] = []
+
+    for mid in CEREMONIAL_TARGET_MONUMENTS:
+        reg_entry = reg.get(mid, {})
+        rel_corpus_path = reg_entry.get("atomic_corpus_path")
+        corpus_path = (REPO_ROOT / rel_corpus_path) if rel_corpus_path else None
+        if not corpus_path or not corpus_path.is_file():
+            per_monument[mid] = {
+                "corpus_found": False,
+                "atomic_corpus_path": rel_corpus_path,
+                "resolved_02l_ids": 0,
+                "total_02l_ids": len(records_by_monument.get(mid, [])),
+                "id_resolution_rate_pct": 0.0,
+                "total_atomic_units": 0,
+                "drifted_units": 0,
+                "nw_drift_pct": 100.0,
+                "passed": False,
+            }
+            failed_monuments.append(mid)
+            continue
+
+        corpus_doc = load_json_bom_safe(corpus_path)
+        units = corpus_doc.get("units", corpus_doc if isinstance(corpus_doc, list) else [])
+        valid_ids: set[str] = set()
+        drifted_units = 0
+        for u in units:
+            if not isinstance(u, dict):
+                continue
+            for id_key in ("corpus_id", "physical_unit_id"):
+                val = u.get(id_key)
+                if val:
+                    valid_ids.add(str(val))
+            align_m = str(u.get("alignment_method", "") or "").upper()
+            src_txt = str(u.get("verbatim_source_text") or u.get("slavonic_text") or "").strip()
+            eng_txt = str(u.get("english_text") or u.get("english_cohort_translation") or "").strip()
+            if "UNALIGNED" in align_m or "SUSPICIOUS" in align_m or "DRIFT" in align_m or (src_txt and not eng_txt):
+                drifted_units += 1
+
+        cids = records_by_monument.get(mid, [])
+        resolved = sum(1 for cid in cids if cid in valid_ids)
+        total_cids = len(cids)
+        res_pct = round((resolved / total_cids) * 100.0, 2) if total_cids else 100.0
+        total_units = len(units)
+        drift_pct = round((drifted_units / total_units) * 100.0, 2) if total_units else 0.0
+        passed = (res_pct == 100.0) and (drift_pct <= max_drift_pct)
+        if not passed:
+            failed_monuments.append(mid)
+
+        per_monument[mid] = {
+            "corpus_found": True,
+            "atomic_corpus_path": rel_corpus_path,
+            "resolved_02l_ids": resolved,
+            "total_02l_ids": total_cids,
+            "id_resolution_rate_pct": res_pct,
+            "total_atomic_units": total_units,
+            "drifted_units": drifted_units,
+            "nw_drift_pct": drift_pct,
+            "passed": passed,
+        }
+
+    return {
+        "mode": "verify-02l-integrity",
+        "max_drift_pct_threshold": max_drift_pct,
+        "target_monuments_checked": len(CEREMONIAL_TARGET_MONUMENTS),
+        "all_passed": len(failed_monuments) == 0,
+        "failed_monuments": failed_monuments,
+        "per_monument": per_monument,
+    }
+
+
+def _preflight_02l_guard(allow_drifted: bool = False, max_drift_pct: float = 5.0) -> dict[str, Any]:
+    """D8b hard-fail preflight guard before writing 02l_monument_ceremonial_index.json."""
+    if not CEREMONIAL_INDEX_PATH.is_file():
+        return {"skipped": True, "reason": "02l_monument_ceremonial_index.json not yet present"}
+    report = verify_02l_integrity(max_drift_pct=max_drift_pct)
+    if not report["all_passed"] and not allow_drifted:
+        raise RuntimeError(
+            "D8b PREFLIGHT GUARD BLOCKED 02l WRITE: target monuments failed integrity/drift threshold "
+            f"(max_drift_pct={max_drift_pct}%, required id_resolution=100%): {report['failed_monuments']}. "
+            "Pass --allow-drifted to override explicitly."
+        )
+    return report
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Ingest promoted monument corpora and compile 02l_monument_ceremonial_index.json."
+    )
+    parser.add_argument(
+        "--verify-02l-integrity",
+        action="store_true",
+        help="Read-only D8b audit of 02l physical_unit_id/corpus_id resolution and NW drift across all 10 target monuments.",
+    )
+    parser.add_argument(
+        "--allow-drifted",
+        action="store_true",
+        help="Explicitly override the D8b hard-fail preflight guard when writing 02l_monument_ceremonial_index.json.",
+    )
+    parser.add_argument(
+        "--max-drift-pct",
+        type=float,
+        default=5.0,
+        help="Maximum allowed NW alignment drift percentage per target monument (default: 5.0).",
+    )
+    args = parser.parse_args(argv)
+
+    if args.verify_02l_integrity:
+        report = verify_02l_integrity(max_drift_pct=args.max_drift_pct)
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+        return 0
+
+    _preflight_02l_guard(allow_drifted=args.allow_drifted, max_drift_pct=args.max_drift_pct)
     totals = ingest_all_monuments()
     print("[INGEST MONUMENT CORPORA] Completed successfully:")
     print(json.dumps(totals, indent=2, ensure_ascii=False))

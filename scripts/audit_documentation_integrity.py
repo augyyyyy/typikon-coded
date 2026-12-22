@@ -24,7 +24,7 @@ EXCLUDED_PATTERNS = [
     "compliance_report",
     "Data/Service Books",
     "Data/Inbox",
-    "readable_parts",
+    "readable_parts",  # deprecated truncated mirror (Stage B1 D8a; replaced by Monuments/2010_Lviv_Typikon/)
     "anti_pattern_audit_report",
     "deepseek_response",
     "wing1_audit_report",

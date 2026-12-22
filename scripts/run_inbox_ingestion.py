@@ -420,17 +420,17 @@ def run_track1_pdf_and_baseline_cleanup(
                 stats["archived_baseline_files"] += 1
 
     # 5. Audit & copy-archive already-consumed loose root files in Data/Inbox/
-    readable_parts_dir = SERVICE_BOOKS_DIR / "Typikon" / "readable_parts"
+    monument_2010_dir = TYPIKON_MONUMENTS_DIR / "2010_Lviv_Typikon"
     for fpath in sorted(INBOX_DIR.glob("Final_*")):
         if fpath.is_file():
-            rp_cand = readable_parts_dir / fpath.name
+            mon_cand = monument_2010_dir / fpath.name
             digest = sha256_file(fpath)
-            if rp_cand.is_file() and sha256_file(rp_cand) == digest:
+            if mon_cand.is_file() and sha256_file(mon_cand) == digest:
                 ledger.append(
                     {
                         "action_type": "consumed_duplicate_remove",
                         "src": str(fpath),
-                        "canonical_target": str(rp_cand),
+                        "canonical_target": str(mon_cand),
                         "sha256": digest,
                         "timestamp": now_iso(),
                     }
