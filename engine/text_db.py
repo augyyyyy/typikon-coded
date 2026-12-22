@@ -379,6 +379,7 @@ RECENSION_DISPLAY_LABELS = {
     "sheptytsky_2021": "Sheptytsky 2021",
     "sheptytsky_printed": "Sheptytsky 2021",
     "lviv": "Lviv",
+    "atomic_corpus": "Shared Atomic Corpus",
 }
 
 
@@ -3469,6 +3470,17 @@ class TextDBMixin:
                                         resolved_lookup_key = c_key
                                         break
                     if item:
+                        break
+
+            # Explicit non-strict Shared Atomic Corpus fallback when atomic_corpus_db is loaded
+            # (zero silent/disguised fallbacks; preserves STANDALONE_GIT_TRACKED golden v1 parity)
+            if not item and getattr(self, "atomic_corpus_db", None):
+                for c_key in candidate_keys:
+                    atom_fb = self._resolve_from_atomic_corpus(c_key, "atomic_corpus", strict_mode=False)
+                    if atom_fb and not atom_fb.get("gap_marker") and not self._is_unpopulated_gap(atom_fb):
+                        item = atom_fb
+                        resolved_recension = "atomic_corpus"
+                        resolved_lookup_key = c_key
                         break
 
         # 1.5 Dynamic Variable Resolution
