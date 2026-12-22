@@ -3,7 +3,7 @@
   "project_name": "Typikon Coded",
   "spoke_uuid": "44e7dbeb",
   "role": "Stage 4 Central Liturgical Logic Hub & Cross-Spoke Event Bus",
-  "updated_at": "2026-12-22T02:53:50.888406+00:00",
+  "updated_at": "2026-12-22T05:39:00.604462+00:00",
   "canonical_deliverables": [
     {
       "id": "HUB-ENGINE-CORE",
@@ -26,7 +26,7 @@
     {
       "id": "HUB-SERVICE-BOOKS-MONUMENTS",
       "path": "Data/Service Books/monument_registry.json",
-      "sha256": "21be6646d1515249d9eb110fcecc2f05dbe66d2194139520e9fc3b0384bf95ae",
+      "sha256": "11f51e180e539c5ed4a297b9cb96d29c07402f8cde7bcccc794a524e56a57db5",
       "description": "Promoted 41-Monument Universal Atomic Corpus (40 active Translation v5.0.0 Inbox monuments = 230,030 units staged + 184,023 v4.5 promoted units, 33 propers-bearing monuments, 31 podoben grids, 51 (irm|apo|lit|osm)_*_parsed.json, 47 evidence_manifest_(irm|apo|lit|osm)_*.json, 146 bilingual codex dossiers in Codex_Dossiers/, and 5 seasonal repertoires in Data/databases/repertoires/)"
     },
     {
@@ -39,7 +39,8 @@
       "id": "HUB-SPOKE-STATUS",
       "path": "Data/Inbox/spoke_status/typikon_coded.json",
       "type": "live_status",
-      "description": "Collision-Free v8.0 SGC-09 Hub Milestone Status & Runtime SGC-02 Artifact Digest Manifest"
+      "description": "Collision-Free v8.0 SGC-09 Hub Milestone Status & Runtime SGC-02 Artifact Digest Manifest",
+      "sha256": "9a3b9960d1093abf546c31696f6049104e3217f673ad19276b32b099c04f7788"
     },
     {
       "id": "HUB-CANTOR-DASHBOARD",
@@ -50,7 +51,7 @@
     {
       "id": "HUB-CHRONICLE",
       "path": "CHRONICLE.md",
-      "sha256": "6f2a67c73f7a8bb8e8122a8d4ffe78bb9486922f36f6bc60361fefaf9eee0353",
+      "sha256": "92bc228d9891ab8bcbd707a579196c12aee950f388838419b97c3302436b0cb5",
       "description": "Root Milestone & Architectural Chronicle"
     },
     {
@@ -126,8 +127,8 @@
     {
       "id": "HUB-NORMATIVE-GOLDEN-HELIUM-365-35",
       "path": "reports/audit_results/helium_365_35_normative_golden.json",
-      "size_bytes": 178508,
-      "sha256": "0dffc251a1b0d5bf56ba063f524841b21a47c27f97aa216a65cf8cf39cb2b210",
+      "size_bytes": 172527,
+      "sha256": "cd3ba46b34e1b51ff6ca5bae4e0c5c17916e8a7d9c2e30c8a11f20c184152996",
       "description": "Immutable HD-08 (G4) NORMATIVE_GOLDEN v2 651-date Helium fingerprint lock & 12-anchor canonical audit baseline (Stage 5 Plan P5 B1)"
     },
     {

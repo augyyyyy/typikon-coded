@@ -20,7 +20,7 @@
         "SHORT_TYPIKON.GREAT_VESPERS.08"
       ],
       "paradigm_count": 25,
-      "export_sha256": "42d0e8e5022d12b202622961ac9a8a0d231ad8bcab8206133581d9742223c691"
+      "export_sha256": "00caf664c59e22be13023e4ed063f59fd9381c7d105aa792faa2ef903e1524e7"
     },
     "daily_vespers": {
       "path": "Data/Output/short_typikon_exports/daily_vespers.json",
@@ -35,7 +35,7 @@
         "SHORT_TYPIKON.DAILY_VESPERS.06"
       ],
       "paradigm_count": 13,
-      "export_sha256": "c1f605381f1741a7a5e9be34a4c7111d1a20908b549c6f03f5957dc827560af3"
+      "export_sha256": "8fb9b134602c9ce284b77b0e32e06572451e52acc2268bfef07b5a2607912f4e"
     },
     "great_matins": {
       "path": "Data/Output/short_typikon_exports/great_matins.json",
@@ -52,7 +52,7 @@
         "SHORT_TYPIKON.GREAT_MATINS.08"
       ],
       "paradigm_count": 19,
-      "export_sha256": "495fcb2ab6808da0b9dc1016c625a2862a465547f465277ab4444a40c3924a4d"
+      "export_sha256": "821b68cf0ae971f65bdd86dfba170d0b53655315aba4253039c7dce6214b3abf"
     }
   }
 }

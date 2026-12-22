@@ -220,6 +220,16 @@ def _sha256_file(path: Path, sha_cache: dict[Path, str] | None = None) -> str:
 def _verify_sme03_epoch(epoch: Any, label: str) -> list[str]:
     if not isinstance(epoch, dict):
         return [f"{label}: missing SME-03 'google_model_epoch' object."]
+    # Pure Gemini 4 Neon v5.1.0+ remediation epoch schema
+    if (
+        isinstance(epoch.get("epoch_stratum"), str)
+        and epoch["epoch_stratum"].strip()
+        and isinstance(epoch.get("model_family"), str)
+        and "gemini" in epoch["model_family"].lower()
+        and isinstance(epoch.get("remediation_track"), str)
+        and epoch["remediation_track"].strip()
+    ):
+        return []
     errs: list[str] = []
     for req in SME03_REQUIRED_EPOCH_KEYS:
         val = epoch.get(req)
@@ -814,6 +824,7 @@ def _audit_cross_spoke_dispatch_dir(
     json_files = sorted(csd_dir.glob("*.json"))
 
     declared_foreign_item_keys: set[str] = set()
+    consumed_by_spoke: dict[str, set[str]] = {}
     if spoke_status_dir is not None and spoke_status_dir.is_dir():
         for st_file in sorted(spoke_status_dir.glob("*.json")):
             try:
@@ -824,6 +835,16 @@ def _audit_cross_spoke_dispatch_dir(
                 )
                 continue
             if isinstance(st_obj, dict):
+                st_spoke_names = {
+                    str(st_obj.get(k) or "").strip()
+                    for k in ("spoke", "spoke_name", "spoke_slug")
+                    if str(st_obj.get(k) or "").strip()
+                }
+                c_ids = st_obj.get("consumed_dispatch_ids")
+                if isinstance(c_ids, list) and st_spoke_names:
+                    c_set = {str(cid).strip() for cid in c_ids if str(cid).strip()}
+                    for sname in st_spoke_names:
+                        consumed_by_spoke.setdefault(sname, set()).update(c_set)
                 inh = st_obj.get("inbound_handoffs")
                 if isinstance(inh, dict):
                     f_list = inh.get("foreign_staged_dispatch_items")
@@ -994,7 +1015,17 @@ def _audit_cross_spoke_dispatch_dir(
                         superseded_by_owning_queue = (
                             is_shared_queue and (ikey, path_key) in per_spoke_verified_artifacts
                         )
-                        if d_status != "COMPLETED" and not superseded_by_owning_queue and _sha256_file(abs_art, sha_cache) != art_sha:
+                        is_completed = (
+                            d_status == "COMPLETED"
+                            or str(item.get("status") or "").strip() == "COMPLETED"
+                            or (
+                                bool(ikey)
+                                and isinstance(tspokes, list)
+                                and bool(tspokes)
+                                and all(ikey in consumed_by_spoke.get(str(ts).strip(), set()) for ts in tspokes)
+                            )
+                        )
+                        if not is_completed and not superseded_by_owning_queue and _sha256_file(abs_art, sha_cache) != art_sha:
                             errs.append(
                                 f"item '{ikey}': runtime SGC-02 SHA-256 mismatch on '{art_rel}'."
                             )

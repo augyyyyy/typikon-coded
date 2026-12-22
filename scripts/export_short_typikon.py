@@ -465,7 +465,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
                         },
                         {
                             "source_file": DOL_PART2_REL,
-                            "source_lines": "L417-L417",
+                            "source_lines": "L366-L366",
                             "dolnytsky_section": "Part II §2.8",
                             "ordo_ref": "Ordo §38",
                         },
@@ -631,7 +631,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
                         },
                         {
                             "source_file": DOL_PART2_REL,
-                            "source_lines": "L874-L878",
+                            "source_lines": "L811-L814",
                             "dolnytsky_section": "Part II §2.20",
                             "ordo_ref": "Ordo §33",
                         },
@@ -662,7 +662,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
                         },
                         {
                             "source_file": DOL_PART2_REL,
-                            "source_lines": "L878-L878",
+                            "source_lines": "L814-L814",
                             "dolnytsky_section": "Part II §2.20",
                             "ordo_ref": "Ordo §35",
                         },
@@ -693,7 +693,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
                         },
                         {
                             "source_file": DOL_PART2_REL,
-                            "source_lines": "L879-L880",
+                            "source_lines": "L815-L816",
                             "dolnytsky_section": "Part II §2.20",
                             "ordo_ref": "Ordo §38, §40",
                         },
@@ -716,13 +716,13 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
                     "citations": [
                         {
                             "source_file": DOL_PART2_REL,
-                            "source_lines": "L218-L218",
+                            "source_lines": "L182-L182",
                             "dolnytsky_section": "Part II §2.3",
                             "ordo_ref": "Ordo §40, §49",
                         },
                         {
                             "source_file": DOL_PART2_REL,
-                            "source_lines": "L881-L881",
+                            "source_lines": "L816-L816",
                             "dolnytsky_section": "Part II §2.20",
                             "ordo_ref": "Ordo §40",
                         },
@@ -829,7 +829,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
                         },
                         {
                             "source_file": DOL_PART2_REL,
-                            "source_lines": "L326-L326",
+                            "source_lines": "L279-L281",
                             "dolnytsky_section": "Part II §2.5",
                             "ordo_ref": "N/A",
                         },
@@ -897,7 +897,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
                         },
                         {
                             "source_file": DOL_PART2_REL,
-                            "source_lines": "L371-L371",
+                            "source_lines": "L324-L325",
                             "dolnytsky_section": "Part II §2.6",
                             "ordo_ref": "N/A",
                         },
@@ -965,7 +965,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
                         },
                         {
                             "source_file": DOL_PART2_REL,
-                            "source_lines": "L530-L530",
+                            "source_lines": "L464-L465",
                             "dolnytsky_section": "Part II §2.10",
                             "ordo_ref": "N/A",
                         },

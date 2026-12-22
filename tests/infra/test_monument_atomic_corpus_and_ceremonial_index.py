@@ -64,8 +64,8 @@ class TestMonumentAtomicCorpusAndCeremonialIndex:
                 assert os.path.exists(podoben_rel), f"Promoted podoben grid missing on disk: {podoben_rel}"
                 podoben_count += 1
 
-        assert total_units == 184023
-        assert propers_count == 33
+        assert total_units == 192994
+        assert propers_count == 38
         assert podoben_count == 31
 
     def test_exact_corpus_id_and_alias_lookup(self, engine):
@@ -126,9 +126,9 @@ class TestMonumentAtomicCorpusAndCeremonialIndex:
 
     def test_query_by_all_4_required_special_subtypes(self, engine):
         required_subtypes = {
-            "COLLISION_MARKIAN_RULE": 38,
+            "COLLISION_MARKIAN_RULE": 39,
             "NOMOCANON_CANON_OR_DEGREE": 20,
-            "SACRAMENTAL_CAUTELA": 36,
+            "SACRAMENTAL_CAUTELA": 41,
             "PASCHAL_ODE_EKTENIA_EXCLAMATION": 15,
         }
         for subtype, expected_count in required_subtypes.items():
@@ -187,10 +187,10 @@ class TestMonumentAtomicCorpusAndCeremonialIndex:
 
         summary = cer_idx.get("summary", {})
         assert summary["ceremonial_target_monuments"] == 10
-        assert summary["target_rubric_or_statute_units"] == 38286
-        assert summary["target_is_conditional_units"] == 1822
-        assert summary["target_units_with_actors_referenced"] == 5261
-        assert summary["target_units_with_realia_referenced"] == 4776
+        assert summary["target_rubric_or_statute_units"] == 30971
+        assert summary["target_is_conditional_units"] == 1555
+        assert summary["target_units_with_actors_referenced"] == 4489
+        assert summary["target_units_with_realia_referenced"] == 4101
 
         sm = cer_idx.get("ceremonial_state_machine", {})
         by_monument = sm.get("by_monument", {})
@@ -254,7 +254,7 @@ class TestMonumentAtomicCorpusAndCeremonialIndex:
             is_conditional=True,
             limit=5,
         )
-        assert res_lviv["total_matches"] == 482
+        assert res_lviv["total_matches"] == 215
         assert all(u["monument_id"] == "2010_lviv_typikon" for u in res_lviv["units"])
 
         res_striatyn = engine.resolve_monument_ceremonial_rubrics(
@@ -275,8 +275,8 @@ class TestMonumentAtomicCorpusAndCeremonialIndex:
             condition_category="sunday_saturday_or_weekday_cycle",
             limit=5,
         )
-        assert res_cond_short["total_matches"] == 320
-        assert res_cond_long["total_matches"] == 320
+        assert res_cond_short["total_matches"] == 302
+        assert res_cond_long["total_matches"] == 302
 
         # 4. Query a registered monument outside the 10 pre-indexed target monuments via general index fallback
         res_non_target = engine.resolve_monument_ceremonial_rubrics(

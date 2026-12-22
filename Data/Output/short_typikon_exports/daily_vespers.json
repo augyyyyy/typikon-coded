@@ -19,7 +19,7 @@
     },
     {
       "path": "json_db/02a_logic_general.json",
-      "sha256": "cd3addc954d74b3a7d9d28924cd3135b22f22da00c42f242397ab1e892464673"
+      "sha256": "02e42260a46dbc4565851ef9e35d7558684a1a2e966a12c03ef64ed7d64714cd"
     },
     {
       "path": "json_db/service_book_partitions.json",
@@ -27,11 +27,11 @@
     },
     {
       "path": "Data/Service Books/Typikon/Monuments/2010_Lviv_Typikon/Final_Dolnytsky_part1_structure.md",
-      "sha256": "c4d0e23c00ebdb4dae74895cb8a244f0c3872087d9f038f4c6d68016212336bf"
+      "sha256": "749555a023ec95d756d79a79e3a9b5dd17f9af7fa57c92e0fbfd4ff939987740"
     },
     {
       "path": "Data/Service Books/Typikon/Monuments/2010_Lviv_Typikon/Final_Dolnytsky_part2_general_rubrics.md",
-      "sha256": "256319af9439d855fea9f5b15bc64ff013f4f8650b945209185e380b5cb72cf6"
+      "sha256": "aa1c3516ce6c22beb308d56e2f2aefe37a9e18fe95379f28099cc59174c81085"
     },
     {
       "path": "Data/Service Books/Typikon/Ordo/Ordo_Celebrationis_1996_CLEAN.md",
@@ -76,10 +76,10 @@
           "source_lines": "L10-L18",
           "dolnytsky_section": "Part I §1.1",
           "ordo_ref": "Ordo §29, §31",
-          "excerpt_sha256": "98a27a7da08ef66f22d1c67674227a1a3db1898eb87a10fc5de2175bb1cc30b3"
+          "excerpt_sha256": "2189024475c004a4173ebcbbbcaf997862727690ef7a891487789b7f06910be0"
         }
       ],
-      "entry_sha256": "2dfcc003ceec85391c6e2afe0f109fddad60df90e0f04b3311589ae3fac34fba"
+      "entry_sha256": "f06c85e374d67d1458bd023af86565a6f2c3059945590fb287cada5e8f99af6d"
     },
     {
       "entry_id": "SHORT_TYPIKON.DAILY_VESPERS.02",
@@ -117,17 +117,17 @@
           "source_lines": "L135-L137",
           "dolnytsky_section": "Part II §2.2",
           "ordo_ref": "Ordo §32",
-          "excerpt_sha256": "fd2dd756ecafa4784be4b4c231c59449b4b9eb4535216c918fa16cd75334a7c0"
+          "excerpt_sha256": "f58de8ee1004d2264c87c5f4fd42ce1c6045c4f0bf278def67776ce0677bc0a7"
         },
         {
           "source_file": "Data/Service Books/Typikon/Monuments/2010_Lviv_Typikon/Final_Dolnytsky_part2_general_rubrics.md",
           "source_lines": "L206-L208",
           "dolnytsky_section": "Part II §2.3",
           "ordo_ref": "Ordo §32",
-          "excerpt_sha256": "91e925a3a6a27853222c014b195637eb137d9f21793e83a0a56b5e0c7333999b"
+          "excerpt_sha256": "7a7cf6b622c1de57d38fd35fc5ad576a6948ae64648f69f95e6cc6fa9cbea3b6"
         }
       ],
-      "entry_sha256": "95266f218ffbd3c7434e764e039e106cbfee38b3cf8382433991b89d9a8c4900"
+      "entry_sha256": "74041bc87e2ad29ea6482fff302be5d8cb9c987a0020d99db692532d9a0655e3"
     },
     {
       "entry_id": "SHORT_TYPIKON.DAILY_VESPERS.03",
@@ -164,24 +164,24 @@
           "source_lines": "L138-L141",
           "dolnytsky_section": "Part II §2.2",
           "ordo_ref": "Ordo §33",
-          "excerpt_sha256": "53730aae4ab3e06177aff72ce7c969de3aea9738bf4a25069a329c53b77f685a"
+          "excerpt_sha256": "16647393a2d2f1d37369629731993d87450765a14779e69f0ca4037609fcfd78"
         },
         {
           "source_file": "Data/Service Books/Typikon/Monuments/2010_Lviv_Typikon/Final_Dolnytsky_part2_general_rubrics.md",
           "source_lines": "L174-L178",
           "dolnytsky_section": "Part II §2.2 Notes",
           "ordo_ref": "Ordo §33",
-          "excerpt_sha256": "23c0a409348058d7e32059ccd6cda158463211173e73c6c0ba1c73ff0189b8ca"
+          "excerpt_sha256": "d50fff307597a59bf0750abcbf205c7759c6d350d7e2d37fe883b7b11979174e"
         },
         {
           "source_file": "Data/Service Books/Typikon/Monuments/2010_Lviv_Typikon/Final_Dolnytsky_part2_general_rubrics.md",
-          "source_lines": "L874-L878",
+          "source_lines": "L811-L814",
           "dolnytsky_section": "Part II §2.20",
           "ordo_ref": "Ordo §33",
-          "excerpt_sha256": "893644d7bc870c15ffca9c0597e5bafe76cf1bc53aa73492495bd1d73952f594"
+          "excerpt_sha256": "196044beb96097eaa14da39bedad74f5471bd8f1d669b718d2124eb367a0b3d5"
         }
       ],
-      "entry_sha256": "b2d4659a768544607c807b8eb9901e5eb0b4b5749763a7ace6c81265b823a027"
+      "entry_sha256": "1e607adf0a5de3ac36241701f5d1d97c06a637df0cba6601c6f5d808c4ecf8c5"
     },
     {
       "entry_id": "SHORT_TYPIKON.DAILY_VESPERS.04",
@@ -220,17 +220,17 @@
           "source_lines": "L142-L142",
           "dolnytsky_section": "Part II §2.2",
           "ordo_ref": "Ordo §35",
-          "excerpt_sha256": "50d2bb0a099f455a34e9a47d5de3e5f93f394405afe215cf56c70697f78def28"
+          "excerpt_sha256": "e85b9f7ee14cc1dc6cf0de0fbaddb13cbf657e41504aac913e824748e23a3bb5"
         },
         {
           "source_file": "Data/Service Books/Typikon/Monuments/2010_Lviv_Typikon/Final_Dolnytsky_part2_general_rubrics.md",
-          "source_lines": "L878-L878",
+          "source_lines": "L814-L814",
           "dolnytsky_section": "Part II §2.20",
           "ordo_ref": "Ordo §35",
-          "excerpt_sha256": "8e6134ec465db3cd82089004384fba3ea01d1f8c9a0ff30629a8ccb09010746f"
+          "excerpt_sha256": "89088b0105b83c9487b03b26f9db9958c0064b4b4350781f2da2020cf6f3a077"
         }
       ],
-      "entry_sha256": "71dd7f363575fa4e1f6e05422f3b0142b77273ceffdd3daa7f4a377e67609d3e"
+      "entry_sha256": "ee7e1747666357876d825ca04cc91b9514a4e5528f54fd8b03bd4577b3722386"
     },
     {
       "entry_id": "SHORT_TYPIKON.DAILY_VESPERS.05",
@@ -270,17 +270,17 @@
           "source_lines": "L143-L146",
           "dolnytsky_section": "Part II §2.2",
           "ordo_ref": "Ordo §38, §39, §40",
-          "excerpt_sha256": "dc8bf2ad77a298accaa290a700f021094965162c4d136f94d356a5e9f4123a96"
+          "excerpt_sha256": "14dbc9a2c7a7499322a255afbfbefaae5980d820ba3820f0ad4bc0605b5f6112"
         },
         {
           "source_file": "Data/Service Books/Typikon/Monuments/2010_Lviv_Typikon/Final_Dolnytsky_part2_general_rubrics.md",
-          "source_lines": "L879-L880",
+          "source_lines": "L815-L816",
           "dolnytsky_section": "Part II §2.20",
           "ordo_ref": "Ordo §38, §40",
-          "excerpt_sha256": "f89f3d9ea1970ad92be93371f95d53a2532c5ed583ecb5179cfb2d62e9811ae5"
+          "excerpt_sha256": "cf406b3f222fdaee02747ae60ba05fc154752c415d7af0749a2d38c5dd59ffbf"
         }
       ],
-      "entry_sha256": "42de3a81de0d95fc92da62262d8a10fff39bc339aaa55062227b6cf321c8a347"
+      "entry_sha256": "4817a82586820681ccd070db274da9601d95cc6838ee9f6b1c291f8f5a8ff988"
     },
     {
       "entry_id": "SHORT_TYPIKON.DAILY_VESPERS.06",
@@ -315,20 +315,20 @@
       "citations": [
         {
           "source_file": "Data/Service Books/Typikon/Monuments/2010_Lviv_Typikon/Final_Dolnytsky_part2_general_rubrics.md",
-          "source_lines": "L218-L218",
+          "source_lines": "L182-L182",
           "dolnytsky_section": "Part II §2.3",
           "ordo_ref": "Ordo §40, §49",
-          "excerpt_sha256": "22563b36d3c3fc8aeda64a105cdbc639da62ea346b0c911e2b2b5c8f91cf9432"
+          "excerpt_sha256": "1f4a71490176d38f2341e914b2e962414cc7453288fd81b67e2092a4ff3f5bbc"
         },
         {
           "source_file": "Data/Service Books/Typikon/Monuments/2010_Lviv_Typikon/Final_Dolnytsky_part2_general_rubrics.md",
-          "source_lines": "L881-L881",
+          "source_lines": "L816-L816",
           "dolnytsky_section": "Part II §2.20",
           "ordo_ref": "Ordo §40",
-          "excerpt_sha256": "15c6330eb958170f065f69e02fd6ecf1f03fd8c9a047ac6748085c1916a39f61"
+          "excerpt_sha256": "860ea6f443a1267e32a4a47f36c09c9598b11fb9e818e2e1c52f0da61fbb0b46"
         }
       ],
-      "entry_sha256": "f585d29dfe8509a686d52ddeb917084675c0d7eeb49d45c9f246d6037067610b"
+      "entry_sha256": "1ee2673cfc3045100b964378120fe1e389ddb2a25607cb290e176fd7d1753ada"
     }
   ],
   "paradigm_matrix": [
@@ -338,7 +338,7 @@
       "name": "Weekday with 1 Simple Saint",
       "dolnytsky_section": "Part II §2.2",
       "source_file": "Data/Service Books/Typikon/Monuments/2010_Lviv_Typikon/Final_Dolnytsky_part2_general_rubrics.md",
-      "source_lines": "L133-L198",
+      "source_lines": "L104-L166",
       "day": "Weekday Evening",
       "stichera_count_allowed": [
         6
@@ -350,7 +350,7 @@
       "name": "Weekday with 2 Simple Saints",
       "dolnytsky_section": "Part II §2.2",
       "source_file": "Data/Service Books/Typikon/Monuments/2010_Lviv_Typikon/Final_Dolnytsky_part2_general_rubrics.md",
-      "source_lines": "L133-L198",
+      "source_lines": "L104-L166",
       "day": "Weekday Evening",
       "stichera_count_allowed": [
         6
@@ -362,7 +362,7 @@
       "name": "Weekday Saint on 6 / Great Doxology (without Polyeleos)",
       "dolnytsky_section": "Part II §2.2",
       "source_file": "Data/Service Books/Typikon/Monuments/2010_Lviv_Typikon/Final_Dolnytsky_part2_general_rubrics.md",
-      "source_lines": "L133-L198",
+      "source_lines": "L104-L166",
       "day": "Weekday Evening",
       "stichera_count_allowed": [
         6
@@ -374,7 +374,7 @@
       "name": "Friday Evening for Saturday with Simple Saint",
       "dolnytsky_section": "Part II §2.3",
       "source_file": "Data/Service Books/Typikon/Monuments/2010_Lviv_Typikon/Final_Dolnytsky_part2_general_rubrics.md",
-      "source_lines": "L201-L260",
+      "source_lines": "L168-L219",
       "day": "Friday Evening",
       "stichera_count_allowed": [
         6
@@ -386,7 +386,7 @@
       "name": "Friday Evening for Saturday with 2 Simple Saints",
       "dolnytsky_section": "Part II §2.3",
       "source_file": "Data/Service Books/Typikon/Monuments/2010_Lviv_Typikon/Final_Dolnytsky_part2_general_rubrics.md",
-      "source_lines": "L201-L260",
+      "source_lines": "L168-L219",
       "day": "Friday Evening",
       "stichera_count_allowed": [
         6
@@ -398,7 +398,7 @@
       "name": "Weekday in Forefeast",
       "dolnytsky_section": "Part II §2.9",
       "source_file": "Data/Service Books/Typikon/Monuments/2010_Lviv_Typikon/Final_Dolnytsky_part2_general_rubrics.md",
-      "source_lines": "L450-L499",
+      "source_lines": "L394-L439",
       "day": "Weekday Evening",
       "stichera_count_allowed": [
         6
@@ -410,7 +410,7 @@
       "name": "Weekday in Afterfeast with Simple Saint",
       "dolnytsky_section": "Part II §2.14",
       "source_file": "Data/Service Books/Typikon/Monuments/2010_Lviv_Typikon/Final_Dolnytsky_part2_general_rubrics.md",
-      "source_lines": "L657-L702",
+      "source_lines": "L586-L634",
       "day": "Weekday Evening",
       "stichera_count_allowed": [
         6
@@ -422,7 +422,7 @@
       "name": "Weekday Apodosis of a Feast",
       "dolnytsky_section": "Part II §2.20",
       "source_file": "Data/Service Books/Typikon/Monuments/2010_Lviv_Typikon/Final_Dolnytsky_part2_general_rubrics.md",
-      "source_lines": "L872-L904",
+      "source_lines": "L807-L840",
       "day": "Weekday Evening",
       "stichera_count_allowed": [
         6
@@ -434,7 +434,7 @@
       "name": "Sunday Eve is Great Vespers (Binder I, Dolnytsky Part II §2.1)",
       "dolnytsky_section": "Part II §2.1",
       "source_file": "Data/Service Books/Typikon/Monuments/2010_Lviv_Typikon/Final_Dolnytsky_part2_general_rubrics.md",
-      "source_lines": "L51-L131",
+      "source_lines": "L43-L102",
       "reason": "Sunday Eve is Great Vespers (Binder I, Dolnytsky Part II §2.1)"
     },
     {
@@ -443,7 +443,7 @@
       "name": "Weekday Polyeleos is Great Vespers (Binder I, Dolnytsky Part II §2.5)",
       "dolnytsky_section": "Part II §2.5",
       "source_file": "Data/Service Books/Typikon/Monuments/2010_Lviv_Typikon/Final_Dolnytsky_part2_general_rubrics.md",
-      "source_lines": "L306-L347",
+      "source_lines": "L260-L298",
       "reason": "Weekday Polyeleos is Great Vespers (Binder I, Dolnytsky Part II §2.5)"
     },
     {
@@ -452,7 +452,7 @@
       "name": "Weekday Vigil is Great Vespers (Binder I, Dolnytsky Part II §2.7)",
       "dolnytsky_section": "Part II §2.7",
       "source_file": "Data/Service Books/Typikon/Monuments/2010_Lviv_Typikon/Final_Dolnytsky_part2_general_rubrics.md",
-      "source_lines": "L382-L405",
+      "source_lines": "L331-L353",
       "reason": "Weekday Vigil is Great Vespers (Binder I, Dolnytsky Part II §2.7)"
     },
     {
@@ -461,7 +461,7 @@
       "name": "Great Feast of the Lord is Great Vespers (Binder I, Dolnytsky Part II §2.10)",
       "dolnytsky_section": "Part II §2.10",
       "source_file": "Data/Service Books/Typikon/Monuments/2010_Lviv_Typikon/Final_Dolnytsky_part2_general_rubrics.md",
-      "source_lines": "L500-L546",
+      "source_lines": "L441-L474",
       "reason": "Great Feast of the Lord is Great Vespers (Binder I, Dolnytsky Part II §2.10)"
     },
     {
@@ -470,9 +470,9 @@
       "name": "Weekday Feast of Theotokos is Great Vespers (Binder I, Dolnytsky Part II §2.12)",
       "dolnytsky_section": "Part II §2.12",
       "source_file": "Data/Service Books/Typikon/Monuments/2010_Lviv_Typikon/Final_Dolnytsky_part2_general_rubrics.md",
-      "source_lines": "L594-L611",
+      "source_lines": "L527-L539",
       "reason": "Weekday Feast of Theotokos is Great Vespers (Binder I, Dolnytsky Part II §2.12)"
     }
   ],
-  "export_sha256": "c1f605381f1741a7a5e9be34a4c7111d1a20908b549c6f03f5957dc827560af3"
+  "export_sha256": "8fb9b134602c9ce284b77b0e32e06572451e52acc2268bfef07b5a2607912f4e"
 }

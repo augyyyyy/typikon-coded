@@ -682,7 +682,7 @@ def inspect_extractor_root_causes() -> dict[str, Any]:
             anchors["pair_score"] = idx
         elif ln.lstrip().startswith("def extract_monument_atomic_corpus("):
             anchors["extract_monument_atomic_corpus"] = idx
-        elif 'if "heirmos" in plain:' in ln and anchors["heirmos_only_role_tag"] is None:
+        elif 'if "heirmos" in plain' in ln and anchors["heirmos_only_role_tag"] is None:
             anchors["heirmos_only_role_tag"] = idx
         elif "win_e = 28" in ln and anchors["windowed_proportional_slice"] is None:
             anchors["windowed_proportional_slice"] = idx

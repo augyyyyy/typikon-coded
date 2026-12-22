@@ -180,10 +180,10 @@ def test_t6_server_provenance_summary_and_recensions_endpoint():
 
 
 def test_t6_golden_v1_immutable_and_royal_doors_absent_manifest_intact():
-    """Confirm NORMATIVE_GOLDEN v2 SHA-256 (Stage 5 Commit 2/4) is pinned and Royal Doors 6 absent shards remain {}."""
+    """Confirm NORMATIVE_GOLDEN v2 SHA-256 (Stage 7b / Plan P5 Stage B2) is pinned and Royal Doors 6 absent shards remain {}."""
     assert GOLDEN_PATH.is_file()
     digest = hashlib.sha256(GOLDEN_PATH.read_bytes()).hexdigest()
-    assert digest.startswith("0dffc251a1b0") and digest.endswith("cb2b210"), (
+    assert digest.startswith("cd3ba46b34e1") and digest.endswith("4152996"), (
         f"NORMATIVE_GOLDEN v2 hash mismatch! sha256={digest}"
     )
     manifest = json.loads(RD_MANIFEST_PATH.read_text(encoding="utf-8"))

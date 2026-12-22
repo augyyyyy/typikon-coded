@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "oracle_status": "CHARACTERIZATION_BASELINE",
-  "generated_at_utc": "2026-12-22T02:51:21.517270+00:00",
+  "generated_at_utc": "2026-12-22T05:26:15.964978+00:00",
   "promotion_gate": "DO NOT PROMOTE TO NORMATIVE_GOLDEN until ~12-anchor human spot-check against 2010 Lviv Typikon Rubrics/*.md (HD-08 / Opus C5)",
   "healthz": {
     "status": "OK",
@@ -156,23 +156,23 @@
     ]
   ],
   "performance": {
-    "wall_clock_sec": 145.87,
+    "wall_clock_sec": 147.69,
     "http_requests": 651,
     "http_errors_count": 0,
     "latency_ms": {
-      "p50": 199.39,
-      "p95": 234.14,
-      "p99": 250.25,
-      "max": 263.02
+      "p50": 199.68,
+      "p95": 239.08,
+      "p99": 253.83,
+      "max": 270.4
     },
     "p95_gate_pass": true,
     "memory_mb": {
-      "boot_ws": 61.39,
-      "boot_peak": 79.27,
-      "post_http_ws": 278.28,
-      "post_http_peak": 285.09,
-      "final_ws": 272.43,
-      "final_peak": 285.09
+      "boot_ws": 61.58,
+      "boot_peak": 79.37,
+      "post_http_ws": 259.1,
+      "post_http_peak": 284.38,
+      "final_ws": 274.07,
+      "final_peak": 284.38
     },
     "ram_gate_450mb_pass": true
   },
@@ -228,7 +228,7 @@
       "pascha_offset": -94,
       "rank": 1,
       "katavasia_id": "katavasia_theophany",
-      "digest_sha256_16": "340872cb8dec4cd4",
+      "digest_sha256_16": "5ab7e0c055e4de20",
       "booklet_sha256_16": "554b26febb486329"
     },
     "2026-01-02": {
@@ -237,7 +237,7 @@
       "pascha_offset": -93,
       "rank": 5,
       "katavasia_id": "katavasia_theophany",
-      "digest_sha256_16": "e6cbe279db5ad6bc",
+      "digest_sha256_16": "286ebded4a872fe5",
       "booklet_sha256_16": "2bcb5367fff49f2e"
     },
     "2026-01-03": {
@@ -246,7 +246,7 @@
       "pascha_offset": -92,
       "rank": 5,
       "katavasia_id": "katavasia_theophany",
-      "digest_sha256_16": "e05337c38a31e6a4",
+      "digest_sha256_16": "95093cba34c2d17b",
       "booklet_sha256_16": "f51184b0bc323182"
     },
     "2026-01-04": {
@@ -255,7 +255,7 @@
       "pascha_offset": -91,
       "rank": 4,
       "katavasia_id": "katavasia_theophany",
-      "digest_sha256_16": "69fd4f9829a65b15",
+      "digest_sha256_16": "5292d9ad7021d517",
       "booklet_sha256_16": "f82d40181412f97b"
     },
     "2026-01-05": {
@@ -264,7 +264,7 @@
       "pascha_offset": -90,
       "rank": 4,
       "katavasia_id": "katavasia_theophany",
-      "digest_sha256_16": "71b16d25b7e20214",
+      "digest_sha256_16": "692d24100199818b",
       "booklet_sha256_16": "bc4905c81984e592"
     },
     "2026-01-06": {
@@ -273,7 +273,7 @@
       "pascha_offset": -89,
       "rank": 1,
       "katavasia_id": "katavasia_theophany",
-      "digest_sha256_16": "5881c946624630c7",
+      "digest_sha256_16": "ef63c300934066c6",
       "booklet_sha256_16": "40d084219a22deb1"
     },
     "2026-01-07": {
@@ -282,7 +282,7 @@
       "pascha_offset": -88,
       "rank": 3,
       "katavasia_id": "katavasia_theophany",
-      "digest_sha256_16": "6af479356c45541f",
+      "digest_sha256_16": "cb0a2b938811aaf5",
       "booklet_sha256_16": "5f66201497becea5"
     },
     "2026-01-08": {
@@ -291,7 +291,7 @@
       "pascha_offset": -87,
       "rank": 6,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "613e58ba7c116656",
+      "digest_sha256_16": "e2bdca3fe0f1399d",
       "booklet_sha256_16": "91ec65be94ffd6ba"
     },
     "2026-01-09": {
@@ -300,7 +300,7 @@
       "pascha_offset": -86,
       "rank": 5,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "e77eb6fcc1ae7b34",
+      "digest_sha256_16": "966ab909a2952dcb",
       "booklet_sha256_16": "6e6b98b03807fb60"
     },
     "2026-01-10": {
@@ -309,7 +309,7 @@
       "pascha_offset": -85,
       "rank": 5,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "10d88d46bd3dd773",
+      "digest_sha256_16": "4abffd62fa43da41",
       "booklet_sha256_16": "9e7f51813a5c810d"
     },
     "2026-01-11": {
@@ -318,7 +318,7 @@
       "pascha_offset": -84,
       "rank": 2,
       "katavasia_id": "katavasia_theophany",
-      "digest_sha256_16": "89e77ce9af98c9cf",
+      "digest_sha256_16": "34a6c6ef234b4a53",
       "booklet_sha256_16": "89f0bb71852e5d18"
     },
     "2026-01-12": {
@@ -327,7 +327,7 @@
       "pascha_offset": -83,
       "rank": 6,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "1b2a0a4f024fde30",
+      "digest_sha256_16": "217905113999e6e2",
       "booklet_sha256_16": "b3d549f1da4bbe58"
     },
     "2026-01-13": {
@@ -336,7 +336,7 @@
       "pascha_offset": -82,
       "rank": 5,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "ca2d2c1d0300086d",
+      "digest_sha256_16": "83ef3bd09d703c05",
       "booklet_sha256_16": "b4a8d0d4c8ece500"
     },
     "2026-01-14": {
@@ -345,7 +345,7 @@
       "pascha_offset": -81,
       "rank": 3,
       "katavasia_id": "katavasia_theophany",
-      "digest_sha256_16": "71db5848e0b532bb",
+      "digest_sha256_16": "fc832cdf2cd912aa",
       "booklet_sha256_16": "d80203c7629ae4e8"
     },
     "2026-01-15": {
@@ -354,7 +354,7 @@
       "pascha_offset": -80,
       "rank": 5,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "56ca4178c6ca81c8",
+      "digest_sha256_16": "29561611adaa4083",
       "booklet_sha256_16": "9c233de7133a10a6"
     },
     "2026-01-16": {
@@ -363,7 +363,7 @@
       "pascha_offset": -79,
       "rank": 4,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "e2c40065786f22d1",
+      "digest_sha256_16": "5f16c4f491db5e3a",
       "booklet_sha256_16": "4fb342113e36c9be"
     },
     "2026-01-17": {
@@ -372,7 +372,7 @@
       "pascha_offset": -78,
       "rank": 2,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "978554560d063750",
+      "digest_sha256_16": "f7ae1ad6f507344e",
       "booklet_sha256_16": "99941cc520b9c15a"
     },
     "2026-01-18": {
@@ -381,7 +381,7 @@
       "pascha_offset": -77,
       "rank": 4,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "9df16d3e3af49feb",
+      "digest_sha256_16": "282ec164a880b10d",
       "booklet_sha256_16": "7176db0c2ec9ec1d"
     },
     "2026-01-19": {
@@ -390,7 +390,7 @@
       "pascha_offset": -76,
       "rank": 4,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "980476e6aa4cd1af",
+      "digest_sha256_16": "fe71cd3f38ecdd8b",
       "booklet_sha256_16": "f2f9762ec9733d11"
     },
     "2026-01-20": {
@@ -399,7 +399,7 @@
       "pascha_offset": -75,
       "rank": 2,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "ea02de2d21fbf5bd",
+      "digest_sha256_16": "3e68e9b056769d79",
       "booklet_sha256_16": "2ecd0fda503169d5"
     },
     "2026-01-21": {
@@ -408,7 +408,7 @@
       "pascha_offset": -74,
       "rank": 5,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "3cb640e622977b57",
+      "digest_sha256_16": "5917423697ac04ca",
       "booklet_sha256_16": "74e33abb67d73700"
     },
     "2026-01-22": {
@@ -417,7 +417,7 @@
       "pascha_offset": -73,
       "rank": 5,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "95b71e6a6e799d63",
+      "digest_sha256_16": "8a8ab2d53c9e269a",
       "booklet_sha256_16": "2318d47eec9b3ac7"
     },
     "2026-01-23": {
@@ -426,7 +426,7 @@
       "pascha_offset": -72,
       "rank": 5,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "27e035ddea33c3c8",
+      "digest_sha256_16": "69d58bc35ca8d6fe",
       "booklet_sha256_16": "d39b19af6e22e918"
     },
     "2026-01-24": {
@@ -435,7 +435,7 @@
       "pascha_offset": -71,
       "rank": 6,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "381c778f43e9a57a",
+      "digest_sha256_16": "cc1334537b90ed8a",
       "booklet_sha256_16": "b1a49a75aed71a10"
     },
     "2026-01-25": {
@@ -444,7 +444,7 @@
       "pascha_offset": -70,
       "rank": 2,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "e54c3de4dd9d68c7",
+      "digest_sha256_16": "8dead872a37c1a9b",
       "booklet_sha256_16": "d73ec3c4da1afefc"
     },
     "2026-01-26": {
@@ -453,7 +453,7 @@
       "pascha_offset": -69,
       "rank": 5,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "66f94975c8026fae",
+      "digest_sha256_16": "23cae3a23bcf02b9",
       "booklet_sha256_16": "7568566d99a497ac"
     },
     "2026-01-27": {
@@ -462,7 +462,7 @@
       "pascha_offset": -68,
       "rank": 2,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "217693f3ec7a3ff9",
+      "digest_sha256_16": "53b5e101953f316a",
       "booklet_sha256_16": "009de826a282a241"
     },
     "2026-01-28": {
@@ -471,7 +471,7 @@
       "pascha_offset": -67,
       "rank": 4,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "7e305104dbbb6bd0",
+      "digest_sha256_16": "cb64d6ddb6a753f2",
       "booklet_sha256_16": "d266d8391d9afc05"
     },
     "2026-01-29": {
@@ -480,7 +480,7 @@
       "pascha_offset": -66,
       "rank": 4,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "265e561624d46967",
+      "digest_sha256_16": "6d6606ce52dddfbe",
       "booklet_sha256_16": "aa7d8ef5056ea9e9"
     },
     "2026-01-30": {
@@ -489,7 +489,7 @@
       "pascha_offset": -65,
       "rank": 2,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "990f82faa180f848",
+      "digest_sha256_16": "6f03fd391a54eebe",
       "booklet_sha256_16": "c1571a6d17067cf4"
     },
     "2026-01-31": {
@@ -498,7 +498,7 @@
       "pascha_offset": -64,
       "rank": 4,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "f10b006fca5a082f",
+      "digest_sha256_16": "16671c075a600c8e",
       "booklet_sha256_16": "e93c6a77bb58b143"
     },
     "2026-02-01": {
@@ -507,7 +507,7 @@
       "pascha_offset": -63,
       "rank": 4,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "a92256730c6de2c5",
+      "digest_sha256_16": "5b5fd9a454970f9d",
       "booklet_sha256_16": "c74e505600948b30"
     },
     "2026-02-02": {
@@ -516,7 +516,7 @@
       "pascha_offset": -62,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "dcc45556c51062bc",
+      "digest_sha256_16": "b21c7b0dfc1fb0f8",
       "booklet_sha256_16": "06222bb2b261577f"
     },
     "2026-02-03": {
@@ -525,7 +525,7 @@
       "pascha_offset": -61,
       "rank": 4,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "0e2bb52f6d7c5300",
+      "digest_sha256_16": "801ea7cdd09caab5",
       "booklet_sha256_16": "5210ef0027577dcc"
     },
     "2026-02-04": {
@@ -534,7 +534,7 @@
       "pascha_offset": -60,
       "rank": 5,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "c4f67bce5e949ca4",
+      "digest_sha256_16": "8b04c19bdfda926e",
       "booklet_sha256_16": "0d7bbd0d946f1406"
     },
     "2026-02-05": {
@@ -543,7 +543,7 @@
       "pascha_offset": -59,
       "rank": 5,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "c1624a4520e7efd9",
+      "digest_sha256_16": "6aeea03374988bf3",
       "booklet_sha256_16": "5faf751d4a05491e"
     },
     "2026-02-06": {
@@ -552,7 +552,7 @@
       "pascha_offset": -58,
       "rank": 5,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "d1a07140073c5696",
+      "digest_sha256_16": "527e1f17f79fb654",
       "booklet_sha256_16": "a79343db65b7086a"
     },
     "2026-02-07": {
@@ -561,7 +561,7 @@
       "pascha_offset": -57,
       "rank": 5,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "963995b0befcddce",
+      "digest_sha256_16": "778044950e38202e",
       "booklet_sha256_16": "7557c8fa4a94ac6e"
     },
     "2026-02-08": {
@@ -570,7 +570,7 @@
       "pascha_offset": -56,
       "rank": 4,
       "katavasia_id": "katavasia_meatfare",
-      "digest_sha256_16": "8ef1bd5143a3fd11",
+      "digest_sha256_16": "6ba566173025961a",
       "booklet_sha256_16": "eb03b30f87ff89be"
     },
     "2026-02-09": {
@@ -579,7 +579,7 @@
       "pascha_offset": -55,
       "rank": 5,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "7f260079729e0c9e",
+      "digest_sha256_16": "f1e9f3c81bc4802b",
       "booklet_sha256_16": "4e702b05bc1d7f9f"
     },
     "2026-02-10": {
@@ -588,7 +588,7 @@
       "pascha_offset": -54,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "d78db608a928c1ef",
+      "digest_sha256_16": "0ade2f55ae25362a",
       "booklet_sha256_16": "9775c8ad701cc9bc"
     },
     "2026-02-11": {
@@ -597,7 +597,7 @@
       "pascha_offset": -53,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "fc840c877cbaab97",
+      "digest_sha256_16": "9c54afd1e8b9f978",
       "booklet_sha256_16": "15b32247b2d43a0c"
     },
     "2026-02-12": {
@@ -606,7 +606,7 @@
       "pascha_offset": -52,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "a7d9c911f34819a4",
+      "digest_sha256_16": "ae4f6b66b7c9d72f",
       "booklet_sha256_16": "7b5c2e7b020a1d4c"
     },
     "2026-02-13": {
@@ -615,7 +615,7 @@
       "pascha_offset": -51,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "0ea5623b6d95135b",
+      "digest_sha256_16": "1102c5010dbe8822",
       "booklet_sha256_16": "5ecebc9f8ab4b472"
     },
     "2026-02-14": {
@@ -624,7 +624,7 @@
       "pascha_offset": -50,
       "rank": 3,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "016927ea76973b64",
+      "digest_sha256_16": "b57fb007cdf68df6",
       "booklet_sha256_16": "690de9cdcf9392bb"
     },
     "2026-02-15": {
@@ -633,7 +633,7 @@
       "pascha_offset": -49,
       "rank": 4,
       "katavasia_id": "katavasia_cheesefare",
-      "digest_sha256_16": "b1f00f4fb0dc233d",
+      "digest_sha256_16": "ef2df5b9e8cc572f",
       "booklet_sha256_16": "e5f771e91e5250b2"
     },
     "2026-02-16": {
@@ -642,7 +642,7 @@
       "pascha_offset": -48,
       "rank": 6,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "a3e159dc3c9cd0f3",
+      "digest_sha256_16": "02263182a1a9fe6c",
       "booklet_sha256_16": "9111baefdd232ef4"
     },
     "2026-02-17": {
@@ -651,7 +651,7 @@
       "pascha_offset": -47,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "87c4adeb61352f7a",
+      "digest_sha256_16": "f7c3325bdaf00216",
       "booklet_sha256_16": "5620ad71a42b0575"
     },
     "2026-02-18": {
@@ -660,7 +660,7 @@
       "pascha_offset": -46,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "9e5373f9c0b865c0",
+      "digest_sha256_16": "7c2c16378e276f32",
       "booklet_sha256_16": "c53ec9e066d32c62"
     },
     "2026-02-19": {
@@ -669,7 +669,7 @@
       "pascha_offset": -45,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "a4f4458210cf1920",
+      "digest_sha256_16": "9de63058409d1e72",
       "booklet_sha256_16": "0faf33847346bbbf"
     },
     "2026-02-20": {
@@ -678,7 +678,7 @@
       "pascha_offset": -44,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "a82942f64be3a9d4",
+      "digest_sha256_16": "bc38161b12fb913d",
       "booklet_sha256_16": "d0983ac996d247ac"
     },
     "2026-02-21": {
@@ -687,7 +687,7 @@
       "pascha_offset": -43,
       "rank": 3,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "40c06c506fcdec4e",
+      "digest_sha256_16": "8d8bc4e1aef97b1e",
       "booklet_sha256_16": "8be2f79516a3b1cb"
     },
     "2026-02-22": {
@@ -696,7 +696,7 @@
       "pascha_offset": -42,
       "rank": 4,
       "katavasia_id": "katavasia_orthodoxy",
-      "digest_sha256_16": "21c1a115371ebfa7",
+      "digest_sha256_16": "53330feecdc92a65",
       "booklet_sha256_16": "5f0a59957fd13c19"
     },
     "2026-02-23": {
@@ -705,7 +705,7 @@
       "pascha_offset": -41,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "48f7ee0e59b9e032",
+      "digest_sha256_16": "3a2c9a4ba072653b",
       "booklet_sha256_16": "aaaf5b79a0951724"
     },
     "2026-02-24": {
@@ -714,7 +714,7 @@
       "pascha_offset": -40,
       "rank": 2,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "238803d57fc13ba2",
+      "digest_sha256_16": "18e1f485b1acc529",
       "booklet_sha256_16": "457e48274812bc88"
     },
     "2026-02-25": {
@@ -723,7 +723,7 @@
       "pascha_offset": -39,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "e5a74e0c044c2bea",
+      "digest_sha256_16": "ea88e86697733a5e",
       "booklet_sha256_16": "55bdd72a30b7a1d7"
     },
     "2026-02-26": {
@@ -732,7 +732,7 @@
       "pascha_offset": -38,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "1c48514ba4b09680",
+      "digest_sha256_16": "ba7eb10787043a02",
       "booklet_sha256_16": "ba3095b746b2d300"
     },
     "2026-02-27": {
@@ -741,7 +741,7 @@
       "pascha_offset": -37,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "262fca588e1b5647",
+      "digest_sha256_16": "e7ab8be4f535df9a",
       "booklet_sha256_16": "0d7e072472a41b3f"
     },
     "2026-02-28": {
@@ -750,7 +750,7 @@
       "pascha_offset": -36,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "a9ab4cc1b1f7b689",
+      "digest_sha256_16": "7c69d0fc2bb813ca",
       "booklet_sha256_16": "345967170363541e"
     },
     "2026-03-01": {
@@ -759,7 +759,7 @@
       "pascha_offset": -35,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "55d89e8e49650638",
+      "digest_sha256_16": "959dcb080e6b3420",
       "booklet_sha256_16": "f791695b25af2aa3"
     },
     "2026-03-02": {
@@ -768,7 +768,7 @@
       "pascha_offset": -34,
       "rank": 6,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "68b2cf9df184f4a9",
+      "digest_sha256_16": "7a3280078736d630",
       "booklet_sha256_16": "a1a21e1fb0490e95"
     },
     "2026-03-03": {
@@ -777,7 +777,7 @@
       "pascha_offset": -33,
       "rank": 6,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "5478565af5831e6e",
+      "digest_sha256_16": "a707e8a18a371b5e",
       "booklet_sha256_16": "d3ec10fc9acaa858"
     },
     "2026-03-04": {
@@ -786,7 +786,7 @@
       "pascha_offset": -32,
       "rank": 6,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "2b39058aded9e4ea",
+      "digest_sha256_16": "2a75bf545d1d3033",
       "booklet_sha256_16": "8e2b0ca824803865"
     },
     "2026-03-05": {
@@ -795,7 +795,7 @@
       "pascha_offset": -31,
       "rank": 6,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "38e6276ef59bc6fd",
+      "digest_sha256_16": "f06620ed685903b8",
       "booklet_sha256_16": "1dc6334a1e90c4aa"
     },
     "2026-03-06": {
@@ -804,7 +804,7 @@
       "pascha_offset": -30,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "36c576fea72209c4",
+      "digest_sha256_16": "0c4e6a71c97eb213",
       "booklet_sha256_16": "6febbadb63b18e07"
     },
     "2026-03-07": {
@@ -813,7 +813,7 @@
       "pascha_offset": -29,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "63960e47e40bfd6d",
+      "digest_sha256_16": "48db9a4518aba992",
       "booklet_sha256_16": "84630f77a002c0e0"
     },
     "2026-03-08": {
@@ -822,7 +822,7 @@
       "pascha_offset": -28,
       "rank": 4,
       "katavasia_id": "katavasia_cross",
-      "digest_sha256_16": "ad2a113907196c9f",
+      "digest_sha256_16": "c354260f21b89c14",
       "booklet_sha256_16": "536dbd93cdce3e7d"
     },
     "2026-03-09": {
@@ -831,7 +831,7 @@
       "pascha_offset": -27,
       "rank": 2,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "ee09ad25b0be2044",
+      "digest_sha256_16": "a34d7e90495d7618",
       "booklet_sha256_16": "2a1a191ad1f8a779"
     },
     "2026-03-10": {
@@ -840,7 +840,7 @@
       "pascha_offset": -26,
       "rank": 6,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "dac751d7e87947e3",
+      "digest_sha256_16": "1c3e52a14568c8d4",
       "booklet_sha256_16": "d95af0853e7b67de"
     },
     "2026-03-11": {
@@ -849,7 +849,7 @@
       "pascha_offset": -25,
       "rank": 6,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "d849026a82752335",
+      "digest_sha256_16": "1e8a07c2c5d37cfe",
       "booklet_sha256_16": "24f6f13e757db1cf"
     },
     "2026-03-12": {
@@ -858,7 +858,7 @@
       "pascha_offset": -24,
       "rank": 6,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "2ee895a30751bf3d",
+      "digest_sha256_16": "d14af6e58052cfa6",
       "booklet_sha256_16": "04ad4f0251754634"
     },
     "2026-03-13": {
@@ -867,7 +867,7 @@
       "pascha_offset": -23,
       "rank": 6,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "e15fd399d6d89fe2",
+      "digest_sha256_16": "b1585ded313595c7",
       "booklet_sha256_16": "3f9c1065efdfe81b"
     },
     "2026-03-14": {
@@ -876,7 +876,7 @@
       "pascha_offset": -22,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "2dc3bc3ff9c9f6fc",
+      "digest_sha256_16": "4b9b98a0a481762b",
       "booklet_sha256_16": "2d2ff8b9df3c2c15"
     },
     "2026-03-15": {
@@ -885,7 +885,7 @@
       "pascha_offset": -21,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "b3ee590e827cbf5a",
+      "digest_sha256_16": "689e9dfa84d0798c",
       "booklet_sha256_16": "17e0ca5a8a60ec45"
     },
     "2026-03-16": {
@@ -894,7 +894,7 @@
       "pascha_offset": -20,
       "rank": 6,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "45ee2632ac98386b",
+      "digest_sha256_16": "3c87b0aca376f578",
       "booklet_sha256_16": "7ac5155ac09395e2"
     },
     "2026-03-17": {
@@ -903,7 +903,7 @@
       "pascha_offset": -19,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "e4e1591609a8ecd9",
+      "digest_sha256_16": "dd14bc6353049a40",
       "booklet_sha256_16": "90c241c129be7411"
     },
     "2026-03-18": {
@@ -912,7 +912,7 @@
       "pascha_offset": -18,
       "rank": 6,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "5793ba34bc7a439c",
+      "digest_sha256_16": "9195f4a0d68e4b89",
       "booklet_sha256_16": "212de05cc7d99c37"
     },
     "2026-03-19": {
@@ -921,7 +921,7 @@
       "pascha_offset": -17,
       "rank": 6,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "a38ca30e97424cd2",
+      "digest_sha256_16": "48decba6efa72cf5",
       "booklet_sha256_16": "a3dcfddc0fb2797a"
     },
     "2026-03-20": {
@@ -930,7 +930,7 @@
       "pascha_offset": -16,
       "rank": 6,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "95223b65f5ad06d3",
+      "digest_sha256_16": "3525db19bb1f63c7",
       "booklet_sha256_16": "6c6ead00e3c17add"
     },
     "2026-03-21": {
@@ -939,7 +939,7 @@
       "pascha_offset": -15,
       "rank": 3,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "abce3ea602d6cbe2",
+      "digest_sha256_16": "48844b847092bae1",
       "booklet_sha256_16": "7c2e207861a8e242"
     },
     "2026-03-22": {
@@ -948,7 +948,7 @@
       "pascha_offset": -14,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "d464fbd76c35b141",
+      "digest_sha256_16": "945080707fcc39b3",
       "booklet_sha256_16": "b021459c3f079874"
     },
     "2026-03-23": {
@@ -957,7 +957,7 @@
       "pascha_offset": -13,
       "rank": 6,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "7e406fe85f49868b",
+      "digest_sha256_16": "a9695d82670f4734",
       "booklet_sha256_16": "ff7516524ad02749"
     },
     "2026-03-24": {
@@ -966,7 +966,7 @@
       "pascha_offset": -12,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "6b4b54bf378cd633",
+      "digest_sha256_16": "7facd1a7fe605555",
       "booklet_sha256_16": "07b5ee9040313949"
     },
     "2026-03-25": {
@@ -975,7 +975,7 @@
       "pascha_offset": -11,
       "rank": 1,
       "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
-      "digest_sha256_16": "a82569ee7b936a89",
+      "digest_sha256_16": "abae4255c0bc3f06",
       "booklet_sha256_16": "418f6e68ef4e594b"
     },
     "2026-03-26": {
@@ -984,7 +984,7 @@
       "pascha_offset": -10,
       "rank": 3,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "c308477ebc429ecd",
+      "digest_sha256_16": "a908d168d674ddee",
       "booklet_sha256_16": "3cbcdb1c9f52579b"
     },
     "2026-03-27": {
@@ -993,7 +993,7 @@
       "pascha_offset": -9,
       "rank": 6,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "aeef322566e62987",
+      "digest_sha256_16": "301a33d6b39f493e",
       "booklet_sha256_16": "644fbd8e12ebe404"
     },
     "2026-03-28": {
@@ -1002,7 +1002,7 @@
       "pascha_offset": -8,
       "rank": 1,
       "katavasia_id": "katavasia_lazarus",
-      "digest_sha256_16": "70226ea5540ed149",
+      "digest_sha256_16": "b7808e5ac93920da",
       "booklet_sha256_16": "21d96324986075ab"
     },
     "2026-03-29": {
@@ -1011,7 +1011,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "27dd9b9a63c6b39d",
+      "digest_sha256_16": "954a990c168179c3",
       "booklet_sha256_16": "238f89019cc3ae59"
     },
     "2026-03-30": {
@@ -1020,7 +1020,7 @@
       "pascha_offset": -6,
       "rank": 1,
       "katavasia_id": "katavasia_passion_week",
-      "digest_sha256_16": "eb4a45e41b4a88d2",
+      "digest_sha256_16": "a5a0de6294c19c06",
       "booklet_sha256_16": "1d2f7c3ed2ad5783"
     },
     "2026-03-31": {
@@ -1029,7 +1029,7 @@
       "pascha_offset": -5,
       "rank": 1,
       "katavasia_id": "katavasia_passion_week",
-      "digest_sha256_16": "a10336436d800968",
+      "digest_sha256_16": "bb3bbef0c5f62c86",
       "booklet_sha256_16": "daebdaaf427d58a6"
     },
     "2026-04-01": {
@@ -1038,7 +1038,7 @@
       "pascha_offset": -4,
       "rank": 1,
       "katavasia_id": "katavasia_passion_week",
-      "digest_sha256_16": "b8f7832f5eb6e62a",
+      "digest_sha256_16": "e14912123a2f7a2b",
       "booklet_sha256_16": "e97388fd37dc74ec"
     },
     "2026-04-02": {
@@ -1047,7 +1047,7 @@
       "pascha_offset": -3,
       "rank": 1,
       "katavasia_id": "katavasia_passion_week",
-      "digest_sha256_16": "7afb395c15d26233",
+      "digest_sha256_16": "0319660baf6c0292",
       "booklet_sha256_16": "abbf335d735fe059"
     },
     "2026-04-03": {
@@ -1065,7 +1065,7 @@
       "pascha_offset": -1,
       "rank": 1,
       "katavasia_id": "katavasia_passion_week",
-      "digest_sha256_16": "1aa2c6c23c256411",
+      "digest_sha256_16": "94b7552b16d74122",
       "booklet_sha256_16": "cade67bf3eb7e291"
     },
     "2026-04-05": {
@@ -1074,7 +1074,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "e8d75055ece0b839",
+      "digest_sha256_16": "f66ab64fb85b0cc2",
       "booklet_sha256_16": "204028c0f1a0130f"
     },
     "2026-04-06": {
@@ -1083,7 +1083,7 @@
       "pascha_offset": 1,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "e2b4da43232baac9",
+      "digest_sha256_16": "7b992183c78e543d",
       "booklet_sha256_16": "5b8d545b8d6359ed"
     },
     "2026-04-07": {
@@ -1092,7 +1092,7 @@
       "pascha_offset": 2,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "9dfb9a34afe86d5c",
+      "digest_sha256_16": "49a341d91a8938d4",
       "booklet_sha256_16": "8dec735cb0bf626c"
     },
     "2026-04-08": {
@@ -1101,7 +1101,7 @@
       "pascha_offset": 3,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "00a7785a2f525fcf",
+      "digest_sha256_16": "15b46f686bdb2692",
       "booklet_sha256_16": "bd43d44cb63c0180"
     },
     "2026-04-09": {
@@ -1110,7 +1110,7 @@
       "pascha_offset": 4,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "83fccc6b4bc7c8b6",
+      "digest_sha256_16": "f98f01336213d5b9",
       "booklet_sha256_16": "2ddbea1bbbfc720a"
     },
     "2026-04-10": {
@@ -1119,7 +1119,7 @@
       "pascha_offset": 5,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "fc046d18e4cc30ca",
+      "digest_sha256_16": "99cbb1307359029f",
       "booklet_sha256_16": "b3953661a211008d"
     },
     "2026-04-11": {
@@ -1128,7 +1128,7 @@
       "pascha_offset": 6,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "715f8a8a7556a693",
+      "digest_sha256_16": "65bba41560d39a73",
       "booklet_sha256_16": "027b8545b627959a"
     },
     "2026-04-12": {
@@ -1137,7 +1137,7 @@
       "pascha_offset": 7,
       "rank": 4,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "ad9e1c4016c07e3f",
+      "digest_sha256_16": "3ad1264076edc156",
       "booklet_sha256_16": "0f883e74a66821fe"
     },
     "2026-04-13": {
@@ -1146,7 +1146,7 @@
       "pascha_offset": 8,
       "rank": 6,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "cda091f3e019840b",
+      "digest_sha256_16": "d62b0b264129620f",
       "booklet_sha256_16": "fa25404e5a156846"
     },
     "2026-04-14": {
@@ -1155,7 +1155,7 @@
       "pascha_offset": 9,
       "rank": 6,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "5d5710f13b7b1f3e",
+      "digest_sha256_16": "10c8243c4e513fff",
       "booklet_sha256_16": "7ef88de2534a36a6"
     },
     "2026-04-15": {
@@ -1164,7 +1164,7 @@
       "pascha_offset": 10,
       "rank": 6,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "517f3fc6c9c640f2",
+      "digest_sha256_16": "2684e9ad563ad17b",
       "booklet_sha256_16": "c9fb8e198c0fdbe7"
     },
     "2026-04-16": {
@@ -1173,7 +1173,7 @@
       "pascha_offset": 11,
       "rank": 6,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "7d910143ed872557",
+      "digest_sha256_16": "9afd904920bcf6fc",
       "booklet_sha256_16": "65f68e0302a461e1"
     },
     "2026-04-17": {
@@ -1182,7 +1182,7 @@
       "pascha_offset": 12,
       "rank": 6,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "086420872f28b4cf",
+      "digest_sha256_16": "39ff56aa04d6be6b",
       "booklet_sha256_16": "33a94ccca91c9c47"
     },
     "2026-04-18": {
@@ -1191,7 +1191,7 @@
       "pascha_offset": 13,
       "rank": 6,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "003c4e17156e4f96",
+      "digest_sha256_16": "a129235781742434",
       "booklet_sha256_16": "a9fc722ce3c2a7b7"
     },
     "2026-04-19": {
@@ -1200,7 +1200,7 @@
       "pascha_offset": 14,
       "rank": 4,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "4cea185516239fe4",
+      "digest_sha256_16": "3af2180ab1898288",
       "booklet_sha256_16": "065f1df8ee995514"
     },
     "2026-04-20": {
@@ -1209,7 +1209,7 @@
       "pascha_offset": 15,
       "rank": 6,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "63d127a7aabb0710",
+      "digest_sha256_16": "b72657cbe01fd1ed",
       "booklet_sha256_16": "faa359b5969b8301"
     },
     "2026-04-21": {
@@ -1218,7 +1218,7 @@
       "pascha_offset": 16,
       "rank": 6,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "25114550e3d9a211",
+      "digest_sha256_16": "a133d9314f4d8e0b",
       "booklet_sha256_16": "6661756aaa5d4ede"
     },
     "2026-04-22": {
@@ -1227,7 +1227,7 @@
       "pascha_offset": 17,
       "rank": 5,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "de0ddb75265f3b85",
+      "digest_sha256_16": "296d79641c8cd2d4",
       "booklet_sha256_16": "8ef8d5173d575f19"
     },
     "2026-04-23": {
@@ -1236,7 +1236,7 @@
       "pascha_offset": 18,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "34f7ced06f6fc361",
+      "digest_sha256_16": "15d7b4acde9d4f08",
       "booklet_sha256_16": "961624d0a8bc28e1"
     },
     "2026-04-24": {
@@ -1245,7 +1245,7 @@
       "pascha_offset": 19,
       "rank": 5,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "ef760252c51d5793",
+      "digest_sha256_16": "d7d381d771762764",
       "booklet_sha256_16": "f2557658c66020b8"
     },
     "2026-04-25": {
@@ -1254,7 +1254,7 @@
       "pascha_offset": 20,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "670976a62c9a2a6e",
+      "digest_sha256_16": "633a86919707f21a",
       "booklet_sha256_16": "652121638c0cad58"
     },
     "2026-04-26": {
@@ -1263,7 +1263,7 @@
       "pascha_offset": 21,
       "rank": 4,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "287014cba1d0fc2e",
+      "digest_sha256_16": "894effd2b9bb1754",
       "booklet_sha256_16": "5a3be33648111687"
     },
     "2026-04-27": {
@@ -1272,7 +1272,7 @@
       "pascha_offset": 22,
       "rank": 4,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "a3e1c642f831acbf",
+      "digest_sha256_16": "497bfce74952df61",
       "booklet_sha256_16": "c8cef77f69435cdb"
     },
     "2026-04-28": {
@@ -1281,7 +1281,7 @@
       "pascha_offset": 23,
       "rank": 5,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "0e8f5c766e24cbdb",
+      "digest_sha256_16": "5b4dface67006550",
       "booklet_sha256_16": "8f1cce7af8bd28a4"
     },
     "2026-04-29": {
@@ -1290,7 +1290,7 @@
       "pascha_offset": 24,
       "rank": 6,
       "katavasia_id": "katavasia_mid_pentecost",
-      "digest_sha256_16": "d93f4a7d559076d8",
+      "digest_sha256_16": "e69300793c26cad7",
       "booklet_sha256_16": "59fcd8ab7123bb86"
     },
     "2026-04-30": {
@@ -1299,7 +1299,7 @@
       "pascha_offset": 25,
       "rank": 2,
       "katavasia_id": "katavasia_mid_pentecost",
-      "digest_sha256_16": "a41c693008b8a641",
+      "digest_sha256_16": "b444c848803a0f99",
       "booklet_sha256_16": "8daeac685ecf49c9"
     },
     "2026-05-01": {
@@ -1308,7 +1308,7 @@
       "pascha_offset": 26,
       "rank": 5,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "33d259700db55520",
+      "digest_sha256_16": "930d9b9f612d97ad",
       "booklet_sha256_16": "630379b8bc54c3a7"
     },
     "2026-05-02": {
@@ -1317,7 +1317,7 @@
       "pascha_offset": 27,
       "rank": 4,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "6147db25a6da4b9d",
+      "digest_sha256_16": "f7dedf895728772a",
       "booklet_sha256_16": "5be8f5bc91594614"
     },
     "2026-05-03": {
@@ -1326,7 +1326,7 @@
       "pascha_offset": 28,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "cf80ca7827fc79e4",
+      "digest_sha256_16": "9d7266d075e9fed6",
       "booklet_sha256_16": "cd294496394987e0"
     },
     "2026-05-04": {
@@ -1335,7 +1335,7 @@
       "pascha_offset": 29,
       "rank": 5,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "09dbcde254fb7e05",
+      "digest_sha256_16": "586aca9094c95347",
       "booklet_sha256_16": "6b460891b05bd5b9"
     },
     "2026-05-05": {
@@ -1344,7 +1344,7 @@
       "pascha_offset": 30,
       "rank": 5,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "ab7218773009b8f5",
+      "digest_sha256_16": "1f95a844b8be35c6",
       "booklet_sha256_16": "8526097768d413c7"
     },
     "2026-05-06": {
@@ -1353,7 +1353,7 @@
       "pascha_offset": 31,
       "rank": 3,
       "katavasia_id": "katavasia_mid_pentecost",
-      "digest_sha256_16": "e86100edbdd3f106",
+      "digest_sha256_16": "dd4b4b1f12c52524",
       "booklet_sha256_16": "de3c67335da6f8fb"
     },
     "2026-05-07": {
@@ -1362,7 +1362,7 @@
       "pascha_offset": 32,
       "rank": 4,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "2ca434a7e9e900c6",
+      "digest_sha256_16": "23dc7fd86a340b70",
       "booklet_sha256_16": "5b1f968f03e4b6ea"
     },
     "2026-05-08": {
@@ -1371,7 +1371,7 @@
       "pascha_offset": 33,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "616d2216d293b843",
+      "digest_sha256_16": "55211e1245cfdc2c",
       "booklet_sha256_16": "f7b30af8cc9d2b81"
     },
     "2026-05-09": {
@@ -1380,7 +1380,7 @@
       "pascha_offset": 34,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "745405ff6549b756",
+      "digest_sha256_16": "58da3082804c0e41",
       "booklet_sha256_16": "2414aa12cec1906b"
     },
     "2026-05-10": {
@@ -1389,7 +1389,7 @@
       "pascha_offset": 35,
       "rank": 2,
       "katavasia_id": "katavasia_ascension",
-      "digest_sha256_16": "0c4a0eb6c5a47d36",
+      "digest_sha256_16": "50b73799e04b100e",
       "booklet_sha256_16": "ed015aadb3322c52"
     },
     "2026-05-11": {
@@ -1398,7 +1398,7 @@
       "pascha_offset": 36,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "1537cc295cb7c4ac",
+      "digest_sha256_16": "9c9ce525397c00d2",
       "booklet_sha256_16": "56ba3d4544b8edb2"
     },
     "2026-05-12": {
@@ -1407,7 +1407,7 @@
       "pascha_offset": 37,
       "rank": 5,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "3c67d4d8b1204e8c",
+      "digest_sha256_16": "314af1a8282df28f",
       "booklet_sha256_16": "196aef21c52d4625"
     },
     "2026-05-13": {
@@ -1416,7 +1416,7 @@
       "pascha_offset": 38,
       "rank": 5,
       "katavasia_id": "katavasia_ascension",
-      "digest_sha256_16": "a93f0180f0155d5a",
+      "digest_sha256_16": "0c1cad3a34382c28",
       "booklet_sha256_16": "cfb946f7f1352ea1"
     },
     "2026-05-14": {
@@ -1425,7 +1425,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "3523e69975420c36",
+      "digest_sha256_16": "c1f71ff607c8d88b",
       "booklet_sha256_16": "10b35616e11f44bd"
     },
     "2026-05-15": {
@@ -1434,7 +1434,7 @@
       "pascha_offset": 40,
       "rank": 4,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "4866b669cea04fcb",
+      "digest_sha256_16": "d16bd91b08ebffb1",
       "booklet_sha256_16": "5ebc2fa51fb3096f"
     },
     "2026-05-16": {
@@ -1443,7 +1443,7 @@
       "pascha_offset": 41,
       "rank": 5,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "611abcd7313ca45f",
+      "digest_sha256_16": "ca6fbd8491a122f9",
       "booklet_sha256_16": "c389c87b54973495"
     },
     "2026-05-17": {
@@ -1452,7 +1452,7 @@
       "pascha_offset": 42,
       "rank": 4,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "df0a4d7247978899",
+      "digest_sha256_16": "2c56a40b1cec1bad",
       "booklet_sha256_16": "30014174e078acc3"
     },
     "2026-05-18": {
@@ -1461,7 +1461,7 @@
       "pascha_offset": 43,
       "rank": 6,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "7e87d594b37700d8",
+      "digest_sha256_16": "ed6147e4975b4ebf",
       "booklet_sha256_16": "667ed4af29ea5113"
     },
     "2026-05-19": {
@@ -1470,7 +1470,7 @@
       "pascha_offset": 44,
       "rank": 6,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "ee3a076e5c3aa9cf",
+      "digest_sha256_16": "fa69307abd6a128c",
       "booklet_sha256_16": "d758b37ee41dfc97"
     },
     "2026-05-20": {
@@ -1479,7 +1479,7 @@
       "pascha_offset": 45,
       "rank": 6,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "700706fed73fd0ed",
+      "digest_sha256_16": "fd32a4ade2f10fca",
       "booklet_sha256_16": "b468a32b29e5484d"
     },
     "2026-05-21": {
@@ -1488,7 +1488,7 @@
       "pascha_offset": 46,
       "rank": 2,
       "katavasia_id": "katavasia_ascension",
-      "digest_sha256_16": "f161a5e156c7abc6",
+      "digest_sha256_16": "7fb4423e778c2d61",
       "booklet_sha256_16": "de88ab9d6319cb45"
     },
     "2026-05-22": {
@@ -1497,7 +1497,7 @@
       "pascha_offset": 47,
       "rank": 3,
       "katavasia_id": "katavasia_ascension",
-      "digest_sha256_16": "79030cf5d70da55d",
+      "digest_sha256_16": "9609031fa8607e37",
       "booklet_sha256_16": "5b58c858d3cd759a"
     },
     "2026-05-23": {
@@ -1506,7 +1506,7 @@
       "pascha_offset": 48,
       "rank": 6,
       "katavasia_id": "katavasia_sat_of_pentecost",
-      "digest_sha256_16": "96a375e6b23e5b51",
+      "digest_sha256_16": "07b32380983c1122",
       "booklet_sha256_16": "17ab2d453f2cebf4"
     },
     "2026-05-24": {
@@ -1515,7 +1515,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "7d34b0599f9b6a64",
+      "digest_sha256_16": "bf9ec4a4c5eb5e01",
       "booklet_sha256_16": "34783b8493bd80c2"
     },
     "2026-05-25": {
@@ -1524,7 +1524,7 @@
       "pascha_offset": 50,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "774247801625dac5",
+      "digest_sha256_16": "9df13df5cf501c3b",
       "booklet_sha256_16": "954c680f98cf0500"
     },
     "2026-05-26": {
@@ -1533,7 +1533,7 @@
       "pascha_offset": 51,
       "rank": 5,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "f428667cb44a3c57",
+      "digest_sha256_16": "db0bde421b041927",
       "booklet_sha256_16": "0de314bbb2acf157"
     },
     "2026-05-27": {
@@ -1542,7 +1542,7 @@
       "pascha_offset": 52,
       "rank": 6,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "5df7712fc93bd50b",
+      "digest_sha256_16": "4a5b92e979a42e61",
       "booklet_sha256_16": "e3ad85d2c531126d"
     },
     "2026-05-28": {
@@ -1551,7 +1551,7 @@
       "pascha_offset": 53,
       "rank": 5,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "a56abd657866376f",
+      "digest_sha256_16": "9d95e8e006a5f2ab",
       "booklet_sha256_16": "60441440334d339e"
     },
     "2026-05-29": {
@@ -1560,7 +1560,7 @@
       "pascha_offset": 54,
       "rank": 5,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "df5595da1cc818e5",
+      "digest_sha256_16": "3d6a2d66af58aa28",
       "booklet_sha256_16": "8d26d3df73adb7d0"
     },
     "2026-05-30": {
@@ -1569,7 +1569,7 @@
       "pascha_offset": 55,
       "rank": 3,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "6da70f6e8917b9b3",
+      "digest_sha256_16": "8b422f8db7962acf",
       "booklet_sha256_16": "30e47f677ddf1383"
     },
     "2026-05-31": {
@@ -1578,7 +1578,7 @@
       "pascha_offset": 56,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "8010e279af60435f",
+      "digest_sha256_16": "ab59a5a5377eee45",
       "booklet_sha256_16": "0366faadd8a0623c"
     },
     "2026-06-01": {
@@ -1587,7 +1587,7 @@
       "pascha_offset": 57,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "f3b11368d3db6589",
+      "digest_sha256_16": "76267fb9fed007b6",
       "booklet_sha256_16": "c5d9961e2f1baf51"
     },
     "2026-06-02": {
@@ -1596,7 +1596,7 @@
       "pascha_offset": 58,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "c0b40c819e544dab",
+      "digest_sha256_16": "97b6ce171267aebc",
       "booklet_sha256_16": "eb88150fb73e96a5"
     },
     "2026-06-03": {
@@ -1605,7 +1605,7 @@
       "pascha_offset": 59,
       "rank": 6,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "3d2bfa4cb0840b3d",
+      "digest_sha256_16": "6ebdce4bb8dc4db3",
       "booklet_sha256_16": "cab9529892242a25"
     },
     "2026-06-04": {
@@ -1614,7 +1614,7 @@
       "pascha_offset": 60,
       "rank": 1,
       "katavasia_id": "katavasia_eucharist",
-      "digest_sha256_16": "1e89705469577577",
+      "digest_sha256_16": "78a4dcd5b18a4113",
       "booklet_sha256_16": "47ceae439b85aa2c"
     },
     "2026-06-05": {
@@ -1623,7 +1623,7 @@
       "pascha_offset": 61,
       "rank": 5,
       "katavasia_id": "katavasia_eucharist",
-      "digest_sha256_16": "de84ccba1db1414c",
+      "digest_sha256_16": "de5ada895e9cacc1",
       "booklet_sha256_16": "132b9250e2d716c8"
     },
     "2026-06-06": {
@@ -1632,7 +1632,7 @@
       "pascha_offset": 62,
       "rank": 5,
       "katavasia_id": "katavasia_eucharist",
-      "digest_sha256_16": "a02217d77cc3aba3",
+      "digest_sha256_16": "83dc6974defd13b9",
       "booklet_sha256_16": "28234cd4af49305f"
     },
     "2026-06-07": {
@@ -1641,7 +1641,7 @@
       "pascha_offset": 63,
       "rank": 4,
       "katavasia_id": "katavasia_eucharist",
-      "digest_sha256_16": "4550e1b5c72d0616",
+      "digest_sha256_16": "8a78d25d59a7db1f",
       "booklet_sha256_16": "0acacbb6086eeb0e"
     },
     "2026-06-08": {
@@ -1650,7 +1650,7 @@
       "pascha_offset": 64,
       "rank": 4,
       "katavasia_id": "katavasia_eucharist",
-      "digest_sha256_16": "75c622975b0464b9",
+      "digest_sha256_16": "ac38b6e48725f06d",
       "booklet_sha256_16": "bf24dd1235ccab7e"
     },
     "2026-06-09": {
@@ -1659,7 +1659,7 @@
       "pascha_offset": 65,
       "rank": 4,
       "katavasia_id": "katavasia_eucharist",
-      "digest_sha256_16": "b52752d043c8c9dc",
+      "digest_sha256_16": "8453a037c108dce8",
       "booklet_sha256_16": "a69636b09a8ba5c9"
     },
     "2026-06-10": {
@@ -1668,7 +1668,7 @@
       "pascha_offset": 66,
       "rank": 6,
       "katavasia_id": "katavasia_eucharist",
-      "digest_sha256_16": "a259416145037566",
+      "digest_sha256_16": "eac480197a25a7da",
       "booklet_sha256_16": "1ed22eff8c6ba586"
     },
     "2026-06-11": {
@@ -1677,7 +1677,7 @@
       "pascha_offset": 67,
       "rank": 2,
       "katavasia_id": "katavasia_eucharist",
-      "digest_sha256_16": "9e0c617ae2c9f2d7",
+      "digest_sha256_16": "3c8f0ba64d9cf577",
       "booklet_sha256_16": "09c76a7c5a42eb45"
     },
     "2026-06-12": {
@@ -1686,7 +1686,7 @@
       "pascha_offset": 68,
       "rank": 2,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "41cc4da2809ecd06",
+      "digest_sha256_16": "27bf8e9889162087",
       "booklet_sha256_16": "8e71f4f9777b7e80"
     },
     "2026-06-13": {
@@ -1695,7 +1695,7 @@
       "pascha_offset": 69,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "2a6cfe520e141665",
+      "digest_sha256_16": "397ea756cdb2f0b8",
       "booklet_sha256_16": "4fc122b3b1e4cd26"
     },
     "2026-06-14": {
@@ -1704,7 +1704,7 @@
       "pascha_offset": 70,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "6623b42274c37edb",
+      "digest_sha256_16": "a1d2aed140a203c4",
       "booklet_sha256_16": "6e085be79fb4558a"
     },
     "2026-06-15": {
@@ -1713,7 +1713,7 @@
       "pascha_offset": 71,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "f089bc8e827ebd3e",
+      "digest_sha256_16": "8ab04a27879b4ebc",
       "booklet_sha256_16": "c20f284f315d39dc"
     },
     "2026-06-16": {
@@ -1722,7 +1722,7 @@
       "pascha_offset": 72,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "46c8c901904a5c63",
+      "digest_sha256_16": "3c32a58492d808d7",
       "booklet_sha256_16": "2afbdb9588e9d106"
     },
     "2026-06-17": {
@@ -1731,7 +1731,7 @@
       "pascha_offset": 73,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "167fba5cc46e269d",
+      "digest_sha256_16": "2295a9b50474d73f",
       "booklet_sha256_16": "38ec8835ff89620e"
     },
     "2026-06-18": {
@@ -1740,7 +1740,7 @@
       "pascha_offset": 74,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "8dff44603f98c164",
+      "digest_sha256_16": "40cc55c1ef8a01b8",
       "booklet_sha256_16": "70353bb5828f135c"
     },
     "2026-06-19": {
@@ -1749,7 +1749,7 @@
       "pascha_offset": 75,
       "rank": 2,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "dc9e672ed1ee9541",
+      "digest_sha256_16": "e9447b4942603865",
       "booklet_sha256_16": "a05d7abefe142ce3"
     },
     "2026-06-20": {
@@ -1758,7 +1758,7 @@
       "pascha_offset": 76,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "39d1b171b518ea07",
+      "digest_sha256_16": "f9f02eb3f05bd83b",
       "booklet_sha256_16": "bde13d46e3bdc91c"
     },
     "2026-06-21": {
@@ -1767,7 +1767,7 @@
       "pascha_offset": 77,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "3d5db6263f093e9e",
+      "digest_sha256_16": "4eb6b2ca07948854",
       "booklet_sha256_16": "0611f554e168c150"
     },
     "2026-06-22": {
@@ -1776,7 +1776,7 @@
       "pascha_offset": 78,
       "rank": 6,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "88381d0b19c2320b",
+      "digest_sha256_16": "57091c5c94d4c70f",
       "booklet_sha256_16": "f3c6db7f822197d6"
     },
     "2026-06-23": {
@@ -1785,7 +1785,7 @@
       "pascha_offset": 79,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "2ccb4d323bdf5087",
+      "digest_sha256_16": "8e8f4b0884e35586",
       "booklet_sha256_16": "35595b3dd566cf33"
     },
     "2026-06-24": {
@@ -1794,7 +1794,7 @@
       "pascha_offset": 80,
       "rank": 2,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "511e055675427141",
+      "digest_sha256_16": "dfb5e22dcf4eaf07",
       "booklet_sha256_16": "d2569ed1fcab7a2d"
     },
     "2026-06-25": {
@@ -1803,7 +1803,7 @@
       "pascha_offset": 81,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "d12e6aa132e810f8",
+      "digest_sha256_16": "e9d82965954151fd",
       "booklet_sha256_16": "02483148547089ed"
     },
     "2026-06-26": {
@@ -1812,7 +1812,7 @@
       "pascha_offset": 82,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "7fc1606c17f15184",
+      "digest_sha256_16": "714ac174967b4b3f",
       "booklet_sha256_16": "bc13d90289cc1d11"
     },
     "2026-06-27": {
@@ -1821,7 +1821,7 @@
       "pascha_offset": 83,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "71f55d1b2a569864",
+      "digest_sha256_16": "21a297a2a657220d",
       "booklet_sha256_16": "10f8439c1962c720"
     },
     "2026-06-28": {
@@ -1830,7 +1830,7 @@
       "pascha_offset": 84,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "20c36d5afacfd5d8",
+      "digest_sha256_16": "15f99c239e47705b",
       "booklet_sha256_16": "b77b483f46d919bc"
     },
     "2026-06-29": {
@@ -1839,7 +1839,7 @@
       "pascha_offset": 85,
       "rank": 2,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "0ab42399fbf3c125",
+      "digest_sha256_16": "63337998d3a952de",
       "booklet_sha256_16": "3e329f5725d20896"
     },
     "2026-06-30": {
@@ -1848,7 +1848,7 @@
       "pascha_offset": 86,
       "rank": 3,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "8fbcedffbe64cff9",
+      "digest_sha256_16": "4bd15cf5ee5f008b",
       "booklet_sha256_16": "05a9268300255c56"
     },
     "2026-07-01": {
@@ -1857,7 +1857,7 @@
       "pascha_offset": 87,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "326beda9daceeb8f",
+      "digest_sha256_16": "2d75b83a0e85eeed",
       "booklet_sha256_16": "013ec862fba86089"
     },
     "2026-07-02": {
@@ -1866,7 +1866,7 @@
       "pascha_offset": 88,
       "rank": 2,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "83a2268ee161ca55",
+      "digest_sha256_16": "7f18993de8f4b208",
       "booklet_sha256_16": "46e837e04737f779"
     },
     "2026-07-03": {
@@ -1875,7 +1875,7 @@
       "pascha_offset": 89,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "f3c6a2c7d6ae63ba",
+      "digest_sha256_16": "f6bcb3ffa15c1e17",
       "booklet_sha256_16": "f2de1f2d7c103365"
     },
     "2026-07-04": {
@@ -1884,7 +1884,7 @@
       "pascha_offset": 90,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "689736ef86a35413",
+      "digest_sha256_16": "e4f7a4496ed46e36",
       "booklet_sha256_16": "b6f157e32a61d07b"
     },
     "2026-07-05": {
@@ -1893,7 +1893,7 @@
       "pascha_offset": 91,
       "rank": 2,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "81e75037b5522794",
+      "digest_sha256_16": "48592e3e1fc1ef5e",
       "booklet_sha256_16": "944ebb342aaaf98d"
     },
     "2026-07-06": {
@@ -1902,7 +1902,7 @@
       "pascha_offset": 92,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "3daedebf73dfe824",
+      "digest_sha256_16": "6954b82627e2a453",
       "booklet_sha256_16": "ca3e8b25cf24a6d8"
     },
     "2026-07-07": {
@@ -1911,7 +1911,7 @@
       "pascha_offset": 93,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "e78ce381eff3a1ed",
+      "digest_sha256_16": "6560d19a43e87d20",
       "booklet_sha256_16": "9a5fad9acd918e05"
     },
     "2026-07-08": {
@@ -1920,7 +1920,7 @@
       "pascha_offset": 94,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "e541505c8b731f09",
+      "digest_sha256_16": "e5aa56f6c8643220",
       "booklet_sha256_16": "cc18141cc3468447"
     },
     "2026-07-09": {
@@ -1929,7 +1929,7 @@
       "pascha_offset": 95,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "e14b6fb214696102",
+      "digest_sha256_16": "2aae54b32daa161d",
       "booklet_sha256_16": "2f33db60b7e033e4"
     },
     "2026-07-10": {
@@ -1938,7 +1938,7 @@
       "pascha_offset": 96,
       "rank": 2,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "1ceea03cf4f2a8bd",
+      "digest_sha256_16": "25f774003fff6487",
       "booklet_sha256_16": "0d5757fad7d6aa0b"
     },
     "2026-07-11": {
@@ -1947,7 +1947,7 @@
       "pascha_offset": 97,
       "rank": 2,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "40a9377475792655",
+      "digest_sha256_16": "23d481682804fd34",
       "booklet_sha256_16": "d7b22e0deb310b03"
     },
     "2026-07-12": {
@@ -1956,7 +1956,7 @@
       "pascha_offset": 98,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "c4b6b8a37dfd1389",
+      "digest_sha256_16": "82fe4dee8b8ba7ef",
       "booklet_sha256_16": "c499f4e7bf07f76f"
     },
     "2026-07-13": {
@@ -1965,7 +1965,7 @@
       "pascha_offset": 99,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "d213a9ad3bd34302",
+      "digest_sha256_16": "4ffbe199a7f7aab7",
       "booklet_sha256_16": "51293fa9b9e6ccc6"
     },
     "2026-07-14": {
@@ -1974,7 +1974,7 @@
       "pascha_offset": 100,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "98cd625438730bfc",
+      "digest_sha256_16": "bacb98dcb91ef540",
       "booklet_sha256_16": "2970c64c936e5d70"
     },
     "2026-07-15": {
@@ -1983,7 +1983,7 @@
       "pascha_offset": 101,
       "rank": 2,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "6052ac788fb4e373",
+      "digest_sha256_16": "ee7a3c36fb206490",
       "booklet_sha256_16": "9f5f9e9d6d2eff4c"
     },
     "2026-07-16": {
@@ -1992,7 +1992,7 @@
       "pascha_offset": 102,
       "rank": 6,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "55de480e581687a7",
+      "digest_sha256_16": "28712e9692a7fc0e",
       "booklet_sha256_16": "27d7b6d1adbb9398"
     },
     "2026-07-17": {
@@ -2001,7 +2001,7 @@
       "pascha_offset": 103,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "be458d40afb61176",
+      "digest_sha256_16": "0cb2f22aa7efc654",
       "booklet_sha256_16": "d528af9d3639c024"
     },
     "2026-07-18": {
@@ -2010,7 +2010,7 @@
       "pascha_offset": 104,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "22b77da9022849d2",
+      "digest_sha256_16": "2f8a964143c9db41",
       "booklet_sha256_16": "2dfc6f11f0a8aaff"
     },
     "2026-07-19": {
@@ -2019,7 +2019,7 @@
       "pascha_offset": 105,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "f840bad26d71568d",
+      "digest_sha256_16": "7edefe47693eb22e",
       "booklet_sha256_16": "2f2368fdc733809e"
     },
     "2026-07-20": {
@@ -2028,7 +2028,7 @@
       "pascha_offset": 106,
       "rank": 2,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "25a9416b64ce49b8",
+      "digest_sha256_16": "babc72fa64bfdc11",
       "booklet_sha256_16": "0c5edab2d65284b2"
     },
     "2026-07-21": {
@@ -2037,7 +2037,7 @@
       "pascha_offset": 107,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "1fb136bfc00d33a2",
+      "digest_sha256_16": "0db38a15a797828d",
       "booklet_sha256_16": "4215d553dc5855c0"
     },
     "2026-07-22": {
@@ -2046,7 +2046,7 @@
       "pascha_offset": 108,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "c86882e7be22db1b",
+      "digest_sha256_16": "e0be94e9b5f641c8",
       "booklet_sha256_16": "8b2ca1d05f3b3e23"
     },
     "2026-07-23": {
@@ -2055,7 +2055,7 @@
       "pascha_offset": 109,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "6e49db8310a52d2e",
+      "digest_sha256_16": "580db95122e67ce8",
       "booklet_sha256_16": "2ca71f7c01c4f398"
     },
     "2026-07-24": {
@@ -2064,7 +2064,7 @@
       "pascha_offset": 110,
       "rank": 2,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "2cd3741bdccf127b",
+      "digest_sha256_16": "1b3b2e9c48a3933e",
       "booklet_sha256_16": "41abbca08c6d7536"
     },
     "2026-07-25": {
@@ -2073,7 +2073,7 @@
       "pascha_offset": 111,
       "rank": 2,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "9fb6a72e78d7f611",
+      "digest_sha256_16": "258a9902fa083540",
       "booklet_sha256_16": "4b332cf3aa3e9dd9"
     },
     "2026-07-26": {
@@ -2082,7 +2082,7 @@
       "pascha_offset": 112,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "5c5554138054c622",
+      "digest_sha256_16": "2321534504985179",
       "booklet_sha256_16": "dacde96ce9c9a054"
     },
     "2026-07-27": {
@@ -2091,7 +2091,7 @@
       "pascha_offset": 113,
       "rank": 2,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "ac94c280a3372f60",
+      "digest_sha256_16": "188bae2b6461e47e",
       "booklet_sha256_16": "38d77929ddab41a3"
     },
     "2026-07-28": {
@@ -2100,7 +2100,7 @@
       "pascha_offset": 114,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "b3d81004302c5484",
+      "digest_sha256_16": "04d5b09926393aa7",
       "booklet_sha256_16": "d158e4e3daeed367"
     },
     "2026-07-29": {
@@ -2109,7 +2109,7 @@
       "pascha_offset": 115,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "86f701786552424f",
+      "digest_sha256_16": "da43cd4622f22180",
       "booklet_sha256_16": "c2f013e0d1eb037d"
     },
     "2026-07-30": {
@@ -2118,7 +2118,7 @@
       "pascha_offset": 116,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "b547b8f2a60be5d7",
+      "digest_sha256_16": "1df3710c51a46170",
       "booklet_sha256_16": "5035f8d72f896b85"
     },
     "2026-07-31": {
@@ -2127,7 +2127,7 @@
       "pascha_offset": 117,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "97e4ff2661e83c73",
+      "digest_sha256_16": "03db99038262aca0",
       "booklet_sha256_16": "3bcdd4fedf10806e"
     },
     "2026-08-01": {
@@ -2136,7 +2136,7 @@
       "pascha_offset": 118,
       "rank": 3,
       "katavasia_id": "katavasia_exaltation",
-      "digest_sha256_16": "5bfbdd317b215ab1",
+      "digest_sha256_16": "a393710bbbd20289",
       "booklet_sha256_16": "72d3a9aa0ccfbb09"
     },
     "2026-08-02": {
@@ -2145,7 +2145,7 @@
       "pascha_offset": 119,
       "rank": 4,
       "katavasia_id": "katavasia_exaltation",
-      "digest_sha256_16": "ef77fd76e5867996",
+      "digest_sha256_16": "2839d1669bff0d11",
       "booklet_sha256_16": "c0c657875ac72c22"
     },
     "2026-08-03": {
@@ -2154,7 +2154,7 @@
       "pascha_offset": 120,
       "rank": 5,
       "katavasia_id": "katavasia_exaltation",
-      "digest_sha256_16": "a9a08545da29d44e",
+      "digest_sha256_16": "c97f46241fa8bcb9",
       "booklet_sha256_16": "14384e0a35cf04d1"
     },
     "2026-08-04": {
@@ -2163,7 +2163,7 @@
       "pascha_offset": 121,
       "rank": 5,
       "katavasia_id": "katavasia_exaltation",
-      "digest_sha256_16": "eb135357237aaadb",
+      "digest_sha256_16": "d7bd5a712a4531d2",
       "booklet_sha256_16": "0d7d84956b4d4c08"
     },
     "2026-08-05": {
@@ -2172,7 +2172,7 @@
       "pascha_offset": 122,
       "rank": 5,
       "katavasia_id": "katavasia_exaltation",
-      "digest_sha256_16": "0ff67066da192da2",
+      "digest_sha256_16": "1c2ab0aa21c751d8",
       "booklet_sha256_16": "752d6078d4dd9190"
     },
     "2026-08-06": {
@@ -2181,7 +2181,7 @@
       "pascha_offset": 123,
       "rank": 1,
       "katavasia_id": "katavasia_exaltation",
-      "digest_sha256_16": "f14f0aebc689df10",
+      "digest_sha256_16": "f1cda33252d2d30a",
       "booklet_sha256_16": "f6480fa29c6cee7f"
     },
     "2026-08-07": {
@@ -2190,7 +2190,7 @@
       "pascha_offset": 124,
       "rank": 5,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "9543c7ea9ac922ce",
+      "digest_sha256_16": "028f37651dff407a",
       "booklet_sha256_16": "bfad7cdafc617d62"
     },
     "2026-08-08": {
@@ -2199,7 +2199,7 @@
       "pascha_offset": 125,
       "rank": 6,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "1680a8bb452ad713",
+      "digest_sha256_16": "0a0273228e05a837",
       "booklet_sha256_16": "cf0ce6ae767894d3"
     },
     "2026-08-09": {
@@ -2208,7 +2208,7 @@
       "pascha_offset": 126,
       "rank": 2,
       "katavasia_id": "katavasia_transfiguration",
-      "digest_sha256_16": "03b68c54a2cdf34c",
+      "digest_sha256_16": "2ea7283a0b92ebe8",
       "booklet_sha256_16": "7249ac62e7877bb8"
     },
     "2026-08-10": {
@@ -2217,7 +2217,7 @@
       "pascha_offset": 127,
       "rank": 5,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "2d445727fba78b80",
+      "digest_sha256_16": "108dba352e89e15a",
       "booklet_sha256_16": "33f73782a03b11ce"
     },
     "2026-08-11": {
@@ -2226,7 +2226,7 @@
       "pascha_offset": 128,
       "rank": 5,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "ed9717f28ee5b9f9",
+      "digest_sha256_16": "07277fd44eca5ce6",
       "booklet_sha256_16": "6806770bc6df7d43"
     },
     "2026-08-12": {
@@ -2235,7 +2235,7 @@
       "pascha_offset": 129,
       "rank": 5,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "d70de100f6a4f0be",
+      "digest_sha256_16": "ef97a79b79e1792f",
       "booklet_sha256_16": "1c99f098560bdaf5"
     },
     "2026-08-13": {
@@ -2244,7 +2244,7 @@
       "pascha_offset": 130,
       "rank": 3,
       "katavasia_id": "katavasia_transfiguration",
-      "digest_sha256_16": "ae1e882b1426758e",
+      "digest_sha256_16": "49aca9dabe06d3db",
       "booklet_sha256_16": "7d90addaf89ce8e1"
     },
     "2026-08-14": {
@@ -2253,7 +2253,7 @@
       "pascha_offset": 131,
       "rank": 5,
       "katavasia_id": "katavasia_dormition",
-      "digest_sha256_16": "9c1704f5c71fd973",
+      "digest_sha256_16": "47ae5ad2f3392a94",
       "booklet_sha256_16": "fcfb3aadd16b10b6"
     },
     "2026-08-15": {
@@ -2262,7 +2262,7 @@
       "pascha_offset": 132,
       "rank": 1,
       "katavasia_id": "katavasia_dormition",
-      "digest_sha256_16": "8387eff259a4f039",
+      "digest_sha256_16": "5833871e6def43ad",
       "booklet_sha256_16": "bcc070b00b7e9a59"
     },
     "2026-08-16": {
@@ -2271,7 +2271,7 @@
       "pascha_offset": 133,
       "rank": 3,
       "katavasia_id": "katavasia_dormition",
-      "digest_sha256_16": "b6da2eb2dd24f641",
+      "digest_sha256_16": "a868c4046ad4e963",
       "booklet_sha256_16": "0ff98ef2faa5e221"
     },
     "2026-08-17": {
@@ -2280,7 +2280,7 @@
       "pascha_offset": 134,
       "rank": 6,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "dfff99ef6f2ff838",
+      "digest_sha256_16": "fc02722f5710d886",
       "booklet_sha256_16": "12da42d440f30ca7"
     },
     "2026-08-18": {
@@ -2289,7 +2289,7 @@
       "pascha_offset": 135,
       "rank": 5,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "784bc2fb22039749",
+      "digest_sha256_16": "41ac4bfd7e11358d",
       "booklet_sha256_16": "bddb524675b81f61"
     },
     "2026-08-19": {
@@ -2298,7 +2298,7 @@
       "pascha_offset": 136,
       "rank": 5,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "af47a71a05adc60f",
+      "digest_sha256_16": "87b6c53b52957ca7",
       "booklet_sha256_16": "9a2dc08a2b7cfffa"
     },
     "2026-08-20": {
@@ -2307,7 +2307,7 @@
       "pascha_offset": 137,
       "rank": 5,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "b07e1d15c280cda7",
+      "digest_sha256_16": "864850b1e248734b",
       "booklet_sha256_16": "661a1fadc625a492"
     },
     "2026-08-21": {
@@ -2316,7 +2316,7 @@
       "pascha_offset": 138,
       "rank": 5,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "ce14a7c40dee2c36",
+      "digest_sha256_16": "667747d88643e4fe",
       "booklet_sha256_16": "b68a79303cf7ba1e"
     },
     "2026-08-22": {
@@ -2325,7 +2325,7 @@
       "pascha_offset": 139,
       "rank": 5,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "28a9104f052d80f0",
+      "digest_sha256_16": "eb89cc0445db0f8d",
       "booklet_sha256_16": "a949ced07959815d"
     },
     "2026-08-23": {
@@ -2334,7 +2334,7 @@
       "pascha_offset": 140,
       "rank": 3,
       "katavasia_id": "katavasia_dormition",
-      "digest_sha256_16": "9e7023c0fe3dd15c",
+      "digest_sha256_16": "afb0239367cf44bc",
       "booklet_sha256_16": "cdf5fa4c299dcab4"
     },
     "2026-08-24": {
@@ -2343,7 +2343,7 @@
       "pascha_offset": 141,
       "rank": 4,
       "katavasia_id": "katavasia_exaltation",
-      "digest_sha256_16": "ad8e679ea211c8c6",
+      "digest_sha256_16": "8db77ad71dcd39ca",
       "booklet_sha256_16": "116dd169aa7a4808"
     },
     "2026-08-25": {
@@ -2352,7 +2352,7 @@
       "pascha_offset": 142,
       "rank": 5,
       "katavasia_id": "katavasia_exaltation",
-      "digest_sha256_16": "df347a3ecfd789f4",
+      "digest_sha256_16": "8593bb6a6397b892",
       "booklet_sha256_16": "8a8d64bc1c447920"
     },
     "2026-08-26": {
@@ -2361,7 +2361,7 @@
       "pascha_offset": 143,
       "rank": 5,
       "katavasia_id": "katavasia_exaltation",
-      "digest_sha256_16": "697a74c9990f2855",
+      "digest_sha256_16": "9726d101c0cf66ca",
       "booklet_sha256_16": "4e0500b360c5f9b9"
     },
     "2026-08-27": {
@@ -2370,7 +2370,7 @@
       "pascha_offset": 144,
       "rank": 5,
       "katavasia_id": "katavasia_exaltation",
-      "digest_sha256_16": "2fb49c1e1354caad",
+      "digest_sha256_16": "6d5cbd54b4a4a597",
       "booklet_sha256_16": "6facfc7b9b901798"
     },
     "2026-08-28": {
@@ -2379,7 +2379,7 @@
       "pascha_offset": 145,
       "rank": 5,
       "katavasia_id": "katavasia_exaltation",
-      "digest_sha256_16": "de87a293c9df7ccf",
+      "digest_sha256_16": "e6ce7c028143a69e",
       "booklet_sha256_16": "569ff7aa14ff9c01"
     },
     "2026-08-29": {
@@ -2388,7 +2388,7 @@
       "pascha_offset": 146,
       "rank": 2,
       "katavasia_id": "katavasia_exaltation",
-      "digest_sha256_16": "2f56029e0cb7ad3b",
+      "digest_sha256_16": "cc8176926a4d3e49",
       "booklet_sha256_16": "93fa47179d744f6a"
     },
     "2026-08-30": {
@@ -2397,7 +2397,7 @@
       "pascha_offset": 147,
       "rank": 4,
       "katavasia_id": "katavasia_exaltation",
-      "digest_sha256_16": "13bf2b9584dacddb",
+      "digest_sha256_16": "6192b787ae1b684a",
       "booklet_sha256_16": "6cdeac4f86807940"
     },
     "2026-08-31": {
@@ -2406,7 +2406,7 @@
       "pascha_offset": 148,
       "rank": 2,
       "katavasia_id": "katavasia_exaltation",
-      "digest_sha256_16": "fc0845e7f9e5567b",
+      "digest_sha256_16": "1e2fd52cf3a33fe4",
       "booklet_sha256_16": "96826e5e05ac2eb7"
     },
     "2026-09-01": {
@@ -2415,7 +2415,7 @@
       "pascha_offset": 149,
       "rank": 2,
       "katavasia_id": "katavasia_exaltation",
-      "digest_sha256_16": "de4f2e4602c6ee98",
+      "digest_sha256_16": "01b3247d69941e90",
       "booklet_sha256_16": "338ef182f82cc61d"
     },
     "2026-09-02": {
@@ -2424,7 +2424,7 @@
       "pascha_offset": 150,
       "rank": 5,
       "katavasia_id": "katavasia_exaltation",
-      "digest_sha256_16": "7d2ab75a131823b5",
+      "digest_sha256_16": "b6365102611cd0b6",
       "booklet_sha256_16": "318b9ec38a6ff29b"
     },
     "2026-09-03": {
@@ -2433,7 +2433,7 @@
       "pascha_offset": 151,
       "rank": 5,
       "katavasia_id": "katavasia_exaltation",
-      "digest_sha256_16": "1d80ecacd6397db2",
+      "digest_sha256_16": "bcea53b060f4b76c",
       "booklet_sha256_16": "0bfb71caafaf6f44"
     },
     "2026-09-04": {
@@ -2442,7 +2442,7 @@
       "pascha_offset": 152,
       "rank": 5,
       "katavasia_id": "katavasia_exaltation",
-      "digest_sha256_16": "e1c628f6fb188d86",
+      "digest_sha256_16": "309c5253481dd46b",
       "booklet_sha256_16": "208dd0a9cc5f0912"
     },
     "2026-09-05": {
@@ -2451,7 +2451,7 @@
       "pascha_offset": 153,
       "rank": 4,
       "katavasia_id": "katavasia_exaltation",
-      "digest_sha256_16": "8a1a2782b15c57ac",
+      "digest_sha256_16": "5bc1ee9e5ce4ee97",
       "booklet_sha256_16": "39d4f2909621f72a"
     },
     "2026-09-06": {
@@ -2460,7 +2460,7 @@
       "pascha_offset": 154,
       "rank": 4,
       "katavasia_id": "katavasia_exaltation",
-      "digest_sha256_16": "f0b6cb4450086862",
+      "digest_sha256_16": "81a4d157ba619688",
       "booklet_sha256_16": "00ffe3a3bb1e8884"
     },
     "2026-09-07": {
@@ -2469,7 +2469,7 @@
       "pascha_offset": 155,
       "rank": 4,
       "katavasia_id": "katavasia_exaltation",
-      "digest_sha256_16": "5ca3175f74e765e3",
+      "digest_sha256_16": "ea9436a1648e39e8",
       "booklet_sha256_16": "a61852defbae914a"
     },
     "2026-09-08": {
@@ -2478,7 +2478,7 @@
       "pascha_offset": 156,
       "rank": 1,
       "katavasia_id": "katavasia_exaltation",
-      "digest_sha256_16": "77f174c676a5aa4f",
+      "digest_sha256_16": "b386619d6ca17495",
       "booklet_sha256_16": "dd7e4bf06cde913b"
     },
     "2026-09-09": {
@@ -2487,7 +2487,7 @@
       "pascha_offset": 157,
       "rank": 3,
       "katavasia_id": "katavasia_exaltation",
-      "digest_sha256_16": "d727947413fbcbc2",
+      "digest_sha256_16": "2008f679bdc13a0f",
       "booklet_sha256_16": "7a5e53c30a06acd1"
     },
     "2026-09-10": {
@@ -2496,7 +2496,7 @@
       "pascha_offset": 158,
       "rank": 6,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "eaa3d2dd5bc28399",
+      "digest_sha256_16": "4658168cbe83df80",
       "booklet_sha256_16": "05f65ac74db0f3d0"
     },
     "2026-09-11": {
@@ -2505,7 +2505,7 @@
       "pascha_offset": 159,
       "rank": 5,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "f398460d96b83b4c",
+      "digest_sha256_16": "ed4adf69c2ea03e3",
       "booklet_sha256_16": "c520bcff28b1fe79"
     },
     "2026-09-12": {
@@ -2514,7 +2514,7 @@
       "pascha_offset": 160,
       "rank": 3,
       "katavasia_id": "katavasia_exaltation",
-      "digest_sha256_16": "4fb01a12539e1b57",
+      "digest_sha256_16": "9ee5b58b497a2eb3",
       "booklet_sha256_16": "ff91e611b975358d"
     },
     "2026-09-13": {
@@ -2523,7 +2523,7 @@
       "pascha_offset": 161,
       "rank": 3,
       "katavasia_id": "katavasia_exaltation",
-      "digest_sha256_16": "280c4c71a050be31",
+      "digest_sha256_16": "fce69190fb097323",
       "booklet_sha256_16": "5df1dbda530af925"
     },
     "2026-09-14": {
@@ -2532,7 +2532,7 @@
       "pascha_offset": 162,
       "rank": 1,
       "katavasia_id": "katavasia_exaltation",
-      "digest_sha256_16": "b337bc11613d2794",
+      "digest_sha256_16": "428168b04a1f6ff2",
       "booklet_sha256_16": "b3cdea53dafac4e8"
     },
     "2026-09-15": {
@@ -2541,7 +2541,7 @@
       "pascha_offset": 163,
       "rank": 4,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "0568335f4393e44f",
+      "digest_sha256_16": "6b605cd5a6175686",
       "booklet_sha256_16": "8aa5583c79a40630"
     },
     "2026-09-16": {
@@ -2550,7 +2550,7 @@
       "pascha_offset": 164,
       "rank": 5,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "d90b5a8b5c06c8ce",
+      "digest_sha256_16": "6985c3738e379fb3",
       "booklet_sha256_16": "0b8d84438a3969d1"
     },
     "2026-09-17": {
@@ -2559,7 +2559,7 @@
       "pascha_offset": 165,
       "rank": 6,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "07e81e88ae7488ed",
+      "digest_sha256_16": "df1dbaa70c7f9f43",
       "booklet_sha256_16": "da05db3e0cb7cfb6"
     },
     "2026-09-18": {
@@ -2568,7 +2568,7 @@
       "pascha_offset": 166,
       "rank": 6,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "7d9c20ed70a3fb5a",
+      "digest_sha256_16": "0ac443bde631d1ae",
       "booklet_sha256_16": "7fdbcce518a7409c"
     },
     "2026-09-19": {
@@ -2577,7 +2577,7 @@
       "pascha_offset": 167,
       "rank": 5,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "d23187ecf997e569",
+      "digest_sha256_16": "66fba82e547fffb1",
       "booklet_sha256_16": "b2a34c550741be21"
     },
     "2026-09-20": {
@@ -2586,7 +2586,7 @@
       "pascha_offset": 168,
       "rank": 4,
       "katavasia_id": "katavasia_exaltation",
-      "digest_sha256_16": "e2a8004e3fb4a937",
+      "digest_sha256_16": "114c239ee5db531d",
       "booklet_sha256_16": "3532654a36ca275b"
     },
     "2026-09-21": {
@@ -2595,7 +2595,7 @@
       "pascha_offset": 169,
       "rank": 3,
       "katavasia_id": "katavasia_exaltation",
-      "digest_sha256_16": "141659e9eaff15c9",
+      "digest_sha256_16": "78821c47bedb7106",
       "booklet_sha256_16": "b775eea932d5fd2c"
     },
     "2026-09-22": {
@@ -2604,7 +2604,7 @@
       "pascha_offset": 170,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "8f6145fcbaeede6a",
+      "digest_sha256_16": "d7c59a5fc8969bca",
       "booklet_sha256_16": "cc1679ce328e0b20"
     },
     "2026-09-23": {
@@ -2613,7 +2613,7 @@
       "pascha_offset": 171,
       "rank": 3,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "9b81ca0abb987067",
+      "digest_sha256_16": "9781a930fe88cfae",
       "booklet_sha256_16": "f41ad1ea5ee6dc52"
     },
     "2026-09-24": {
@@ -2622,7 +2622,7 @@
       "pascha_offset": 172,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "7555cc422faca344",
+      "digest_sha256_16": "e8a65bcd12514d27",
       "booklet_sha256_16": "9dc9aee89b38d8e8"
     },
     "2026-09-25": {
@@ -2631,7 +2631,7 @@
       "pascha_offset": 173,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "6a02c17b5afae7b8",
+      "digest_sha256_16": "c8822bd0801b4c9a",
       "booklet_sha256_16": "89f8f7d67e3a590f"
     },
     "2026-09-26": {
@@ -2640,7 +2640,7 @@
       "pascha_offset": 174,
       "rank": 2,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "f32b8b9a314a0f65",
+      "digest_sha256_16": "2de249434158867b",
       "booklet_sha256_16": "e361cfb74eb62a06"
     },
     "2026-09-27": {
@@ -2649,7 +2649,7 @@
       "pascha_offset": 175,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "fad1615b89442b4b",
+      "digest_sha256_16": "5ce56b8932d4c385",
       "booklet_sha256_16": "8c46a0d0a6dcac2c"
     },
     "2026-09-28": {
@@ -2658,7 +2658,7 @@
       "pascha_offset": 176,
       "rank": 2,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "e86ab25298d36df4",
+      "digest_sha256_16": "d8e543a3ea3d0e9a",
       "booklet_sha256_16": "dff1a904a4088d7e"
     },
     "2026-09-29": {
@@ -2667,7 +2667,7 @@
       "pascha_offset": 177,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "1e2bba3440827a92",
+      "digest_sha256_16": "3707ac01cdd7a177",
       "booklet_sha256_16": "3da44dd57f28d694"
     },
     "2026-09-30": {
@@ -2676,7 +2676,7 @@
       "pascha_offset": 178,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "adc5e6752f4153d9",
+      "digest_sha256_16": "10af9ebea66e28b5",
       "booklet_sha256_16": "94138ce7b29e6061"
     },
     "2026-10-01": {
@@ -2685,7 +2685,7 @@
       "pascha_offset": 179,
       "rank": 1,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "4c9820e1e665ffad",
+      "digest_sha256_16": "43e8d4b8bc5feef0",
       "booklet_sha256_16": "0e77562277ae5972"
     },
     "2026-10-02": {
@@ -2694,7 +2694,7 @@
       "pascha_offset": 180,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "42ad0370f3201b7c",
+      "digest_sha256_16": "2d432046304f6d26",
       "booklet_sha256_16": "b417dee6b04049bd"
     },
     "2026-10-03": {
@@ -2703,7 +2703,7 @@
       "pascha_offset": 181,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "59967fc60ef71721",
+      "digest_sha256_16": "e35bfce1f5ee3603",
       "booklet_sha256_16": "2ca67a0ace30086f"
     },
     "2026-10-04": {
@@ -2712,7 +2712,7 @@
       "pascha_offset": 182,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "a47a4497465c74cd",
+      "digest_sha256_16": "8b6128658f0abd6d",
       "booklet_sha256_16": "4858bcbd5c768064"
     },
     "2026-10-05": {
@@ -2721,7 +2721,7 @@
       "pascha_offset": 183,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "ddca82e8d3791eb6",
+      "digest_sha256_16": "8f8558e64f6ea16f",
       "booklet_sha256_16": "8024272acff25cb4"
     },
     "2026-10-06": {
@@ -2730,7 +2730,7 @@
       "pascha_offset": 184,
       "rank": 2,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "13a19b1c90800faa",
+      "digest_sha256_16": "5bcfdf6cbe51b80d",
       "booklet_sha256_16": "69cf8fe528c899ec"
     },
     "2026-10-07": {
@@ -2739,7 +2739,7 @@
       "pascha_offset": 185,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "327acf40323fc5f5",
+      "digest_sha256_16": "91e784ce1f264b7a",
       "booklet_sha256_16": "0eed20cd7df34543"
     },
     "2026-10-08": {
@@ -2748,7 +2748,7 @@
       "pascha_offset": 186,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "87c01c2d083e03d1",
+      "digest_sha256_16": "f158d4a94d357b52",
       "booklet_sha256_16": "f607b89aeb7090e2"
     },
     "2026-10-09": {
@@ -2757,7 +2757,7 @@
       "pascha_offset": 187,
       "rank": 2,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "c1224deebb06f0a3",
+      "digest_sha256_16": "65e58e11a72ab1ab",
       "booklet_sha256_16": "badd5b210efd3bbe"
     },
     "2026-10-10": {
@@ -2766,7 +2766,7 @@
       "pascha_offset": 188,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "edc2f48de32606c7",
+      "digest_sha256_16": "432cac8709764ee5",
       "booklet_sha256_16": "e19e68faa41ed876"
     },
     "2026-10-11": {
@@ -2775,7 +2775,7 @@
       "pascha_offset": 189,
       "rank": 2,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "0bb4f54a70d6fd5a",
+      "digest_sha256_16": "1a178dcfc2ba28ca",
       "booklet_sha256_16": "eb5beecf2b5c40bc"
     },
     "2026-10-12": {
@@ -2784,7 +2784,7 @@
       "pascha_offset": 190,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "330192b7ddfc8f8c",
+      "digest_sha256_16": "b5cfb0a8f8cb0540",
       "booklet_sha256_16": "3d5fdc0969b163ce"
     },
     "2026-10-13": {
@@ -2793,7 +2793,7 @@
       "pascha_offset": 191,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "1fe4423e8e0c2f96",
+      "digest_sha256_16": "97d0810335bc4856",
       "booklet_sha256_16": "405f4337a09c6314"
     },
     "2026-10-14": {
@@ -2802,7 +2802,7 @@
       "pascha_offset": 192,
       "rank": 3,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "3d9850fd2cace6a4",
+      "digest_sha256_16": "1f83b92bc7c571f6",
       "booklet_sha256_16": "64d0113888e27edd"
     },
     "2026-10-15": {
@@ -2811,7 +2811,7 @@
       "pascha_offset": 193,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "11411b018fa6027c",
+      "digest_sha256_16": "f29b9092bcfeeeaf",
       "booklet_sha256_16": "3b4485c58ac2e2f7"
     },
     "2026-10-16": {
@@ -2820,7 +2820,7 @@
       "pascha_offset": 194,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "0e54510a17d2b357",
+      "digest_sha256_16": "c337ebcf9b06003d",
       "booklet_sha256_16": "71be8c83698520d0"
     },
     "2026-10-17": {
@@ -2829,7 +2829,7 @@
       "pascha_offset": 195,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "cdc0b4a0b0d6f7c5",
+      "digest_sha256_16": "b8fb88db8f0d964d",
       "booklet_sha256_16": "e21d59f1d143458a"
     },
     "2026-10-18": {
@@ -2838,7 +2838,7 @@
       "pascha_offset": 196,
       "rank": 2,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "7d291fa2d33b42a3",
+      "digest_sha256_16": "7283f5c28bc00fe2",
       "booklet_sha256_16": "1fa1f3253921cfa4"
     },
     "2026-10-19": {
@@ -2847,7 +2847,7 @@
       "pascha_offset": 197,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "3fd42c1b8f95d916",
+      "digest_sha256_16": "901fcf1fd044b7fc",
       "booklet_sha256_16": "2834a1a0e7e9862b"
     },
     "2026-10-20": {
@@ -2856,7 +2856,7 @@
       "pascha_offset": 198,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "de904b4cb641e571",
+      "digest_sha256_16": "0f8c1f793251a881",
       "booklet_sha256_16": "87fc4216129d7a2c"
     },
     "2026-10-21": {
@@ -2865,7 +2865,7 @@
       "pascha_offset": 199,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "abb019f1526440d6",
+      "digest_sha256_16": "088debe5a919b037",
       "booklet_sha256_16": "388509b0b5ecd1e0"
     },
     "2026-10-22": {
@@ -2874,7 +2874,7 @@
       "pascha_offset": 200,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "0150564b9c19d5a2",
+      "digest_sha256_16": "238f48f50fc80a79",
       "booklet_sha256_16": "f85af91e744adf65"
     },
     "2026-10-23": {
@@ -2883,7 +2883,7 @@
       "pascha_offset": 201,
       "rank": 3,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "819c1400cf945d41",
+      "digest_sha256_16": "9435c8497d96ed6c",
       "booklet_sha256_16": "f8bfb7c50cb34ca2"
     },
     "2026-10-24": {
@@ -2892,7 +2892,7 @@
       "pascha_offset": 202,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "db5be0e38c8dd508",
+      "digest_sha256_16": "87aa1aef59e228ea",
       "booklet_sha256_16": "9573430704896773"
     },
     "2026-10-25": {
@@ -2901,7 +2901,7 @@
       "pascha_offset": 203,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "97e9de2150db0deb",
+      "digest_sha256_16": "ff12f7f0990ee1fb",
       "booklet_sha256_16": "7fd8d3612559e447"
     },
     "2026-10-26": {
@@ -2910,7 +2910,7 @@
       "pascha_offset": 204,
       "rank": 2,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "c24b03fa2c28e9c2",
+      "digest_sha256_16": "c64ea34d1f8254c3",
       "booklet_sha256_16": "009a8549455b9215"
     },
     "2026-10-27": {
@@ -2919,7 +2919,7 @@
       "pascha_offset": 205,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "b968022597ee88e8",
+      "digest_sha256_16": "b387b47b4141207b",
       "booklet_sha256_16": "742b0c46af5f17a5"
     },
     "2026-10-28": {
@@ -2928,7 +2928,7 @@
       "pascha_offset": 206,
       "rank": 3,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "8ed646a0b7753234",
+      "digest_sha256_16": "3ce39336905ee0d1",
       "booklet_sha256_16": "ab0ef1b4a833d6b3"
     },
     "2026-10-29": {
@@ -2937,7 +2937,7 @@
       "pascha_offset": 207,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "a1bf6e3287b1c228",
+      "digest_sha256_16": "7d66f037c98d54ce",
       "booklet_sha256_16": "e590213954f60c42"
     },
     "2026-10-30": {
@@ -2946,7 +2946,7 @@
       "pascha_offset": 208,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "d6f637cf921345e0",
+      "digest_sha256_16": "4a5783213411816d",
       "booklet_sha256_16": "b22888eb6026cb31"
     },
     "2026-10-31": {
@@ -2955,7 +2955,7 @@
       "pascha_offset": 209,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "e6f83186ce6fbe27",
+      "digest_sha256_16": "7cee145613dcd4bf",
       "booklet_sha256_16": "de6918315ca42a7d"
     },
     "2026-11-01": {
@@ -2964,7 +2964,7 @@
       "pascha_offset": 210,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "3bdd46cfd49ac4c3",
+      "digest_sha256_16": "7ad3b0e0e5a7593c",
       "booklet_sha256_16": "95cdd52c101eb7b5"
     },
     "2026-11-02": {
@@ -2973,7 +2973,7 @@
       "pascha_offset": 211,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "328e3b029ee51340",
+      "digest_sha256_16": "d7a9f389caf701d7",
       "booklet_sha256_16": "0e94d0b1da5f5923"
     },
     "2026-11-03": {
@@ -2982,7 +2982,7 @@
       "pascha_offset": 212,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "8008ff8f8d8a1e59",
+      "digest_sha256_16": "86ae6bb6b52b9292",
       "booklet_sha256_16": "86819b2e05e82569"
     },
     "2026-11-04": {
@@ -2991,7 +2991,7 @@
       "pascha_offset": 213,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "15fce14d8715b08c",
+      "digest_sha256_16": "97e95afcbe3ffa9f",
       "booklet_sha256_16": "981e0abfdaf88106"
     },
     "2026-11-05": {
@@ -3000,7 +3000,7 @@
       "pascha_offset": 214,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "46dbf76fc162a3a0",
+      "digest_sha256_16": "110a2008eca959d6",
       "booklet_sha256_16": "6c80b7b7bc7dc655"
     },
     "2026-11-06": {
@@ -3009,7 +3009,7 @@
       "pascha_offset": 215,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "7de696e48886ef3a",
+      "digest_sha256_16": "48e1beccec551397",
       "booklet_sha256_16": "b0d8ef332b4ddc22"
     },
     "2026-11-07": {
@@ -3018,7 +3018,7 @@
       "pascha_offset": 216,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "edcaf83e1c178c9d",
+      "digest_sha256_16": "604c4863975716b6",
       "booklet_sha256_16": "7bff1403735e2e29"
     },
     "2026-11-08": {
@@ -3027,7 +3027,7 @@
       "pascha_offset": 217,
       "rank": 2,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "6c622079d97fa303",
+      "digest_sha256_16": "ca7336c30c492f88",
       "booklet_sha256_16": "964aa4454796d4e7"
     },
     "2026-11-09": {
@@ -3036,7 +3036,7 @@
       "pascha_offset": 218,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "897a26f84807f6e4",
+      "digest_sha256_16": "bb92099b25558eb3",
       "booklet_sha256_16": "a730187be7794d01"
     },
     "2026-11-10": {
@@ -3045,7 +3045,7 @@
       "pascha_offset": 219,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "1432bcabd31d5093",
+      "digest_sha256_16": "f3e0afd9ddf7b178",
       "booklet_sha256_16": "936184825190dd7f"
     },
     "2026-11-11": {
@@ -3054,7 +3054,7 @@
       "pascha_offset": 220,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "6c8e3d0b7a6a9078",
+      "digest_sha256_16": "2e965b257f8537ff",
       "booklet_sha256_16": "6656f0758fade457"
     },
     "2026-11-12": {
@@ -3063,7 +3063,7 @@
       "pascha_offset": 221,
       "rank": 2,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "76d589b84b70f5fa",
+      "digest_sha256_16": "57ca130b4577eaa2",
       "booklet_sha256_16": "e6c9ebe1c7640efa"
     },
     "2026-11-13": {
@@ -3072,7 +3072,7 @@
       "pascha_offset": 222,
       "rank": 2,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "bc1322fcf3506584",
+      "digest_sha256_16": "8ba0fee5c9b18ab2",
       "booklet_sha256_16": "f689d25a575bb36d"
     },
     "2026-11-14": {
@@ -3081,7 +3081,7 @@
       "pascha_offset": 223,
       "rank": 2,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "8b6f247542717e0a",
+      "digest_sha256_16": "bc2030bd8b3e263e",
       "booklet_sha256_16": "76b7bd26b54f51a0"
     },
     "2026-11-15": {
@@ -3090,7 +3090,7 @@
       "pascha_offset": 224,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "a330415eb4713fe0",
+      "digest_sha256_16": "35751754dc8c1846",
       "booklet_sha256_16": "760ecf0fed11188c"
     },
     "2026-11-16": {
@@ -3099,7 +3099,7 @@
       "pascha_offset": 225,
       "rank": 2,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "889e05ac0cd8f2f1",
+      "digest_sha256_16": "d4621a576eba1d30",
       "booklet_sha256_16": "70121c63f8ce7bfb"
     },
     "2026-11-17": {
@@ -3108,7 +3108,7 @@
       "pascha_offset": 226,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "8c69c053d0bafad7",
+      "digest_sha256_16": "8981abb421e10e61",
       "booklet_sha256_16": "0cfb8482ea889769"
     },
     "2026-11-18": {
@@ -3117,7 +3117,7 @@
       "pascha_offset": 227,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "df601658dbac0e4b",
+      "digest_sha256_16": "b8426c2e0a120054",
       "booklet_sha256_16": "a2b913892493af9c"
     },
     "2026-11-19": {
@@ -3126,7 +3126,7 @@
       "pascha_offset": 228,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "1348cd8fa4016e15",
+      "digest_sha256_16": "714bdf9d0b65d210",
       "booklet_sha256_16": "f994e65a683f2fc1"
     },
     "2026-11-20": {
@@ -3135,7 +3135,7 @@
       "pascha_offset": 229,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "c162118f11b275fe",
+      "digest_sha256_16": "08b323570810616e",
       "booklet_sha256_16": "1f1c7ca0a72b4724"
     },
     "2026-11-21": {
@@ -3144,7 +3144,7 @@
       "pascha_offset": 230,
       "rank": 1,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "7386a701643b9937",
+      "digest_sha256_16": "b7ec7e266b7beeab",
       "booklet_sha256_16": "03980b09d6b2b2c7"
     },
     "2026-11-22": {
@@ -3153,7 +3153,7 @@
       "pascha_offset": 231,
       "rank": 4,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "530edb3ed3fb9c9a",
+      "digest_sha256_16": "a26f908a6770a00a",
       "booklet_sha256_16": "c65b5b0c30891bc0"
     },
     "2026-11-23": {
@@ -3162,7 +3162,7 @@
       "pascha_offset": 232,
       "rank": 5,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "b1f80e2c23327e4c",
+      "digest_sha256_16": "3fbf98d5a735d6f4",
       "booklet_sha256_16": "817dfbca6a9d6d7b"
     },
     "2026-11-24": {
@@ -3171,7 +3171,7 @@
       "pascha_offset": 233,
       "rank": 2,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "414b5f14a230c22e",
+      "digest_sha256_16": "47c7795c5b0e4727",
       "booklet_sha256_16": "2b7e166489dc87ce"
     },
     "2026-11-25": {
@@ -3180,7 +3180,7 @@
       "pascha_offset": 234,
       "rank": 3,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "83349e1c184fc211",
+      "digest_sha256_16": "295c10016639f696",
       "booklet_sha256_16": "2e8255092eed0d16"
     },
     "2026-11-26": {
@@ -3189,7 +3189,7 @@
       "pascha_offset": 235,
       "rank": 6,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "b77470f88e98c5a3",
+      "digest_sha256_16": "faf94fd31c4c45bb",
       "booklet_sha256_16": "9b19b0c8fdd7d456"
     },
     "2026-11-27": {
@@ -3198,7 +3198,7 @@
       "pascha_offset": 236,
       "rank": 4,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "eb8bb2b8e2138882",
+      "digest_sha256_16": "9b5b7c16ce2ab121",
       "booklet_sha256_16": "45641e6c5b468d24"
     },
     "2026-11-28": {
@@ -3207,7 +3207,7 @@
       "pascha_offset": 237,
       "rank": 4,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "75e5659d0f4ffa07",
+      "digest_sha256_16": "d6c1d2a55563d1bc",
       "booklet_sha256_16": "a8488d43e5e72f3d"
     },
     "2026-11-29": {
@@ -3216,7 +3216,7 @@
       "pascha_offset": 238,
       "rank": 4,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "278d0f3773217df5",
+      "digest_sha256_16": "eeac3a745f5c356a",
       "booklet_sha256_16": "b487e587d950995d"
     },
     "2026-11-30": {
@@ -3225,7 +3225,7 @@
       "pascha_offset": 239,
       "rank": 2,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "1a45ff936351da79",
+      "digest_sha256_16": "615c096d2f9e62d8",
       "booklet_sha256_16": "00cb03bf0d40740a"
     },
     "2026-12-01": {
@@ -3234,7 +3234,7 @@
       "pascha_offset": 240,
       "rank": 5,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "84839bcb9210e7da",
+      "digest_sha256_16": "b8007cf3ef0cb906",
       "booklet_sha256_16": "30869d2ffc63a3b5"
     },
     "2026-12-02": {
@@ -3243,7 +3243,7 @@
       "pascha_offset": 241,
       "rank": 5,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "0b87430085ac8243",
+      "digest_sha256_16": "97dbf42a995eafe5",
       "booklet_sha256_16": "5eae0cedcb647a1b"
     },
     "2026-12-03": {
@@ -3252,7 +3252,7 @@
       "pascha_offset": 242,
       "rank": 6,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "4e072c457af06a9d",
+      "digest_sha256_16": "c80c7f73c3cbd677",
       "booklet_sha256_16": "86a80075200b3f70"
     },
     "2026-12-04": {
@@ -3261,7 +3261,7 @@
       "pascha_offset": 243,
       "rank": 2,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "4b234a0a06592cd5",
+      "digest_sha256_16": "191dd3d4d83863bb",
       "booklet_sha256_16": "ac998e694dd6c0f4"
     },
     "2026-12-05": {
@@ -3270,7 +3270,7 @@
       "pascha_offset": 244,
       "rank": 2,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "1bf10efeb2397083",
+      "digest_sha256_16": "b3e1f0a4ecf787af",
       "booklet_sha256_16": "2cb6d71c37efce4b"
     },
     "2026-12-06": {
@@ -3279,7 +3279,7 @@
       "pascha_offset": 245,
       "rank": 2,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "153b2ddaa25b7fa2",
+      "digest_sha256_16": "f3d160c1e26343f5",
       "booklet_sha256_16": "7dd96f9e193d166c"
     },
     "2026-12-07": {
@@ -3288,7 +3288,7 @@
       "pascha_offset": 246,
       "rank": 5,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "afa1a989cd7f23c7",
+      "digest_sha256_16": "f8c843ca7529e3e7",
       "booklet_sha256_16": "2ec741fa1a9af58f"
     },
     "2026-12-08": {
@@ -3297,7 +3297,7 @@
       "pascha_offset": 247,
       "rank": 5,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "4594182bc57f5982",
+      "digest_sha256_16": "7a3f6e492a03468a",
       "booklet_sha256_16": "1aedaa0ed2371df0"
     },
     "2026-12-09": {
@@ -3306,7 +3306,7 @@
       "pascha_offset": 248,
       "rank": 1,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "1dedbeff6b36a0e2",
+      "digest_sha256_16": "34c689e681d2f364",
       "booklet_sha256_16": "bd8b5be28840e996"
     },
     "2026-12-10": {
@@ -3315,7 +3315,7 @@
       "pascha_offset": 249,
       "rank": 5,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "9512c79a1fc41852",
+      "digest_sha256_16": "86e63ec3f2a2b299",
       "booklet_sha256_16": "b35ce96833e80a04"
     },
     "2026-12-11": {
@@ -3324,7 +3324,7 @@
       "pascha_offset": 250,
       "rank": 5,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "0a5067cfaba1da3d",
+      "digest_sha256_16": "25b9ecab817b3cfb",
       "booklet_sha256_16": "efc0c5ed94b4fe4d"
     },
     "2026-12-12": {
@@ -3333,7 +3333,7 @@
       "pascha_offset": 251,
       "rank": 4,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "a80028509ce568c5",
+      "digest_sha256_16": "d533feef66a95adf",
       "booklet_sha256_16": "aa932b020eb3e9e0"
     },
     "2026-12-13": {
@@ -3342,7 +3342,7 @@
       "pascha_offset": 252,
       "rank": 2,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "56f1540b17a07d85",
+      "digest_sha256_16": "d3eb1e0d1d336f75",
       "booklet_sha256_16": "4f328361b03c3088"
     },
     "2026-12-14": {
@@ -3351,7 +3351,7 @@
       "pascha_offset": 253,
       "rank": 6,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "5adf9e7c19a16c6a",
+      "digest_sha256_16": "8afefd56a8f3176b",
       "booklet_sha256_16": "42aff26f5a815565"
     },
     "2026-12-15": {
@@ -3360,7 +3360,7 @@
       "pascha_offset": 254,
       "rank": 5,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "d4ff86fcd8164028",
+      "digest_sha256_16": "07e8e8a51dea2f51",
       "booklet_sha256_16": "ccf5061179612515"
     },
     "2026-12-16": {
@@ -3369,7 +3369,7 @@
       "pascha_offset": 255,
       "rank": 3,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "e62a9b739664cfb3",
+      "digest_sha256_16": "fbfb0c8f3212cf3d",
       "booklet_sha256_16": "2013f16fa08a8142"
     },
     "2026-12-17": {
@@ -3378,7 +3378,7 @@
       "pascha_offset": 256,
       "rank": 5,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "30a2fa6d1cf39525",
+      "digest_sha256_16": "b4d9e6b34a5d60aa",
       "booklet_sha256_16": "7e3337fb08f9b5d4"
     },
     "2026-12-18": {
@@ -3387,7 +3387,7 @@
       "pascha_offset": 257,
       "rank": 5,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "a2a87629ac605433",
+      "digest_sha256_16": "0f86df1f80e28573",
       "booklet_sha256_16": "558f88d544a76b39"
     },
     "2026-12-19": {
@@ -3396,7 +3396,7 @@
       "pascha_offset": 258,
       "rank": 5,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "ecb3cc1f86709898",
+      "digest_sha256_16": "fbc0ece7722fa43b",
       "booklet_sha256_16": "52f69d2576025a8e"
     },
     "2026-12-20": {
@@ -3405,7 +3405,7 @@
       "pascha_offset": 259,
       "rank": 4,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "b4bff10147d3d988",
+      "digest_sha256_16": "0bc3c540d4be74e4",
       "booklet_sha256_16": "831acc3bd381ba96"
     },
     "2026-12-21": {
@@ -3414,7 +3414,7 @@
       "pascha_offset": 260,
       "rank": 5,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "0947535463a41cb6",
+      "digest_sha256_16": "bf53bcf2d1b089ae",
       "booklet_sha256_16": "354a3b8adff053cd"
     },
     "2026-12-22": {
@@ -3423,7 +3423,7 @@
       "pascha_offset": 261,
       "rank": 5,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "7f88beeff1e5f3df",
+      "digest_sha256_16": "60f95c311fa72423",
       "booklet_sha256_16": "a614269c85e36cca"
     },
     "2026-12-23": {
@@ -3432,7 +3432,7 @@
       "pascha_offset": 262,
       "rank": 5,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "5847efaf74352ea0",
+      "digest_sha256_16": "b5a195b9ae1a9b5f",
       "booklet_sha256_16": "0f656bc8380786f6"
     },
     "2026-12-24": {
@@ -3441,7 +3441,7 @@
       "pascha_offset": 263,
       "rank": 4,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "e5dbb0c2876be6ec",
+      "digest_sha256_16": "eb5069871dd71ea2",
       "booklet_sha256_16": "ce0d12c1fa327d91"
     },
     "2026-12-25": {
@@ -3450,7 +3450,7 @@
       "pascha_offset": 264,
       "rank": 1,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "68b41d9969fbe966",
+      "digest_sha256_16": "b172aa7c5549c4ba",
       "booklet_sha256_16": "232391f50fa0cfd9"
     },
     "2026-12-26": {
@@ -3459,7 +3459,7 @@
       "pascha_offset": 265,
       "rank": 3,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "01db06578701fdf7",
+      "digest_sha256_16": "a060ece57c0bb425",
       "booklet_sha256_16": "50621d6d94e5c136"
     },
     "2026-12-27": {
@@ -3468,7 +3468,7 @@
       "pascha_offset": 266,
       "rank": 3,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "167775290ea29c0a",
+      "digest_sha256_16": "d086c4d7621364a1",
       "booklet_sha256_16": "94409b2820f9ba96"
     },
     "2026-12-28": {
@@ -3477,7 +3477,7 @@
       "pascha_offset": 267,
       "rank": 5,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "f5b8f3e6f2880760",
+      "digest_sha256_16": "adecd0bb2c887d5a",
       "booklet_sha256_16": "40f8a5ab28976b88"
     },
     "2026-12-29": {
@@ -3486,7 +3486,7 @@
       "pascha_offset": 268,
       "rank": 5,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "d7d38373b05e6f77",
+      "digest_sha256_16": "860db8b4479aa0da",
       "booklet_sha256_16": "0677bea0fd56ea6a"
     },
     "2026-12-30": {
@@ -3495,7 +3495,7 @@
       "pascha_offset": 269,
       "rank": 6,
       "katavasia_id": "irmos_last_canon",
-      "digest_sha256_16": "60229ddaac819393",
+      "digest_sha256_16": "474619a5f4633db0",
       "booklet_sha256_16": "869c206c410b89a0"
     },
     "2026-12-31": {
@@ -3504,7 +3504,7 @@
       "pascha_offset": 270,
       "rank": 3,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "061d90f6e017d44e",
+      "digest_sha256_16": "1a787cba0143497b",
       "booklet_sha256_16": "d70ececc3928f7ef"
     },
     "2285-02-02": {
@@ -3513,7 +3513,7 @@
       "pascha_offset": -48,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "9e7164f2aa7ad761",
+      "digest_sha256_16": "379aa2a228e69040",
       "booklet_sha256_16": "e3721c3acbadfcee"
     },
     "2285-03-25": {
@@ -3522,7 +3522,7 @@
       "pascha_offset": 3,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "6e6bee612ea52870",
+      "digest_sha256_16": "54511aabfd9ab73b",
       "booklet_sha256_16": "187cebf7541f7522"
     },
     "2285-04-23": {
@@ -3531,7 +3531,7 @@
       "pascha_offset": 32,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "bfabd1365211593a",
+      "digest_sha256_16": "357b72e661c6f4bf",
       "booklet_sha256_16": "3174fadbe19682d8"
     },
     "2285-03-15": {
@@ -3540,7 +3540,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "13942b920e44d5c7",
+      "digest_sha256_16": "efc4d009a049ee27",
       "booklet_sha256_16": "a5ef12c54a8c632b"
     },
     "2285-03-22": {
@@ -3549,7 +3549,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "950b643fa7d6d923",
+      "digest_sha256_16": "13b47b74d7ad10a5",
       "booklet_sha256_16": "4435c4db9fdfd09f"
     },
     "2285-04-30": {
@@ -3558,7 +3558,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "8c286bbdc74a3701",
+      "digest_sha256_16": "3719b8245ee3d411",
       "booklet_sha256_16": "26ac7c365f6713ff"
     },
     "2285-05-10": {
@@ -3567,7 +3567,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "45834b11fad8c8b1",
+      "digest_sha256_16": "3f3da40f01183794",
       "booklet_sha256_16": "99d5ccfe69637917"
     },
     "1913-02-02": {
@@ -3576,7 +3576,7 @@
       "pascha_offset": -49,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "c2f55d8dc69f75d3",
+      "digest_sha256_16": "363348d6031a02a0",
       "booklet_sha256_16": "31a2d3c8f3e50ccd"
     },
     "1913-03-25": {
@@ -3585,7 +3585,7 @@
       "pascha_offset": 2,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "61a24a2cb7d5669c",
+      "digest_sha256_16": "0cefcc4bb4d99276",
       "booklet_sha256_16": "5c7887bdd1ad9cc1"
     },
     "1913-04-23": {
@@ -3594,7 +3594,7 @@
       "pascha_offset": 31,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "5f03f8aeba169179",
+      "digest_sha256_16": "a839939cf26136c5",
       "booklet_sha256_16": "242e521f0febff91"
     },
     "1913-02-03": {
@@ -3603,7 +3603,7 @@
       "pascha_offset": -48,
       "rank": 4,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "12b042a07af0b713",
+      "digest_sha256_16": "156655c85fbba3ce",
       "booklet_sha256_16": "87adabe0dca6dff6"
     },
     "1913-03-16": {
@@ -3612,7 +3612,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "b112828df9871106",
+      "digest_sha256_16": "d09736bc277329f2",
       "booklet_sha256_16": "19b40ef6480ada52"
     },
     "1913-03-23": {
@@ -3621,7 +3621,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "bdd9325c553f6071",
+      "digest_sha256_16": "809b032abc2f5325",
       "booklet_sha256_16": "a24763f0849e018a"
     },
     "1913-05-01": {
@@ -3630,7 +3630,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "b7381f98c8631522",
+      "digest_sha256_16": "8edcba4f00594af0",
       "booklet_sha256_16": "8bb090b53e3bdb0c"
     },
     "1913-05-11": {
@@ -3639,7 +3639,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "68a5aa9aef316fbf",
+      "digest_sha256_16": "50d0a4a4b91f6d97",
       "booklet_sha256_16": "d1ba260749380619"
     },
     "1940-02-02": {
@@ -3648,7 +3648,7 @@
       "pascha_offset": -51,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "f2be13dea1da42c2",
+      "digest_sha256_16": "9372017e3db8256e",
       "booklet_sha256_16": "e562733fb3d3c028"
     },
     "1940-03-25": {
@@ -3657,7 +3657,7 @@
       "pascha_offset": 1,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "45da8780e9dfc5a9",
+      "digest_sha256_16": "825818e4d25c8f1f",
       "booklet_sha256_16": "73def926f1d29f35"
     },
     "1940-04-23": {
@@ -3666,7 +3666,7 @@
       "pascha_offset": 30,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "b0ac5eb5e01d75af",
+      "digest_sha256_16": "a57d524292b09e8e",
       "booklet_sha256_16": "6b0c9459f74fe982"
     },
     "1940-02-05": {
@@ -3675,7 +3675,7 @@
       "pascha_offset": -48,
       "rank": 5,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "3dca5bf35940de2e",
+      "digest_sha256_16": "a73dbe97694645db",
       "booklet_sha256_16": "60a1469f5ad6cb1f"
     },
     "1940-03-17": {
@@ -3684,7 +3684,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "85e72347a60a8551",
+      "digest_sha256_16": "70ac8a0f2bf33635",
       "booklet_sha256_16": "3b4af1d2c0bfe03b"
     },
     "1940-03-24": {
@@ -3693,7 +3693,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "84b1045727992881",
+      "digest_sha256_16": "71ca8d0cce2e02f8",
       "booklet_sha256_16": "23389e790eaf5f32"
     },
     "1940-05-02": {
@@ -3702,7 +3702,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "cf2bf14159f9a910",
+      "digest_sha256_16": "a69cab30d2bda0b6",
       "booklet_sha256_16": "da6e505968d15b42"
     },
     "1940-05-12": {
@@ -3711,7 +3711,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "2dc67d069b826f0f",
+      "digest_sha256_16": "0c1bda3ecef9127b",
       "booklet_sha256_16": "3735d5c24d900b93"
     },
     "1951-02-02": {
@@ -3720,7 +3720,7 @@
       "pascha_offset": -51,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "b2e5c967d51c5b04",
+      "digest_sha256_16": "199aa7bac68d81d0",
       "booklet_sha256_16": "f643e819bf12f2cc"
     },
     "1951-03-25": {
@@ -3729,7 +3729,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "a1a39d88557b7708",
+      "digest_sha256_16": "4ccd321c271e48c8",
       "booklet_sha256_16": "561acfe70a966b3d"
     },
     "1951-04-23": {
@@ -3738,7 +3738,7 @@
       "pascha_offset": 29,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "7443a67401f5235d",
+      "digest_sha256_16": "901f6834536d259c",
       "booklet_sha256_16": "ad1b0bd6a8762e99"
     },
     "1951-02-05": {
@@ -3747,7 +3747,7 @@
       "pascha_offset": -48,
       "rank": 5,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "dbaba408005ca79a",
+      "digest_sha256_16": "96d897149fb9e8c4",
       "booklet_sha256_16": "5dd68de094c6f2e3"
     },
     "1951-03-18": {
@@ -3756,7 +3756,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "b5a4133fec0c5859",
+      "digest_sha256_16": "a7fe5ba1f2ad49f7",
       "booklet_sha256_16": "cc20b178d2ba35b3"
     },
     "1951-05-03": {
@@ -3765,7 +3765,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "f243fb4a15c4ccd8",
+      "digest_sha256_16": "37a0d690f89aee6a",
       "booklet_sha256_16": "3fcde24ab4f31741"
     },
     "1951-05-13": {
@@ -3774,7 +3774,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "561ce54ce7eb6eba",
+      "digest_sha256_16": "01a049a01f0e0083",
       "booklet_sha256_16": "3d1d1b6f3f340555"
     },
     "1967-02-02": {
@@ -3783,7 +3783,7 @@
       "pascha_offset": -52,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "a20471ece6a6d1ac",
+      "digest_sha256_16": "627a1dbc25110d36",
       "booklet_sha256_16": "cadf5236d073fef9"
     },
     "1967-03-25": {
@@ -3792,7 +3792,7 @@
       "pascha_offset": -1,
       "rank": 1,
       "katavasia_id": "katavasia_passion_week",
-      "digest_sha256_16": "f84a8f4906bde4fa",
+      "digest_sha256_16": "0c9d5c68cdd4c756",
       "booklet_sha256_16": "72547398133ec82e"
     },
     "1967-04-23": {
@@ -3801,7 +3801,7 @@
       "pascha_offset": 28,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "a2686f426f84f60d",
+      "digest_sha256_16": "67cf9c8d39659d9b",
       "booklet_sha256_16": "33680455eb1c7311"
     },
     "1967-02-06": {
@@ -3810,7 +3810,7 @@
       "pascha_offset": -48,
       "rank": 5,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "d23a910926a4cd89",
+      "digest_sha256_16": "cf2741dc34caf179",
       "booklet_sha256_16": "a738e39f07397838"
     },
     "1967-03-19": {
@@ -3819,7 +3819,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "612b03419a61e34a",
+      "digest_sha256_16": "65ca0c4b8e0910d9",
       "booklet_sha256_16": "47b1d1248069745f"
     },
     "1967-03-26": {
@@ -3828,7 +3828,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "bf30061d70f90a21",
+      "digest_sha256_16": "3d9797da2fa56b5f",
       "booklet_sha256_16": "b258e815f4af4a25"
     },
     "1967-05-04": {
@@ -3837,7 +3837,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "4a211be995cb5440",
+      "digest_sha256_16": "c1c5862d89a073f9",
       "booklet_sha256_16": "39da10eba2058e64"
     },
     "1967-05-14": {
@@ -3846,7 +3846,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "ed4f40913da68d6f",
+      "digest_sha256_16": "c0433cbdedbad046",
       "booklet_sha256_16": "1d8a8e34068a7772"
     },
     "1910-02-02": {
@@ -3855,7 +3855,7 @@
       "pascha_offset": -53,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "290439ef462c2ac1",
+      "digest_sha256_16": "84c44c31c026a916",
       "booklet_sha256_16": "999d993d0647b74a"
     },
     "1910-03-25": {
@@ -3864,7 +3864,7 @@
       "pascha_offset": -2,
       "rank": 1,
       "katavasia_id": "katavasia_passion_week",
-      "digest_sha256_16": "b87b71e8ebfa04c3",
+      "digest_sha256_16": "2bd0d2595a42d318",
       "booklet_sha256_16": "e413090757644a5b"
     },
     "1910-04-23": {
@@ -3873,7 +3873,7 @@
       "pascha_offset": 27,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "d1d78769c6f5286e",
+      "digest_sha256_16": "f5f3eadf2c10bff5",
       "booklet_sha256_16": "a75f7419291036d9"
     },
     "1910-02-07": {
@@ -3882,7 +3882,7 @@
       "pascha_offset": -48,
       "rank": 5,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "fe019685516ecf14",
+      "digest_sha256_16": "7922e6d69ffa8ef6",
       "booklet_sha256_16": "b3e3166017cbac60"
     },
     "1910-03-20": {
@@ -3891,7 +3891,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "9ef7b6619e929fe1",
+      "digest_sha256_16": "de8a609ec39a097c",
       "booklet_sha256_16": "5a962c91f7bb3c6c"
     },
     "1910-03-27": {
@@ -3900,7 +3900,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "9524e242e1f3143d",
+      "digest_sha256_16": "3a9b56118efc1c2f",
       "booklet_sha256_16": "ac38a3554a4d4079"
     },
     "1910-05-05": {
@@ -3909,7 +3909,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "2468275f200a1caf",
+      "digest_sha256_16": "3520812dfafe707e",
       "booklet_sha256_16": "89acaf938e215ed4"
     },
     "1910-05-15": {
@@ -3918,7 +3918,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "fb3920b27a10055f",
+      "digest_sha256_16": "48229443c60c0b60",
       "booklet_sha256_16": "ca7a6230a3f6b2c5"
     },
     "1937-02-02": {
@@ -3927,7 +3927,7 @@
       "pascha_offset": -54,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "d9370ecb947d6c7b",
+      "digest_sha256_16": "fb399240b06cdacc",
       "booklet_sha256_16": "6974b7d4ce371bbf"
     },
     "1937-03-25": {
@@ -3936,7 +3936,7 @@
       "pascha_offset": -3,
       "rank": 1,
       "katavasia_id": "katavasia_passion_week",
-      "digest_sha256_16": "831def4b76385ab8",
+      "digest_sha256_16": "b82fac90fc4e5842",
       "booklet_sha256_16": "60e370e22bc12052"
     },
     "1937-04-23": {
@@ -3945,7 +3945,7 @@
       "pascha_offset": 26,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "7bcfe39a26525115",
+      "digest_sha256_16": "0de7a21f7af70e7c",
       "booklet_sha256_16": "a044def7be39feab"
     },
     "1937-02-08": {
@@ -3954,7 +3954,7 @@
       "pascha_offset": -48,
       "rank": 5,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "ce68cbc0b6182fc0",
+      "digest_sha256_16": "6d53b87d3535f9fa",
       "booklet_sha256_16": "336a5c0d04277a88"
     },
     "1937-03-21": {
@@ -3963,7 +3963,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "fe87afb13a3dce04",
+      "digest_sha256_16": "9191a4f52d50a54e",
       "booklet_sha256_16": "1a30ff0718e4969c"
     },
     "1937-03-28": {
@@ -3972,7 +3972,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "97289a840e1c2a67",
+      "digest_sha256_16": "ba7eb6dbe23f3af8",
       "booklet_sha256_16": "296f206dbc01cb1c"
     },
     "1937-05-06": {
@@ -3981,7 +3981,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "d9e211feb29d335f",
+      "digest_sha256_16": "2b880597b0a674aa",
       "booklet_sha256_16": "c178bdc56e81893d"
     },
     "1937-05-16": {
@@ -3990,7 +3990,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "5b95362162505a1d",
+      "digest_sha256_16": "f121d23d9de2e4c9",
       "booklet_sha256_16": "aa33dabec27bb6fd"
     },
     "1959-02-02": {
@@ -3999,7 +3999,7 @@
       "pascha_offset": -55,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "54397501b147c91a",
+      "digest_sha256_16": "52c4319a36ee8fea",
       "booklet_sha256_16": "362453a07cb0d2d7"
     },
     "1959-03-25": {
@@ -4008,7 +4008,7 @@
       "pascha_offset": -4,
       "rank": 1,
       "katavasia_id": "katavasia_passion_week",
-      "digest_sha256_16": "3d57c5243da4e8d6",
+      "digest_sha256_16": "3152355d132ad589",
       "booklet_sha256_16": "a319a7b759bffb8b"
     },
     "1959-04-23": {
@@ -4017,7 +4017,7 @@
       "pascha_offset": 25,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "d78677c86201e4bf",
+      "digest_sha256_16": "500ce7e736951817",
       "booklet_sha256_16": "ff83c8b2e8c516ef"
     },
     "1959-02-09": {
@@ -4026,7 +4026,7 @@
       "pascha_offset": -48,
       "rank": 5,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "239ad72197cd8d90",
+      "digest_sha256_16": "8ee9dd16783c57a8",
       "booklet_sha256_16": "a4711c808ba0ba08"
     },
     "1959-03-22": {
@@ -4035,7 +4035,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "c3144adef5a76d44",
+      "digest_sha256_16": "69e0120d1d39cbdc",
       "booklet_sha256_16": "cbea4472156a1f07"
     },
     "1959-03-29": {
@@ -4044,7 +4044,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "f10f4d86f23fb447",
+      "digest_sha256_16": "b0c94ba3f7d74ec7",
       "booklet_sha256_16": "a508716ee574932e"
     },
     "1959-05-07": {
@@ -4053,7 +4053,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "2c3a64021e2d6154",
+      "digest_sha256_16": "7fc57c6cd5064e7e",
       "booklet_sha256_16": "7f61f8ef268fe8c0"
     },
     "1959-05-17": {
@@ -4062,7 +4062,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "c631bef995419349",
+      "digest_sha256_16": "40ba89bdf0083b2c",
       "booklet_sha256_16": "b736a112693d2de6"
     },
     "1902-02-02": {
@@ -4071,7 +4071,7 @@
       "pascha_offset": -56,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "e2a7b171b24152c4",
+      "digest_sha256_16": "c696c38ba7a22b8e",
       "booklet_sha256_16": "af9935980fcf46ef"
     },
     "1902-03-25": {
@@ -4080,7 +4080,7 @@
       "pascha_offset": -5,
       "rank": 1,
       "katavasia_id": "katavasia_passion_week",
-      "digest_sha256_16": "47c66c68ba4638f4",
+      "digest_sha256_16": "ac393aba372959b3",
       "booklet_sha256_16": "6a3e0d044111cbea"
     },
     "1902-04-23": {
@@ -4089,7 +4089,7 @@
       "pascha_offset": 24,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "44c8cbe929bacbf4",
+      "digest_sha256_16": "799b366dc836f241",
       "booklet_sha256_16": "f70f5aa3658e5078"
     },
     "1902-02-10": {
@@ -4098,7 +4098,7 @@
       "pascha_offset": -48,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "c3149acd978faa4f",
+      "digest_sha256_16": "4d23ff870debf03f",
       "booklet_sha256_16": "6856819cca83282c"
     },
     "1902-03-23": {
@@ -4107,7 +4107,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "7e3736991a9bc859",
+      "digest_sha256_16": "787131f35f2600a2",
       "booklet_sha256_16": "c0713e5dfa262917"
     },
     "1902-03-30": {
@@ -4116,7 +4116,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "72a3eaed5b8e2007",
+      "digest_sha256_16": "0b7e02bfdc8b87a2",
       "booklet_sha256_16": "7b5cf413b737393f"
     },
     "1902-05-08": {
@@ -4125,7 +4125,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_ascension",
-      "digest_sha256_16": "44b1e6da35ead243",
+      "digest_sha256_16": "5777191b143d2337",
       "booklet_sha256_16": "4e72901ef1956fbf"
     },
     "1902-05-18": {
@@ -4134,7 +4134,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "963df2f0fc0bd97f",
+      "digest_sha256_16": "c1906e74c715b2ab",
       "booklet_sha256_16": "f3a26dca95e9b435"
     },
     "1907-02-02": {
@@ -4143,7 +4143,7 @@
       "pascha_offset": -57,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "543b17817da215f1",
+      "digest_sha256_16": "6a41466346010d10",
       "booklet_sha256_16": "231e9f661082b70b"
     },
     "1907-03-25": {
@@ -4152,7 +4152,7 @@
       "pascha_offset": -6,
       "rank": 1,
       "katavasia_id": "katavasia_passion_week",
-      "digest_sha256_16": "328707b0e83dcf83",
+      "digest_sha256_16": "04c4ad709e33242f",
       "booklet_sha256_16": "03eec92a8ded07fb"
     },
     "1907-04-23": {
@@ -4161,7 +4161,7 @@
       "pascha_offset": 23,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "c72474b6b0e9ad23",
+      "digest_sha256_16": "94ff48d29091a985",
       "booklet_sha256_16": "53757f16afd158d7"
     },
     "1907-02-11": {
@@ -4170,7 +4170,7 @@
       "pascha_offset": -48,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "31a8fe1d9afd73a1",
+      "digest_sha256_16": "d3a433990b689abd",
       "booklet_sha256_16": "fe136e891403935c"
     },
     "1907-03-24": {
@@ -4179,7 +4179,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "c325ad51ea9ce65f",
+      "digest_sha256_16": "509b2bc7c1649e49",
       "booklet_sha256_16": "97f42f69395ea6f0"
     },
     "1907-03-31": {
@@ -4188,7 +4188,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "b28793158b37598f",
+      "digest_sha256_16": "98d0924878db22ac",
       "booklet_sha256_16": "35419e067c766457"
     },
     "1907-05-09": {
@@ -4197,7 +4197,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "917708712dbcd330",
+      "digest_sha256_16": "d5940a16560442a8",
       "booklet_sha256_16": "c6b2494bbe97b8a7"
     },
     "1907-05-19": {
@@ -4206,7 +4206,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "74fc8d2a8cb1d06b",
+      "digest_sha256_16": "2ac018cb4bcb737c",
       "booklet_sha256_16": "cbf085632a3d6b97"
     },
     "1923-02-02": {
@@ -4215,7 +4215,7 @@
       "pascha_offset": -58,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "e2490cd7f6819bc1",
+      "digest_sha256_16": "0b01f21185a510c5",
       "booklet_sha256_16": "cae43d62e9a46618"
     },
     "1923-03-25": {
@@ -4224,7 +4224,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "596402911c393120",
+      "digest_sha256_16": "9ef9f919b1846355",
       "booklet_sha256_16": "0f69d1fe4a203cbb"
     },
     "1923-04-23": {
@@ -4233,7 +4233,7 @@
       "pascha_offset": 22,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "6f9ef6be1250e1b5",
+      "digest_sha256_16": "85a6f2144eb9a7cb",
       "booklet_sha256_16": "ddfcac7da67abdfd"
     },
     "1923-02-12": {
@@ -4242,7 +4242,7 @@
       "pascha_offset": -48,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "6a19adb0b83b7d20",
+      "digest_sha256_16": "0c54d5449b2081fb",
       "booklet_sha256_16": "912d60c785f45430"
     },
     "1923-04-01": {
@@ -4251,7 +4251,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "414d27a542bcc79d",
+      "digest_sha256_16": "4e807f9941821af8",
       "booklet_sha256_16": "bcff226798311283"
     },
     "1923-05-10": {
@@ -4260,7 +4260,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "555285c37b855632",
+      "digest_sha256_16": "d0298bc0f2a1210e",
       "booklet_sha256_16": "c4e438de17544670"
     },
     "1923-05-20": {
@@ -4269,7 +4269,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "0f2f896073de5f7e",
+      "digest_sha256_16": "a9a5097d6672627d",
       "booklet_sha256_16": "324b518f28f39263"
     },
     "1961-02-02": {
@@ -4278,7 +4278,7 @@
       "pascha_offset": -59,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "47bb3618615a2419",
+      "digest_sha256_16": "315c2c7081b529a3",
       "booklet_sha256_16": "ba5933a83feb8e55"
     },
     "1961-03-25": {
@@ -4287,7 +4287,7 @@
       "pascha_offset": -8,
       "rank": 1,
       "katavasia_id": "katavasia_lazarus",
-      "digest_sha256_16": "95af272baf114d89",
+      "digest_sha256_16": "07d002f0183e0190",
       "booklet_sha256_16": "110fd9386b32fa68"
     },
     "1961-04-23": {
@@ -4296,7 +4296,7 @@
       "pascha_offset": 21,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "c6016b9d46946698",
+      "digest_sha256_16": "cce1445c32d21c9f",
       "booklet_sha256_16": "1bd0e8681ec22b90"
     },
     "1961-02-13": {
@@ -4305,7 +4305,7 @@
       "pascha_offset": -48,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "02313097c882214e",
+      "digest_sha256_16": "52e9c0d5a3273e61",
       "booklet_sha256_16": "27def6ad99145946"
     },
     "1961-03-26": {
@@ -4314,7 +4314,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "91d0ff128361dc71",
+      "digest_sha256_16": "d9273baf7149e1a1",
       "booklet_sha256_16": "6cbbfd00a22e32bd"
     },
     "1961-04-02": {
@@ -4323,7 +4323,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "4d5d7a16f2228380",
+      "digest_sha256_16": "09e94d10241504d1",
       "booklet_sha256_16": "aee67cef789f45f4"
     },
     "1961-05-11": {
@@ -4332,7 +4332,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "479dc7d54e611ee9",
+      "digest_sha256_16": "e09488a11cea8d93",
       "booklet_sha256_16": "9fcc6287b3b69773"
     },
     "1961-05-21": {
@@ -4341,7 +4341,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "1763f4d09bd8f598",
+      "digest_sha256_16": "b4e7024a835d497c",
       "booklet_sha256_16": "28213a4641d69781"
     },
     "1904-02-02": {
@@ -4350,7 +4350,7 @@
       "pascha_offset": -61,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "1f9da638f5536a9a",
+      "digest_sha256_16": "242419dde1c444fd",
       "booklet_sha256_16": "948dee6099270ed7"
     },
     "1904-03-25": {
@@ -4359,7 +4359,7 @@
       "pascha_offset": -9,
       "rank": 1,
       "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
-      "digest_sha256_16": "d9457a5b961f6f29",
+      "digest_sha256_16": "dfcef74f8daba666",
       "booklet_sha256_16": "fa28dcffc8c545db"
     },
     "1904-04-23": {
@@ -4368,7 +4368,7 @@
       "pascha_offset": 20,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "d04161d000a62f70",
+      "digest_sha256_16": "7cd1feb388e4bc91",
       "booklet_sha256_16": "33943a16d0d9056d"
     },
     "1904-02-15": {
@@ -4377,7 +4377,7 @@
       "pascha_offset": -48,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "13bab54e57880196",
+      "digest_sha256_16": "0d8056566d11bdbf",
       "booklet_sha256_16": "9a34ca063b6fc19a"
     },
     "1904-03-27": {
@@ -4386,7 +4386,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "f7b9ce088d30a593",
+      "digest_sha256_16": "1bfbdb15a43d4cbc",
       "booklet_sha256_16": "6e2342193e5f8092"
     },
     "1904-04-03": {
@@ -4395,7 +4395,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "29dce5a920e8b4eb",
+      "digest_sha256_16": "9f86ae1933caefa6",
       "booklet_sha256_16": "1bff3407230d88c5"
     },
     "1904-05-12": {
@@ -4404,7 +4404,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "6007dc835fcfb8f7",
+      "digest_sha256_16": "c92351b7a3753179",
       "booklet_sha256_16": "b15dcbc8429c05a2"
     },
     "1904-05-22": {
@@ -4413,7 +4413,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "94ace4f5d7bbf399",
+      "digest_sha256_16": "aec840f9d449431c",
       "booklet_sha256_16": "f8e9f20b35a9f125"
     },
     "1915-02-02": {
@@ -4422,7 +4422,7 @@
       "pascha_offset": -61,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "b62bbc2cb304e9f2",
+      "digest_sha256_16": "3888a89ff4d03f91",
       "booklet_sha256_16": "5a08aed3627a32d2"
     },
     "1915-03-25": {
@@ -4431,7 +4431,7 @@
       "pascha_offset": -10,
       "rank": 1,
       "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
-      "digest_sha256_16": "3b0b3faa607d39d6",
+      "digest_sha256_16": "8c2ede81320c44f1",
       "booklet_sha256_16": "ec5e95187234745d"
     },
     "1915-04-23": {
@@ -4440,7 +4440,7 @@
       "pascha_offset": 19,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "99147d107508229c",
+      "digest_sha256_16": "f47551add9cca823",
       "booklet_sha256_16": "a4edcc1bf0f65b48"
     },
     "1915-02-15": {
@@ -4449,7 +4449,7 @@
       "pascha_offset": -48,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "69bfeb17c0380acd",
+      "digest_sha256_16": "b6f540d644446ab5",
       "booklet_sha256_16": "942af5615dce8c88"
     },
     "1915-03-28": {
@@ -4458,7 +4458,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "d1060ce435eefa50",
+      "digest_sha256_16": "445fb8820933a1af",
       "booklet_sha256_16": "0918ed4dd3b1e28c"
     },
     "1915-04-04": {
@@ -4467,7 +4467,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "ade8b308992c28ad",
+      "digest_sha256_16": "cf85d9a7721056c7",
       "booklet_sha256_16": "14670379dd5f1cab"
     },
     "1915-05-13": {
@@ -4476,7 +4476,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "a86b5e9b7ad6611b",
+      "digest_sha256_16": "93733df4587a4ae1",
       "booklet_sha256_16": "9368209863be3fad"
     },
     "1915-05-23": {
@@ -4485,7 +4485,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "4f94e6f7ec93db98",
+      "digest_sha256_16": "5b399213682395d1",
       "booklet_sha256_16": "1d3da27fb62955ef"
     },
     "1931-02-02": {
@@ -4494,7 +4494,7 @@
       "pascha_offset": -62,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "4c0adb0799f1cd51",
+      "digest_sha256_16": "6ad4b4993aaa5aa8",
       "booklet_sha256_16": "29231ad4cbe28523"
     },
     "1931-03-25": {
@@ -4503,7 +4503,7 @@
       "pascha_offset": -11,
       "rank": 1,
       "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
-      "digest_sha256_16": "c29488c863dc9576",
+      "digest_sha256_16": "5cc48715074cd5b7",
       "booklet_sha256_16": "bdfb30ad4ae44033"
     },
     "1931-04-23": {
@@ -4512,7 +4512,7 @@
       "pascha_offset": 18,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "78a713191b9863ff",
+      "digest_sha256_16": "b44cbc857b8522bb",
       "booklet_sha256_16": "f6f48b97d2eb7d0b"
     },
     "1931-02-16": {
@@ -4521,7 +4521,7 @@
       "pascha_offset": -48,
       "rank": 6,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "3af5d55859176c4e",
+      "digest_sha256_16": "91308306b4344a0f",
       "booklet_sha256_16": "dbab49d75982531e"
     },
     "1931-03-29": {
@@ -4530,7 +4530,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "46c254a0a8e910b4",
+      "digest_sha256_16": "d06bd983d7e2ac53",
       "booklet_sha256_16": "443991f4a1baa6f6"
     },
     "1931-04-05": {
@@ -4539,7 +4539,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "26a9d07291048af5",
+      "digest_sha256_16": "7bc34b21422b110c",
       "booklet_sha256_16": "4db50f89a32d6355"
     },
     "1931-05-14": {
@@ -4548,7 +4548,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "119e17110c8bf6da",
+      "digest_sha256_16": "00ac758b80576c09",
       "booklet_sha256_16": "908fc6494e66b02b"
     },
     "1931-05-24": {
@@ -4557,7 +4557,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "7ef4b4b00a8a6de4",
+      "digest_sha256_16": "7ad6480dd7d4033b",
       "booklet_sha256_16": "e658d0c9d9ef2984"
     },
     "1947-02-02": {
@@ -4566,7 +4566,7 @@
       "pascha_offset": -63,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "d471621ce88e606a",
+      "digest_sha256_16": "ce6adfa6d5019d29",
       "booklet_sha256_16": "1f98c5d74859a52b"
     },
     "1947-03-25": {
@@ -4575,7 +4575,7 @@
       "pascha_offset": -12,
       "rank": 1,
       "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
-      "digest_sha256_16": "2514c977835072f6",
+      "digest_sha256_16": "c37325c8d4fe86f7",
       "booklet_sha256_16": "f80d4504feeb1b6a"
     },
     "1947-04-23": {
@@ -4584,7 +4584,7 @@
       "pascha_offset": 17,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "f8d86b26b52633cc",
+      "digest_sha256_16": "7290fa96ff71db7a",
       "booklet_sha256_16": "de67a51adcbaa3f4"
     },
     "1947-02-17": {
@@ -4593,7 +4593,7 @@
       "pascha_offset": -48,
       "rank": 4,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "45694943df862abd",
+      "digest_sha256_16": "1bc843e6add316c1",
       "booklet_sha256_16": "d57cfd1351dc7420"
     },
     "1947-03-30": {
@@ -4602,7 +4602,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "af8a795971f9e1da",
+      "digest_sha256_16": "1d00cedb31c41588",
       "booklet_sha256_16": "986dd530a78a601d"
     },
     "1947-04-06": {
@@ -4611,7 +4611,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "0a5dfd2506f7c6fd",
+      "digest_sha256_16": "5881e87f07ed6a6b",
       "booklet_sha256_16": "45b396a358d94794"
     },
     "1947-05-15": {
@@ -4620,7 +4620,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "0a54f31afa7295c3",
+      "digest_sha256_16": "5a8a7cc7d4e32fc2",
       "booklet_sha256_16": "18a8157326f0673c"
     },
     "1947-05-25": {
@@ -4629,7 +4629,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "4df07e996acf3558",
+      "digest_sha256_16": "b5c834a2a2a619d5",
       "booklet_sha256_16": "9aabed628cc045aa"
     },
     "1901-02-02": {
@@ -4638,7 +4638,7 @@
       "pascha_offset": -64,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "3bfede9668fc565d",
+      "digest_sha256_16": "63967f8fd3a0a2e7",
       "booklet_sha256_16": "18658071ff56f826"
     },
     "1901-03-25": {
@@ -4647,7 +4647,7 @@
       "pascha_offset": -13,
       "rank": 1,
       "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
-      "digest_sha256_16": "dc5ab8d49784899b",
+      "digest_sha256_16": "a13d0d51bc0ed56e",
       "booklet_sha256_16": "d1557229cff583ec"
     },
     "1901-04-23": {
@@ -4656,7 +4656,7 @@
       "pascha_offset": 16,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "286d56feef65f96a",
+      "digest_sha256_16": "23dc52ffd78171cd",
       "booklet_sha256_16": "c6e6fafc659fba45"
     },
     "1901-02-18": {
@@ -4665,7 +4665,7 @@
       "pascha_offset": -48,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "26ded92c21212539",
+      "digest_sha256_16": "5b92b9a4de0472b3",
       "booklet_sha256_16": "d1e8566b3974997a"
     },
     "1901-03-31": {
@@ -4674,7 +4674,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "f64148806cd4a0a2",
+      "digest_sha256_16": "f2ac4b67d36b140a",
       "booklet_sha256_16": "a2377ac284aba235"
     },
     "1901-04-07": {
@@ -4683,7 +4683,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "28d38679b6fd28de",
+      "digest_sha256_16": "1b2795b406e0509c",
       "booklet_sha256_16": "d950681c7bbdb3dd"
     },
     "1901-05-16": {
@@ -4692,7 +4692,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "1cd4da13c15a4e48",
+      "digest_sha256_16": "a1da6bc318299c57",
       "booklet_sha256_16": "ee74c7d9df7a3994"
     },
     "1901-05-26": {
@@ -4701,7 +4701,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "9ec383122a8ea6d8",
+      "digest_sha256_16": "86f4d3abeb31ad2d",
       "booklet_sha256_16": "65d8d7bae70eae69"
     },
     "1917-02-02": {
@@ -4710,7 +4710,7 @@
       "pascha_offset": -65,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "9df170f9b6e9f3eb",
+      "digest_sha256_16": "7776c61eb9f10fa9",
       "booklet_sha256_16": "08bf62bad0ad277f"
     },
     "1917-03-25": {
@@ -4719,7 +4719,7 @@
       "pascha_offset": -14,
       "rank": 1,
       "katavasia_id": "katavasia_annunciation",
-      "digest_sha256_16": "20360faabcb47c24",
+      "digest_sha256_16": "c5c015b1db8ba323",
       "booklet_sha256_16": "9ae2ab4907212228"
     },
     "1917-04-23": {
@@ -4728,7 +4728,7 @@
       "pascha_offset": 15,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "9a5b540abaf6c132",
+      "digest_sha256_16": "0054deb73b8921f3",
       "booklet_sha256_16": "509d8aa6315ef0ca"
     },
     "1917-02-19": {
@@ -4737,7 +4737,7 @@
       "pascha_offset": -48,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "1e8cf4b302a1f0f9",
+      "digest_sha256_16": "04691f2b1b7ea07e",
       "booklet_sha256_16": "19e2320818d7969f"
     },
     "1917-04-01": {
@@ -4746,7 +4746,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "74c623e190e43dc3",
+      "digest_sha256_16": "000d6f2a96346b90",
       "booklet_sha256_16": "0827dbdbcd28d5a7"
     },
     "1917-04-08": {
@@ -4755,7 +4755,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "355d003a0efd23a8",
+      "digest_sha256_16": "1f6276f9dcfa5557",
       "booklet_sha256_16": "89775d4127c96396"
     },
     "1917-05-17": {
@@ -4764,7 +4764,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "3ae30f804ce01761",
+      "digest_sha256_16": "a0ee8f8f29d6e72e",
       "booklet_sha256_16": "5be5661af19b492f"
     },
     "1917-05-27": {
@@ -4773,7 +4773,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "f8e482f83949767b",
+      "digest_sha256_16": "fd5aac572b5df63f",
       "booklet_sha256_16": "143ba25784c0c5a7"
     },
     "1939-02-02": {
@@ -4782,7 +4782,7 @@
       "pascha_offset": -66,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "d7275af3edf7f59a",
+      "digest_sha256_16": "74fc5dc979242795",
       "booklet_sha256_16": "ec276788585257cd"
     },
     "1939-03-25": {
@@ -4791,7 +4791,7 @@
       "pascha_offset": -15,
       "rank": 1,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "9d2177d91f78ce71",
+      "digest_sha256_16": "19331a8dd2558470",
       "booklet_sha256_16": "3a17a4d0562e6ad1"
     },
     "1939-04-23": {
@@ -4800,7 +4800,7 @@
       "pascha_offset": 14,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "06eecf388386c3ff",
+      "digest_sha256_16": "8e53b7643ec6a3ea",
       "booklet_sha256_16": "e6eb2663d3d661cf"
     },
     "1939-02-20": {
@@ -4809,7 +4809,7 @@
       "pascha_offset": -48,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "21f9f8995fcb67d7",
+      "digest_sha256_16": "d13e020f0782a665",
       "booklet_sha256_16": "c6e88ad10a66ea69"
     },
     "1939-04-02": {
@@ -4818,7 +4818,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "089f69b0d36172f6",
+      "digest_sha256_16": "2b25b85bbfaf7768",
       "booklet_sha256_16": "14a047fa49420e0b"
     },
     "1939-04-09": {
@@ -4827,7 +4827,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "78bf56ef8d7b2c7b",
+      "digest_sha256_16": "6e2b4798626e360a",
       "booklet_sha256_16": "9eda03ee4010acfc"
     },
     "1939-05-18": {
@@ -4836,7 +4836,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "9598a30fcede84e4",
+      "digest_sha256_16": "1a702395799056a5",
       "booklet_sha256_16": "73104e8ea9875151"
     },
     "1939-05-28": {
@@ -4845,7 +4845,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "c5151ae872942a2f",
+      "digest_sha256_16": "4debd5a10aec8dd7",
       "booklet_sha256_16": "d2e4be78c89087fd"
     },
     "1955-02-02": {
@@ -4854,7 +4854,7 @@
       "pascha_offset": -67,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "698b75106c8cffe3",
+      "digest_sha256_16": "9bc6ef4e215eefa8",
       "booklet_sha256_16": "8a9dc528eb87cba3"
     },
     "1955-03-25": {
@@ -4863,7 +4863,7 @@
       "pascha_offset": -16,
       "rank": 1,
       "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
-      "digest_sha256_16": "0ad8330e1b1c5831",
+      "digest_sha256_16": "edd09fd7b70e5aea",
       "booklet_sha256_16": "22b7841b744081ce"
     },
     "1955-04-23": {
@@ -4872,7 +4872,7 @@
       "pascha_offset": 13,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "5e5b1a07fa9b2cfc",
+      "digest_sha256_16": "3c7d352ea9d24b76",
       "booklet_sha256_16": "f7d400254786b740"
     },
     "1955-02-21": {
@@ -4881,7 +4881,7 @@
       "pascha_offset": -48,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "3a0db0636b446376",
+      "digest_sha256_16": "d56179a2197657e0",
       "booklet_sha256_16": "2b3e0cde8d0471a1"
     },
     "1955-04-03": {
@@ -4890,7 +4890,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "9a39c7250b6b40b7",
+      "digest_sha256_16": "f47ed5d1f017428e",
       "booklet_sha256_16": "fc72226562d1546f"
     },
     "1955-04-10": {
@@ -4899,7 +4899,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "20730e22ea05f142",
+      "digest_sha256_16": "56132b6e6665c7be",
       "booklet_sha256_16": "948a5b3fce73a34a"
     },
     "1955-05-19": {
@@ -4908,7 +4908,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "469f77872e5f1c9b",
+      "digest_sha256_16": "fc8c5b1dc952fb1e",
       "booklet_sha256_16": "8fd934d8cf1f85b3"
     },
     "1955-05-29": {
@@ -4917,7 +4917,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "527bfecab7ad865d",
+      "digest_sha256_16": "c6c74ad8a9de4e7f",
       "booklet_sha256_16": "62b9bf081844f631"
     },
     "1909-02-02": {
@@ -4926,7 +4926,7 @@
       "pascha_offset": -68,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "3b7391f6fef9aa81",
+      "digest_sha256_16": "48678681e4af7520",
       "booklet_sha256_16": "19451b91f1a44f56"
     },
     "1909-03-25": {
@@ -4935,7 +4935,7 @@
       "pascha_offset": -17,
       "rank": 1,
       "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
-      "digest_sha256_16": "1ead32eeb1dddf37",
+      "digest_sha256_16": "dca7964847d723fe",
       "booklet_sha256_16": "10ddd966c2579af0"
     },
     "1909-04-23": {
@@ -4944,7 +4944,7 @@
       "pascha_offset": 12,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "353421b65805ed40",
+      "digest_sha256_16": "e526726cd7d8b635",
       "booklet_sha256_16": "32ee9eea3d658815"
     },
     "1909-02-22": {
@@ -4953,7 +4953,7 @@
       "pascha_offset": -48,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "bd6fa83d48b22ae7",
+      "digest_sha256_16": "2369fcb566bb250e",
       "booklet_sha256_16": "00a00459f6f7e394"
     },
     "1909-04-04": {
@@ -4962,7 +4962,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "962d110d0abf7929",
+      "digest_sha256_16": "4100108e6c17afee",
       "booklet_sha256_16": "c59026960b533fb8"
     },
     "1909-04-11": {
@@ -4971,7 +4971,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "4166ffba60f192c6",
+      "digest_sha256_16": "88c13fae3885fe54",
       "booklet_sha256_16": "c0796ba0bad55bd6"
     },
     "1909-05-20": {
@@ -4980,7 +4980,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "634377ece572c822",
+      "digest_sha256_16": "848554a5ccb32a86",
       "booklet_sha256_16": "60bc15ea87ffcf78"
     },
     "1909-05-30": {
@@ -4989,7 +4989,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "fa58bec578d50b43",
+      "digest_sha256_16": "7bfb4cfef5d0a377",
       "booklet_sha256_16": "4aed1e395dc6e8fd"
     },
     "1903-02-02": {
@@ -4998,7 +4998,7 @@
       "pascha_offset": -69,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "c17d12f2b65f1712",
+      "digest_sha256_16": "d94eee97e9afa998",
       "booklet_sha256_16": "086b83c8c123cb0d"
     },
     "1903-03-25": {
@@ -5007,7 +5007,7 @@
       "pascha_offset": -18,
       "rank": 1,
       "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
-      "digest_sha256_16": "460baa6652f36ba1",
+      "digest_sha256_16": "da962139888769b8",
       "booklet_sha256_16": "98778804d912f7a6"
     },
     "1903-04-23": {
@@ -5016,7 +5016,7 @@
       "pascha_offset": 11,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "cb05c4b3d8c56e44",
+      "digest_sha256_16": "c3264fc2e7b19583",
       "booklet_sha256_16": "1dffce0d7000a042"
     },
     "1903-02-23": {
@@ -5025,7 +5025,7 @@
       "pascha_offset": -48,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "3a34d26fb0b210b4",
+      "digest_sha256_16": "48167fdf333cf253",
       "booklet_sha256_16": "cd7c0b6da3e31aed"
     },
     "1903-04-05": {
@@ -5034,7 +5034,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "aaef3049e85055c4",
+      "digest_sha256_16": "fd74240c4d562ce5",
       "booklet_sha256_16": "e4491ceb00432949"
     },
     "1903-04-12": {
@@ -5043,7 +5043,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "3dcf248ab368b59b",
+      "digest_sha256_16": "6aa65711b7cd4ab9",
       "booklet_sha256_16": "b2b303297229b372"
     },
     "1903-05-21": {
@@ -5052,7 +5052,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "f1f06cfb3ee4c4cf",
+      "digest_sha256_16": "ff0b9cc34f8cef3a",
       "booklet_sha256_16": "102fac7cfa0bdefc"
     },
     "1903-05-31": {
@@ -5061,7 +5061,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "16490d6598caa125",
+      "digest_sha256_16": "49e30115260e24ba",
       "booklet_sha256_16": "44daec90aeaf7671"
     },
     "1941-02-02": {
@@ -5070,7 +5070,7 @@
       "pascha_offset": -70,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "6eee0fca591f8a3f",
+      "digest_sha256_16": "2acb7030208797ce",
       "booklet_sha256_16": "933bd72d28364448"
     },
     "1941-03-25": {
@@ -5079,7 +5079,7 @@
       "pascha_offset": -19,
       "rank": 1,
       "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
-      "digest_sha256_16": "3d7358fdfaba3821",
+      "digest_sha256_16": "4cf9dea7de1007b7",
       "booklet_sha256_16": "3a179f30a8e9e05c"
     },
     "1941-04-23": {
@@ -5088,7 +5088,7 @@
       "pascha_offset": 10,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "4fb4d41ebd61c2e0",
+      "digest_sha256_16": "35bcd3cd234eab29",
       "booklet_sha256_16": "905b18d6fcae4777"
     },
     "1941-02-24": {
@@ -5097,7 +5097,7 @@
       "pascha_offset": -48,
       "rank": 2,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "3de3b5bef9c999b4",
+      "digest_sha256_16": "78798288a203d655",
       "booklet_sha256_16": "4f7c3e92c1b75fcf"
     },
     "1941-04-06": {
@@ -5106,7 +5106,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "e41a56eb03a6fa2b",
+      "digest_sha256_16": "4e212d9e8f8140c5",
       "booklet_sha256_16": "23dd1f5954c033d7"
     },
     "1941-04-13": {
@@ -5115,7 +5115,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "4b546dd8451a0e54",
+      "digest_sha256_16": "0a58fdb97ff4ce9f",
       "booklet_sha256_16": "a4c9250987e13b43"
     },
     "1941-05-22": {
@@ -5124,7 +5124,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "0f7ad6e7d50e22b7",
+      "digest_sha256_16": "4686faad76253c4b",
       "booklet_sha256_16": "827e4cc756d9f22f"
     },
     "1941-06-01": {
@@ -5133,7 +5133,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "e16c9350ca7ebb10",
+      "digest_sha256_16": "141ba7bc4393917e",
       "booklet_sha256_16": "0792d41675ab8216"
     },
     "1963-02-02": {
@@ -5142,7 +5142,7 @@
       "pascha_offset": -71,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "0b773718665d4d0e",
+      "digest_sha256_16": "4b0729119cb5a969",
       "booklet_sha256_16": "deb13a115411a1d6"
     },
     "1963-03-25": {
@@ -5151,7 +5151,7 @@
       "pascha_offset": -20,
       "rank": 1,
       "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
-      "digest_sha256_16": "5505d3f355b5b3b2",
+      "digest_sha256_16": "a7defd0fea9217cb",
       "booklet_sha256_16": "a36c925a0d1490dc"
     },
     "1963-04-23": {
@@ -5160,7 +5160,7 @@
       "pascha_offset": 9,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "f0909a770750df42",
+      "digest_sha256_16": "662eb5ed311c5b9f",
       "booklet_sha256_16": "917aa19ff4f7c94c"
     },
     "1963-02-25": {
@@ -5169,7 +5169,7 @@
       "pascha_offset": -48,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "f8202f03ae5ceca5",
+      "digest_sha256_16": "b20408beeb4f05c4",
       "booklet_sha256_16": "bf26255f7a0fb30e"
     },
     "1963-04-07": {
@@ -5178,7 +5178,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "4623d7b0a94e8c37",
+      "digest_sha256_16": "22996e97e4c4187c",
       "booklet_sha256_16": "04838726a271ec3e"
     },
     "1963-04-14": {
@@ -5187,7 +5187,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "e28df0c7c5f8916b",
+      "digest_sha256_16": "c66b4ee9c503eb1a",
       "booklet_sha256_16": "d9134050fba45158"
     },
     "1963-05-23": {
@@ -5196,7 +5196,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "fe323b8a98ea6c25",
+      "digest_sha256_16": "a39e68cf5d8268cb",
       "booklet_sha256_16": "af95792f126d19f0"
     },
     "1963-06-02": {
@@ -5205,7 +5205,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "766f3bb19cc4d630",
+      "digest_sha256_16": "ece790a82bbfdf32",
       "booklet_sha256_16": "265903abeba78a18"
     },
     "1900-02-02": {
@@ -5214,7 +5214,7 @@
       "pascha_offset": -72,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "e2c3e765b1fec542",
+      "digest_sha256_16": "32ac791169b921b9",
       "booklet_sha256_16": "5ed236441c645af6"
     },
     "1900-03-25": {
@@ -5223,7 +5223,7 @@
       "pascha_offset": -21,
       "rank": 1,
       "katavasia_id": "katavasia_annunciation",
-      "digest_sha256_16": "27b3c2e787adc93f",
+      "digest_sha256_16": "bbd5626ba74045be",
       "booklet_sha256_16": "90b7f2e93d8938ed"
     },
     "1900-04-23": {
@@ -5232,7 +5232,7 @@
       "pascha_offset": 8,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "3147fdff2ff901bd",
+      "digest_sha256_16": "26edb48aa7eb5c0f",
       "booklet_sha256_16": "a218c384ca91c9a0"
     },
     "1900-02-26": {
@@ -5241,7 +5241,7 @@
       "pascha_offset": -48,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "e0eff4fb3f6d2c5e",
+      "digest_sha256_16": "ab226d0319cdaa2a",
       "booklet_sha256_16": "47a3ab199109ce3d"
     },
     "1900-04-08": {
@@ -5250,7 +5250,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "cc2d303d00139b4b",
+      "digest_sha256_16": "946f742036f44605",
       "booklet_sha256_16": "e01c1070ba0ca4cd"
     },
     "1900-04-15": {
@@ -5259,7 +5259,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "10d0044973d2920e",
+      "digest_sha256_16": "559746b9607168f8",
       "booklet_sha256_16": "e2f6abe52d14131a"
     },
     "1900-05-24": {
@@ -5268,7 +5268,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "ba42a006f51f94e3",
+      "digest_sha256_16": "bff3651a60199154",
       "booklet_sha256_16": "30f937448ec844a8"
     },
     "1900-06-03": {
@@ -5277,7 +5277,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "dad20a4060e05ee5",
+      "digest_sha256_16": "c9c6fea521ff785c",
       "booklet_sha256_16": "b560023821dacae8"
     },
     "1911-02-02": {
@@ -5286,7 +5286,7 @@
       "pascha_offset": -73,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "44f8e87ca6b4ce49",
+      "digest_sha256_16": "7f3f8c27e561a249",
       "booklet_sha256_16": "b633d184f1dbf530"
     },
     "1911-03-25": {
@@ -5295,7 +5295,7 @@
       "pascha_offset": -22,
       "rank": 1,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "d2f98fd306eefdbc",
+      "digest_sha256_16": "bcfacb54217b1817",
       "booklet_sha256_16": "8bc999c1867ca2ee"
     },
     "1911-04-23": {
@@ -5304,7 +5304,7 @@
       "pascha_offset": 7,
       "rank": 2,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "ce9cb4a3fd324af9",
+      "digest_sha256_16": "c1ae159ae7409482",
       "booklet_sha256_16": "0331524af9bae992"
     },
     "1911-02-27": {
@@ -5313,7 +5313,7 @@
       "pascha_offset": -48,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "8289ac9f024ad571",
+      "digest_sha256_16": "198b635f5cda06c2",
       "booklet_sha256_16": "e4f4b4101f5d0be5"
     },
     "1911-04-09": {
@@ -5322,7 +5322,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "cc3772fa913f3dce",
+      "digest_sha256_16": "04ac31a5e8b82550",
       "booklet_sha256_16": "7eb694c7e33c6b1e"
     },
     "1911-04-16": {
@@ -5331,7 +5331,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "65434eadb43f177b",
+      "digest_sha256_16": "c628bf9bb6679d4a",
       "booklet_sha256_16": "6fc51ce287e0027f"
     },
     "1911-05-25": {
@@ -5340,7 +5340,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "a5c1975a83ce6123",
+      "digest_sha256_16": "31948746b93e1522",
       "booklet_sha256_16": "11a24a1e37904cd5"
     },
     "1911-06-04": {
@@ -5349,7 +5349,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "c8aa657cace9385f",
+      "digest_sha256_16": "e56e59b9ef81fde6",
       "booklet_sha256_16": "4e91b5d663643a05"
     },
     "1927-02-02": {
@@ -5358,7 +5358,7 @@
       "pascha_offset": -74,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "70904d38b617a8b9",
+      "digest_sha256_16": "ded967cb476f5661",
       "booklet_sha256_16": "c2b45a9ae72defb4"
     },
     "1927-03-25": {
@@ -5367,7 +5367,7 @@
       "pascha_offset": -23,
       "rank": 1,
       "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
-      "digest_sha256_16": "227024b744bae79e",
+      "digest_sha256_16": "c19cf74e25b70f35",
       "booklet_sha256_16": "0ade95f53ab05651"
     },
     "1927-04-23": {
@@ -5376,7 +5376,7 @@
       "pascha_offset": 6,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "67338a27650b1edf",
+      "digest_sha256_16": "5e277d834ba4b545",
       "booklet_sha256_16": "15330a974a6a9789"
     },
     "1927-02-28": {
@@ -5385,7 +5385,7 @@
       "pascha_offset": -48,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "f1b04239e0fbad66",
+      "digest_sha256_16": "d0b75bd565c62e6e",
       "booklet_sha256_16": "e6c405b9ecb39ce6"
     },
     "1927-04-10": {
@@ -5394,7 +5394,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "b73829c123609198",
+      "digest_sha256_16": "919e79718324e4dc",
       "booklet_sha256_16": "5a143c16d036ac34"
     },
     "1927-04-17": {
@@ -5403,7 +5403,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "3fe753785bf20629",
+      "digest_sha256_16": "ead3a27c69dc17bc",
       "booklet_sha256_16": "67056a4b56361ca6"
     },
     "1927-05-26": {
@@ -5412,7 +5412,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "9d7db1b27cc0ce25",
+      "digest_sha256_16": "9ead69a7dfbee271",
       "booklet_sha256_16": "45b4f14d7ff54c52"
     },
     "1927-06-05": {
@@ -5421,7 +5421,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "1cf7607d69cee686",
+      "digest_sha256_16": "b089f658c13dda00",
       "booklet_sha256_16": "64f37439aa1831f7"
     },
     "1954-02-02": {
@@ -5430,7 +5430,7 @@
       "pascha_offset": -75,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "df2bf8d9816ef1b7",
+      "digest_sha256_16": "18a414087ac86195",
       "booklet_sha256_16": "478375b41fb1feae"
     },
     "1954-03-25": {
@@ -5439,7 +5439,7 @@
       "pascha_offset": -24,
       "rank": 1,
       "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
-      "digest_sha256_16": "a7688ea1b7952560",
+      "digest_sha256_16": "224793d114045357",
       "booklet_sha256_16": "c596e5cdf9145fae"
     },
     "1954-04-23": {
@@ -5448,7 +5448,7 @@
       "pascha_offset": 5,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "01ffa380463d60ac",
+      "digest_sha256_16": "9532d66d2730dd5d",
       "booklet_sha256_16": "b8d2807d89557b21"
     },
     "1954-03-01": {
@@ -5457,7 +5457,7 @@
       "pascha_offset": -48,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "e6d39a9882c2d4e4",
+      "digest_sha256_16": "32f118514ad6264f",
       "booklet_sha256_16": "b1f077ae20071400"
     },
     "1954-04-11": {
@@ -5466,7 +5466,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "617a10993572682f",
+      "digest_sha256_16": "fdd48b067f90edc4",
       "booklet_sha256_16": "ad066c28712e700e"
     },
     "1954-04-18": {
@@ -5475,7 +5475,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "9f7917e8bdc8f199",
+      "digest_sha256_16": "de110009c90d1862",
       "booklet_sha256_16": "332a3bdd7f1c9e8c"
     },
     "1954-05-27": {
@@ -5484,7 +5484,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "8a1508fb02b6064b",
+      "digest_sha256_16": "dd6c5f9338cdd8f5",
       "booklet_sha256_16": "407177b7da14ee5a"
     },
     "1954-06-06": {
@@ -5493,7 +5493,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "90cf07750d969778",
+      "digest_sha256_16": "9f71e8b311393f67",
       "booklet_sha256_16": "8aa41d69c7d46df8"
     },
     "1908-02-02": {
@@ -5502,7 +5502,7 @@
       "pascha_offset": -77,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "1badf199d6819310",
+      "digest_sha256_16": "51df24dc41d8cae3",
       "booklet_sha256_16": "237cb30d4bbc12fa"
     },
     "1908-03-25": {
@@ -5511,7 +5511,7 @@
       "pascha_offset": -25,
       "rank": 1,
       "katavasia_id": "katavasia_cross",
-      "digest_sha256_16": "6cd48c4f933cdb7f",
+      "digest_sha256_16": "b1d8308d8a9d98cc",
       "booklet_sha256_16": "a0269c875760e9e2"
     },
     "1908-04-23": {
@@ -5520,7 +5520,7 @@
       "pascha_offset": 4,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "9b7779237c5a47b7",
+      "digest_sha256_16": "239e1baffe2d6ac6",
       "booklet_sha256_16": "a7725e7b62907cc3"
     },
     "1908-03-02": {
@@ -5529,7 +5529,7 @@
       "pascha_offset": -48,
       "rank": 6,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "11c93ee082ed89b2",
+      "digest_sha256_16": "ca7b90043f11f57d",
       "booklet_sha256_16": "e38c4509341f56f1"
     },
     "1908-04-12": {
@@ -5538,7 +5538,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "8e17145fa2f039ca",
+      "digest_sha256_16": "8048a6784db79ed9",
       "booklet_sha256_16": "24e4c862b187cfc0"
     },
     "1908-04-19": {
@@ -5547,7 +5547,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "9041d6e58192bd58",
+      "digest_sha256_16": "ae63a11f1a861c73",
       "booklet_sha256_16": "be2e68cd706d8811"
     },
     "1908-05-28": {
@@ -5556,7 +5556,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "f463fcd8deebbbdf",
+      "digest_sha256_16": "4dd4a1d4c57627fb",
       "booklet_sha256_16": "1b74dfd1d50f34db"
     },
     "1908-06-07": {
@@ -5565,7 +5565,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "961c32a74f18bc47",
+      "digest_sha256_16": "745417fbda36a32d",
       "booklet_sha256_16": "dcde34a176889df9"
     },
     "1919-02-02": {
@@ -5574,7 +5574,7 @@
       "pascha_offset": -77,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "143560469a8bb3b3",
+      "digest_sha256_16": "37541017ffdb25fa",
       "booklet_sha256_16": "d193335886b281f3"
     },
     "1919-03-25": {
@@ -5583,7 +5583,7 @@
       "pascha_offset": -26,
       "rank": 1,
       "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
-      "digest_sha256_16": "e145358fc31d4a54",
+      "digest_sha256_16": "16d08f42d30bda04",
       "booklet_sha256_16": "e91168065382ba10"
     },
     "1919-04-23": {
@@ -5592,7 +5592,7 @@
       "pascha_offset": 3,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "f486fca3ba0ddabf",
+      "digest_sha256_16": "fe045c383da9b4a7",
       "booklet_sha256_16": "5bb0d30af2ee15b2"
     },
     "1919-03-03": {
@@ -5601,7 +5601,7 @@
       "pascha_offset": -48,
       "rank": 6,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "f1bc30b47db3e62c",
+      "digest_sha256_16": "d6d1889232f29347",
       "booklet_sha256_16": "5652a2267ca6b8a4"
     },
     "1919-04-13": {
@@ -5610,7 +5610,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "c6c78bbc2ebdfa73",
+      "digest_sha256_16": "813294f95ab18837",
       "booklet_sha256_16": "271cd2e5bb776516"
     },
     "1919-04-20": {
@@ -5619,7 +5619,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "1d144806c442546c",
+      "digest_sha256_16": "d9293cf6dbb5c3ec",
       "booklet_sha256_16": "8a1c551ed2146d3c"
     },
     "1919-05-29": {
@@ -5628,7 +5628,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "360f03f554562a74",
+      "digest_sha256_16": "24b9a4b14c2f22d8",
       "booklet_sha256_16": "afa2f972c3df11b4"
     },
     "1919-06-08": {
@@ -5637,7 +5637,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "070f1a67058017a2",
+      "digest_sha256_16": "2fff496dc93cf768",
       "booklet_sha256_16": "894bb5361998cfa3"
     },
     "1935-02-02": {
@@ -5646,7 +5646,7 @@
       "pascha_offset": -78,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "e44f48fb139aa27a",
+      "digest_sha256_16": "b08861ac74efd1d4",
       "booklet_sha256_16": "36f08ff2abe27a0b"
     },
     "1935-03-25": {
@@ -5655,7 +5655,7 @@
       "pascha_offset": -27,
       "rank": 1,
       "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
-      "digest_sha256_16": "045d0ce86a7ae358",
+      "digest_sha256_16": "4734203ddfbaa21b",
       "booklet_sha256_16": "be7e857838d7e454"
     },
     "1935-04-23": {
@@ -5664,7 +5664,7 @@
       "pascha_offset": 2,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "e4c6cefd7ef00f18",
+      "digest_sha256_16": "907c68a88ea0fb38",
       "booklet_sha256_16": "bfecece5979fd247"
     },
     "1935-03-04": {
@@ -5673,7 +5673,7 @@
       "pascha_offset": -48,
       "rank": 6,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "fcb926ce35b3db0e",
+      "digest_sha256_16": "301dbf200b4970d9",
       "booklet_sha256_16": "fb589f7fedfe96f0"
     },
     "1935-04-14": {
@@ -5682,7 +5682,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "663951f5256cfb98",
+      "digest_sha256_16": "0b722325962e3dcf",
       "booklet_sha256_16": "006573f0acb04cba"
     },
     "1935-04-21": {
@@ -5691,7 +5691,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "c3f94261b5175317",
+      "digest_sha256_16": "aadb776090d2cbbb",
       "booklet_sha256_16": "a5a35e9a1f66a60b"
     },
     "1935-05-30": {
@@ -5700,7 +5700,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "57f108ec432446f4",
+      "digest_sha256_16": "c16931ab01778965",
       "booklet_sha256_16": "304870f8c253cb0e"
     },
     "1935-06-09": {
@@ -5709,7 +5709,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "77e4a61d03a76336",
+      "digest_sha256_16": "0740f805d9afe207",
       "booklet_sha256_16": "d03d16115d143cd0"
     },
     "1962-02-02": {
@@ -5718,7 +5718,7 @@
       "pascha_offset": -79,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "9048cb11cef07084",
+      "digest_sha256_16": "8b279beb72a4a7d1",
       "booklet_sha256_16": "a7b02339d2a503dc"
     },
     "1962-03-25": {
@@ -5727,7 +5727,7 @@
       "pascha_offset": -28,
       "rank": 1,
       "katavasia_id": "katavasia_cross",
-      "digest_sha256_16": "1365a2f7cfac7218",
+      "digest_sha256_16": "55dc375ada56e436",
       "booklet_sha256_16": "9a77cb22dca81915"
     },
     "1962-04-23": {
@@ -5736,7 +5736,7 @@
       "pascha_offset": 1,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "d3aab9c96d9cf7d8",
+      "digest_sha256_16": "0c02925c90f0864f",
       "booklet_sha256_16": "47573db24d82a575"
     },
     "1962-03-05": {
@@ -5745,7 +5745,7 @@
       "pascha_offset": -48,
       "rank": 6,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "6e6b21c4580a0f10",
+      "digest_sha256_16": "c9686940afcd1e47",
       "booklet_sha256_16": "ac112fd97896cf82"
     },
     "1962-04-15": {
@@ -5754,7 +5754,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "aaffe77281d0c1d7",
+      "digest_sha256_16": "029c333cefa399f7",
       "booklet_sha256_16": "bb6755a458a637e6"
     },
     "1962-04-22": {
@@ -5763,7 +5763,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "c5af7acc341f78eb",
+      "digest_sha256_16": "0772832280026fb6",
       "booklet_sha256_16": "e8410bc01bc71a50"
     },
     "1962-05-31": {
@@ -5772,7 +5772,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "cfd77cac19d0d32d",
+      "digest_sha256_16": "c825421e607e1702",
       "booklet_sha256_16": "b9a47db6d11981bc"
     },
     "1962-06-10": {
@@ -5781,7 +5781,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "8897283c572c02a0",
+      "digest_sha256_16": "a8b14eeaa19907cf",
       "booklet_sha256_16": "b0e18329a9bc524c"
     },
     "1905-02-02": {
@@ -5790,7 +5790,7 @@
       "pascha_offset": -80,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "695c7e4a8e9fa17d",
+      "digest_sha256_16": "8553aacb0c389bff",
       "booklet_sha256_16": "3d871671ebfb4df2"
     },
     "1905-03-25": {
@@ -5799,7 +5799,7 @@
       "pascha_offset": -29,
       "rank": 1,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "067b9329429a3c81",
+      "digest_sha256_16": "7651806020c3cd8c",
       "booklet_sha256_16": "ac6a766e39e14ffc"
     },
     "1905-04-23": {
@@ -5808,7 +5808,7 @@
       "pascha_offset": 0,
       "rank": 4,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "c697e2478404cbb5",
+      "digest_sha256_16": "1666a89b1efac2bb",
       "booklet_sha256_16": "62d91a495c99d63f"
     },
     "1905-03-06": {
@@ -5817,7 +5817,7 @@
       "pascha_offset": -48,
       "rank": 5,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "39ad67562fcf0558",
+      "digest_sha256_16": "62129d0680e7a3f5",
       "booklet_sha256_16": "3724d1cc3818ff72"
     },
     "1905-04-16": {
@@ -5826,7 +5826,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "0cb5541033aa04da",
+      "digest_sha256_16": "29c4e9456d87ddff",
       "booklet_sha256_16": "3871986f74feffb1"
     },
     "1905-06-01": {
@@ -5835,7 +5835,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "d0e6a4a25fd47620",
+      "digest_sha256_16": "75848b9a3f6c8191",
       "booklet_sha256_16": "e4f07df752ffb4f4"
     },
     "1905-06-11": {
@@ -5844,7 +5844,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "a68e86f15af0e469",
+      "digest_sha256_16": "67d12672cab9f9f2",
       "booklet_sha256_16": "4fa42685f671125d"
     },
     "2011-02-02": {
@@ -5853,7 +5853,7 @@
       "pascha_offset": -81,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "a4462853bd69301a",
+      "digest_sha256_16": "30033376942fe74b",
       "booklet_sha256_16": "e408eeca96d6e091"
     },
     "2011-03-25": {
@@ -5862,7 +5862,7 @@
       "pascha_offset": -30,
       "rank": 1,
       "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
-      "digest_sha256_16": "9924a2b5e0f1c9c9",
+      "digest_sha256_16": "208668007e6c067b",
       "booklet_sha256_16": "1e86f416ce279e01"
     },
     "2011-04-23": {
@@ -5871,7 +5871,7 @@
       "pascha_offset": -1,
       "rank": 5,
       "katavasia_id": "katavasia_passion_week",
-      "digest_sha256_16": "fa2538a2681eb929",
+      "digest_sha256_16": "1e7cc31d09ac8b6d",
       "booklet_sha256_16": "edb25355a9a9073c"
     },
     "2011-03-07": {
@@ -5880,7 +5880,7 @@
       "pascha_offset": -48,
       "rank": 6,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "3ea7c48686248067",
+      "digest_sha256_16": "811c873f99317dc5",
       "booklet_sha256_16": "8001f7bfea7f0cf3"
     },
     "2011-04-17": {
@@ -5889,7 +5889,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "c82274f27f18e63b",
+      "digest_sha256_16": "50437b275537b451",
       "booklet_sha256_16": "ce6c14d11dfb312c"
     },
     "2011-04-24": {
@@ -5898,7 +5898,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "392e5fa8736b5897",
+      "digest_sha256_16": "09a79fa15a05a612",
       "booklet_sha256_16": "96b894806d7bb1c7"
     },
     "2011-06-02": {
@@ -5907,7 +5907,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "883ebc5ce2b1ffce",
+      "digest_sha256_16": "6879b7c2b665b3ff",
       "booklet_sha256_16": "e648c30248d3b771"
     },
     "2011-06-12": {
@@ -5916,7 +5916,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "7a849301b35dcafb",
+      "digest_sha256_16": "cf6b387045255871",
       "booklet_sha256_16": "6eb5a5b568436875"
     },
     "1943-02-02": {
@@ -5925,7 +5925,7 @@
       "pascha_offset": -82,
       "rank": 1,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "13362a8a3e0c82bc",
+      "digest_sha256_16": "e77e07b2418604be",
       "booklet_sha256_16": "125fd1724e890050"
     },
     "1943-03-25": {
@@ -5934,7 +5934,7 @@
       "pascha_offset": -31,
       "rank": 1,
       "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
-      "digest_sha256_16": "98eba1d4ee381b6a",
+      "digest_sha256_16": "72b1acf5d5e3d93b",
       "booklet_sha256_16": "a7925ac091d6d0d5"
     },
     "1943-04-23": {
@@ -5943,7 +5943,7 @@
       "pascha_offset": -2,
       "rank": 5,
       "katavasia_id": "katavasia_passion_week",
-      "digest_sha256_16": "3ab3d5b7d3ee490e",
+      "digest_sha256_16": "4a722971e048b247",
       "booklet_sha256_16": "675d483644c3e900"
     },
     "1943-03-08": {
@@ -5952,7 +5952,7 @@
       "pascha_offset": -48,
       "rank": 6,
       "katavasia_id": "i_will_open_my_mouth",
-      "digest_sha256_16": "7fb5a7ea1a4214ba",
+      "digest_sha256_16": "1f134b2980b189aa",
       "booklet_sha256_16": "b1329f53a8a74740"
     },
     "1943-04-18": {
@@ -5961,7 +5961,7 @@
       "pascha_offset": -7,
       "rank": 1,
       "katavasia_id": "katavasia_palm_sunday",
-      "digest_sha256_16": "37ae4a67f52a9d87",
+      "digest_sha256_16": "a478de5b46c58465",
       "booklet_sha256_16": "04f29a319bdecdff"
     },
     "1943-04-25": {
@@ -5970,7 +5970,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "96e1f2bdc47ec4ad",
+      "digest_sha256_16": "8416f92fbc98ce12",
       "booklet_sha256_16": "55e1455d8f902714"
     },
     "1943-06-03": {
@@ -5979,7 +5979,7 @@
       "pascha_offset": 39,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "d2236e0ca3da3155",
+      "digest_sha256_16": "cf76e31f120821d6",
       "booklet_sha256_16": "857c6af6576a21b7"
     },
     "1943-06-13": {
@@ -5988,7 +5988,7 @@
       "pascha_offset": 49,
       "rank": 1,
       "katavasia_id": "katavasia_pentecost",
-      "digest_sha256_16": "155dc4e08caa7df8",
+      "digest_sha256_16": "c4e0a2ede5b52495",
       "booklet_sha256_16": "c2ee0857ba158be1"
     },
     "1899-01-06": {
@@ -5997,7 +5997,7 @@
       "pascha_offset": -86,
       "rank": 1,
       "katavasia_id": "katavasia_theophany",
-      "digest_sha256_16": "ff766c453b9e50d7",
+      "digest_sha256_16": "4ac476708c5d0859",
       "booklet_sha256_16": "ed1888a97e52ad3f"
     },
     "1899-01-19": {
@@ -6006,7 +6006,7 @@
       "pascha_offset": -73,
       "rank": 4,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "8fb4ec176f9887f4",
+      "digest_sha256_16": "f04ce783b67bb409",
       "booklet_sha256_16": "74830fcef16dc856"
     },
     "1899-03-25": {
@@ -6015,7 +6015,7 @@
       "pascha_offset": -8,
       "rank": 1,
       "katavasia_id": "katavasia_lazarus",
-      "digest_sha256_16": "eceee1d37c78b98f",
+      "digest_sha256_16": "05d3b4b3754c5506",
       "booklet_sha256_16": "74110115f375bb10"
     },
     "1899-04-02": {
@@ -6024,7 +6024,7 @@
       "pascha_offset": 0,
       "rank": 1,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "dc5eac25093a27ec",
+      "digest_sha256_16": "b4c94adc4533802b",
       "booklet_sha256_16": "9f06c13b58a34aaf"
     },
     "1899-12-25": {
@@ -6033,7 +6033,7 @@
       "pascha_offset": 267,
       "rank": 1,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "65cae2677ad47259",
+      "digest_sha256_16": "3b2823893e797df1",
       "booklet_sha256_16": "489c742abce11482"
     },
     "2101-01-06": {
@@ -6042,7 +6042,7 @@
       "pascha_offset": -101,
       "rank": 1,
       "katavasia_id": "katavasia_theophany",
-      "digest_sha256_16": "7ef2eec8d45e6f9c",
+      "digest_sha256_16": "323ccf74b2b7b01d",
       "booklet_sha256_16": "cd8a3760feaed54a"
     },
     "2101-01-19": {
@@ -6051,7 +6051,7 @@
       "pascha_offset": -88,
       "rank": 4,
       "katavasia_id": "katavasia_meeting",
-      "digest_sha256_16": "259c5d07414c3fd4",
+      "digest_sha256_16": "1ea3d66cc5474f71",
       "booklet_sha256_16": "2f3928cbb77f557e"
     },
     "2101-03-25": {
@@ -6060,7 +6060,7 @@
       "pascha_offset": -23,
       "rank": 1,
       "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
-      "digest_sha256_16": "3565be666678750b",
+      "digest_sha256_16": "6f5ee1af82a65277",
       "booklet_sha256_16": "11e1f9752bddc57f"
     },
     "2101-04-24": {
@@ -6069,7 +6069,7 @@
       "pascha_offset": 7,
       "rank": 4,
       "katavasia_id": "katavasia_pascha",
-      "digest_sha256_16": "4b4e522f9885581a",
+      "digest_sha256_16": "7a470e24c5625cba",
       "booklet_sha256_16": "7645684a385700b1"
     },
     "2101-12-25": {
@@ -6078,7 +6078,7 @@
       "pascha_offset": 252,
       "rank": 1,
       "katavasia_id": "katavasia_nativity",
-      "digest_sha256_16": "112de53d776d4b04",
+      "digest_sha256_16": "e871fbec30edf746",
       "booklet_sha256_16": "3052f8b18f5f2bf7"
     }
   }

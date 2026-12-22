@@ -205,10 +205,28 @@ def parse_footnotes_markdown(md_path: Path) -> dict[str, str]:
     }
 
 
+def _load_migration_old_to_new(md_path: Path, migration_map_path: Path | None = None) -> dict[str, str] | None:
+    """Load old_db_key -> v51_md_key bijection from footnote_id_migration_map.json if available."""
+    candidate = migration_map_path or (md_path.parent / "footnote_id_migration_map.json")
+    if not candidate.is_file():
+        return None
+    fm = json.loads(candidate.read_text(encoding="utf-8"))
+    o2n = {str(k): str(v) for k, v in fm.get("old_to_new", {}).items() if v is not None}
+    # Reconcile Stage-5 B1 restored subkeys (380a=UKR L384 -> v5.1.0 #382, 733a=UKR L740 -> v5.1.0 #736)
+    # and Stage-5 B1 de-duplicated 783/784 (783 -> v5.1.0 #786, 784 -> v5.1.0 #787).
+    if fm.get("new_canonical_total_footnotes") == 788:
+        o2n["380a"] = "382"
+        o2n["733a"] = "736"
+        o2n["783"] = "786"
+        o2n["784"] = "787"
+    return o2n
+
+
 def sync_from_markdown(
     md_path: Path,
     db_path: Path = DEFAULT_DB_PATH,
     dry_run: bool = False,
+    migration_map_path: Path | None = None,
 ) -> dict[str, Any]:
     """Synchronize footnote text from a verified Final_footnotes.md into json_db/synodal_footnotes.json."""
     if not md_path.is_file():
@@ -218,17 +236,41 @@ def sync_from_markdown(
 
     db: dict[str, dict[str, Any]] = json.loads(db_path.read_text(encoding="utf-8"))
     md_map = parse_footnotes_markdown(md_path)
+    o2n = _load_migration_old_to_new(md_path, migration_map_path=migration_map_path)
 
     updated = 0
     unmatched_in_db: list[str] = []
-    for key, text in md_map.items():
-        if key in db:
-            if db[key].get("text") != text or db[key].get("text_en") != text:
-                db[key]["text"] = text
-                db[key]["text_en"] = text
+    unmatched_in_md: list[str] = []
+    used_md_keys: set[str] = set()
+
+    if o2n is not None:
+        for db_key, entry in db.items():
+            md_key = o2n.get(db_key)
+            if md_key is None or md_key not in md_map:
+                unmatched_in_md.append(db_key)
+                continue
+            used_md_keys.add(md_key)
+            text = md_map[md_key]
+            changed = False
+            if entry.get("text") != text or entry.get("text_en") != text:
+                entry["text"] = text
+                entry["text_en"] = text
+                changed = True
+            if entry.get("v51_canonical_number") != md_key:
+                entry["v51_canonical_number"] = md_key
+                changed = True
+            if changed:
                 updated += 1
-        else:
-            unmatched_in_db.append(key)
+        unmatched_in_db = sorted(set(md_map.keys()) - used_md_keys)
+    else:
+        for key, text in md_map.items():
+            if key in db:
+                if db[key].get("text") != text or db[key].get("text_en") != text:
+                    db[key]["text"] = text
+                    db[key]["text_en"] = text
+                    updated += 1
+            else:
+                unmatched_in_db.append(key)
 
     hd05_normalized = _normalize_all_entries_hd05(db)
 
@@ -240,9 +282,12 @@ def sync_from_markdown(
         "dry_run": dry_run,
         "md_path": str(md_path),
         "db_path": str(db_path),
+        "migration_map_used": o2n is not None,
         "parsed_markdown_footnotes": len(md_map),
+        "total_db_footnotes": len(db),
         "updated_entries": updated,
         "unmatched_keys_in_db": unmatched_in_db,
+        "unmatched_keys_in_md": unmatched_in_md,
         "hd05_irmos_normalized_entries": hd05_normalized,
     }
 
