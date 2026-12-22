@@ -649,10 +649,8 @@ class RubricsMixin:
             if dow == 0:
                 if offset in (-70, -63, -56, -49):
                     return "case_3", temple_cases.get("case_3")
-                if offset == -42:
+                if offset in (-42, -28):
                     return "case_10", temple_cases.get("case_10")
-                if offset == -28:
-                    return "case_14", temple_cases.get("case_14")
                 if offset in (-35, -21, -14):
                     return "case_13", temple_cases.get("case_13")
                 if offset == -7:
@@ -693,10 +691,13 @@ class RubricsMixin:
                     return "case_7", temple_cases.get("case_7")
                 if -47 <= offset <= -44:
                     return "case_8", temple_cases.get("case_8")
-                # 5th Week Wed / Thu
-                if offset == -17:
+                # 4th Week Wednesday (Cross-Veneration Wednesday, Part V §5.2.2 Item 12)
+                if offset == -25 and dow == 3:
+                    return "case_14", temple_cases.get("case_14")
+                # 5th Week Wed / Thu (Great Canon Week)
+                if offset == -18 and dow == 3:
                     return "case_15", temple_cases.get("case_15")
-                if offset == -16:
+                if offset == -17 and dow == 4:
                     return "case_16", temple_cases.get("case_16")
                 # General Lenten Weekdays (2nd to 6th weeks)
                 if -41 <= offset <= -9:

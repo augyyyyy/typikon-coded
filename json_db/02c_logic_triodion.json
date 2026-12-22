@@ -997,7 +997,7 @@
       },
       "priority": 95,
       "title": "Palm Sunday",
-      "source_ref": "Dolnytsky_Typikon_Master.md:4.1.15",
+      "source_ref": "2010_Lviv_Typikon:Part4.txt:L541-549 (4.2.2)",
       "variables": {
         "suppress_octoechos": true,
         "suppress_menaion_saints": true,
@@ -1005,7 +1005,8 @@
         "suppress_penitential_troparia": true,
         "vespers_type": "great_vespers_vigil",
         "is_all_night_vigil": true,
-        "has_litiya": false,
+        "has_litiya": true,
+        "has_afterfeast": false,
         "matins_type": "great_matins",
         "liturgy_type": "liturgy_chrysostom",
         "has_polyeleos": true,
@@ -1013,11 +1014,11 @@
         "matins_post_gospel_action": "blessing_palms",
         "liturgy_antiphons": "festal_palm",
         "vespers_stichera_distribution": {
-          "total_count": 6,
+          "total_count": 10,
           "distribution": [
             {
               "source": "triodion",
-              "qty": 6
+              "qty": 10
             }
           ],
           "glory": "Tone VIII: 'Having completed the forty days...'",

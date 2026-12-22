@@ -740,8 +740,6 @@ def _resolve_service_combination(engine: Any, context: dict[str, Any], rubrics: 
             label = f"All-Night Vigil with Great Compline ({l_label})"
         elif p_off == 49:
             label = f"All-Night Vigil ({l_label}) + Kneeling Vespers (Sun Eve)"
-        elif p_off == -7:
-            label = f"All-Night Vigil without Litiya ({l_label})"
         else:
             label = f"All-Night Vigil ({l_label})"
     elif (

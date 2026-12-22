@@ -106,6 +106,24 @@ def load_366_menologion() -> Dict[Tuple[int, int], OracleMenologionEntry]:
             citation=f"Dolnytsky Part V §{current_sec} (l.{line_no})",
         )
 
+    # Seam-1 (W2B4-06 / D1): 1901 Metropolitan Great Doxology decrees in 2010 Lviv Typikon
+    # UKR Part 5.txt L354-356 (Oct 14 Ven. Paraskeva of Serbia) & L370-372 (Oct 28 Martyr Paraskeva of Iconium).
+    for (m_dec, d_dec, ukr_cite) in (
+        (10, 14, "2010_Lviv_Typikon:Part5.txt:L354-356 (1901 Metropolitan Great Doxology decree)"),
+        (10, 28, "2010_Lviv_Typikon:Part5.txt:L370-372 (1901 Metropolitan Great Doxology decree)"),
+    ):
+        if (m_dec, d_dec) in entries:
+            orig = entries[(m_dec, d_dec)]
+            entries[(m_dec, d_dec)] = OracleMenologionEntry(
+                month=orig.month,
+                day=orig.day,
+                rank_code="[GT DOX]",
+                solemnity_class=_RANK_CODE_TO_CLASS["[GT DOX]"],
+                raw_description=orig.raw_description,
+                commemorations=orig.commemorations,
+                citation=f"{orig.citation}; {ukr_cite}",
+            )
+
     return entries
 
 

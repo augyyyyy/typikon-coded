@@ -57,7 +57,9 @@
         "friday_evening": "Dogmatic of tone being given away",
         "after_prokimenon": "Let us all say",
         "aposticha": "of temple with its verses; Glory: of temple; Both now: Theotokion (Sunday) of tone of Doxastikon",
-        "troparia_end": "Troparion of temple; Glory: Troparion of daily saint; Glory, Both now: of temple",
+        "troparia_end": "Troparion of temple; Glory: Troparion of daily saint; Both now: Resurrectional Theotokion of tone of Doxastikon",
+        "troparia_end_if_lord_or_theotokos_temple": "Troparion of daily saint; Glory, Both now: Troparion of temple",
+        "troparia_end_editorial_note": "2010 Lviv print p. 209 has homoeoteleuton eyeskip ('Слава, і нині: храму'); restored from 1899 Dolnytsky Part V §1.2.",
         "dismissal": "Great Dismissal with commemoration of temple and daily saint"
       },
       "exceptions": "No Apodosis if following day is Sunday or Polyeleos saint"
@@ -383,11 +385,11 @@
         "great_vespers": {
           "litiya": {
             "stichera": [
-              "Triodion (from Aposticha)",
+              "Triodion (from Praises)",
               "temple"
             ],
             "glory": "temple",
-            "both_now": "one Aposticha sticheron of Triodion",
+            "both_now": "one Praises sticheron of Triodion",
             "meatfare_cheesefare": "conclude Doxastikon with specific Theotokion of Triodion"
           },
           "aposticha": {
@@ -997,27 +999,28 @@
       "source_ref": "Final_Dolnytsky_part5_temple.md:5.2.2 (Case 13)"
     },
     "case_14": {
-      "title": "Temple on Sunday of the Cross (3rd Sunday of Lent)",
+      "title": "Temple on Wednesday of the Veneration of the Cross (4th Week of Lent)",
       "period": "great_lent",
       "applies_to": [
-        "sunday_3rd_lent_cross"
+        "wednesday_4th_lent_cross"
       ],
       "base": "General Lenten rubric with temple (case_11)",
       "override": "At Lord I have cried, Aposticha, Praises: Both now = Sticheron of Cross (not Theotokion). Praises: one remaining from Lord I have cried",
+      "editorial_note": "2010 Lviv print p. 214 prints 'В ХРЕСТОПОКЛОННУ НЕДІЛЮ' [sic; 1899 Dolnytsky Part V §5.2.2 Item 12 reads 'в середу хрестопоклонну', Wednesday of the 4th Week of Lent, pascha_offset -25; 3rd Sunday of Lent is governed by case_10].",
       "vespers_type": "great_vespers_vigil",
       "matins_type": "great_matins",
-      "liturgy_type": "liturgy_basil",
+      "liturgy_type": "liturgy_presanctified",
       "has_polyeleos": true,
       "doxology_type": "great_doxology",
       "variables": {
         "vespers_type": "great_vespers_vigil",
         "matins_type": "great_matins",
-        "liturgy_type": "liturgy_basil",
+        "liturgy_type": "liturgy_presanctified",
         "has_polyeleos": true,
         "doxology_type": "great_doxology",
         "rank": "rank_vigil_patronal"
       },
-      "source_ref": "Final_Dolnytsky_part5_temple.md:5.2.2 (Case 14)"
+      "source_ref": "2010_Lviv_Typikon:Part5.txt:L150-151 / 1899_Dolnytsky:Part5:L228 (Item 12 / case_14)"
     },
     "case_15": {
       "title": "Temple on Wednesday of 5th Week (Great Canon displaced)",

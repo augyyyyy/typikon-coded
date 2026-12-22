@@ -145,7 +145,7 @@ def test_movable_and_collision_equivalence_basis_12_slots_and_digest_samples():
         (TempleArchetype.LORD, (8, 6), "Transfiguration", date(2026, 8, 6)),
         (TempleArchetype.THEOTOKOS, (8, 15), "Dormition", date(2026, 8, 15)),
         (TempleArchetype.VIGIL_OR_POLYELEOS_SAINT, (12, 6), "St. Nicholas", date(2026, 12, 6)),
-        (TempleArchetype.SIMPLE_SAINT, (10, 14), "St. Paraskeva", date(2026, 10, 14)),
+        (TempleArchetype.SIMPLE_SAINT, (10, 13), "Sts. Carpus & Papylus", date(2026, 10, 13)),
         (TempleArchetype.SIMPLE_SAINT, (4, 3), "St. Nikita", date(2026, 4, 3)),  # Suppressed on Good Friday!
     ],
 )

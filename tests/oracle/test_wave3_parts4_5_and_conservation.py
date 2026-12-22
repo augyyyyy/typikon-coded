@@ -133,7 +133,7 @@ def test_engine_st_george_transfer_conservation_2000_2011_2038():
         (TempleArchetype.LORD, (8, 6), "Transfiguration"),
         (TempleArchetype.THEOTOKOS, (8, 15), "Dormition"),
         (TempleArchetype.VIGIL_OR_POLYELEOS_SAINT, (12, 6), "St. Nicholas"),
-        (TempleArchetype.SIMPLE_SAINT, (10, 14), "St. Paraskeva"),
+        (TempleArchetype.SIMPLE_SAINT, (10, 13), "Sts. Carpus & Papylus"),
     ],
 )
 def test_engine_five_temple_archetypes_match_oracle(archetype: TempleArchetype, feast_date, patron: str):
@@ -146,7 +146,7 @@ def test_engine_five_temple_archetypes_match_oracle(archetype: TempleArchetype, 
     )
     engine = build_engine_for_profile(profile)
 
-    check_date = date(2026, feast_date[0], feast_date[1]) if feast_date else date(2026, 10, 14)
+    check_date = date(2026, feast_date[0], feast_date[1]) if feast_date else date(2026, 10, 13)
     pascha = compute_pascha_for_regime(2026, CalendarRegime.FULL_GREGORIAN)
     spec = compute_temple_feast_spec(
         (check_date.month, check_date.day),

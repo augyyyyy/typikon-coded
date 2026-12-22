@@ -65,7 +65,7 @@ def compute_movable_day_spec(pascha_offset: int, day_of_week: int) -> Optional[M
     if pascha_offset == -8:
         return MovableDaySpec(-8, "chrysostom", "great_simple", "great", "great", False, "katavasia_lazarus", "Dolnytsky s 4.2.1")
     if pascha_offset == -7:
-        return MovableDaySpec(-7, "chrysostom", "great_simple", "great", "great", True, "katavasia_palm_sunday", "Dolnytsky s 4.2.2")
+        return MovableDaySpec(-7, "chrysostom", "great_vigil", "great", "great", True, "katavasia_palm_sunday", "Dolnytsky s 4.2.2")
 
     # 4. Holy Week (-6..-1)
     if -6 <= pascha_offset <= -4:  # Great Mon, Tue, Wed
