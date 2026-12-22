@@ -12,6 +12,11 @@ import copy
 import functools
 
 from engine.immutable_store import EMPTY_MAPPING, freeze_nested, get_corpus_store
+from engine.utils.diagnostics import (
+    handle_resolver_exception,
+    record_runtime_error,
+    safe_calculate_rank,
+)
 from typikon_digest_generator import TypikonDigestGenerator
 
 def liturgical_source(ordo=None, dolnytsky=None, other=None):
@@ -36,6 +41,15 @@ def liturgical_source(ordo=None, dolnytsky=None, other=None):
 class EngineCore:
 
     """Mixin providing core methods for RuthenianEngine."""
+
+    def _record_runtime_error(self, component, exc, *, detail=""):
+        return record_runtime_error(self, component, exc, detail=detail)
+
+    def _handle_resolver_exception(self, component, exc, *, detail=""):
+        return handle_resolver_exception(self, component, exc, detail=detail)
+
+    def _safe_calculate_rank(self, context, default=5):
+        return safe_calculate_rank(self, context, default=default)
 
 
     def __init__(self, base_dir=".", temple_feast_date=None, temple_patron=None, temple_type="saint", parish_profile=None, hierarchy=None, version="royal_doors", paschalion="gregorian", fixed_recension_path=None, variable_recension_path=None, external_assets_dir=None, calendar_source=None, calendar_regime=None, use_almanac_cache=False, ordinaries_recension=None, propers_recension=None, strict_corpus_mode=False, load_atomic_corpus=True):
@@ -94,6 +108,7 @@ class EngineCore:
         self.trace_log = []
         self._almanacs = {}
         self._last_unresolved_refs = []
+        self._last_runtime_errors = []
         self.calendar_source = calendar_source
 
         # Instantiate resolver registry for logic safety

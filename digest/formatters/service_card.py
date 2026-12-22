@@ -3,8 +3,10 @@ Service Card Formatter Mixin
 Implements Universal 6-Tier Service Card Schema according to canonical_maximalist_digest_standard.md.
 """
 from collections.abc import Mapping
-
 from datetime import datetime
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 class ServiceCardFormatterMixin:
@@ -36,14 +38,16 @@ class ServiceCardFormatterMixin:
         tone = context.get("tone", 1)
         try:
             tone_roman = self._roman_tone(tone)
-        except Exception:
+        except (ValueError, TypeError) as exc:
+            logger.debug("Invalid tone %r for roman conversion: %s", tone, exc)
             tone_roman = str(tone)
 
         rank_val = context.get("rank", 5)
         try:
             from engine.utils.type_utils import parse_rank_integer
             rank_int = parse_rank_integer(rank_val)
-        except Exception:
+        except (ValueError, TypeError) as exc:
+            logger.debug("Invalid rank_val %r for parse_rank_integer: %s", rank_val, exc)
             rank_int = 5
 
         is_vigil = bool(
@@ -160,8 +164,8 @@ class ServiceCardFormatterMixin:
         vestment_res = {}
         try:
             vestment_res = self.engine.resolve_vestment_color(context, rubrics) or {}
-        except Exception:
-            pass
+        except Exception as exc:
+            self.engine._handle_resolver_exception("resolve_vestment_color", exc)
         color_name = vestment_res.get("color", "bright_gold").replace("_", " ").title()
         alt_color = vestment_res.get("alt", "")
         if alt_color:
@@ -174,8 +178,8 @@ class ServiceCardFormatterMixin:
         fasting_res = {}
         try:
             fasting_res = self.engine.resolve_fasting_rule(context, rubrics) or {}
-        except Exception:
-            pass
+        except Exception as exc:
+            self.engine._handle_resolver_exception("resolve_fasting_rule", exc)
         fasting_type = fasting_res.get("type", "normal").replace("_", " ").title()
         fasting_note = fasting_res.get("note", "")
         fasting_badge = f"{fasting_type}" + (f" — {fasting_note}" if fasting_note else "")
@@ -215,7 +219,8 @@ class ServiceCardFormatterMixin:
             has_entrance = False
             try:
                 has_entrance = bool(self.engine.resolve_entrance_logic(context, rubrics))
-            except Exception:
+            except Exception as exc:
+                self.engine._handle_resolver_exception("resolve_entrance_logic", exc)
                 has_entrance = is_sunday or is_vigil or rank_int <= 3
 
             if has_entrance:
@@ -574,7 +579,8 @@ class ServiceCardFormatterMixin:
             day = dt.day
             suffix = 'th' if 11 <= day <= 13 else {1: 'st', 2: 'nd', 3: 'rd'}.get(day % 10, 'th')
             formatted_date = f"{day_name}, {month_name} {day}{suffix}, {dt.year}."
-        except Exception:
+        except (ValueError, TypeError) as exc:
+            logger.debug("Could not parse date_str %r in maximalist digest: %s", date_str, exc)
             formatted_date = date_str
 
         digest.append(f"# TYPICON MAXIMALIST DIGEST: {formatted_date}")
@@ -588,7 +594,8 @@ class ServiceCardFormatterMixin:
         if tone:
             try:
                 tone_roman = self._roman_tone(tone)
-            except Exception:
+            except (ValueError, TypeError) as exc:
+                logger.debug("Invalid tone %r in maximalist digest: %s", tone, exc)
                 tone_roman = str(tone)
             digest.append(f"**Tone**: Tone {tone_roman}")
 

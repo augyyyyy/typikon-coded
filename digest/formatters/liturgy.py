@@ -1,4 +1,9 @@
 from collections.abc import Mapping
+import logging
+
+logger = logging.getLogger(__name__)
+
+
 class LiturgyFormatterMixin:
     def _format_qr_readings(self, context, rubrics):
         try:
@@ -44,7 +49,7 @@ class LiturgyFormatterMixin:
                     clean_meg = formatted_meg.replace("Instead of 'It is truly proper':", "").strip()
                     lines.append(f"**Instead of 'It is truly proper':** {clean_meg}")
         except Exception as e:
-            pass
+            lines.append(self.engine._handle_resolver_exception("resolve_liturgy_megalynarion", e))
             
         return "\n".join(lines)
 
@@ -235,8 +240,8 @@ class LiturgyFormatterMixin:
                 if parts:
                     total_qty = sum(s.get("count", 0) for s in stich_list)
                     return f"Psalms of Typika; Beatitudes on {total_qty}: {', '.join(parts)}."
-        except Exception:
-            pass
+        except Exception as exc:
+            return self.engine._handle_resolver_exception("resolve_beatitudes", exc)
 
         is_weekday = 0 < context.get("day_of_week", 0) <= 5
         is_after_or_apodosis = bool(

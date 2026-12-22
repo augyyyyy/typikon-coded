@@ -1,11 +1,14 @@
 from collections.abc import Mapping
 import json
+import logging
 import os
 import re
 import copy
 from datetime import datetime
 
 from engine.utils.type_utils import parse_rank_integer
+
+logger = logging.getLogger(__name__)
 
 
 class DigestGeneratorBase:
@@ -1074,8 +1077,8 @@ class DigestGeneratorBase:
                 for k, v in general_case["variables"].items():
                     if k not in rubrics.setdefault("variables", {}):
                         rubrics["variables"][k] = v
-        except Exception:
-            pass
+        except Exception as exc:
+            digest.append(self.engine._handle_resolver_exception("resolve_general_case", exc))
             
         enriched = {**context, **rubrics.get("variables", {}), "variables": rubrics.get("variables", {})}
         enriched["overrides"] = rubrics.get("overrides", {})
@@ -1566,8 +1569,8 @@ class DigestGeneratorBase:
                                 seen_inline_footnote_ids.add(fn.get("number"))
                             digest.append("")
                             digest.append(callouts_str)
-            except Exception:
-                pass
+            except Exception as exc:
+                digest.append(self.engine._handle_resolver_exception("resolve_synodal_footnotes", exc))
             digest.append("")
 
         if enriched.get("water_blessing") == "great_sanctification_jordan" or rubrics.get("variables", {}).get("water_blessing") == "great_sanctification_jordan":
@@ -1594,8 +1597,8 @@ class DigestGeneratorBase:
                 if fn_section:
                     digest.append("")
                     digest.append(fn_section)
-        except Exception:
-            pass
+        except Exception as exc:
+            digest.append(self.engine._handle_resolver_exception("resolve_synodal_footnotes", exc))
 
         # Flatten all lines and split by \n
         raw_lines = []
@@ -1655,8 +1658,8 @@ class DigestGeneratorBase:
                         parts = content.split("\n\n")
                         if parts:
                             return parts[0].strip()
-            except Exception:
-                pass
+            except Exception as exc:
+                self.engine._handle_resolver_exception("get_text.eothinon_gospel", exc, detail=key)
         return ""
 
     def _format_scripture_key(self, key: str) -> str:
@@ -1877,8 +1880,8 @@ class DigestGeneratorBase:
                 for k, v in general_case["variables"].items():
                     if k not in rubrics.setdefault("variables", {}):
                         rubrics["variables"][k] = v
-        except Exception:
-            pass
+        except Exception as exc:
+            digest.append(self.engine._handle_resolver_exception("resolve_general_case", exc))
             
         enriched = {**context, **rubrics.get("variables", {}), "variables": rubrics.get("variables", {})}
         enriched["overrides"] = rubrics.get("overrides", {})
@@ -2127,8 +2130,8 @@ class DigestGeneratorBase:
                         elif res.get("type") == "numbered_kathisma":
                             k_num = res.get("number", "1")
                             digest.append(f"**Kathisma:** Kathisma {k_num} is read.  ")
-                except Exception:
-                    pass
+                except Exception as exc:
+                    digest.append(self.engine._handle_resolver_exception("resolve_vespers_kathisma", exc))
                 
                 try:
                     res = self.engine.resolve_vespers_stichera(enriched)
@@ -2311,8 +2314,8 @@ class DigestGeneratorBase:
                         matins_kathismas = self.engine.resolve_matins_kathisma(enriched)
                         if matins_kathismas:
                             kath_nums = [re.search(r'\d+', k).group(0) for k in matins_kathismas if re.search(r'\d+', k)]
-                    except Exception:
-                        pass
+                    except Exception as exc:
+                        digest.append(self.engine._handle_resolver_exception("resolve_matins_kathisma", exc))
                     k_str = " & ".join(kath_nums)
                     days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
                     day_name = days[context.get("day_of_week", 1)] if 0 <= context.get("day_of_week", 1) <= 6 else "Wednesday"
@@ -2397,8 +2400,8 @@ class DigestGeneratorBase:
                         canon_stack = None
                         try:
                             canon_stack = self.engine.resolve_canon_stack(enriched)
-                        except Exception:
-                            pass
+                        except Exception as exc:
+                            digest.append(self.engine._handle_resolver_exception("resolve_canon_stack", exc))
                         
                         saints_list = enriched.get("saints", [])
                         s_name_disp_1 = self._get_saint_display_name(enriched, 0, form="full") if saints_list else "the Saint"
@@ -2454,8 +2457,8 @@ class DigestGeneratorBase:
                         kat_res = None
                         try:
                             kat_res = self.engine.resolve_katavasia(enriched)
-                        except Exception:
-                            pass
+                        except Exception as exc:
+                            digest.append(self.engine._handle_resolver_exception("resolve_katavasia", exc))
                         
                         is_after_or_fore = bool(
                             enriched.get("is_afterfeast") or
@@ -2498,8 +2501,8 @@ class DigestGeneratorBase:
                                 digest.append("**After Ode VIII:** We sing 'We praise, we bless, we worship the Lord...'; at Ode IX we do not sing 'More honorable' but immediately the Heirmos of the Feast.  ")
                             else:
                                 digest.append("**At Ode IX:** We sing the Magnification ('My soul magnifies the Lord...') and the refrains ('More honorable than the Cherubim...').  ")
-                        except Exception:
-                            digest.append("**At Ode IX:** We sing the Magnification ('My soul magnifies the Lord...') and the refrains ('More honorable than the Cherubim...').  ")
+                        except Exception as exc:
+                            digest.append(self.engine._handle_resolver_exception("resolve_magnificat", exc))
                         digest.append("")
                         
                         digest.append("> **Note:** At the 9th Ode, the priest censes as at Great Matins.  ")
@@ -2568,11 +2571,11 @@ class DigestGeneratorBase:
                                 digest.append("**After Ode VIII:** We sing 'We praise, we bless, we worship the Lord...'; at Ode IX we do not sing 'More honorable' but immediately the Irmos of the Feast.  ")
                             else:
                                 digest.append("**At Ode IX:** We sing the Magnification.  ")
-                        except Exception:
-                            digest.append("**At Ode IX:** We sing the Magnification.  ")
+                        except Exception as exc:
+                            digest.append(self.engine._handle_resolver_exception("resolve_magnificat", exc))
                         digest.append("")
                 except Exception as e:
-                    digest.append(f"[RESOLVE ERROR: resolve_canon_stack: {e}]")
+                    digest.append(self.engine._handle_resolver_exception("resolve_canon_stack", e))
 
                 try:
                     kat_res = self.engine.resolve_katavasia(enriched)
@@ -2580,7 +2583,7 @@ class DigestGeneratorBase:
                     if formatted:
                         digest.append(f"{formatted}  ")
                 except Exception as e:
-                    pass
+                    digest.append(self.engine._handle_resolver_exception("resolve_katavasia", e))
                     
                 is_feast_of_lord = (
                     context.get("feast_level") == "lord" or 
@@ -2646,7 +2649,8 @@ class DigestGeneratorBase:
                     except AttributeError:
                         try:
                             res = self.engine.resolve_aposticha(enriched)
-                        except Exception:
+                        except Exception as exc:
+                            digest.append(self.engine._handle_resolver_exception("resolve_aposticha", exc))
                             res = None
                     if res:
                         formatted = self._format_resolve_aposticha(res, enriched)
@@ -2671,7 +2675,7 @@ class DigestGeneratorBase:
                                 digest.append("")
                             digest.append(formatted_post)
                 except Exception as e:
-                    pass
+                    digest.append(self.engine._handle_resolver_exception("resolve_post_doxology_event", e))
 
                 if is_weekday:
                     if digest and digest[-1] != "":
@@ -2850,8 +2854,8 @@ class DigestGeneratorBase:
                     if digest and digest[-1] != "":
                         digest.append("")
                     digest.append(fn_section)
-        except Exception:
-            pass
+        except Exception as exc:
+            digest.append(self.engine._handle_resolver_exception("resolve_synodal_footnotes", exc))
                     
         formatted_md = []
         for line in digest:
@@ -3016,8 +3020,8 @@ class DigestGeneratorBase:
                         res_dox = self.engine.resolve_post_doxology_event(context, rubrics)
                         if not res_dox:
                             is_trivial = True
-                    except Exception:
-                        pass
+                    except Exception as exc:
+                        self.engine._handle_resolver_exception("resolve_post_doxology_event", exc)
                 
                 if not is_trivial:
                     if isinstance(r, Mapping):
@@ -3171,8 +3175,8 @@ class DigestGeneratorBase:
                                             c_text = kin_res["text"]
                                         elif kin_res and kin_res.get("content") and not self._is_missing(kin_res.get("content")):
                                             c_text = kin_res["content"]
-                                    except Exception:
-                                        pass
+                                    except Exception as exc:
+                                        r_parts.append(self.engine._handle_resolver_exception("resolve_communion_hymn", exc))
                                     cleaned_c = self._clean_hymn_text(c_text)
                                     r_parts.append(f"**Communion Hymn:** {cleaned_c}")
                                     
@@ -3522,8 +3526,8 @@ class DigestGeneratorBase:
                         canon_stack = None
                         try:
                             canon_stack = self.engine.resolve_canon_stack(enriched)
-                        except Exception:
-                            pass
+                        except Exception as exc:
+                            digest.append(self.engine._handle_resolver_exception("resolve_canon_stack", exc))
                         
                         saints_list = enriched.get("saints", [])
                         s_name_disp_1 = self._get_saint_display_name(enriched, 0, form="full") if saints_list else "the Saint"
@@ -3579,8 +3583,8 @@ class DigestGeneratorBase:
                         kat_res = None
                         try:
                             kat_res = self.engine.resolve_katavasia(enriched)
-                        except Exception:
-                            pass
+                        except Exception as exc:
+                            digest.append(self.engine._handle_resolver_exception("resolve_katavasia", exc))
                         
                         is_after_or_fore = bool(
                             enriched.get("is_afterfeast") or

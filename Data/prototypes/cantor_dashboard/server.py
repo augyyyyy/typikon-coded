@@ -1,5 +1,6 @@
 import glob
 import http.server
+import logging
 import socketserver
 import urllib.parse
 import json
@@ -11,6 +12,8 @@ import socket
 from collections.abc import Mapping
 from datetime import datetime, date
 from pathlib import Path
+
+logger = logging.getLogger(__name__)
 
 # Construction-only engine registry lock (Opus C2: guards engine creation ONLY, never resolve calls)
 _ENGINE_CACHE_LOCK = threading.Lock()
@@ -75,8 +78,8 @@ def watch_frontend_files():
                     if filepath not in mtimes or mtimes[filepath] != m:
                         mtimes[filepath] = m
                         changed = True
-                except Exception:
-                    pass
+                except OSError as exc:
+                    logger.debug("watch stat skipped for %s: %s", filepath, exc)
         if changed:
             print("[Server Watcher] Frontend file changed. Triggering live-reload...")
             reload_event.set()
@@ -717,7 +720,8 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
         if parish_profile_json:
             try:
                 parish_profile = json.loads(parish_profile_json)
-            except Exception:
+            except (json.JSONDecodeError, TypeError, ValueError) as exc:
+                logger.warning("Failed to parse parish_profile JSON: %s", exc)
                 parish_profile = None
 
         digest_mode = query.get("digest_mode", ["full"])[0]
@@ -736,8 +740,8 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
                 parts = temple_feast.split("-")
                 if len(parts) == 2:
                     temple_feast_date = (int(parts[0]), int(parts[1]))
-            except ValueError:
-                pass
+            except ValueError as exc:
+                logger.debug("Invalid temple_feast %r: %s", temple_feast, exc)
 
         if parish_profile and isinstance(parish_profile, dict):
             t_info = parish_profile.get("temple", {})
@@ -748,8 +752,8 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
             if t_info.get("feast_month") and t_info.get("feast_day"):
                 try:
                     temple_feast_date = (int(t_info["feast_month"]), int(t_info["feast_day"]))
-                except (ValueError, TypeError):
-                    pass
+                except (ValueError, TypeError) as exc:
+                    logger.debug("Invalid preset temple date: %s", exc)
 
         try:
             # Construction-only locked cached engine lookup; zero per-request monkey-patching or post-init mutation.
@@ -919,8 +923,8 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
                 parts = temple_feast.split("-")
                 if len(parts) == 2:
                     temple_feast_date = (int(parts[0]), int(parts[1]))
-            except ValueError:
-                pass
+            except ValueError as exc:
+                logger.debug("Invalid roadmap temple_feast %r: %s", temple_feast, exc)
 
         # Resolve days dynamically using a single RuthenianEngine instance
         timeline_days = []
@@ -1113,8 +1117,8 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
                 else:
                     self.wfile.write(b": ping\n\n")
                     self.wfile.flush()
-        except (socket.error, ConnectionResetError, BrokenPipeError):
-            pass
+        except (BrokenPipeError, ConnectionResetError, OSError) as exc:
+            logger.debug("SSE client disconnected: %s", exc)
         except Exception as e:
             print(f"Error in live-reload SSE: {e}")
 
@@ -1178,6 +1182,7 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
                             ],
                         }
                 except Exception as e:
+                    logger.warning("Failed to read book summary %s: %s", fname, e, exc_info=True)
                     summaries[key] = {"filename": fname, "error": str(e)}
         self.send_json_response(summaries)
 

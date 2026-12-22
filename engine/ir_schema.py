@@ -1074,7 +1074,10 @@ def build_resolved_day_ast(
         f_desc = fasting.get("note") or fasting.get("description") or fasting.get("rule") or ""
         fasting_summary = f"{f_title}: {f_desc}" if f_title and f_desc else str(f_title or f_desc)
 
-    unresolved_refs = list(getattr(engine, "_last_unresolved_refs", []) or [])
+    unresolved_refs = (
+        list(getattr(engine, "_last_unresolved_refs", []) or [])
+        + list(getattr(engine, "_last_runtime_errors", []) or [])
+    )
 
     return {
         "schema_version": RESOLVED_DAY_AST_VERSION,
