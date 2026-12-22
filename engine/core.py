@@ -332,12 +332,16 @@ class EngineCore:
         st_sergius_propers_db = {}
         sheptytsky_ordinaries_db = {}
         sheptytsky_propers_db = {}
+        lviv_db = {}
+        lviv_ordinaries_db = {}
+        lviv_propers_db = {}
         text_db = {}
         recension_book_shards = {
             "royal_doors": {},
             "stamford_2014": {},
             "st_sergius": {},
             "sheptytsky_2021": {},
+            "lviv": {},
         }
         # Temporarily bind recension_book_shards so _load_recension_book_shards populates the fresh dict
         self.recension_book_shards = recension_book_shards
@@ -417,6 +421,23 @@ class EngineCore:
             )
         sheptytsky_2021_db = dict(sheptytsky_printed_db)
         lviv_2010_uk_db = {k[:-3]: v for k, v in pure_typikon_db.items() if k.endswith("_uk")}
+        for lv_dir in (
+            "Data/Service Books/Recensions/Lviv/JSON/assets",
+            "Data/Service Books/Recensions/Lviv 2010/JSON/assets",
+        ):
+            self._load_recension_book_shards(
+                lv_dir,
+                combined_db=lviv_db,
+                ordinaries_db=lviv_ordinaries_db,
+                propers_db=lviv_propers_db,
+                recension_key="lviv",
+            )
+        lviv_witness_key_map_raw = self._load_json("json_db/lviv/lviv_witness_key_map.json") or {}
+        lviv_witness_key_map = (
+            lviv_witness_key_map_raw.get("mappings", lviv_witness_key_map_raw)
+            if isinstance(lviv_witness_key_map_raw, Mapping)
+            else {}
+        )
         stamford_printed_db = {}
         royal_doors_web_db = {k[:-3]: v for k, v in propers_web_db.items() if k.endswith("_en")}
         stamford_web_2026_db = {k[:-3]: v for k, v in propers_web_db.items() if k.endswith("_uk")}
@@ -478,6 +499,10 @@ class EngineCore:
             "propers_web_db": propers_web_db,
             "royal_doors_drift_db": royal_doors_drift_db,
             "lviv_2010_uk_db": lviv_2010_uk_db,
+            "lviv_db": lviv_db,
+            "lviv_ordinaries_db": lviv_ordinaries_db,
+            "lviv_propers_db": lviv_propers_db,
+            "lviv_witness_key_map": lviv_witness_key_map,
             "stamford_printed_db": stamford_printed_db,
             "royal_doors_web_db": royal_doors_web_db,
             "stamford_web_2026_db": stamford_web_2026_db,

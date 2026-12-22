@@ -3,6 +3,7 @@ Ruthenian Engine - TextDBMixin
 Extracted from ruthenian_engine.py during Phase 1 modularization.
 """
 
+from collections import OrderedDict
 from collections.abc import Mapping
 import copy
 from datetime import date, timedelta
@@ -10,8 +11,118 @@ import json
 import logging
 import os
 import re
+import sqlite3
 
 logger = logging.getLogger(__name__)
+
+_LEAN_SQLITE_CONNS: dict[str, sqlite3.Connection] = {}
+_LEAN_BYTE_INDEX_CACHE: dict[tuple[str, float], tuple[dict[str, tuple[int, int]], dict[str, tuple[str, int, int]]]] = {}
+_LEAN_CORPUS_ENTRY_CACHE: "OrderedDict[tuple[str, str], dict]" = OrderedDict()
+_MAX_LEAN_CORPUS_CACHE = 2048
+
+
+def _normalize_atomic_corpus_entry(sid: str, entry: Mapping) -> dict:
+    """Normalize a raw Shared_Lexicon master_liturgical_corpus entry into TextDBMixin record shape."""
+    resolved_sid = str(entry.get("structural_id") or sid)
+    canon = entry.get("canonical_text") or {}
+    rationale = entry.get("adjudication_rationale") or {}
+    text_val = canon.get("text") if canon.get("text") is not None else (canon.get("gap_marker") or "")
+    return {
+        "id": resolved_sid,
+        "structural_id": resolved_sid,
+        "content": text_val,
+        "slavonic_incipit": entry.get("slavonic_incipit"),
+        "greek_incipit": entry.get("greek_incipit"),
+        "codex_domain": entry.get("codex_domain"),
+        "corpus_division": entry.get("corpus_division"),
+        "tone": entry.get("tone"),
+        "gap_marker": canon.get("gap_marker"),
+        "provenance": canon.get("provenance"),
+        "recension_witnesses": entry.get("recension_witnesses") or entry.get("english_reception_witnesses") or {},
+        "historical_source_witnesses": entry.get("historical_source_witnesses") or {},
+        "podoben_id": rationale.get("podoben_id"),
+        "parent_heirmos_id": rationale.get("parent_heirmos_id"),
+        "canonical_slot_id": rationale.get("canonical_slot_id"),
+        "attesting_codex_ids": rationale.get("attesting_codex_ids") or [],
+        "slavonic_witnesses_stacked": rationale.get("slavonic_witnesses_stacked") or {},
+        "source": f"Shared Atomic Corpus ({entry.get('corpus_division', 'MASTER')})",
+    }
+
+
+def _source_matches_recension(provenance, target_rec: str) -> bool:
+    """Return True iff provenance source_file verifiably belongs to target_rec (never disguising Stamford)."""
+    if isinstance(provenance, Mapping):
+        sf = str(provenance.get("source_file") or provenance.get("source") or "").lower()
+    else:
+        sf = str(provenance or "").lower()
+    if not sf:
+        return False
+    norm = (target_rec or "").lower()
+    if norm == "royal_doors":
+        return ("royal doors" in sf or "royaldoors" in sf) and "stamford" not in sf
+    if norm == "lviv":
+        return any(tok in sf for tok in ("lviv", "dolnytsky", "galician")) and "stamford" not in sf
+    if norm in ("sheptytsky_2021", "sheptytsky", "sheptytsky_printed"):
+        return "sheptytsky" in sf and "stamford" not in sf
+    if norm in ("stamford_2014", "stamford"):
+        return "stamford" in sf
+    return False
+
+
+import threading
+
+_LEAN_SQLITE_LOCAL = threading.local()
+_LEAN_CACHE_LOCK = threading.Lock()
+
+
+def _get_lean_sqlite_conn(db_path: str):
+    if not os.path.exists(db_path):
+        return None
+    conns = getattr(_LEAN_SQLITE_LOCAL, "conns", None)
+    if conns is None:
+        conns = {}
+        _LEAN_SQLITE_LOCAL.conns = conns
+    conn = conns.get(db_path)
+    if conn is not None:
+        return conn
+    try:
+        conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+        conns[db_path] = conn
+        return conn
+    except sqlite3.Error as exc:
+        logger.warning("Lean atomic corpus SQLite open failed for %s: %s", db_path, exc)
+        return None
+
+
+def _get_lean_byte_index(idx_path: str):
+    if not os.path.exists(idx_path):
+        return None
+    try:
+        mtime = os.stat(idx_path).st_mtime
+        cache_key = (idx_path, mtime)
+        with _LEAN_CACHE_LOCK:
+            cached = _LEAN_BYTE_INDEX_CACHE.get(cache_key)
+            if cached is not None:
+                return cached
+        with open(idx_path, "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+        dots = data.get("dots") or {}
+        sid_to_loc: dict[str, tuple[int, int]] = {}
+        dot_to_loc: dict[str, tuple[str, int, int]] = {}
+        for dot_k, meta in dots.items():
+            if isinstance(meta, list) and len(meta) >= 3:
+                sid, off, length = meta[0], int(meta[1]), int(meta[2])
+                loc = (off, length)
+                dot_to_loc[dot_k] = (str(sid or dot_k), off, length)
+                if sid:
+                    sid_to_loc[sid] = loc
+        with _LEAN_CACHE_LOCK:
+            _LEAN_BYTE_INDEX_CACHE.clear()
+            _LEAN_BYTE_INDEX_CACHE[cache_key] = (sid_to_loc, dot_to_loc)
+            return _LEAN_BYTE_INDEX_CACHE[cache_key]
+    except (OSError, ValueError, TypeError, json.JSONDecodeError) as exc:
+        logger.warning("Lean atomic corpus byte index load failed for %s: %s", idx_path, exc)
+        return None
 
 from engine.immutable_store import EMPTY_MAPPING, freeze_top_level, get_corpus_store
 
@@ -2142,11 +2253,111 @@ class TextDBMixin:
             return "ordinaries"
         return "propers"
 
-    def _resolve_from_atomic_corpus(self, text_id: str, target_rec: str):
+    def _query_atomic_corpus_lean_slot(self, text_id: str, canon_id: str):
+        """
+        Lazy O(1) lean-mode witness read-through combining read-only SQLite `hub_slot_aliases`
+        (`witness_coordinate_cube.sqlite`) + `master_dot_byte_index.json` `f.seek()` into
+        `master_liturgical_corpus.json` (<15 MB RAM, graceful no-op if absent).
+        """
+        base_dir = getattr(self, "base_dir", "")
+        if not base_dir:
+            return None
+        sl_dir = os.path.abspath(os.path.join(base_dir, "..", "Shared_Lexicon", "atomic_corpus"))
+        db_path = os.path.join(sl_dir, "witness_coordinate_cube.sqlite")
+        idx_path = os.path.join(sl_dir, "master_dot_byte_index.json")
+        corpus_path = os.path.join(sl_dir, "master_liturgical_corpus.json")
+        if not (os.path.exists(idx_path) and os.path.exists(corpus_path)):
+            return None
+
+        idx_pair = _get_lean_byte_index(idx_path)
+        if not idx_pair:
+            return None
+        sid_to_loc, dot_to_loc = idx_pair
+
+        tid_str = str(text_id or "").strip()
+        cand_keys = [k for k in (tid_str, canon_id, tid_str.lower()) if k]
+        sid = None
+        loc = None
+
+        # 1. Direct SID or dot-key match in byte index
+        for ck in cand_keys:
+            if ck in sid_to_loc:
+                sid = ck
+                loc = sid_to_loc[ck]
+                break
+            if ck in dot_to_loc:
+                dot_sid, dot_off, dot_len = dot_to_loc[ck]
+                sid = dot_sid
+                loc = (dot_off, dot_len)
+                break
+
+        # 2. O(1) SQLite hub_slot_aliases lookup
+        if not loc:
+            conn = _get_lean_sqlite_conn(db_path)
+            if conn is not None:
+                try:
+                    cur = conn.cursor()
+                    for ck in cand_keys:
+                        row = cur.execute(
+                            "SELECT canonical_slot_id FROM hub_slot_aliases WHERE alias_key = ? LIMIT 1",
+                            (ck,),
+                        ).fetchone()
+                        if row and row[0]:
+                            cand_sid = str(row[0])
+                            if (
+                                ".vespers." in ck
+                                and "little_vespers" not in ck
+                                and any(b in cand_sid for b in ("-LITTLE_VESPERS-", "-LITURGY-", "-MATINS-"))
+                            ):
+                                continue
+                            if ".matins." in ck and any(
+                                b in cand_sid for b in ("-LITTLE_VESPERS-", "-VESPERS-", "-LITURGY-")
+                            ):
+                                continue
+                            if cand_sid in sid_to_loc:
+                                sid = cand_sid
+                                loc = sid_to_loc[cand_sid]
+                                break
+                except sqlite3.Error as exc:
+                    logger.warning("Lean atomic corpus SQLite query failed for %s: %s", tid_str, exc)
+
+        if not (sid and loc):
+            return None
+
+        cache_key = (corpus_path, sid)
+        with _LEAN_CACHE_LOCK:
+            cached = _LEAN_CORPUS_ENTRY_CACHE.get(cache_key)
+            if cached is not None:
+                _LEAN_CORPUS_ENTRY_CACHE.move_to_end(cache_key)
+                return cached
+
+        off, length = loc
+        try:
+            with open(corpus_path, "rb") as fh:
+                fh.seek(off)
+                raw_bytes = fh.read(length)
+            raw_entry = json.loads(raw_bytes.decode("utf-8"))
+            if not isinstance(raw_entry, Mapping):
+                return None
+            record = _normalize_atomic_corpus_entry(sid, raw_entry)
+            with _LEAN_CACHE_LOCK:
+                _LEAN_CORPUS_ENTRY_CACHE[cache_key] = record
+                if len(_LEAN_CORPUS_ENTRY_CACHE) > _MAX_LEAN_CORPUS_CACHE:
+                    _LEAN_CORPUS_ENTRY_CACHE.popitem(last=False)
+            return record
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+            logger.warning("Lean atomic corpus byte seek failed for %s (%s): %s", sid, corpus_path, exc)
+            return None
+
+    def _resolve_from_atomic_corpus(self, text_id: str, target_rec: str, strict_mode: bool = False):
         """
         Resolves a differentiated recension witness from the 5-Shard Shared Atomic Corpus
-        (`self.atomic_corpus_db`) if present and non-stubbed for `target_rec`, or from the
-        41-Monument Universal Atomic Corpus when `text_id` is a monument `corpus_id`.
+        (`self.atomic_corpus_db` or lazy O(1) lean-mode SQLite + byte-offset read-through)
+        if present and non-stubbed for `target_rec`, or from the 41-Monument Universal
+        Atomic Corpus when `text_id` is a monument `corpus_id`.
+
+        Enforces strict recension-witness / provenance verification so Stamford canonical
+        text is NEVER disguised as `royal_doors`, `lviv`, or `sheptytsky_2021`.
         """
         tid_str = str(text_id or "").strip()
         if (
@@ -2177,59 +2388,151 @@ class TextDBMixin:
                     "provenance": mon_unit.get("provenance"),
                     "source": f"Monument Atomic Corpus ({mon_unit.get('monument_id')})",
                     "recension_resolved": mon_unit.get("monument_id") or "atomic_corpus",
+                    "slot_provenance": "HISTORICAL_WITNESS",
                 }
-        if not hasattr(self, "atomic_corpus_db") or not self.atomic_corpus_db:
-            return None
         canon_id = LEGACY_KEY_ALIASES.get(text_id, EXTENDED_KEY_ALIASES.get(text_id, text_id))
         sid = None
         is_direct_sid = False
-        if text_id in self.atomic_corpus_db:
-            sid = text_id
-            is_direct_sid = True
-        elif canon_id in self.atomic_corpus_db:
-            sid = canon_id
-            is_direct_sid = True
-        elif hasattr(self, "atomic_corpus_aliases"):
-            sid = self.atomic_corpus_aliases.get(text_id) or self.atomic_corpus_aliases.get(canon_id)
-        if not sid:
-            backbone_aliases = self._ensure_backbone_alias_map()
-            for cand_k in (text_id, tid_str.lower(), canon_id):
-                cand_bb = backbone_aliases.get(cand_k)
-                if cand_bb and not (
-                    ".vespers." in cand_k
-                    and "little_vespers" not in cand_k
-                    and any(b in cand_bb for b in ("-LITTLE_VESPERS-", "-LITURGY-", "-MATINS-"))
-                ):
-                    sid = cand_bb
-                    break
-        if not sid:
-            return None
-        entry_rec = self.atomic_corpus_db.get(sid)
+        entry_rec = None
+        if hasattr(self, "atomic_corpus_db") and self.atomic_corpus_db:
+            if text_id in self.atomic_corpus_db:
+                sid = text_id
+                is_direct_sid = True
+            elif canon_id in self.atomic_corpus_db:
+                sid = canon_id
+                is_direct_sid = True
+            elif hasattr(self, "atomic_corpus_aliases"):
+                sid = self.atomic_corpus_aliases.get(text_id) or self.atomic_corpus_aliases.get(canon_id)
+            if not sid:
+                backbone_aliases = self._ensure_backbone_alias_map()
+                for cand_k in (text_id, tid_str.lower(), canon_id):
+                    cand_bb = backbone_aliases.get(cand_k)
+                    if cand_bb and not (
+                        ".vespers." in cand_k
+                        and "little_vespers" not in cand_k
+                        and any(b in cand_bb for b in ("-LITTLE_VESPERS-", "-LITURGY-", "-MATINS-"))
+                    ):
+                        sid = cand_bb
+                        break
+            if sid:
+                entry_rec = self.atomic_corpus_db.get(sid)
+        if not entry_rec:
+            entry_rec = self._query_atomic_corpus_lean_slot(text_id, canon_id)
+            if entry_rec:
+                sid = entry_rec.get("structural_id") or tid_str
+                is_direct_sid = (tid_str == sid) or (canon_id == sid)
         if not entry_rec:
             return None
 
         witnesses = entry_rec.get("recension_witnesses") or {}
+        hist_witnesses = entry_rec.get("historical_source_witnesses") or {}
+        provenance = entry_rec.get("provenance")
         norm_rec = (target_rec or "royal_doors").lower()
         is_explicit_hub_alias = (text_id in ATOMIC_CORPUS_HUB_ALIASES) or (canon_id in ATOMIC_CORPUS_HUB_ALIASES)
 
-        if is_direct_sid or entry_rec.get("gap_marker") or norm_rec in ("royal_doors", "lviv", "atomic_corpus"):
+        # Direct atomic_corpus lookup or explicit gap_marker
+        if norm_rec == "atomic_corpus" or entry_rec.get("gap_marker"):
             raw_text = entry_rec.get("content")
             if raw_text and (entry_rec.get("gap_marker") or not self._is_stub_record(raw_text)):
                 out = copy.deepcopy(entry_rec)
                 out["id"] = text_id
                 out["content"] = raw_text
-                out["recension_resolved"] = "royal_doors" if norm_rec not in ("lviv", "stamford_2014", "stamford") else ("lviv" if norm_rec == "lviv" else "stamford_2014")
+                out["recension_resolved"] = "atomic_corpus" if norm_rec == "atomic_corpus" else norm_rec
+                out["slot_provenance"] = "TYPED_CORPUS_GAP" if entry_rec.get("gap_marker") else "NATIVE_RECENSION"
                 return out
             return None
 
+        if norm_rec == "royal_doors":
+            w_obj = witnesses.get("royal_doors")
+            if isinstance(w_obj, Mapping) and w_obj.get("text") and not self._is_stub_record(w_obj.get("text")):
+                out = copy.deepcopy(entry_rec)
+                out["id"] = text_id
+                out["content"] = w_obj["text"]
+                w_src = w_obj.get("source") or "Royal Doors"
+                out["source"] = w_src if "Shared Atomic Corpus" in w_src else f"{w_src} (Shared Atomic Corpus)"
+                out["recension_resolved"] = "royal_doors"
+                out["slot_provenance"] = "NATIVE_RECENSION"
+                out["is_fallback"] = False
+                return out
+            if _source_matches_recension(provenance, "royal_doors"):
+                raw_text = entry_rec.get("content")
+                if raw_text and not self._is_stub_record(raw_text):
+                    out = copy.deepcopy(entry_rec)
+                    out["id"] = text_id
+                    out["content"] = raw_text
+                    out["recension_resolved"] = "royal_doors"
+                    out["slot_provenance"] = "NATIVE_RECENSION"
+                    out["is_fallback"] = False
+                    return out
+            if not strict_mode and (is_direct_sid or is_valid_v11_dot(tid_str)[0]):
+                raw_text = entry_rec.get("content")
+                if raw_text and not self._is_stub_record(raw_text):
+                    out = copy.deepcopy(entry_rec)
+                    out["id"] = text_id
+                    out["content"] = raw_text
+                    is_st = _source_matches_recension(provenance, "stamford_2014")
+                    fb_rec = "stamford_2014" if is_st else "atomic_corpus"
+                    fb_label = "Stamford 2014" if is_st else "Shared Atomic Corpus"
+                    out["requested_recension"] = "royal_doors"
+                    out["recension_resolved"] = fb_rec
+                    out["slot_provenance"] = "FALLBACK_RECENSION"
+                    out["is_fallback"] = True
+                    out["provenance_pill"] = f"[Fallback: {fb_label}]"
+                    return out
+            return None
+
+        if norm_rec == "lviv":
+            for w_key in ("galician_synodal_critical", "lviv_2010", "lviv"):
+                w_obj = witnesses.get(w_key)
+                if isinstance(w_obj, Mapping) and w_obj.get("text") and not self._is_stub_record(w_obj.get("text")):
+                    out = copy.deepcopy(entry_rec)
+                    out["id"] = text_id
+                    out["content"] = w_obj["text"]
+                    w_src = w_obj.get("source") or "Galician Synodal Critical (Lviv)"
+                    out["source"] = w_src if "Shared Atomic Corpus" in w_src else f"{w_src} (Shared Atomic Corpus)"
+                    out["recension_resolved"] = "lviv"
+                    out["slot_provenance"] = "NATIVE_RECENSION"
+                    out["is_fallback"] = False
+                    return out
+            if _source_matches_recension(provenance, "lviv"):
+                raw_text = entry_rec.get("content")
+                if raw_text and not self._is_stub_record(raw_text):
+                    out = copy.deepcopy(entry_rec)
+                    out["id"] = text_id
+                    out["content"] = raw_text
+                    out["recension_resolved"] = "lviv"
+                    out["slot_provenance"] = "NATIVE_RECENSION"
+                    out["is_fallback"] = False
+                    return out
+            if not strict_mode:
+                for hw_key, badge_label in (
+                    ("1617_kyiv_kopystensky_horologion", "1617 Kyiv Horologion"),
+                    ("1491_krakow_fiol_horologion", "1491 Fiol Horologion"),
+                    ("kyivan_prenikonian_critical", "Kyivan Pre-Nikonian"),
+                ):
+                    hw_obj = witnesses.get(hw_key) or hist_witnesses.get(hw_key)
+                    if isinstance(hw_obj, Mapping) and hw_obj.get("text") and not self._is_stub_record(hw_obj.get("text")):
+                        out = copy.deepcopy(entry_rec)
+                        out["id"] = text_id
+                        out["content"] = hw_obj["text"]
+                        out["source"] = hw_obj.get("source") or f"{badge_label} (Shared Atomic Corpus)"
+                        out["recension_resolved"] = "lviv"
+                        out["is_fallback"] = False
+                        out["slot_provenance"] = "HISTORICAL_WITNESS"
+                        out["provenance_pill"] = f"[Witness: {badge_label}]"
+                        return out
+            return None
+
         if norm_rec in ("stamford_2014", "stamford"):
-            if is_explicit_hub_alias:
+            if is_explicit_hub_alias or _source_matches_recension(provenance, "stamford_2014"):
                 raw_text = entry_rec.get("content")
                 if raw_text and not self._is_stub_record(raw_text):
                     out = copy.deepcopy(entry_rec)
                     out["id"] = text_id
                     out["content"] = raw_text
                     out["recension_resolved"] = "stamford_2014"
+                    out["slot_provenance"] = "NATIVE_RECENSION"
+                    out["is_fallback"] = False
                     return out
             for w_key in ("stamford_2014", "stamford_or_1988_source"):
                 w_obj = witnesses.get(w_key)
@@ -2240,6 +2543,8 @@ class TextDBMixin:
                     w_src = w_obj.get("source") or "Stamford 2014"
                     out["source"] = w_src if "Shared Atomic Corpus" in w_src else f"{w_src} (Shared Atomic Corpus)"
                     out["recension_resolved"] = "stamford_2014"
+                    out["slot_provenance"] = "NATIVE_RECENSION"
+                    out["is_fallback"] = False
                     return out
             return None
 
@@ -2252,6 +2557,8 @@ class TextDBMixin:
                 w_src = w_obj.get("source") or "St. Sergius"
                 out["source"] = w_src if "Shared Atomic Corpus" in w_src else f"{w_src} (Shared Atomic Corpus)"
                 out["recension_resolved"] = "st_sergius"
+                out["slot_provenance"] = "NATIVE_RECENSION"
+                out["is_fallback"] = False
                 return out
             return None
 
@@ -2263,7 +2570,19 @@ class TextDBMixin:
                 out["content"] = w_obj["text"]
                 out["source"] = w_obj.get("source") or "Sheptytsky Institute Academic Translation"
                 out["recension_resolved"] = "sheptytsky_2021"
+                out["slot_provenance"] = "NATIVE_RECENSION"
+                out["is_fallback"] = False
                 return out
+            if _source_matches_recension(provenance, "sheptytsky_2021"):
+                raw_text = entry_rec.get("content")
+                if raw_text and not self._is_stub_record(raw_text):
+                    out = copy.deepcopy(entry_rec)
+                    out["id"] = text_id
+                    out["content"] = raw_text
+                    out["recension_resolved"] = "sheptytsky_2021"
+                    out["slot_provenance"] = "NATIVE_RECENSION"
+                    out["is_fallback"] = False
+                    return out
             return None
 
         return None
@@ -2856,7 +3175,7 @@ class TextDBMixin:
                 rd_direct = (db_get(self.royal_doors_db, candidate_key) if hasattr(self, "royal_doors_db") else None) or (db_get(rd_domain_db, candidate_key) if rd_domain_db else None)
                 if rd_direct and not self._is_stub_record(rd_direct) and not is_hub_alias:
                     return copy.deepcopy(rd_direct)
-                atom_res = self._resolve_from_atomic_corpus(candidate_key, "royal_doors")
+                atom_res = self._resolve_from_atomic_corpus(candidate_key, "royal_doors", strict_mode=strict_mode)
                 if atom_res:
                     return atom_res
                 if rd_direct and not self._is_unpopulated_gap(rd_direct):
@@ -2882,7 +3201,7 @@ class TextDBMixin:
                 st_direct = (db_get(self.stamford_db, candidate_key) if hasattr(self, "stamford_db") else None) or (db_get(st_domain_db, candidate_key) if st_domain_db else None)
                 if st_direct and not self._is_stub_record(st_direct) and not is_hub_alias:
                     return copy.deepcopy(st_direct)
-                atom_res = self._resolve_from_atomic_corpus(candidate_key, "stamford_2014")
+                atom_res = self._resolve_from_atomic_corpus(candidate_key, "stamford_2014", strict_mode=strict_mode)
                 if atom_res:
                     return atom_res
                 if st_direct and not self._is_unpopulated_gap(st_direct):
@@ -2914,7 +3233,7 @@ class TextDBMixin:
                     direct_dom = db_get(ss_domain_db, candidate_key)
                     if direct_dom and not self._is_unpopulated_gap(direct_dom):
                         return copy.deepcopy(direct_dom)
-                atom_res = self._resolve_from_atomic_corpus(candidate_key, "st_sergius")
+                atom_res = self._resolve_from_atomic_corpus(candidate_key, "st_sergius", strict_mode=strict_mode)
                 if atom_res:
                     return atom_res
                 if hasattr(self, "st_sergius_db") and self.st_sergius_db:
@@ -2933,21 +3252,33 @@ class TextDBMixin:
                     direct_sh = db_get(sh_domain_db, candidate_key)
                     if direct_sh and not self._is_unpopulated_gap(direct_sh):
                         return copy.deepcopy(direct_sh)
-                atom_res = self._resolve_from_atomic_corpus(candidate_key, "sheptytsky_2021")
+                atom_res = self._resolve_from_atomic_corpus(candidate_key, "sheptytsky_2021", strict_mode=strict_mode)
                 if atom_res:
                     return atom_res
                 if hasattr(self, "sheptytsky_printed_db") and self.sheptytsky_printed_db and language == "en":
                     sh_res = db_get(self.sheptytsky_printed_db, candidate_key)
                     if sh_res and not self._is_unpopulated_gap(sh_res):
                         return copy.deepcopy(sh_res)
+                    months_map = {
+                        "jan": "01", "feb": "02", "mar": "03", "apr": "04",
+                        "may": "05", "jun": "06", "jul": "07", "aug": "08",
+                        "sep": "09", "oct": "10", "nov": "11", "dec": "12",
+                    }
                     m_men = re.match(r"^menaion\.(\d{2})_?(\d{2})\.(?:.*?\.)?([a-z0-9_]+)$", candidate_key)
+                    m_mon = re.match(r"^menaion\.([a-z]{3})_(\d{2})\.(?:.*?\.)?([a-z0-9_]+)$", candidate_key) if not m_men else None
+                    mm = dd = elem = None
                     if m_men:
                         mm, dd, elem = m_men.groups()
+                    elif m_mon and m_mon.group(1) in months_map:
+                        mm, dd, elem = months_map[m_mon.group(1)], m_mon.group(2), m_mon.group(3)
+                    if mm and dd and elem:
                         for sh_k in (
                             f"menaion.{mm}{dd}.liturgy.{elem}",
                             f"menaion.{mm}{dd}.vespers.{elem}",
                             f"menaion.{mm}{dd}.matins.{elem}",
                             f"menaion.{mm}{dd}.{elem}",
+                            f"menaion.{mm}_{dd}.liturgy.{elem}",
+                            f"menaion.{mm}_{dd}.{elem}",
                         ):
                             sh_res = db_get(self.sheptytsky_printed_db, sh_k)
                             if sh_res and not self._is_unpopulated_gap(sh_res):
@@ -2955,13 +3286,46 @@ class TextDBMixin:
                 return None
 
             if target_rec in ("lviv", "atomic_corpus"):
+                if target_rec == "lviv":
+                    if language == "uk" and hasattr(self, "lviv_2010_uk_db") and self.lviv_2010_uk_db:
+                        uk_res = db_get(self.lviv_2010_uk_db, candidate_key)
+                        if uk_res and not self._is_unpopulated_gap(uk_res):
+                            return copy.deepcopy(uk_res)
+                        m_uk = re.match(r"^menaion\.(\d{2})_?(\d{2})\.(?:.*?\.)?([a-z0-9_]+)$", candidate_key)
+                        if m_uk:
+                            mm, dd, elem = m_uk.groups()
+                            for uk_k in (
+                                f"menaion.{mm}{dd}.liturgy.{elem}",
+                                f"menaion.{mm}{dd}.vespers.{elem}",
+                                f"menaion.{mm}{dd}.matins.{elem}",
+                                f"menaion.{mm}{dd}.{elem}",
+                            ):
+                                uk_res = db_get(self.lviv_2010_uk_db, uk_k)
+                                if uk_res and not self._is_unpopulated_gap(uk_res):
+                                    return copy.deepcopy(uk_res)
+                    lv_domain_db = getattr(self, f"lviv_{domain}_db", None)
+                    if lv_domain_db:
+                        lv_res = db_get(lv_domain_db, candidate_key)
+                        if lv_res and not self._is_unpopulated_gap(lv_res):
+                            return copy.deepcopy(lv_res)
+                    if hasattr(self, "lviv_db") and self.lviv_db:
+                        lv_res = db_get(self.lviv_db, candidate_key)
+                        if lv_res and not self._is_unpopulated_gap(lv_res):
+                            return copy.deepcopy(lv_res)
+                    lv_map = getattr(self, "lviv_witness_key_map", None) or {}
+                    mapped_sid = lv_map.get(candidate_key)
+                    if mapped_sid:
+                        atom_mapped = self._resolve_from_atomic_corpus(mapped_sid, "lviv", strict_mode=strict_mode)
+                        if atom_mapped:
+                            atom_mapped["id"] = candidate_key
+                            return atom_mapped
+                atom_res = self._resolve_from_atomic_corpus(candidate_key, target_rec, strict_mode=strict_mode)
+                if atom_res:
+                    return atom_res
                 if hasattr(self, "text_db") and self.text_db:
                     t_res = db_get(self.text_db, candidate_key)
                     if t_res and not self._is_unpopulated_gap(t_res):
                         return copy.deepcopy(t_res)
-                atom_res = self._resolve_from_atomic_corpus(candidate_key, target_rec)
-                if atom_res:
-                    return atom_res
                 return None
 
             # Generic custom `<target_rec>_db` attribute lookup
@@ -3136,21 +3500,22 @@ class TextDBMixin:
             elif isinstance(item, Mapping) and not item.get("id") and not item.get("is_missing"):
                 item["id"] = resolved_lookup_key or text_id
             
-            # Attach fallback provenance pill when resolved from a fallback recension
+            # Attach fallback provenance pill whenever resolved from a different recension (zero silent fallbacks)
             if (
                 resolved_recension
                 and active_rec
                 and resolved_recension != active_rec
-                and active_rec not in ("lviv", "royal_doors_web", "sheptytsky_printed", "stamford_printed", "stamford_web_2026")
             ):
                 fb_label = RECENSION_DISPLAY_LABELS.get(resolved_recension, resolved_recension.replace("_", " ").title())
                 item["is_fallback"] = True
                 item["requested_recension"] = active_rec
                 item["recension_resolved"] = resolved_recension
+                item["slot_provenance"] = "FALLBACK_RECENSION"
                 item["provenance_pill"] = f"[Fallback: {fb_label}]"
             elif resolved_recension:
                 item.setdefault("recension_resolved", resolved_recension)
                 item.setdefault("is_fallback", False)
+                item.setdefault("slot_provenance", "NATIVE_RECENSION")
 
             # 1.1 Content Processing
             if isinstance(item, Mapping) and "content" in item:
@@ -3225,6 +3590,9 @@ class TextDBMixin:
                         cat_label = st_class.replace("_", " ").title()
                         rendered_item["_source"] = f"General Menaion ({st_class})"
                         rendered_item["is_fallback"] = True
+                        rendered_item["requested_recension"] = active_rec
+                        rendered_item["recension_resolved"] = "general_menaion"
+                        rendered_item["slot_provenance"] = "FALLBACK_RECENSION"
                         rendered_item["provenance_pill"] = f"[General Menaion: {cat_label}]"
                         return _attach_opt_in_witness_summary(rendered_item)
 

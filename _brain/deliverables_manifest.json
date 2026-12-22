@@ -3,7 +3,7 @@
   "project_name": "Typikon Coded",
   "spoke_uuid": "44e7dbeb",
   "role": "Stage 4 Central Liturgical Logic Hub & Cross-Spoke Event Bus",
-  "updated_at": "2026-12-22T01:11:42.054549+00:00",
+  "updated_at": "2026-12-22T01:31:16.311427+00:00",
   "canonical_deliverables": [
     {
       "id": "HUB-ENGINE-CORE",
@@ -14,7 +14,7 @@
     {
       "id": "HUB-TEXT-AND-WITNESS-RESOLVER",
       "path": "engine/text_db.py",
-      "sha256": "f40f45126d50ac3f341e048854a9283ac560713d9ad4ff9b45dbff4d4ed77848",
+      "sha256": "6aff9c77b1b85a51ef5172213c52d7be67e70936f7feeea852016b306b81f096",
       "description": "Stage 4 Hub Text & Witness-Stack Resolver connected to the 5-Shard Shared Atomic Corpus (83,026 verified entries), Two-Tier Backbone (83,593 canonical slots), Witness Coordinate Cube (48,227 Stage-1A chant units across 56 active / 89 registered codices, 14 Stage-1C runs, 23 Score Fact KB records), and 180 Tryzub Prong-1B sidecars"
     },
     {
@@ -44,13 +44,13 @@
     {
       "id": "HUB-CANTOR-DASHBOARD",
       "path": "Data/prototypes/cantor_dashboard/server.py",
-      "sha256": "fbc3a4135a0c31bf5c744a5e15916c8b1bffc5e6db15fd73d54a2ffbacb29bba",
+      "sha256": "b8547f817fb9ca35f64be12e709aff7862fe10e1310c54dd4a98b059f7634735",
       "description": "Interactive Cantor Dashboard & Liturgical Verification Server (including GET /api/ecosystem_bridge)"
     },
     {
       "id": "HUB-CHRONICLE",
       "path": "CHRONICLE.md",
-      "sha256": "6b1868e57ebd8b5434d3d6f5368fd5362d04758314fdd9f878c681bebdd266ce",
+      "sha256": "44eee34004d00063ad095f6b190500ba353cc6b15ec4610c0373b02f84486954",
       "description": "Root Milestone & Architectural Chronicle"
     },
     {

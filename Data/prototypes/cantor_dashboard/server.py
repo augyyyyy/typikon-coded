@@ -5,6 +5,7 @@ import socketserver
 import urllib.parse
 import json
 import os
+import re
 import sys
 import threading
 import time
@@ -499,6 +500,8 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
             self.api_musicology_catalogs(query)
         elif path == "/api/ecosystem_bridge":
             self.api_ecosystem_bridge(query)
+        elif path == "/api/recensions":
+            self.api_recensions()
         else:
             self.send_json_error("Endpoint not found", 404)
 
@@ -795,6 +798,7 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
             rubrics = engine.resolve_rubrics(context)
 
             booklet = engine.generate_full_booklet(context, rubrics, include_ceremonial=include_ceremonial)
+            provenance_summary = self._summarize_booklet_provenance(booklet)
             if booklet_only:
                 recension_meta = {
                     "version": engine.version,
@@ -806,6 +810,7 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
                     "split_recensions": bool(
                         ordinaries_recension and propers_recension and ordinaries_recension != propers_recension
                     ),
+                    "provenance_summary": provenance_summary,
                 }
                 self.send_json_response({
                     "booklet": booklet,
@@ -881,6 +886,7 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
                     "split_recensions": bool(
                         ordinaries_recension and propers_recension and ordinaries_recension != propers_recension
                     ),
+                    "provenance_summary": provenance_summary,
                 },
                 "seasonal_repertoire": seasonal_repertoire,
                 "rubrics": {
@@ -902,6 +908,87 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
                 "traceback": traceback.format_exc(),
             }
             self.send_json_response(response, 500)
+
+    @staticmethod
+    def _summarize_booklet_provenance(booklet_text):
+        """Summarize rendered fallback, historical witness, and typed gap provenance pills."""
+        text = str(booklet_text or "")
+        fallback_sources = {}
+        fallback_slots = 0
+        for m in re.finditer(r"\[(Fallback|General Menaion):\s*([^\]]+)\]", text):
+            label = f"{m.group(1)}: {m.group(2).strip()}"
+            fallback_sources[label] = fallback_sources.get(label, 0) + 1
+            fallback_slots += 1
+        witness_sources = {}
+        witness_slots = 0
+        for m in re.finditer(r"\[Witness:\s*([^\]]+)\]", text):
+            label = m.group(1).strip()
+            witness_sources[label] = witness_sources.get(label, 0) + 1
+            witness_slots += 1
+        gap_slots = len(re.findall(r"\[(?:TYPED_CORPUS_GAP|UNRESOLVED_CANONICAL_GAP):", text))
+        return {
+            "fallback_slots": fallback_slots,
+            "witness_slots": witness_slots,
+            "gap_slots": gap_slots,
+            "fallback_sources": fallback_sources,
+            "witness_sources": witness_sources,
+        }
+
+    def api_recensions(self):
+        """Return live recension hydration status, Royal Doors manifest coverage, and lean witness-cube availability."""
+        rd_manifest_path = os.path.join(
+            REPO_DIR, "Data", "Service Books", "Recensions", "Royal Doors", "JSON", "_asset_coverage_manifest.json"
+        )
+        rd_manifest = {}
+        if os.path.exists(rd_manifest_path):
+            try:
+                with open(rd_manifest_path, "r", encoding="utf-8") as fh:
+                    rd_manifest = json.load(fh)
+            except (OSError, json.JSONDecodeError) as exc:
+                logger.warning("Failed to read Royal Doors coverage manifest %s: %s", rd_manifest_path, exc)
+
+        sl_dir = os.path.abspath(os.path.join(REPO_DIR, "..", "Shared_Lexicon", "atomic_corpus"))
+        lean_ready = all(
+            os.path.exists(os.path.join(sl_dir, fname))
+            for fname in ("witness_coordinate_cube.sqlite", "master_dot_byte_index.json", "master_liturgical_corpus.json")
+        )
+        engine = self._get_or_create_cached_engine(
+            ("royal_doors", "", "", False, "gregorian", None, "typikon_2010", None, "", "saint", "", False),
+            lambda: RuthenianEngine(base_dir=REPO_DIR, version="royal_doors", load_atomic_corpus=False),
+        )
+        shards = getattr(engine, "recension_book_shards", {}) or {}
+        recensions_status = {
+            "royal_doors": {
+                "hydrated_keys": len(getattr(engine, "royal_doors_db", {}) or {}),
+                "book_shards": len(shards.get("royal_doors") or {}),
+                "documented_absent_assets": rd_manifest.get("documented_absent_assets", []),
+                "hydrated_asset_count": rd_manifest.get("hydrated_asset_count", 0),
+                "documented_absent_count": rd_manifest.get("documented_absent_count", 0),
+            },
+            "stamford_2014": {
+                "hydrated_keys": len(getattr(engine, "stamford_db", {}) or {}),
+                "book_shards": len(shards.get("stamford_2014") or {}),
+            },
+            "lviv": {
+                "uk_propers_keys": len(getattr(engine, "lviv_2010_uk_db", {}) or {}),
+                "hydrated_keys": len(getattr(engine, "lviv_db", {}) or {}),
+                "witness_pointer_keys": len(getattr(engine, "lviv_witness_key_map", {}) or {}),
+                "book_shards": len(shards.get("lviv") or {}),
+            },
+            "sheptytsky_2021": {
+                "hydrated_keys": len(getattr(engine, "sheptytsky_2021_db", {}) or {}),
+                "book_shards": len(shards.get("sheptytsky_2021") or {}),
+            },
+            "st_sergius": {
+                "hydrated_keys": len(getattr(engine, "st_sergius_db", {}) or {}),
+                "book_shards": len(shards.get("st_sergius") or {}),
+            },
+        }
+        self.send_json_response({
+            "zero_silent_fallback_enforced": True,
+            "lean_atomic_corpus_available": lean_ready,
+            "recensions": recensions_status,
+        })
 
     def api_roadmap(self, query):
         # Parse active parameters to resolve the feast timeline dynamically
