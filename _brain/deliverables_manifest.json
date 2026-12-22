@@ -3,7 +3,7 @@
   "project_name": "Typikon Coded",
   "spoke_uuid": "44e7dbeb",
   "role": "Stage 4 Central Liturgical Logic Hub & Cross-Spoke Event Bus",
-  "updated_at": "2026-12-22T13:45:00+00:00",
+  "updated_at": "2026-12-22T16:19:01.173191+00:00",
   "canonical_deliverables": [
     {
       "id": "HUB-ENGINE-CORE",
@@ -14,8 +14,8 @@
     {
       "id": "HUB-TEXT-AND-WITNESS-RESOLVER",
       "path": "engine/text_db.py",
-      "sha256": "1f1ace84b626d14343c34a5ad98daf2fefaaff566424f5eca67cb6f7cb2f28fa",
-      "description": "Stage 4 Hub Text & Witness-Stack Resolver connected to the 5-Shard Shared Atomic Corpus (83,026 verified entries), Two-Tier Backbone (83,593 canonical slots), Witness Coordinate Cube (48,227 Stage-1A chant units across 56 active / 89 registered codices, 14 Stage-1C runs, 23 Score Fact KB records), and 180 Tryzub Prong-1B sidecars"
+      "sha256": "4d825655c493782e87a932285d41384a89fe6587e9de6bbdf6a6762e1e92a5b0",
+      "description": "Stage 4 Hub Text & Witness-Stack Resolver connected to the 5-Shard Shared Atomic Corpus (83,898 verified entries), Two-Tier Backbone (84,739 canonical slots), Witness Coordinate Cube (52,081 Stage-1A chant units across 59 active / 89 registered codices, 14 Stage-1C runs, 23 Score Fact KB records), and 180 Tryzub Prong-1B sidecars"
     },
     {
       "id": "HUB-JSON-DB-SHARDS",
@@ -32,15 +32,14 @@
     {
       "id": "HUB-ECOSYSTEM-BRIDGE",
       "path": "Data/Inbox/ecosystem_hub_bridge/ecosystem_hub_spoke_bridge.json",
-      "sha256": "b5d932d0600dc00e818b27834380729e5d60e2e6dca266c22775a8219df2ff17",
+      "sha256": "6e8aad1325330110a8f0a77827bcc0c4ce5847b9e9e24c29bedd3eb6f2bf89ea",
       "description": "Schema v2.0 Cross-Spoke Provenance, Spoke Status, & Dispatch Queue Manifest (6 streams linking Chant Indexer, Translation, Kyivan Musicology, Festal Propers Comparisons, Cantor Work Orders, Shared_Lexicon, Chant Laboratory, and Liturgical Aggregator)"
     },
     {
       "id": "HUB-SPOKE-STATUS",
       "path": "Data/Inbox/spoke_status/typikon_coded.json",
       "type": "live_status",
-      "description": "Collision-Free v8.0 SGC-09 Hub Milestone Status & Runtime SGC-02 Artifact Digest Manifest",
-      "sha256": "c7c436f6223cbdfe346500790968e890e960ba97f5c777e66480ea3eb82e0bcb"
+      "description": "Collision-Free v8.0 SGC-09 Hub Milestone Status & Runtime SGC-02 Artifact Digest Manifest"
     },
     {
       "id": "HUB-CANTOR-DASHBOARD",

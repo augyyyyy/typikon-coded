@@ -617,6 +617,11 @@ class TextDBMixin:
         if not os.path.exists(corpus_path):
             return
         try:
+            if corpus_path == fast_index_path and os.path.exists(master_corpus_path):
+                with open(fast_index_path, "r", encoding="utf-8") as _hdr_f:
+                    _hdr = _hdr_f.read(512)
+                if '"entry_format"' in _hdr or '"by_book_family"' in _hdr:
+                    corpus_path = master_corpus_path
             stat = os.stat(corpus_path)
             cache_key = (corpus_path, stat.st_mtime)
             if cache_key in _ATOMIC_CORPUS_CACHE:

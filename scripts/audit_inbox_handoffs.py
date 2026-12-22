@@ -1321,30 +1321,34 @@ def _audit_hub_bridge_manifest(
     bb_path = sl_corpus_dir / "00_service_books_backbone.json"
     cube_path = sl_corpus_dir / "06_witness_coordinate_cube_index.json"
 
+    used_legacy_cpi = False
     if cpi_path.is_file():
         try:
             cpi_obj = json.loads(cpi_path.read_text(encoding="utf-8"))
             entries_obj = cpi_obj.get("entries") or {}
-            live_total = int(cpi_obj.get("total_entries") or len(entries_obj))
-            if int(sac.get("total_verified_entries") or 0) > live_total:
-                errs.append(
-                    f"total_verified_entries ({sac.get('total_verified_entries')}) exceeds live 00_core_primitives_index ({live_total})."
-                )
-            if isinstance(shard_counts, dict) and isinstance(entries_obj, dict) and entries_obj:
-                live_by_shard: dict[str, int] = {k: 0 for k in V8_SHARD_FLOORS}
-                for ent in entries_obj.values():
-                    if isinstance(ent, dict):
-                        sfile = DIVISION_TO_SHARD_FILE.get(str(ent.get("corpus_division") or ""))
-                        if sfile:
-                            live_by_shard[sfile] += 1
-                for sfile, live_scnt in live_by_shard.items():
-                    if int(shard_counts.get(sfile) or 0) > live_scnt:
-                        errs.append(
-                            f"shard_counts['{sfile}'] ({shard_counts.get(sfile)}) exceeds live shard count ({live_scnt})."
-                        )
+            if isinstance(entries_obj, dict) and entries_obj:
+                used_legacy_cpi = True
+                live_total = int(cpi_obj.get("total_entries") or len(entries_obj))
+                if int(sac.get("total_verified_entries") or 0) > live_total:
+                    errs.append(
+                        f"total_verified_entries ({sac.get('total_verified_entries')}) exceeds live 00_core_primitives_index ({live_total})."
+                    )
+                if isinstance(shard_counts, dict):
+                    live_by_shard: dict[str, int] = {k: 0 for k in V8_SHARD_FLOORS}
+                    for ent in entries_obj.values():
+                        if isinstance(ent, dict):
+                            sfile = DIVISION_TO_SHARD_FILE.get(str(ent.get("corpus_division") or ""))
+                            if sfile:
+                                live_by_shard[sfile] += 1
+                    for sfile, live_scnt in live_by_shard.items():
+                        if int(shard_counts.get(sfile) or 0) > live_scnt:
+                            errs.append(
+                                f"shard_counts['{sfile}'] ({shard_counts.get(sfile)}) exceeds live shard count ({live_scnt})."
+                            )
         except Exception as exc:
             errs.append(f"Invalid JSON in 00_core_primitives_index.json: {exc}")
-    else:
+            used_legacy_cpi = True
+    if not used_legacy_cpi:
         live_by_shard = {}
         live_total = 0
         for sfile in V8_SHARD_FLOORS:

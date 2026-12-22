@@ -305,13 +305,14 @@ def collect_live_shared_lexicon_stats() -> dict[str, Any]:
     if cpi_path.is_file():
         cpi = json.loads(cpi_path.read_text(encoding="utf-8-sig"))
         entries = cpi.get("entries") or {}
-        for ent in entries.values():
-            if isinstance(ent, dict):
-                sfile = DIVISION_TO_SHARD_FILE.get(str(ent.get("corpus_division") or ""))
-                if sfile:
-                    shard_counts[sfile] += 1
-        total_verified_entries = int(cpi.get("total_entries") or len(entries))
-    else:
+        if entries:
+            for ent in entries.values():
+                if isinstance(ent, dict):
+                    sfile = DIVISION_TO_SHARD_FILE.get(str(ent.get("corpus_division") or ""))
+                    if sfile:
+                        shard_counts[sfile] += 1
+            total_verified_entries = int(cpi.get("total_entries") or len(entries))
+    if total_verified_entries == 0:
         for sfile in DIVISION_TO_SHARD_FILE.values():
             sp = SHARED_LEXICON_CORPUS_DIR / sfile
             if sp.is_file():

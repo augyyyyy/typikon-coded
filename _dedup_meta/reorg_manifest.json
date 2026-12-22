@@ -12604,5 +12604,40 @@
     "dest": "Data/Service Books/Codex_Dossiers/01_osm_1766_pochaiv_print_Scholarly_Study_and_Dossier_UKR.md",
     "sha256": "b9a22c75afd2b74f793bcc6dffd19d4886ccb55deb8d5f9e9d9a58ca02f91534",
     "timestamp": "2026-12-21T03:55:32.705638+00:00"
+  },
+  {
+    "action_type": "repertoire_promote",
+    "src": "Data/Inbox/WO_01_Winter_Pascha_Deduplicated_Repertoire.json",
+    "dest": "Data/databases/repertoires/WO_01_Winter_Pascha_Deduplicated_Repertoire.json",
+    "sha256": "c72f4793be8fb2e28a993cfcc7415341e1633ae7ad2c7c6f2b1fc3f27cca4ba2",
+    "timestamp": "2026-12-22T15:52:58.431607+00:00"
+  },
+  {
+    "action_type": "repertoire_promote",
+    "src": "Data/Inbox/WO_02_Great_Lent_Triodion_Deduplicated_Repertoire.json",
+    "dest": "Data/databases/repertoires/WO_02_Great_Lent_Triodion_Deduplicated_Repertoire.json",
+    "sha256": "0f8a0d3e628c144182e62b460bd99f64e49cb8be272c1bf945f26a268ad364fc",
+    "timestamp": "2026-12-22T15:52:58.431607+00:00"
+  },
+  {
+    "action_type": "repertoire_promote",
+    "src": "Data/Inbox/WO_03_Holy_Week_Deduplicated_Repertoire.json",
+    "dest": "Data/databases/repertoires/WO_03_Holy_Week_Deduplicated_Repertoire.json",
+    "sha256": "ee23c8769412d08057b5d6f3f321e65f152f13b2c3f3d3a346c3d1724aa53e7c",
+    "timestamp": "2026-12-22T15:52:58.431607+00:00"
+  },
+  {
+    "action_type": "repertoire_promote",
+    "src": "Data/Inbox/WO_04_Pascha_Pentecostarion_Deduplicated_Repertoire.json",
+    "dest": "Data/databases/repertoires/WO_04_Pascha_Pentecostarion_Deduplicated_Repertoire.json",
+    "sha256": "7e68741bc5c7ed759ea5cad31465bc3e1e4680f2517500424f76b64b106f91b1",
+    "timestamp": "2026-12-22T15:52:58.431607+00:00"
+  },
+  {
+    "action_type": "repertoire_promote",
+    "src": "Data/Inbox/WO_05_Theotokos_Autumn_Deduplicated_Repertoire.json",
+    "dest": "Data/databases/repertoires/WO_05_Theotokos_Autumn_Deduplicated_Repertoire.json",
+    "sha256": "8aa8f00a829daf5ef853f85768b44abb6af2a08ae5e524cf15768521a11d9838",
+    "timestamp": "2026-12-22T15:52:58.431607+00:00"
   }
 ]

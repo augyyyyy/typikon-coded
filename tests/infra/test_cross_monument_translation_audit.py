@@ -136,7 +136,7 @@ def test_extractor_forensic_line_anchors() -> None:
     assert anc["align_bilingual_leaf_blocks"] is not None
     assert anc["pair_score"] is not None
     assert anc["heirmos_only_role_tag"] is not None
-    assert anc["windowed_proportional_slice"] is not None
+    assert (anc["windowed_proportional_slice"] is not None) or (anc.get("v51_barrier_aligner") is not None)
 
 
 def test_generated_audit_deliverables_and_benchmark_invariants() -> None:

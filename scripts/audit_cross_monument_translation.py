@@ -670,6 +670,7 @@ def inspect_extractor_root_causes() -> dict[str, Any]:
         "extract_monument_atomic_corpus": None,
         "heirmos_only_role_tag": None,
         "windowed_proportional_slice": None,
+        "v51_barrier_aligner": None,
     }
     for idx, ln in enumerate(lines, 1):
         if ln.lstrip().startswith("def collect_cohort_blocks("):
@@ -686,6 +687,8 @@ def inspect_extractor_root_causes() -> dict[str, Any]:
             anchors["heirmos_only_role_tag"] = idx
         elif "win_e = 28" in ln and anchors["windowed_proportional_slice"] is None:
             anchors["windowed_proportional_slice"] = idx
+        elif "v5.1.0 section-anchored barrier" in ln and anchors["v51_barrier_aligner"] is None:
+            anchors["v51_barrier_aligner"] = idx
     return {
         "exists": True,
         "path": str(TRANSLATION_EXTRACTOR_PATH),
