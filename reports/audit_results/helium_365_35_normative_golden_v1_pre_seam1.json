@@ -1,0 +1,6103 @@
+{
+  "schema_version": "1.0",
+  "oracle_status": "NORMATIVE_GOLDEN",
+  "generated_at_utc": "2026-12-21T20:05:06.974229+00:00",
+  "promotion_gate": "SATISFIED — Promoted to NORMATIVE_GOLDEN on 2026-12-21T20:24:35Z via G4 / HD-08 12-anchor canonical audit & operator sign-off (Proceed All).",
+  "healthz": {
+    "status": "OK",
+    "corpus_mode": "STANDALONE_GIT_TRACKED"
+  },
+  "matrix_counts": {
+    "year_2026_days": 365,
+    "pascha_35_x_8_slots": 280,
+    "boundary_extra_slots": 10,
+    "unique_dates_total": 651
+  },
+  "frozen_35_pascha_manifest": [
+    [
+      "03-22",
+      2285
+    ],
+    [
+      "03-23",
+      1913
+    ],
+    [
+      "03-24",
+      1940
+    ],
+    [
+      "03-25",
+      1951
+    ],
+    [
+      "03-26",
+      1967
+    ],
+    [
+      "03-27",
+      1910
+    ],
+    [
+      "03-28",
+      1937
+    ],
+    [
+      "03-29",
+      1959
+    ],
+    [
+      "03-30",
+      1902
+    ],
+    [
+      "03-31",
+      1907
+    ],
+    [
+      "04-01",
+      1923
+    ],
+    [
+      "04-02",
+      1961
+    ],
+    [
+      "04-03",
+      1904
+    ],
+    [
+      "04-04",
+      1915
+    ],
+    [
+      "04-05",
+      1931
+    ],
+    [
+      "04-06",
+      1947
+    ],
+    [
+      "04-07",
+      1901
+    ],
+    [
+      "04-08",
+      1917
+    ],
+    [
+      "04-09",
+      1939
+    ],
+    [
+      "04-10",
+      1955
+    ],
+    [
+      "04-11",
+      1909
+    ],
+    [
+      "04-12",
+      1903
+    ],
+    [
+      "04-13",
+      1941
+    ],
+    [
+      "04-14",
+      1963
+    ],
+    [
+      "04-15",
+      1900
+    ],
+    [
+      "04-16",
+      1911
+    ],
+    [
+      "04-17",
+      1927
+    ],
+    [
+      "04-18",
+      1954
+    ],
+    [
+      "04-19",
+      1908
+    ],
+    [
+      "04-20",
+      1919
+    ],
+    [
+      "04-21",
+      1935
+    ],
+    [
+      "04-22",
+      1962
+    ],
+    [
+      "04-23",
+      1905
+    ],
+    [
+      "04-24",
+      2011
+    ],
+    [
+      "04-25",
+      1943
+    ]
+  ],
+  "performance": {
+    "wall_clock_sec": 110.07,
+    "http_requests": 651,
+    "http_errors_count": 0,
+    "latency_ms": {
+      "p50": 141.9,
+      "p95": 175.34,
+      "p99": 190.69,
+      "max": 218.28
+    },
+    "p95_gate_pass": true,
+    "memory_mb": {
+      "boot_ws": 60.53,
+      "boot_peak": 78.02,
+      "post_http_ws": 173.46,
+      "post_http_peak": 219.11,
+      "final_ws": 176.93,
+      "final_peak": 219.11
+    },
+    "ram_gate_450mb_pass": true
+  },
+  "oracle_parity": {
+    "dates_violating": 0,
+    "total_violations": 0,
+    "violations_by_date": {},
+    "http_errors": []
+  },
+  "playwright_dom_24": {
+    "dates_checked": 24,
+    "dates_target": 24,
+    "page_errors": [],
+    "console_errors": [],
+    "date_failures": [],
+    "pass": true
+  },
+  "negative_scope_receipt": {
+    "oracle_status": "NORMATIVE_GOLDEN",
+    "surfaces_exercised": [
+      "surface_1_resolvers",
+      "surface_3_digest_full",
+      "surface_4_booklet",
+      "surface_6_http_api_resolve",
+      "surface_7_browser_dom"
+    ],
+    "surfaces_not_exercised": [
+      "surface_2_service_cards",
+      "surface_3_digest_quick_ref",
+      "surface_5_parish_schedule"
+    ],
+    "recensions_exercised": [
+      "royal_doors"
+    ],
+    "recensions_not_exercised": [
+      "stamford_2014",
+      "st_sergius",
+      "sheptytsky_2021",
+      "lviv"
+    ],
+    "dates_exercised_count": 651,
+    "typed_corpus_gap_count": 0,
+    "typed_corpus_gap_keys": [],
+    "unaudited_seam1_anchors": [
+      "Rubrics/2010_Lviv_Typikon_Seam1_Unspotted_Anchors",
+      "Pending ~12-anchor human spot-check before NORMATIVE_GOLDEN promotion (HD-08 / Opus C5)"
+    ]
+  },
+  "fingerprints": {
+    "2026-01-01": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": -94,
+      "rank": 1,
+      "katavasia_id": "katavasia_theophany",
+      "digest_sha256_16": "1dcce5cdb2ed630b",
+      "booklet_sha256_16": "b96b896cc30ecf63"
+    },
+    "2026-01-02": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": -93,
+      "rank": 5,
+      "katavasia_id": "katavasia_theophany",
+      "digest_sha256_16": "b01bc4902f8c5da9",
+      "booklet_sha256_16": "e7b6902b33429536"
+    },
+    "2026-01-03": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": -92,
+      "rank": 5,
+      "katavasia_id": "katavasia_theophany",
+      "digest_sha256_16": "55b8e58626f4589c",
+      "booklet_sha256_16": "d8d6adb201930402"
+    },
+    "2026-01-04": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": -91,
+      "rank": 4,
+      "katavasia_id": "katavasia_theophany",
+      "digest_sha256_16": "ab932957f7f2e893",
+      "booklet_sha256_16": "3d17d9b9c5191f3f"
+    },
+    "2026-01-05": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": -90,
+      "rank": 4,
+      "katavasia_id": "katavasia_theophany",
+      "digest_sha256_16": "2b818fa3411edbac",
+      "booklet_sha256_16": "0c63e4e4328646c6"
+    },
+    "2026-01-06": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": -89,
+      "rank": 1,
+      "katavasia_id": "katavasia_theophany",
+      "digest_sha256_16": "26db2cee512c9cbf",
+      "booklet_sha256_16": "f95eaa72380bc77a"
+    },
+    "2026-01-07": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": -88,
+      "rank": 3,
+      "katavasia_id": "katavasia_theophany",
+      "digest_sha256_16": "8bcfc052809d881a",
+      "booklet_sha256_16": "6fcba944df6a34f6"
+    },
+    "2026-01-08": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": -87,
+      "rank": 6,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "413aab88f57f54bd",
+      "booklet_sha256_16": "7e699b21099d09e2"
+    },
+    "2026-01-09": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": -86,
+      "rank": 5,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "179b456eddf88a12",
+      "booklet_sha256_16": "45250cc3405b9a73"
+    },
+    "2026-01-10": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": -85,
+      "rank": 5,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "18c563f290e82908",
+      "booklet_sha256_16": "78b3db06d60e33c4"
+    },
+    "2026-01-11": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": -84,
+      "rank": 2,
+      "katavasia_id": "katavasia_theophany",
+      "digest_sha256_16": "f82528d73672c9ef",
+      "booklet_sha256_16": "86b677c108bcbbd2"
+    },
+    "2026-01-12": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": -83,
+      "rank": 6,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "545f7c2442b3251f",
+      "booklet_sha256_16": "d9b305a2600b2f52"
+    },
+    "2026-01-13": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": -82,
+      "rank": 5,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "175091ccb1cd512b",
+      "booklet_sha256_16": "60a2f889a7d80a4e"
+    },
+    "2026-01-14": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": -81,
+      "rank": 3,
+      "katavasia_id": "katavasia_theophany",
+      "digest_sha256_16": "b8362df3a9a2bcb1",
+      "booklet_sha256_16": "dae51bc746821989"
+    },
+    "2026-01-15": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": -80,
+      "rank": 5,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "1b2d913fa6efdc89",
+      "booklet_sha256_16": "be7b500a6dd1b789"
+    },
+    "2026-01-16": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": -79,
+      "rank": 4,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "4baed03437b72430",
+      "booklet_sha256_16": "d96cb176eb889f02"
+    },
+    "2026-01-17": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": -78,
+      "rank": 2,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "8c7c374b71d5c242",
+      "booklet_sha256_16": "104c0d0f71a4d21f"
+    },
+    "2026-01-18": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": -77,
+      "rank": 4,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "86edc801e1da2338",
+      "booklet_sha256_16": "0668e150868ede42"
+    },
+    "2026-01-19": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": -76,
+      "rank": 4,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "6f5599acea200ac9",
+      "booklet_sha256_16": "be82f30bb920027d"
+    },
+    "2026-01-20": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": -75,
+      "rank": 2,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "552e68bca018f99f",
+      "booklet_sha256_16": "b2665d4962aa0b28"
+    },
+    "2026-01-21": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": -74,
+      "rank": 5,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "6e593aadebb0a05b",
+      "booklet_sha256_16": "269a4b68fbb3646a"
+    },
+    "2026-01-22": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": -73,
+      "rank": 5,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "a44c234c46119a57",
+      "booklet_sha256_16": "e07a0c26b198fabe"
+    },
+    "2026-01-23": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": -72,
+      "rank": 5,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "2358228112217522",
+      "booklet_sha256_16": "a86272ee0576c253"
+    },
+    "2026-01-24": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": -71,
+      "rank": 6,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "78bc9aa6241a81d4",
+      "booklet_sha256_16": "6d453e7a1384174a"
+    },
+    "2026-01-25": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": -70,
+      "rank": 2,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "11ff03611c9fc068",
+      "booklet_sha256_16": "ee67216e3076717f"
+    },
+    "2026-01-26": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": -69,
+      "rank": 5,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "80b4495eb377e125",
+      "booklet_sha256_16": "6f10676743d0aa01"
+    },
+    "2026-01-27": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": -68,
+      "rank": 2,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "375c8f22d5354c69",
+      "booklet_sha256_16": "8f0d5a67b99bf315"
+    },
+    "2026-01-28": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": -67,
+      "rank": 4,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "c4e155b2ac45accc",
+      "booklet_sha256_16": "d002c0af76009c15"
+    },
+    "2026-01-29": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": -66,
+      "rank": 4,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "31e4a924dfda9740",
+      "booklet_sha256_16": "a65f34e8e3200691"
+    },
+    "2026-01-30": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": -65,
+      "rank": 2,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "fc84c4d641033ce1",
+      "booklet_sha256_16": "c9644c27a16e3145"
+    },
+    "2026-01-31": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": -64,
+      "rank": 4,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "2184de15cae6ba8a",
+      "booklet_sha256_16": "5c331e28853f29a9"
+    },
+    "2026-02-01": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": -63,
+      "rank": 4,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "4a4ae44e4841dd97",
+      "booklet_sha256_16": "b77111dfc50bc307"
+    },
+    "2026-02-02": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": -62,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "3f82127b9eeb72d8",
+      "booklet_sha256_16": "5bfa41cbcbde1288"
+    },
+    "2026-02-03": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": -61,
+      "rank": 4,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "59ea754a0780005e",
+      "booklet_sha256_16": "4b145a6e24ca24e1"
+    },
+    "2026-02-04": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": -60,
+      "rank": 5,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "6d5ae8184b86ac7d",
+      "booklet_sha256_16": "0a31f3220e01a5c0"
+    },
+    "2026-02-05": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": -59,
+      "rank": 5,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "90b456d603652fa1",
+      "booklet_sha256_16": "0011c8da423e3c8a"
+    },
+    "2026-02-06": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": -58,
+      "rank": 5,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "51753610be0ae979",
+      "booklet_sha256_16": "e1456dbd463eb691"
+    },
+    "2026-02-07": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": -57,
+      "rank": 5,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "963995b0befcddce",
+      "booklet_sha256_16": "5f44f747cc12d7d6"
+    },
+    "2026-02-08": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": -56,
+      "rank": 4,
+      "katavasia_id": "katavasia_meatfare",
+      "digest_sha256_16": "53c2b5adb14a8d94",
+      "booklet_sha256_16": "922d670518ebcc43"
+    },
+    "2026-02-09": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": -55,
+      "rank": 5,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "82cf8c5655272b61",
+      "booklet_sha256_16": "1c7357f3c5ffb7ee"
+    },
+    "2026-02-10": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": -54,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "451e612f88cd83be",
+      "booklet_sha256_16": "801d58117188e7e2"
+    },
+    "2026-02-11": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": -53,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "5cd719d7c731a67f",
+      "booklet_sha256_16": "98938fac82c366b5"
+    },
+    "2026-02-12": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": -52,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "9b8c50eec78a9216",
+      "booklet_sha256_16": "938b16d03865130d"
+    },
+    "2026-02-13": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": -51,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "dc647818bf93281f",
+      "booklet_sha256_16": "6126c455384ce2f1"
+    },
+    "2026-02-14": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": -50,
+      "rank": 3,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "eb7bc32c5aec975c",
+      "booklet_sha256_16": "bbcd1c8111770346"
+    },
+    "2026-02-15": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": -49,
+      "rank": 4,
+      "katavasia_id": "katavasia_cheesefare",
+      "digest_sha256_16": "5c6578ed1d049ac6",
+      "booklet_sha256_16": "ea5c64349401b722"
+    },
+    "2026-02-16": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": -48,
+      "rank": 6,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "cb0bcf13bb3f3f54",
+      "booklet_sha256_16": "fa82a93964ea2eae"
+    },
+    "2026-02-17": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": -47,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "39edb5f13068cb31",
+      "booklet_sha256_16": "8d63ac6189c9c73b"
+    },
+    "2026-02-18": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": -46,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "750ba2a7ee46a263",
+      "booklet_sha256_16": "1aae943f770ae862"
+    },
+    "2026-02-19": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": -45,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "38c76ceba97b565b",
+      "booklet_sha256_16": "00e341ad15138053"
+    },
+    "2026-02-20": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": -44,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "d0c208c5724c5ead",
+      "booklet_sha256_16": "1a4caadea635ffde"
+    },
+    "2026-02-21": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": -43,
+      "rank": 3,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "8a52f460d0bb28dd",
+      "booklet_sha256_16": "b19a2435a952abfe"
+    },
+    "2026-02-22": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": -42,
+      "rank": 4,
+      "katavasia_id": "katavasia_orthodoxy",
+      "digest_sha256_16": "8cddd8f355059da7",
+      "booklet_sha256_16": "a895894eaee395c9"
+    },
+    "2026-02-23": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": -41,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "d506a27a6236fdfe",
+      "booklet_sha256_16": "c6005c8ec9be4618"
+    },
+    "2026-02-24": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": -40,
+      "rank": 2,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "89f45c9cd845c4a4",
+      "booklet_sha256_16": "6dea438e0c8f3b4a"
+    },
+    "2026-02-25": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": -39,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "1fb40f766c93933b",
+      "booklet_sha256_16": "3b742b6020f436ce"
+    },
+    "2026-02-26": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": -38,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "e55815701aa55b3e",
+      "booklet_sha256_16": "b25b11767f81d6ce"
+    },
+    "2026-02-27": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": -37,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "cc5998d10a4e43d3",
+      "booklet_sha256_16": "abab6ff56f01ad44"
+    },
+    "2026-02-28": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": -36,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "432659980cfd626f",
+      "booklet_sha256_16": "36ce33c58c7ff40e"
+    },
+    "2026-03-01": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": -35,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "4b4c111039c1c58e",
+      "booklet_sha256_16": "7a6138c0a199f398"
+    },
+    "2026-03-02": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": -34,
+      "rank": 6,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "a5a420d6199cd940",
+      "booklet_sha256_16": "e7a4ee7dd485329c"
+    },
+    "2026-03-03": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": -33,
+      "rank": 6,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "ba547fe534da1aab",
+      "booklet_sha256_16": "284d0e7b8a07d0dd"
+    },
+    "2026-03-04": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": -32,
+      "rank": 6,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "f87e3ed64269d7fe",
+      "booklet_sha256_16": "683b9b3468591a14"
+    },
+    "2026-03-05": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": -31,
+      "rank": 6,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "22d12d8a4d55e5a4",
+      "booklet_sha256_16": "6e3ace00027deaf4"
+    },
+    "2026-03-06": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": -30,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "a10061165052c82d",
+      "booklet_sha256_16": "d9e47b39dcd36058"
+    },
+    "2026-03-07": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": -29,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "13045802e902ee83",
+      "booklet_sha256_16": "d11f20189c945aaf"
+    },
+    "2026-03-08": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": -28,
+      "rank": 4,
+      "katavasia_id": "katavasia_cross",
+      "digest_sha256_16": "5f5aae1b7e419805",
+      "booklet_sha256_16": "657842f0de0c9655"
+    },
+    "2026-03-09": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": -27,
+      "rank": 2,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "fc126b7d1dc4b740",
+      "booklet_sha256_16": "42a853a8a586b614"
+    },
+    "2026-03-10": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": -26,
+      "rank": 6,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "b851045ef16ad9ae",
+      "booklet_sha256_16": "40621de105a04c8c"
+    },
+    "2026-03-11": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": -25,
+      "rank": 6,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "9ed8eac61494f1c3",
+      "booklet_sha256_16": "983dab02a64ac1ca"
+    },
+    "2026-03-12": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": -24,
+      "rank": 6,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "e5e266e2a825d9fb",
+      "booklet_sha256_16": "d3d4056216ec3732"
+    },
+    "2026-03-13": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": -23,
+      "rank": 6,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "725ba2246c9c6722",
+      "booklet_sha256_16": "9d89db7ce6809379"
+    },
+    "2026-03-14": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": -22,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "524d124deb41ccab",
+      "booklet_sha256_16": "35f17cf4dd518170"
+    },
+    "2026-03-15": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": -21,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "87129804c8c78c51",
+      "booklet_sha256_16": "cf4f3a1d3395c7f1"
+    },
+    "2026-03-16": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": -20,
+      "rank": 6,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "88b9851b0cb61290",
+      "booklet_sha256_16": "cfe8587c9adc7b51"
+    },
+    "2026-03-17": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": -19,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "55ae432edcb4d9b8",
+      "booklet_sha256_16": "7780d3c2c6dca3c4"
+    },
+    "2026-03-18": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": -18,
+      "rank": 6,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "7b308f16b39876e7",
+      "booklet_sha256_16": "88bd11bcb15c4611"
+    },
+    "2026-03-19": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": -17,
+      "rank": 6,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "86db75e9f49d72da",
+      "booklet_sha256_16": "c6b34507a73633fe"
+    },
+    "2026-03-20": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": -16,
+      "rank": 6,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "95f807cd5dd4098e",
+      "booklet_sha256_16": "d35e08c7df09caa1"
+    },
+    "2026-03-21": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": -15,
+      "rank": 3,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "fd1cedcddfdcf118",
+      "booklet_sha256_16": "ad00b3ef8f9a58a8"
+    },
+    "2026-03-22": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": -14,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "f7a6d14611e21f22",
+      "booklet_sha256_16": "4129d4ca1697184e"
+    },
+    "2026-03-23": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": -13,
+      "rank": 6,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "3cb2197ec6c1a0e0",
+      "booklet_sha256_16": "c7995a4326990b09"
+    },
+    "2026-03-24": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": -12,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "345f2b57fed8aac5",
+      "booklet_sha256_16": "594d5c70b3213861"
+    },
+    "2026-03-25": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": -11,
+      "rank": 1,
+      "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
+      "digest_sha256_16": "651093187f256e39",
+      "booklet_sha256_16": "589ab4b28caa2a1e"
+    },
+    "2026-03-26": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": -10,
+      "rank": 3,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "dca0df1a05b20bc3",
+      "booklet_sha256_16": "38382e360f3fbf8f"
+    },
+    "2026-03-27": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": -9,
+      "rank": 6,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "4a8d63e2d5a0c043",
+      "booklet_sha256_16": "ac5380ce86d42b13"
+    },
+    "2026-03-28": {
+      "bucket": "year_2026",
+      "tone": null,
+      "pascha_offset": -8,
+      "rank": 1,
+      "katavasia_id": "katavasia_lazarus",
+      "digest_sha256_16": "d183762c42d232d2",
+      "booklet_sha256_16": "59b828f631ec3fb5"
+    },
+    "2026-03-29": {
+      "bucket": "year_2026",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "ba543f89561397e6",
+      "booklet_sha256_16": "6a7b71e02d1d2a47"
+    },
+    "2026-03-30": {
+      "bucket": "year_2026",
+      "tone": null,
+      "pascha_offset": -6,
+      "rank": 1,
+      "katavasia_id": "katavasia_passion_week",
+      "digest_sha256_16": "48140b6508a11710",
+      "booklet_sha256_16": "bfd1d4dae4c01203"
+    },
+    "2026-03-31": {
+      "bucket": "year_2026",
+      "tone": null,
+      "pascha_offset": -5,
+      "rank": 1,
+      "katavasia_id": "katavasia_passion_week",
+      "digest_sha256_16": "d28c83a953e947a4",
+      "booklet_sha256_16": "304f5c5e3d902aa5"
+    },
+    "2026-04-01": {
+      "bucket": "year_2026",
+      "tone": null,
+      "pascha_offset": -4,
+      "rank": 1,
+      "katavasia_id": "katavasia_passion_week",
+      "digest_sha256_16": "7f7929834c93995c",
+      "booklet_sha256_16": "0cdeba47e8cf7607"
+    },
+    "2026-04-02": {
+      "bucket": "year_2026",
+      "tone": null,
+      "pascha_offset": -3,
+      "rank": 1,
+      "katavasia_id": "katavasia_passion_week",
+      "digest_sha256_16": "7afb395c15d26233",
+      "booklet_sha256_16": "6e9da1b6230689ac"
+    },
+    "2026-04-03": {
+      "bucket": "year_2026",
+      "tone": null,
+      "pascha_offset": -2,
+      "rank": 1,
+      "katavasia_id": "katavasia_passion_week",
+      "digest_sha256_16": "9aa5a9dbb8cde088",
+      "booklet_sha256_16": "d5e1c188890fa525"
+    },
+    "2026-04-04": {
+      "bucket": "year_2026",
+      "tone": null,
+      "pascha_offset": -1,
+      "rank": 1,
+      "katavasia_id": "katavasia_passion_week",
+      "digest_sha256_16": "1aa2c6c23c256411",
+      "booklet_sha256_16": "bd1c23748f1adaf9"
+    },
+    "2026-04-05": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "e8d75055ece0b839",
+      "booklet_sha256_16": "4e3e51df111c6ac6"
+    },
+    "2026-04-06": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 1,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "e2b4da43232baac9",
+      "booklet_sha256_16": "337a4baf1c91b942"
+    },
+    "2026-04-07": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 2,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "9dfb9a34afe86d5c",
+      "booklet_sha256_16": "d92dace7c8be312f"
+    },
+    "2026-04-08": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 3,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "00a7785a2f525fcf",
+      "booklet_sha256_16": "af4e9e0ed17c6d84"
+    },
+    "2026-04-09": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 4,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "83fccc6b4bc7c8b6",
+      "booklet_sha256_16": "e055dad784611e00"
+    },
+    "2026-04-10": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 5,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "fc046d18e4cc30ca",
+      "booklet_sha256_16": "e1f398feef9e3f2b"
+    },
+    "2026-04-11": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 6,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "715f8a8a7556a693",
+      "booklet_sha256_16": "594346e027ab0a8a"
+    },
+    "2026-04-12": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 7,
+      "rank": 4,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "4cc09af7b15f60ca",
+      "booklet_sha256_16": "842cf5c27bda0da9"
+    },
+    "2026-04-13": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 8,
+      "rank": 6,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "be727c503a2a3df6",
+      "booklet_sha256_16": "0ff12d926e000bb4"
+    },
+    "2026-04-14": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 9,
+      "rank": 6,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "6ca2b241ee003c0d",
+      "booklet_sha256_16": "3b5a4a12589798c5"
+    },
+    "2026-04-15": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 10,
+      "rank": 6,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "29c158aba25d999a",
+      "booklet_sha256_16": "677788b0e5541f38"
+    },
+    "2026-04-16": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 11,
+      "rank": 6,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "ed0a7cca2eb8c6f2",
+      "booklet_sha256_16": "ed1a617ba1525d18"
+    },
+    "2026-04-17": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 12,
+      "rank": 6,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "65e71a82ff10d824",
+      "booklet_sha256_16": "8e1f32926d7f0c49"
+    },
+    "2026-04-18": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 13,
+      "rank": 6,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "ce44fdd1e0f11bbb",
+      "booklet_sha256_16": "91e3fff181f6e3c9"
+    },
+    "2026-04-19": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 14,
+      "rank": 4,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "05d4573a7285b9d0",
+      "booklet_sha256_16": "8ba6bd831a50210d"
+    },
+    "2026-04-20": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 15,
+      "rank": 6,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "acd11d7589bb711f",
+      "booklet_sha256_16": "d62f788b5a8b3add"
+    },
+    "2026-04-21": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 16,
+      "rank": 6,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "f242d47e4d3203a2",
+      "booklet_sha256_16": "e00582ba04416bbd"
+    },
+    "2026-04-22": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 17,
+      "rank": 5,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "97f957b9ce5f77c9",
+      "booklet_sha256_16": "7fcf6057af97085f"
+    },
+    "2026-04-23": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 18,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "57e5f55e36a78029",
+      "booklet_sha256_16": "814f535e0343a0e7"
+    },
+    "2026-04-24": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 19,
+      "rank": 5,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "78bf591451594a62",
+      "booklet_sha256_16": "91a55f7c0be3150b"
+    },
+    "2026-04-25": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 20,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "7ea7dbe03f9bcbfe",
+      "booklet_sha256_16": "0170d8caf6845ef6"
+    },
+    "2026-04-26": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 21,
+      "rank": 4,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "fb1959656554ea7d",
+      "booklet_sha256_16": "da6be6802f848a9f"
+    },
+    "2026-04-27": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 22,
+      "rank": 4,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "e720fe2b836c4d59",
+      "booklet_sha256_16": "5de3122364b67dcf"
+    },
+    "2026-04-28": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 23,
+      "rank": 5,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "0be8cc4e9b18f62a",
+      "booklet_sha256_16": "519a15ad0b5f1c6b"
+    },
+    "2026-04-29": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 24,
+      "rank": 6,
+      "katavasia_id": "katavasia_mid_pentecost",
+      "digest_sha256_16": "833aed47b0be337e",
+      "booklet_sha256_16": "775b4b24b8427127"
+    },
+    "2026-04-30": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 25,
+      "rank": 2,
+      "katavasia_id": "katavasia_mid_pentecost",
+      "digest_sha256_16": "ea29d163a9274a1c",
+      "booklet_sha256_16": "72c206a986304eca"
+    },
+    "2026-05-01": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 26,
+      "rank": 5,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "ce277652744adc64",
+      "booklet_sha256_16": "c3068ed70d304213"
+    },
+    "2026-05-02": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 27,
+      "rank": 4,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "511af74bf947a9c6",
+      "booklet_sha256_16": "6abb54559b1c2527"
+    },
+    "2026-05-03": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 28,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "14c0708fcc9a2b4a",
+      "booklet_sha256_16": "27b6c9381fd04dbf"
+    },
+    "2026-05-04": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 29,
+      "rank": 5,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "c2f3c6b8611c694d",
+      "booklet_sha256_16": "7cf93173d5e2c86b"
+    },
+    "2026-05-05": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 30,
+      "rank": 5,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "3f2387ed3201ab2c",
+      "booklet_sha256_16": "e15b46a69beab3e8"
+    },
+    "2026-05-06": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 31,
+      "rank": 3,
+      "katavasia_id": "katavasia_mid_pentecost",
+      "digest_sha256_16": "43dce9cc36381e89",
+      "booklet_sha256_16": "f12f19c77a025e22"
+    },
+    "2026-05-07": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 32,
+      "rank": 4,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "a16b4eedef881f65",
+      "booklet_sha256_16": "6b0974edce6a5b0f"
+    },
+    "2026-05-08": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 33,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "68f166a2245843ef",
+      "booklet_sha256_16": "8d5a185ff86bf005"
+    },
+    "2026-05-09": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 34,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "181748f2b0499a00",
+      "booklet_sha256_16": "faa519a48c87f12f"
+    },
+    "2026-05-10": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 35,
+      "rank": 2,
+      "katavasia_id": "katavasia_ascension",
+      "digest_sha256_16": "25532130ab3b2851",
+      "booklet_sha256_16": "e19eceeb4e21ebb3"
+    },
+    "2026-05-11": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 36,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "57d7b2fef50b82c9",
+      "booklet_sha256_16": "fb69a19566632e78"
+    },
+    "2026-05-12": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 37,
+      "rank": 5,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "99788f77e9635734",
+      "booklet_sha256_16": "339c3296294207fa"
+    },
+    "2026-05-13": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 38,
+      "rank": 5,
+      "katavasia_id": "katavasia_ascension",
+      "digest_sha256_16": "dfaa41989a54c281",
+      "booklet_sha256_16": "f4eb13c821018905"
+    },
+    "2026-05-14": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "7b42f26b2643f0b0",
+      "booklet_sha256_16": "22a076172cc47fd3"
+    },
+    "2026-05-15": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 40,
+      "rank": 4,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "6bb88c7665fc9aba",
+      "booklet_sha256_16": "b0db34b211f0d9c9"
+    },
+    "2026-05-16": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 41,
+      "rank": 5,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "698cf8e943d08a7e",
+      "booklet_sha256_16": "1de80aefe046a6e8"
+    },
+    "2026-05-17": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 42,
+      "rank": 4,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "3ce0f125522a16b5",
+      "booklet_sha256_16": "e0895a9b2dd4a60f"
+    },
+    "2026-05-18": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 43,
+      "rank": 6,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "9428c82c20a24a20",
+      "booklet_sha256_16": "8d3e8ba8f48d5a22"
+    },
+    "2026-05-19": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 44,
+      "rank": 6,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "f27a6dbbfbfd1071",
+      "booklet_sha256_16": "b80f771df73dfc74"
+    },
+    "2026-05-20": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 45,
+      "rank": 6,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "b88b4e257c7d33ae",
+      "booklet_sha256_16": "2fe736dcd2b21761"
+    },
+    "2026-05-21": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 46,
+      "rank": 2,
+      "katavasia_id": "katavasia_ascension",
+      "digest_sha256_16": "f22c0a17a5a83e95",
+      "booklet_sha256_16": "b5228d9baf31b15c"
+    },
+    "2026-05-22": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 47,
+      "rank": 3,
+      "katavasia_id": "katavasia_ascension",
+      "digest_sha256_16": "723ca4ad80e5e29b",
+      "booklet_sha256_16": "34d8bb803699fd2f"
+    },
+    "2026-05-23": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 48,
+      "rank": 6,
+      "katavasia_id": "katavasia_sat_of_pentecost",
+      "digest_sha256_16": "a6ba2dc699c71718",
+      "booklet_sha256_16": "37279e8a4738e0f7"
+    },
+    "2026-05-24": {
+      "bucket": "year_2026",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "12ff53ab6f70c2c0",
+      "booklet_sha256_16": "88040c9d7086e341"
+    },
+    "2026-05-25": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": 50,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "0e5652d48c6980bf",
+      "booklet_sha256_16": "dad9b43688152e51"
+    },
+    "2026-05-26": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": 51,
+      "rank": 5,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "3b1cc457253393e9",
+      "booklet_sha256_16": "18e83929d2dea617"
+    },
+    "2026-05-27": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": 52,
+      "rank": 6,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "8ecd9263fb0ac281",
+      "booklet_sha256_16": "f52c0451713d844d"
+    },
+    "2026-05-28": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": 53,
+      "rank": 5,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "d7097207fffd679d",
+      "booklet_sha256_16": "b91475a9def15935"
+    },
+    "2026-05-29": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": 54,
+      "rank": 5,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "d46e99623ffda6e7",
+      "booklet_sha256_16": "34c56b85e83c3c9f"
+    },
+    "2026-05-30": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": 55,
+      "rank": 3,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "b290a9808251b863",
+      "booklet_sha256_16": "48fb55530e7b9933"
+    },
+    "2026-05-31": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 56,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "fbe799d4597c0567",
+      "booklet_sha256_16": "8659d0f2acb07efb"
+    },
+    "2026-06-01": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 57,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "886b2df54bedc1d1",
+      "booklet_sha256_16": "1812f3e41c6f490b"
+    },
+    "2026-06-02": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 58,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "cbf7a6c896f955a2",
+      "booklet_sha256_16": "6b52c443e15cb620"
+    },
+    "2026-06-03": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 59,
+      "rank": 6,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "5c67089702d50fc4",
+      "booklet_sha256_16": "eaa7bea590ab74a9"
+    },
+    "2026-06-04": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 60,
+      "rank": 1,
+      "katavasia_id": "katavasia_eucharist",
+      "digest_sha256_16": "98d7aae0de8ca91a",
+      "booklet_sha256_16": "1a78191f1d4c9fd1"
+    },
+    "2026-06-05": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 61,
+      "rank": 5,
+      "katavasia_id": "katavasia_eucharist",
+      "digest_sha256_16": "5178913931a9465b",
+      "booklet_sha256_16": "866031dc5f30c8ac"
+    },
+    "2026-06-06": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 62,
+      "rank": 5,
+      "katavasia_id": "katavasia_eucharist",
+      "digest_sha256_16": "44f7227adc3dd3d2",
+      "booklet_sha256_16": "496042fd0874f4d0"
+    },
+    "2026-06-07": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 63,
+      "rank": 4,
+      "katavasia_id": "katavasia_eucharist",
+      "digest_sha256_16": "fb6dcb8e5b792e90",
+      "booklet_sha256_16": "57e2263b670c95fa"
+    },
+    "2026-06-08": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 64,
+      "rank": 4,
+      "katavasia_id": "katavasia_eucharist",
+      "digest_sha256_16": "86c64ba3c8e134ab",
+      "booklet_sha256_16": "b76f8ba42de72894"
+    },
+    "2026-06-09": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 65,
+      "rank": 4,
+      "katavasia_id": "katavasia_eucharist",
+      "digest_sha256_16": "acfe19657d62e808",
+      "booklet_sha256_16": "0f5d3588d06e5a7a"
+    },
+    "2026-06-10": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 66,
+      "rank": 6,
+      "katavasia_id": "katavasia_eucharist",
+      "digest_sha256_16": "696efb6d48eb194e",
+      "booklet_sha256_16": "1ce43a6e67ce3068"
+    },
+    "2026-06-11": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 67,
+      "rank": 2,
+      "katavasia_id": "katavasia_eucharist",
+      "digest_sha256_16": "e5fbc1af8aa81044",
+      "booklet_sha256_16": "ecc7dd4278fc5c79"
+    },
+    "2026-06-12": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 68,
+      "rank": 2,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "064fc5be41d75efe",
+      "booklet_sha256_16": "e7a45fa04f3be9dd"
+    },
+    "2026-06-13": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 69,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "eab4123f1d3ac9d0",
+      "booklet_sha256_16": "6c07ccbdac4e3dfc"
+    },
+    "2026-06-14": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 70,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "0141d179d2457054",
+      "booklet_sha256_16": "72ef65145e811211"
+    },
+    "2026-06-15": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 71,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "f1c2e5ef59f1e267",
+      "booklet_sha256_16": "faea89b7cf3a43a1"
+    },
+    "2026-06-16": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 72,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "5f0e8f1038f03754",
+      "booklet_sha256_16": "2ec6e04886f38ffb"
+    },
+    "2026-06-17": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 73,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "054256de27d33bef",
+      "booklet_sha256_16": "ec9189e80212a93b"
+    },
+    "2026-06-18": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 74,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "fef9256e37100717",
+      "booklet_sha256_16": "94340739e87c1473"
+    },
+    "2026-06-19": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 75,
+      "rank": 2,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "b00792a75d713176",
+      "booklet_sha256_16": "d577178b4a7384eb"
+    },
+    "2026-06-20": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 76,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "5c8dd3ed787be3af",
+      "booklet_sha256_16": "abc7b7f96ea9fd93"
+    },
+    "2026-06-21": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 77,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "cc1a514b62b707be",
+      "booklet_sha256_16": "145d939455346947"
+    },
+    "2026-06-22": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 78,
+      "rank": 6,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "30af22ac39a38d22",
+      "booklet_sha256_16": "4c970927a1f84d88"
+    },
+    "2026-06-23": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 79,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "8ad34df18c0df00d",
+      "booklet_sha256_16": "4cf763ae524cdfa3"
+    },
+    "2026-06-24": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 80,
+      "rank": 2,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "5950c4c6537aca67",
+      "booklet_sha256_16": "c4050e90491068e6"
+    },
+    "2026-06-25": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 81,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "e812f72613be08e9",
+      "booklet_sha256_16": "bf810b1a4c136afb"
+    },
+    "2026-06-26": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 82,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "3a4a5bae8b2d4c0d",
+      "booklet_sha256_16": "b5cbda96e6343969"
+    },
+    "2026-06-27": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 83,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "3bb6bfbf7c04a362",
+      "booklet_sha256_16": "e538189125b89bb6"
+    },
+    "2026-06-28": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 84,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "1ad3baf35743e49a",
+      "booklet_sha256_16": "0cad3c2b528b5554"
+    },
+    "2026-06-29": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 85,
+      "rank": 2,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "263034fccac4e646",
+      "booklet_sha256_16": "ed27a526fa168b91"
+    },
+    "2026-06-30": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 86,
+      "rank": 3,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "e7125cb88d9f26c2",
+      "booklet_sha256_16": "104067f5582db09b"
+    },
+    "2026-07-01": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 87,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "326beda9daceeb8f",
+      "booklet_sha256_16": "a5aa203f3536d9a6"
+    },
+    "2026-07-02": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 88,
+      "rank": 2,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "e5bd4c85d6d4d5f9",
+      "booklet_sha256_16": "2d7c4b991771a457"
+    },
+    "2026-07-03": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 89,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "15f523915f9989fd",
+      "booklet_sha256_16": "dab85a8aad269d1a"
+    },
+    "2026-07-04": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 90,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "97dc4ceaec75a243",
+      "booklet_sha256_16": "7cc11e5f0403ad58"
+    },
+    "2026-07-05": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 91,
+      "rank": 2,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "c267003f4124e0e7",
+      "booklet_sha256_16": "058e08e7dbcd3906"
+    },
+    "2026-07-06": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 92,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "e209f4a14ba8889d",
+      "booklet_sha256_16": "d0603548ce96df8c"
+    },
+    "2026-07-07": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 93,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "b71f4a2e4521b963",
+      "booklet_sha256_16": "d2f655f6f0717d01"
+    },
+    "2026-07-08": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 94,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "de5f8899f6a075c3",
+      "booklet_sha256_16": "9705605bc9daf315"
+    },
+    "2026-07-09": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 95,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "b071ebf9b48bf24b",
+      "booklet_sha256_16": "548ecc24c0ec9087"
+    },
+    "2026-07-10": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 96,
+      "rank": 2,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "a7dc6abe79d386a0",
+      "booklet_sha256_16": "d2d172473901844c"
+    },
+    "2026-07-11": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 97,
+      "rank": 2,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "2de318204d0a2f71",
+      "booklet_sha256_16": "820ee25b3d6315d1"
+    },
+    "2026-07-12": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 98,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "23583b6b6c4c54e7",
+      "booklet_sha256_16": "d4c77ca199b50999"
+    },
+    "2026-07-13": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 99,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "0c63f81408f5abad",
+      "booklet_sha256_16": "c758d05876c1d4d0"
+    },
+    "2026-07-14": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 100,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "57ef07b2cf163e17",
+      "booklet_sha256_16": "0e32b3ef0c53be8a"
+    },
+    "2026-07-15": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 101,
+      "rank": 2,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "e75e03481ece9d72",
+      "booklet_sha256_16": "c72c7af304aa25e0"
+    },
+    "2026-07-16": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 102,
+      "rank": 6,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "09e224d7ef6b87e7",
+      "booklet_sha256_16": "d9690f4ff796df0c"
+    },
+    "2026-07-17": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 103,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "d4b9076fb6f8d591",
+      "booklet_sha256_16": "daeb5c8cd808277f"
+    },
+    "2026-07-18": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 104,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "67e10042e56637da",
+      "booklet_sha256_16": "56aa7a44592e2345"
+    },
+    "2026-07-19": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": 105,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "165e50602dfa518f",
+      "booklet_sha256_16": "45e4f9e015bbd45d"
+    },
+    "2026-07-20": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": 106,
+      "rank": 2,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "cb760866f8e4e5ac",
+      "booklet_sha256_16": "a3604a492d9f1ebf"
+    },
+    "2026-07-21": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": 107,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "0fc91886722f6bac",
+      "booklet_sha256_16": "d2e97dc6ca4c9eb6"
+    },
+    "2026-07-22": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": 108,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "81d1eca93c2b214a",
+      "booklet_sha256_16": "d5c6ee7e7e72db38"
+    },
+    "2026-07-23": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": 109,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "2982f8fc483b7c63",
+      "booklet_sha256_16": "d25d23e815166760"
+    },
+    "2026-07-24": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": 110,
+      "rank": 2,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "7ffab53f6d182615",
+      "booklet_sha256_16": "d00bae2e20063500"
+    },
+    "2026-07-25": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": 111,
+      "rank": 2,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "e98007b2615f4cb6",
+      "booklet_sha256_16": "7b34b574353c1281"
+    },
+    "2026-07-26": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 112,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "b216fc65e363f1a1",
+      "booklet_sha256_16": "cf8211d7c4cdd29d"
+    },
+    "2026-07-27": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 113,
+      "rank": 2,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "d46c757232671dc3",
+      "booklet_sha256_16": "70fcbf6a449c587d"
+    },
+    "2026-07-28": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 114,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "4ed7251c82a9da84",
+      "booklet_sha256_16": "e44e17579c980e46"
+    },
+    "2026-07-29": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 115,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "bba2c89d448a4a02",
+      "booklet_sha256_16": "01116cefe6d708fe"
+    },
+    "2026-07-30": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 116,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "060ba6215fd3ac9e",
+      "booklet_sha256_16": "c51fd4640349197e"
+    },
+    "2026-07-31": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 117,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "e3c755f2afdac2d1",
+      "booklet_sha256_16": "68a2639ee7b7fb87"
+    },
+    "2026-08-01": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 118,
+      "rank": 3,
+      "katavasia_id": "katavasia_exaltation",
+      "digest_sha256_16": "09c8ec823c37ff30",
+      "booklet_sha256_16": "a44861488ab7fd32"
+    },
+    "2026-08-02": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 119,
+      "rank": 4,
+      "katavasia_id": "katavasia_exaltation",
+      "digest_sha256_16": "ef77fd76e5867996",
+      "booklet_sha256_16": "e3fab1705d69d084"
+    },
+    "2026-08-03": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 120,
+      "rank": 5,
+      "katavasia_id": "katavasia_exaltation",
+      "digest_sha256_16": "4ca5723d67fa3b45",
+      "booklet_sha256_16": "d27d7a76f653d99d"
+    },
+    "2026-08-04": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 121,
+      "rank": 5,
+      "katavasia_id": "katavasia_exaltation",
+      "digest_sha256_16": "066825f26659b350",
+      "booklet_sha256_16": "6731130defccda8b"
+    },
+    "2026-08-05": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 122,
+      "rank": 5,
+      "katavasia_id": "katavasia_exaltation",
+      "digest_sha256_16": "4ca69ddacaa8c5b0",
+      "booklet_sha256_16": "a5455eff9f556c20"
+    },
+    "2026-08-06": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 123,
+      "rank": 1,
+      "katavasia_id": "katavasia_exaltation",
+      "digest_sha256_16": "d4046911d82764ca",
+      "booklet_sha256_16": "f2159165eaeac7a6"
+    },
+    "2026-08-07": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 124,
+      "rank": 5,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "7023497170c95fe3",
+      "booklet_sha256_16": "75690d99b8c7c2db"
+    },
+    "2026-08-08": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 125,
+      "rank": 6,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "4896805d5df0217e",
+      "booklet_sha256_16": "f4a37f7ff78c7f9a"
+    },
+    "2026-08-09": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 126,
+      "rank": 2,
+      "katavasia_id": "katavasia_transfiguration",
+      "digest_sha256_16": "139f662cc6f30d9e",
+      "booklet_sha256_16": "56732e87b747f601"
+    },
+    "2026-08-10": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 127,
+      "rank": 5,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "d7a35c97d7bc019d",
+      "booklet_sha256_16": "224a9daf23d864cb"
+    },
+    "2026-08-11": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 128,
+      "rank": 5,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "0ab047fdebb5d0a0",
+      "booklet_sha256_16": "7e479bd40cf626b2"
+    },
+    "2026-08-12": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 129,
+      "rank": 5,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "bf3d31238d76fd12",
+      "booklet_sha256_16": "bcf0281439aaf1a5"
+    },
+    "2026-08-13": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 130,
+      "rank": 3,
+      "katavasia_id": "katavasia_transfiguration",
+      "digest_sha256_16": "06b7cd778ba58a98",
+      "booklet_sha256_16": "ad4d0334aa932c43"
+    },
+    "2026-08-14": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 131,
+      "rank": 5,
+      "katavasia_id": "katavasia_dormition",
+      "digest_sha256_16": "f44bfad45b5885c6",
+      "booklet_sha256_16": "cf815393b04f7168"
+    },
+    "2026-08-15": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 132,
+      "rank": 1,
+      "katavasia_id": "katavasia_dormition",
+      "digest_sha256_16": "25d633c3212b873f",
+      "booklet_sha256_16": "a118d55fab37d192"
+    },
+    "2026-08-16": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 133,
+      "rank": 3,
+      "katavasia_id": "katavasia_dormition",
+      "digest_sha256_16": "96b1ce741bf8c272",
+      "booklet_sha256_16": "568051c528fbde21"
+    },
+    "2026-08-17": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 134,
+      "rank": 6,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "41bdd0ce13171d86",
+      "booklet_sha256_16": "4aba4569a4c802fe"
+    },
+    "2026-08-18": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 135,
+      "rank": 5,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "bfdc921578da2d7e",
+      "booklet_sha256_16": "74ad01d56f2f29c5"
+    },
+    "2026-08-19": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 136,
+      "rank": 5,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "15242633b2c183f7",
+      "booklet_sha256_16": "aa1b6f75d9a9c7b2"
+    },
+    "2026-08-20": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 137,
+      "rank": 5,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "47d120c92606a298",
+      "booklet_sha256_16": "c0ae07b30613ca26"
+    },
+    "2026-08-21": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 138,
+      "rank": 5,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "bf517d73870f0f93",
+      "booklet_sha256_16": "727761f001138ab1"
+    },
+    "2026-08-22": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 139,
+      "rank": 5,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "e83ea634085ea5f9",
+      "booklet_sha256_16": "fa2538de16479881"
+    },
+    "2026-08-23": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 140,
+      "rank": 3,
+      "katavasia_id": "katavasia_dormition",
+      "digest_sha256_16": "5209fab7b2f4b211",
+      "booklet_sha256_16": "7e35d6ab6242ba40"
+    },
+    "2026-08-24": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 141,
+      "rank": 4,
+      "katavasia_id": "katavasia_exaltation",
+      "digest_sha256_16": "0a2ffbfbe421833f",
+      "booklet_sha256_16": "a050aa0477de29f2"
+    },
+    "2026-08-25": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 142,
+      "rank": 5,
+      "katavasia_id": "katavasia_exaltation",
+      "digest_sha256_16": "b387f14ad2b94ad7",
+      "booklet_sha256_16": "4e10e36ba87b7f86"
+    },
+    "2026-08-26": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 143,
+      "rank": 5,
+      "katavasia_id": "katavasia_exaltation",
+      "digest_sha256_16": "f9579c85b8e3dab2",
+      "booklet_sha256_16": "1a99d1e099be0638"
+    },
+    "2026-08-27": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 144,
+      "rank": 5,
+      "katavasia_id": "katavasia_exaltation",
+      "digest_sha256_16": "9ecae1ce05702269",
+      "booklet_sha256_16": "cf5f34ff7b4b274a"
+    },
+    "2026-08-28": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 145,
+      "rank": 5,
+      "katavasia_id": "katavasia_exaltation",
+      "digest_sha256_16": "6c007755368a8f14",
+      "booklet_sha256_16": "8b1728c7e326ffca"
+    },
+    "2026-08-29": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 146,
+      "rank": 2,
+      "katavasia_id": "katavasia_exaltation",
+      "digest_sha256_16": "f69c36a0849c3a9e",
+      "booklet_sha256_16": "575a9797d32efc93"
+    },
+    "2026-08-30": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 147,
+      "rank": 4,
+      "katavasia_id": "katavasia_exaltation",
+      "digest_sha256_16": "43efb41fae55fbfd",
+      "booklet_sha256_16": "163154e2bd36a03e"
+    },
+    "2026-08-31": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 148,
+      "rank": 2,
+      "katavasia_id": "katavasia_exaltation",
+      "digest_sha256_16": "a1c6d7f6099fb9c7",
+      "booklet_sha256_16": "d5c89de9b4e5e104"
+    },
+    "2026-09-01": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 149,
+      "rank": 2,
+      "katavasia_id": "katavasia_exaltation",
+      "digest_sha256_16": "d684c6b9d5f9e90c",
+      "booklet_sha256_16": "351f29cf6571fa9f"
+    },
+    "2026-09-02": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 150,
+      "rank": 5,
+      "katavasia_id": "katavasia_exaltation",
+      "digest_sha256_16": "b80f51fb7af1b72a",
+      "booklet_sha256_16": "8215cb0d03f98207"
+    },
+    "2026-09-03": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 151,
+      "rank": 5,
+      "katavasia_id": "katavasia_exaltation",
+      "digest_sha256_16": "0fecf762c701010e",
+      "booklet_sha256_16": "b62cab590d2b965e"
+    },
+    "2026-09-04": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 152,
+      "rank": 5,
+      "katavasia_id": "katavasia_exaltation",
+      "digest_sha256_16": "098304142f74d667",
+      "booklet_sha256_16": "812e407f1812d023"
+    },
+    "2026-09-05": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 153,
+      "rank": 4,
+      "katavasia_id": "katavasia_exaltation",
+      "digest_sha256_16": "e459efc643512bc8",
+      "booklet_sha256_16": "f9dc192f49f37b13"
+    },
+    "2026-09-06": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 154,
+      "rank": 4,
+      "katavasia_id": "katavasia_exaltation",
+      "digest_sha256_16": "b94bf40a7a454bf1",
+      "booklet_sha256_16": "15ba2c7c8a891bd4"
+    },
+    "2026-09-07": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 155,
+      "rank": 4,
+      "katavasia_id": "katavasia_exaltation",
+      "digest_sha256_16": "cdd311045abdd6a1",
+      "booklet_sha256_16": "1f5bc1ac54987b22"
+    },
+    "2026-09-08": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 156,
+      "rank": 1,
+      "katavasia_id": "katavasia_exaltation",
+      "digest_sha256_16": "6f6aadb35911e11e",
+      "booklet_sha256_16": "c1b95cb972d33f5a"
+    },
+    "2026-09-09": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 157,
+      "rank": 3,
+      "katavasia_id": "katavasia_exaltation",
+      "digest_sha256_16": "eb9b8260a3716dbd",
+      "booklet_sha256_16": "654e6ca5742ac02b"
+    },
+    "2026-09-10": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 158,
+      "rank": 6,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "75c274545bc3710b",
+      "booklet_sha256_16": "22d067f334a439db"
+    },
+    "2026-09-11": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 159,
+      "rank": 5,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "5f6b2bcf6aea474b",
+      "booklet_sha256_16": "f7603ef243eb325a"
+    },
+    "2026-09-12": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 160,
+      "rank": 3,
+      "katavasia_id": "katavasia_exaltation",
+      "digest_sha256_16": "0e68bf51dfb477be",
+      "booklet_sha256_16": "e9945f0b715b3e60"
+    },
+    "2026-09-13": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": 161,
+      "rank": 3,
+      "katavasia_id": "katavasia_exaltation",
+      "digest_sha256_16": "395b8ad7da5b01aa",
+      "booklet_sha256_16": "f1bd6d0eab8c0304"
+    },
+    "2026-09-14": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": 162,
+      "rank": 1,
+      "katavasia_id": "katavasia_exaltation",
+      "digest_sha256_16": "e4d997eb538147ef",
+      "booklet_sha256_16": "8524ac76c5e0703c"
+    },
+    "2026-09-15": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": 163,
+      "rank": 4,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "b674d4a08d8ad1cb",
+      "booklet_sha256_16": "13d80963b2746d89"
+    },
+    "2026-09-16": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": 164,
+      "rank": 5,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "a3e1cec6092c504c",
+      "booklet_sha256_16": "f97530e3de6e979a"
+    },
+    "2026-09-17": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": 165,
+      "rank": 6,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "8dd5eefe446909ae",
+      "booklet_sha256_16": "b6e8f6f442414a30"
+    },
+    "2026-09-18": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": 166,
+      "rank": 6,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "7d9c20ed70a3fb5a",
+      "booklet_sha256_16": "c47fdf6dff4804ae"
+    },
+    "2026-09-19": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": 167,
+      "rank": 5,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "5a7817bf967b2b2a",
+      "booklet_sha256_16": "4f34066792fa08e3"
+    },
+    "2026-09-20": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 168,
+      "rank": 4,
+      "katavasia_id": "katavasia_exaltation",
+      "digest_sha256_16": "760fecb443b194da",
+      "booklet_sha256_16": "14696e6ce056815d"
+    },
+    "2026-09-21": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 169,
+      "rank": 3,
+      "katavasia_id": "katavasia_exaltation",
+      "digest_sha256_16": "7581561e1abe0204",
+      "booklet_sha256_16": "79350e2ff23c8b89"
+    },
+    "2026-09-22": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 170,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "455f669ad58910f5",
+      "booklet_sha256_16": "f47e35cbb8515dee"
+    },
+    "2026-09-23": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 171,
+      "rank": 3,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "62ccb5ae17b889e3",
+      "booklet_sha256_16": "d82b7c4da16fbfb9"
+    },
+    "2026-09-24": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 172,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "598ce82070bc48af",
+      "booklet_sha256_16": "c25253d7f5582b08"
+    },
+    "2026-09-25": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 173,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "67cf433257619e9a",
+      "booklet_sha256_16": "133dc8d8c9908d7b"
+    },
+    "2026-09-26": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 174,
+      "rank": 2,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "89f7e04702454cc1",
+      "booklet_sha256_16": "0ce6a814d3a5ebad"
+    },
+    "2026-09-27": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 175,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "cc5492b7b9960e33",
+      "booklet_sha256_16": "e3fe78ea4b2a3082"
+    },
+    "2026-09-28": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 176,
+      "rank": 2,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "ac1cdce9b9c4ccf1",
+      "booklet_sha256_16": "94a864053018b419"
+    },
+    "2026-09-29": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 177,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "9384ba97012ef625",
+      "booklet_sha256_16": "02f57e5bed4df9a7"
+    },
+    "2026-09-30": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 178,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "12195128bfdf7790",
+      "booklet_sha256_16": "966b15ab9edc75c1"
+    },
+    "2026-10-01": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 179,
+      "rank": 1,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "50b7dfcd76b916f1",
+      "booklet_sha256_16": "f53e574f40f9d939"
+    },
+    "2026-10-02": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 180,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "875b9f7ae720f35a",
+      "booklet_sha256_16": "8d732ef17955526e"
+    },
+    "2026-10-03": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 181,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "7957d030b3010c90",
+      "booklet_sha256_16": "b2c23a2459ac95bc"
+    },
+    "2026-10-04": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 182,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "2270aec62b391c07",
+      "booklet_sha256_16": "16fec2936bbee4ed"
+    },
+    "2026-10-05": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 183,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "e93cbe9aba965a70",
+      "booklet_sha256_16": "dcbbac568dad6608"
+    },
+    "2026-10-06": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 184,
+      "rank": 2,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "ab1bf7ef8844dc1c",
+      "booklet_sha256_16": "f698412372acf52d"
+    },
+    "2026-10-07": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 185,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "20e5318e9ad92e67",
+      "booklet_sha256_16": "e7aa77f20df054ed"
+    },
+    "2026-10-08": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 186,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "93eeaf3aa4ff8bcb",
+      "booklet_sha256_16": "2fdf8ee885258f55"
+    },
+    "2026-10-09": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 187,
+      "rank": 2,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "3a0c6e77f01bcc5d",
+      "booklet_sha256_16": "2073ae4b9907332f"
+    },
+    "2026-10-10": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 188,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "f4b63c479137d134",
+      "booklet_sha256_16": "992536d789b2689d"
+    },
+    "2026-10-11": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 189,
+      "rank": 2,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "4b69d52e5cb0ea79",
+      "booklet_sha256_16": "8bc114db3375501c"
+    },
+    "2026-10-12": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 190,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "ab47b4a3f9f3f3b1",
+      "booklet_sha256_16": "756334a6c975ad42"
+    },
+    "2026-10-13": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 191,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "21c75205e5e86a52",
+      "booklet_sha256_16": "0692ede532b0ebf8"
+    },
+    "2026-10-14": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 192,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "2ad23be73923608d",
+      "booklet_sha256_16": "7502b349b16cdbf2"
+    },
+    "2026-10-15": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 193,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "0dd67605f45a19b2",
+      "booklet_sha256_16": "f4f7924497c458fa"
+    },
+    "2026-10-16": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 194,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "61f79f613dbe9efd",
+      "booklet_sha256_16": "b1f9480a3a14588b"
+    },
+    "2026-10-17": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 195,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "2d0bf4ef45e3e9d3",
+      "booklet_sha256_16": "694310e400b21759"
+    },
+    "2026-10-18": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 196,
+      "rank": 2,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "4349921900223a6d",
+      "booklet_sha256_16": "5345b144168559b4"
+    },
+    "2026-10-19": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 197,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "20cf1658fd8268f7",
+      "booklet_sha256_16": "aa8f884a9fd2cc2f"
+    },
+    "2026-10-20": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 198,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "73ef0630a208cce9",
+      "booklet_sha256_16": "1718c3e4b4f3d6f9"
+    },
+    "2026-10-21": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 199,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "a0921388e4a3fb5a",
+      "booklet_sha256_16": "9f4b1378162551a2"
+    },
+    "2026-10-22": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 200,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "089773e646724e55",
+      "booklet_sha256_16": "8fb0ebd82aa47c15"
+    },
+    "2026-10-23": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 201,
+      "rank": 3,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "b8f0e077cdf30404",
+      "booklet_sha256_16": "9c9a000cf3e0ca45"
+    },
+    "2026-10-24": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 202,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "3e7d10fea0e5e46f",
+      "booklet_sha256_16": "a93b48a308a2346f"
+    },
+    "2026-10-25": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 203,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "be5fd60cc56c2ae9",
+      "booklet_sha256_16": "1444dde92c0b9c4f"
+    },
+    "2026-10-26": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 204,
+      "rank": 2,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "f569c70544828735",
+      "booklet_sha256_16": "1395c49e0f3c0871"
+    },
+    "2026-10-27": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 205,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "a079df0e029e8fc8",
+      "booklet_sha256_16": "fdb791f6dd1302cc"
+    },
+    "2026-10-28": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 206,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "f93abf3d632b1714",
+      "booklet_sha256_16": "3aa9a84c90f648df"
+    },
+    "2026-10-29": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 207,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "402fe4b3a075ee7d",
+      "booklet_sha256_16": "d0487ccd9663e9d4"
+    },
+    "2026-10-30": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 208,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "d382d640aa194f22",
+      "booklet_sha256_16": "eb2d76c7efed9ed5"
+    },
+    "2026-10-31": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 209,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "ba66124553cc7950",
+      "booklet_sha256_16": "db27b117b00e35c9"
+    },
+    "2026-11-01": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 210,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "3bdd46cfd49ac4c3",
+      "booklet_sha256_16": "64f16c5bb578ac9d"
+    },
+    "2026-11-02": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 211,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "415089d00e95a2f1",
+      "booklet_sha256_16": "99b532cf57acd05f"
+    },
+    "2026-11-03": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 212,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "2656ef1ccc315148",
+      "booklet_sha256_16": "c7005045267af8cd"
+    },
+    "2026-11-04": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 213,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "47821e158df97540",
+      "booklet_sha256_16": "5a1415cee874f43e"
+    },
+    "2026-11-05": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 214,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "7d695b1d353ecf43",
+      "booklet_sha256_16": "c23a0a54bf4b054d"
+    },
+    "2026-11-06": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 215,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "c0e9744c3a9c9012",
+      "booklet_sha256_16": "325cde15fa0b249a"
+    },
+    "2026-11-07": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 216,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "47cf94edec4206f7",
+      "booklet_sha256_16": "c9a436502f9617a4"
+    },
+    "2026-11-08": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": 217,
+      "rank": 2,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "95f918c05ad8fc0d",
+      "booklet_sha256_16": "d1def22862774dbf"
+    },
+    "2026-11-09": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": 218,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "c6b532ad266c039b",
+      "booklet_sha256_16": "2cde00c8d10ab554"
+    },
+    "2026-11-10": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": 219,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "afdd410b85480346",
+      "booklet_sha256_16": "8b05bfa3d2362819"
+    },
+    "2026-11-11": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": 220,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "138ae8f6c5a33ca9",
+      "booklet_sha256_16": "759ce9ddf21b6f60"
+    },
+    "2026-11-12": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": 221,
+      "rank": 2,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "d6db504c57dbb736",
+      "booklet_sha256_16": "6c0058faed368841"
+    },
+    "2026-11-13": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": 222,
+      "rank": 2,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "23e54dec3afcd502",
+      "booklet_sha256_16": "f39fcf82e0b243eb"
+    },
+    "2026-11-14": {
+      "bucket": "year_2026",
+      "tone": 7,
+      "pascha_offset": 223,
+      "rank": 2,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "b2a342aac9202673",
+      "booklet_sha256_16": "a26be29c2e3090f0"
+    },
+    "2026-11-15": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 224,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "7206bcf49ae9441a",
+      "booklet_sha256_16": "ce8c41d964fb2196"
+    },
+    "2026-11-16": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 225,
+      "rank": 2,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "7fcf1feed6c96062",
+      "booklet_sha256_16": "ffac5083706bead2"
+    },
+    "2026-11-17": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 226,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "b40881b7f95f750e",
+      "booklet_sha256_16": "dbc14e05c588bffb"
+    },
+    "2026-11-18": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 227,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "d23aa09132e43321",
+      "booklet_sha256_16": "53a669f992048f25"
+    },
+    "2026-11-19": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 228,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "8cf4f2c33d9a88d8",
+      "booklet_sha256_16": "98e3864e9ff6cbb1"
+    },
+    "2026-11-20": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 229,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "001eb758668c8994",
+      "booklet_sha256_16": "ba7be2438fd116ff"
+    },
+    "2026-11-21": {
+      "bucket": "year_2026",
+      "tone": 8,
+      "pascha_offset": 230,
+      "rank": 1,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "6489d219c750f271",
+      "booklet_sha256_16": "1a3b543d8f95a460"
+    },
+    "2026-11-22": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 231,
+      "rank": 4,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "de002c0d93a7ecf7",
+      "booklet_sha256_16": "efb0cfa146cde198"
+    },
+    "2026-11-23": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 232,
+      "rank": 5,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "42904b0f41ceb626",
+      "booklet_sha256_16": "e8e637353d0d777b"
+    },
+    "2026-11-24": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 233,
+      "rank": 2,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "f5da7338c0dbdb0f",
+      "booklet_sha256_16": "e2ab14da445ac206"
+    },
+    "2026-11-25": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 234,
+      "rank": 3,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "8f3fd6a315e03469",
+      "booklet_sha256_16": "cd64cf8de35e9c3e"
+    },
+    "2026-11-26": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 235,
+      "rank": 6,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "0c9e1a4dbf056503",
+      "booklet_sha256_16": "165a482f0d182bc8"
+    },
+    "2026-11-27": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 236,
+      "rank": 4,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "e3d6362402b56444",
+      "booklet_sha256_16": "4ea13a0d7540917e"
+    },
+    "2026-11-28": {
+      "bucket": "year_2026",
+      "tone": 1,
+      "pascha_offset": 237,
+      "rank": 4,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "755377f96672a780",
+      "booklet_sha256_16": "643f2f4adc990411"
+    },
+    "2026-11-29": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 238,
+      "rank": 4,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "4cdddf9d798c74fa",
+      "booklet_sha256_16": "2a28d23f960ff80f"
+    },
+    "2026-11-30": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 239,
+      "rank": 2,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "28b2e6b3e1c2c112",
+      "booklet_sha256_16": "b5900cc5efd04a07"
+    },
+    "2026-12-01": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 240,
+      "rank": 5,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "5f9a57b452d50221",
+      "booklet_sha256_16": "bfa3e07d4ab97bff"
+    },
+    "2026-12-02": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 241,
+      "rank": 5,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "3cbe632c70e738fb",
+      "booklet_sha256_16": "9862a37ef1e73fdd"
+    },
+    "2026-12-03": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 242,
+      "rank": 6,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "6ee9b779c27c7cec",
+      "booklet_sha256_16": "d31f6edc04db1de7"
+    },
+    "2026-12-04": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 243,
+      "rank": 2,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "95b5155ba1863fac",
+      "booklet_sha256_16": "f8ebce90caf767f4"
+    },
+    "2026-12-05": {
+      "bucket": "year_2026",
+      "tone": 2,
+      "pascha_offset": 244,
+      "rank": 2,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "09963b29d8666f5c",
+      "booklet_sha256_16": "9ff18a3c007bc2f3"
+    },
+    "2026-12-06": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 245,
+      "rank": 2,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "e40812829933f13e",
+      "booklet_sha256_16": "3d8c759089250697"
+    },
+    "2026-12-07": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 246,
+      "rank": 5,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "8a85b66c48efa148",
+      "booklet_sha256_16": "d61b4a5895cda849"
+    },
+    "2026-12-08": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 247,
+      "rank": 5,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "0d1a80bc37102432",
+      "booklet_sha256_16": "aef478135ea36907"
+    },
+    "2026-12-09": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 248,
+      "rank": 1,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "253018f5d05fffdc",
+      "booklet_sha256_16": "0fb1fa6ce4053ff3"
+    },
+    "2026-12-10": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 249,
+      "rank": 5,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "65e77725d3839350",
+      "booklet_sha256_16": "19ddf7bba4664acf"
+    },
+    "2026-12-11": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 250,
+      "rank": 5,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "c1806acc2e2e7a33",
+      "booklet_sha256_16": "dcb2d71770eddde9"
+    },
+    "2026-12-12": {
+      "bucket": "year_2026",
+      "tone": 3,
+      "pascha_offset": 251,
+      "rank": 4,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "13d3ce18141b51fd",
+      "booklet_sha256_16": "84e35da10ed60d12"
+    },
+    "2026-12-13": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 252,
+      "rank": 2,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "81d5e8f01b0e99ad",
+      "booklet_sha256_16": "432bdd93dcdf0632"
+    },
+    "2026-12-14": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 253,
+      "rank": 6,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "4108add1a6628e22",
+      "booklet_sha256_16": "39ebc80520fa0f22"
+    },
+    "2026-12-15": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 254,
+      "rank": 5,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "51e4467a6138d4af",
+      "booklet_sha256_16": "de0a530639fe044b"
+    },
+    "2026-12-16": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 255,
+      "rank": 3,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "8ece6bbd8b102271",
+      "booklet_sha256_16": "aa1fc67c9e39421c"
+    },
+    "2026-12-17": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 256,
+      "rank": 5,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "1f26747b66136093",
+      "booklet_sha256_16": "6e93b4cce5d8b4e1"
+    },
+    "2026-12-18": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 257,
+      "rank": 5,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "e17b63d0ae4658c9",
+      "booklet_sha256_16": "adad0ed3188b4530"
+    },
+    "2026-12-19": {
+      "bucket": "year_2026",
+      "tone": 4,
+      "pascha_offset": 258,
+      "rank": 5,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "23406be6b4d6aa1a",
+      "booklet_sha256_16": "077fda1aacd92e25"
+    },
+    "2026-12-20": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 259,
+      "rank": 4,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "509c8333cb12f782",
+      "booklet_sha256_16": "ee905616e7cd8adf"
+    },
+    "2026-12-21": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 260,
+      "rank": 5,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "486e19c227d9dbad",
+      "booklet_sha256_16": "1b035d437a33b956"
+    },
+    "2026-12-22": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 261,
+      "rank": 5,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "2a97cff8ab70785e",
+      "booklet_sha256_16": "5d672ee8c31c10c1"
+    },
+    "2026-12-23": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 262,
+      "rank": 5,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "0549813cbe8aca99",
+      "booklet_sha256_16": "077c54f254dbd487"
+    },
+    "2026-12-24": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 263,
+      "rank": 4,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "ecc86ae0758e568d",
+      "booklet_sha256_16": "1ad746209a5f0a48"
+    },
+    "2026-12-25": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 264,
+      "rank": 1,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "791405ceb6fdb492",
+      "booklet_sha256_16": "a842ad6e2188c59d"
+    },
+    "2026-12-26": {
+      "bucket": "year_2026",
+      "tone": 5,
+      "pascha_offset": 265,
+      "rank": 3,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "bbf056b44d339416",
+      "booklet_sha256_16": "fe9e9832c6a6b1bf"
+    },
+    "2026-12-27": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 266,
+      "rank": 3,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "b5c3141e21d6a672",
+      "booklet_sha256_16": "51180a28e667201d"
+    },
+    "2026-12-28": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 267,
+      "rank": 5,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "1831843848b27764",
+      "booklet_sha256_16": "69cb8181bf160bab"
+    },
+    "2026-12-29": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 268,
+      "rank": 5,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "d7d38373b05e6f77",
+      "booklet_sha256_16": "c1541f131c645b2b"
+    },
+    "2026-12-30": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 269,
+      "rank": 6,
+      "katavasia_id": "irmos_last_canon",
+      "digest_sha256_16": "52049bf07b71b976",
+      "booklet_sha256_16": "64042e56e66f97e1"
+    },
+    "2026-12-31": {
+      "bucket": "year_2026",
+      "tone": 6,
+      "pascha_offset": 270,
+      "rank": 3,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "94ee7df9069857c9",
+      "booklet_sha256_16": "13d0fa4e9b20dc19"
+    },
+    "2285-02-02": {
+      "bucket": "pascha_03-22_2285",
+      "tone": 3,
+      "pascha_offset": -48,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "f38169fb579e1ce4",
+      "booklet_sha256_16": "0996cb1480b650f8"
+    },
+    "2285-03-25": {
+      "bucket": "pascha_03-22_2285",
+      "tone": 4,
+      "pascha_offset": 3,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "6e6bee612ea52870",
+      "booklet_sha256_16": "5302f0f11544a994"
+    },
+    "2285-04-23": {
+      "bucket": "pascha_03-22_2285",
+      "tone": 4,
+      "pascha_offset": 32,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "e16a5932b33ee80f",
+      "booklet_sha256_16": "97131e17b28d0fc8"
+    },
+    "2285-03-15": {
+      "bucket": "pascha_03-22_2285",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "8682ef9221c072fc",
+      "booklet_sha256_16": "6da8ec26fcaeb117"
+    },
+    "2285-03-22": {
+      "bucket": "pascha_03-22_2285",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "950b643fa7d6d923",
+      "booklet_sha256_16": "4a54816f5991d928"
+    },
+    "2285-04-30": {
+      "bucket": "pascha_03-22_2285",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "3c43783baeb26bda",
+      "booklet_sha256_16": "adbeb7c8659a228a"
+    },
+    "2285-05-10": {
+      "bucket": "pascha_03-22_2285",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "ba406553093cd7fe",
+      "booklet_sha256_16": "fd9202237bc0a0a7"
+    },
+    "1913-02-02": {
+      "bucket": "pascha_03-23_1913",
+      "tone": 3,
+      "pascha_offset": -49,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "f14b7f94b1afe4c5",
+      "booklet_sha256_16": "4c362ef4e6ec7096"
+    },
+    "1913-03-25": {
+      "bucket": "pascha_03-23_1913",
+      "tone": 3,
+      "pascha_offset": 2,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "61a24a2cb7d5669c",
+      "booklet_sha256_16": "3a20e4dd22199688"
+    },
+    "1913-04-23": {
+      "bucket": "pascha_03-23_1913",
+      "tone": 4,
+      "pascha_offset": 31,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "0277a76a14fc99b4",
+      "booklet_sha256_16": "75fd83bb35340c33"
+    },
+    "1913-02-03": {
+      "bucket": "pascha_03-23_1913",
+      "tone": 3,
+      "pascha_offset": -48,
+      "rank": 4,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "678e486ed1d22fff",
+      "booklet_sha256_16": "c989e153cd36ef31"
+    },
+    "1913-03-16": {
+      "bucket": "pascha_03-23_1913",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "37ac57321501a9c0",
+      "booklet_sha256_16": "c5beb8c64b6dafa4"
+    },
+    "1913-03-23": {
+      "bucket": "pascha_03-23_1913",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "bdd9325c553f6071",
+      "booklet_sha256_16": "50978aad4b398fe4"
+    },
+    "1913-05-01": {
+      "bucket": "pascha_03-23_1913",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "2edd5a91fdb069ec",
+      "booklet_sha256_16": "4f64d17b791bb18a"
+    },
+    "1913-05-11": {
+      "bucket": "pascha_03-23_1913",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "91ba5ff0bd9b68d9",
+      "booklet_sha256_16": "462a1c97f8adddcb"
+    },
+    "1940-02-02": {
+      "bucket": "pascha_03-24_1940",
+      "tone": 2,
+      "pascha_offset": -51,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "65f299546b914023",
+      "booklet_sha256_16": "8612cc3c58d237d0"
+    },
+    "1940-03-25": {
+      "bucket": "pascha_03-24_1940",
+      "tone": 2,
+      "pascha_offset": 1,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "45da8780e9dfc5a9",
+      "booklet_sha256_16": "9fcbb95e9af2c65d"
+    },
+    "1940-04-23": {
+      "bucket": "pascha_03-24_1940",
+      "tone": 4,
+      "pascha_offset": 30,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "96c18f3f70649408",
+      "booklet_sha256_16": "61fbc6503406e9ea"
+    },
+    "1940-02-05": {
+      "bucket": "pascha_03-24_1940",
+      "tone": 3,
+      "pascha_offset": -48,
+      "rank": 5,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "49aced6c261b2c1a",
+      "booklet_sha256_16": "951dcd9c5e988a30"
+    },
+    "1940-03-17": {
+      "bucket": "pascha_03-24_1940",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "384fb1610f11d43c",
+      "booklet_sha256_16": "23e2f326218a8d8a"
+    },
+    "1940-03-24": {
+      "bucket": "pascha_03-24_1940",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "84b1045727992881",
+      "booklet_sha256_16": "133bd5c828ee3f3a"
+    },
+    "1940-05-02": {
+      "bucket": "pascha_03-24_1940",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "601bdd2dfe5a9328",
+      "booklet_sha256_16": "0b42172ffec01d5f"
+    },
+    "1940-05-12": {
+      "bucket": "pascha_03-24_1940",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "9ccf5537ae5de258",
+      "booklet_sha256_16": "32959a568d705f42"
+    },
+    "1951-02-02": {
+      "bucket": "pascha_03-25_1951",
+      "tone": 2,
+      "pascha_offset": -51,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "a6235e5a73235e06",
+      "booklet_sha256_16": "2d3f8df72628a41c"
+    },
+    "1951-03-25": {
+      "bucket": "pascha_03-25_1951",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "a1a39d88557b7708",
+      "booklet_sha256_16": "4486b2700d1e2adb"
+    },
+    "1951-04-23": {
+      "bucket": "pascha_03-25_1951",
+      "tone": 4,
+      "pascha_offset": 29,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "3bebbafce9163161",
+      "booklet_sha256_16": "822bf16df0e9debb"
+    },
+    "1951-02-05": {
+      "bucket": "pascha_03-25_1951",
+      "tone": 3,
+      "pascha_offset": -48,
+      "rank": 5,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "890fe56a08faa370",
+      "booklet_sha256_16": "d5a301fb68eed1da"
+    },
+    "1951-03-18": {
+      "bucket": "pascha_03-25_1951",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "fe2f0cfe6a2f71a9",
+      "booklet_sha256_16": "d5d2adc5925e130e"
+    },
+    "1951-05-03": {
+      "bucket": "pascha_03-25_1951",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "ace081d26d05dc9d",
+      "booklet_sha256_16": "b0648ccf1690cb31"
+    },
+    "1951-05-13": {
+      "bucket": "pascha_03-25_1951",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "854604c82ba36fd8",
+      "booklet_sha256_16": "400f733d81209a0f"
+    },
+    "1967-02-02": {
+      "bucket": "pascha_03-26_1967",
+      "tone": 2,
+      "pascha_offset": -52,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "fa2f70249f02c2be",
+      "booklet_sha256_16": "ce0994231ee37fd3"
+    },
+    "1967-03-25": {
+      "bucket": "pascha_03-26_1967",
+      "tone": null,
+      "pascha_offset": -1,
+      "rank": 1,
+      "katavasia_id": "katavasia_passion_week",
+      "digest_sha256_16": "f84a8f4906bde4fa",
+      "booklet_sha256_16": "836774de97441f5b"
+    },
+    "1967-04-23": {
+      "bucket": "pascha_03-26_1967",
+      "tone": 4,
+      "pascha_offset": 28,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "7e4f942ea3f0c11b",
+      "booklet_sha256_16": "bac819f123bb36c7"
+    },
+    "1967-02-06": {
+      "bucket": "pascha_03-26_1967",
+      "tone": 3,
+      "pascha_offset": -48,
+      "rank": 5,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "22d68b5f075c1ec2",
+      "booklet_sha256_16": "690b38c2c7777146"
+    },
+    "1967-03-19": {
+      "bucket": "pascha_03-26_1967",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "a9694fd31e0930dc",
+      "booklet_sha256_16": "0b8fed852021c987"
+    },
+    "1967-03-26": {
+      "bucket": "pascha_03-26_1967",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "bf30061d70f90a21",
+      "booklet_sha256_16": "4fd0b592f991772e"
+    },
+    "1967-05-04": {
+      "bucket": "pascha_03-26_1967",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "cd2933661544c341",
+      "booklet_sha256_16": "2f5780bee14c5c09"
+    },
+    "1967-05-14": {
+      "bucket": "pascha_03-26_1967",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "a1a1a1767e6b4b5d",
+      "booklet_sha256_16": "1bded00237c6e2d7"
+    },
+    "1910-02-02": {
+      "bucket": "pascha_03-27_1910",
+      "tone": 2,
+      "pascha_offset": -53,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "29b8b3802a7f5e50",
+      "booklet_sha256_16": "8151f42fcaad5f88"
+    },
+    "1910-03-25": {
+      "bucket": "pascha_03-27_1910",
+      "tone": null,
+      "pascha_offset": -2,
+      "rank": 1,
+      "katavasia_id": "katavasia_passion_week",
+      "digest_sha256_16": "b87b71e8ebfa04c3",
+      "booklet_sha256_16": "da5dd90531b0dd75"
+    },
+    "1910-04-23": {
+      "bucket": "pascha_03-27_1910",
+      "tone": 3,
+      "pascha_offset": 27,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "500e4944316f8473",
+      "booklet_sha256_16": "f39c6ecd61d24304"
+    },
+    "1910-02-07": {
+      "bucket": "pascha_03-27_1910",
+      "tone": 3,
+      "pascha_offset": -48,
+      "rank": 5,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "fe019685516ecf14",
+      "booklet_sha256_16": "a1bffd2741ef4c09"
+    },
+    "1910-03-20": {
+      "bucket": "pascha_03-27_1910",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "abf5c39f4050fad2",
+      "booklet_sha256_16": "689a1e44b2689571"
+    },
+    "1910-03-27": {
+      "bucket": "pascha_03-27_1910",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "9524e242e1f3143d",
+      "booklet_sha256_16": "9d2f628c33b40f0c"
+    },
+    "1910-05-05": {
+      "bucket": "pascha_03-27_1910",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "372b27d0fcf44a1a",
+      "booklet_sha256_16": "4cd258319454a93c"
+    },
+    "1910-05-15": {
+      "bucket": "pascha_03-27_1910",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "2d0c89616d1ee24a",
+      "booklet_sha256_16": "7935aa9342bba9e3"
+    },
+    "1937-02-02": {
+      "bucket": "pascha_03-28_1937",
+      "tone": 2,
+      "pascha_offset": -54,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "401c4c918a4e5cb5",
+      "booklet_sha256_16": "79803fec2c7e9818"
+    },
+    "1937-03-25": {
+      "bucket": "pascha_03-28_1937",
+      "tone": null,
+      "pascha_offset": -3,
+      "rank": 1,
+      "katavasia_id": "katavasia_passion_week",
+      "digest_sha256_16": "831def4b76385ab8",
+      "booklet_sha256_16": "b2a66e944c70ec37"
+    },
+    "1937-04-23": {
+      "bucket": "pascha_03-28_1937",
+      "tone": 3,
+      "pascha_offset": 26,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "baf9f0eba47a83a3",
+      "booklet_sha256_16": "5f3c10ef59cf25a1"
+    },
+    "1937-02-08": {
+      "bucket": "pascha_03-28_1937",
+      "tone": 3,
+      "pascha_offset": -48,
+      "rank": 5,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "75edbe149097d75b",
+      "booklet_sha256_16": "53a278a1b09071be"
+    },
+    "1937-03-21": {
+      "bucket": "pascha_03-28_1937",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "f82eecb18c5b8255",
+      "booklet_sha256_16": "7a42173a2bbd7d6d"
+    },
+    "1937-03-28": {
+      "bucket": "pascha_03-28_1937",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "97289a840e1c2a67",
+      "booklet_sha256_16": "06e1f6716d793912"
+    },
+    "1937-05-06": {
+      "bucket": "pascha_03-28_1937",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "1e2e260781488cbd",
+      "booklet_sha256_16": "65bc3edb9239e12d"
+    },
+    "1937-05-16": {
+      "bucket": "pascha_03-28_1937",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "319e091a770a650d",
+      "booklet_sha256_16": "8d5dd0ea09c0be37"
+    },
+    "1959-02-02": {
+      "bucket": "pascha_03-29_1959",
+      "tone": 3,
+      "pascha_offset": -55,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "7f448e912ebd2de8",
+      "booklet_sha256_16": "78a419519a0821d4"
+    },
+    "1959-03-25": {
+      "bucket": "pascha_03-29_1959",
+      "tone": null,
+      "pascha_offset": -4,
+      "rank": 1,
+      "katavasia_id": "katavasia_passion_week",
+      "digest_sha256_16": "029a0f9b198d5a8d",
+      "booklet_sha256_16": "5cef71ff8a75c00a"
+    },
+    "1959-04-23": {
+      "bucket": "pascha_03-29_1959",
+      "tone": 3,
+      "pascha_offset": 25,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "4866f3b8bace5a25",
+      "booklet_sha256_16": "e24d2806e68014dc"
+    },
+    "1959-02-09": {
+      "bucket": "pascha_03-29_1959",
+      "tone": 4,
+      "pascha_offset": -48,
+      "rank": 5,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "b3fdcaf922c3203d",
+      "booklet_sha256_16": "795d679feebcd153"
+    },
+    "1959-03-22": {
+      "bucket": "pascha_03-29_1959",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "3fa0b0883591be94",
+      "booklet_sha256_16": "68cb01b70888f763"
+    },
+    "1959-03-29": {
+      "bucket": "pascha_03-29_1959",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "f10f4d86f23fb447",
+      "booklet_sha256_16": "bf2b846b1bc9eefa"
+    },
+    "1959-05-07": {
+      "bucket": "pascha_03-29_1959",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "9a013915ea6c5800",
+      "booklet_sha256_16": "59940f4507ff00cb"
+    },
+    "1959-05-17": {
+      "bucket": "pascha_03-29_1959",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "554f50a610fe6eeb",
+      "booklet_sha256_16": "e3e2e150aedbc0d3"
+    },
+    "1902-02-02": {
+      "bucket": "pascha_03-30_1902",
+      "tone": 3,
+      "pascha_offset": -56,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "324d217acf970073",
+      "booklet_sha256_16": "2a40a62a318aac02"
+    },
+    "1902-03-25": {
+      "bucket": "pascha_03-30_1902",
+      "tone": null,
+      "pascha_offset": -5,
+      "rank": 1,
+      "katavasia_id": "katavasia_passion_week",
+      "digest_sha256_16": "9bbfdadd3ffa4c86",
+      "booklet_sha256_16": "571b6a0aeb52bd9a"
+    },
+    "1902-04-23": {
+      "bucket": "pascha_03-30_1902",
+      "tone": 3,
+      "pascha_offset": 24,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "1ca5306a1f91d586",
+      "booklet_sha256_16": "8ad46d74a7f660b1"
+    },
+    "1902-02-10": {
+      "bucket": "pascha_03-30_1902",
+      "tone": 4,
+      "pascha_offset": -48,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "087cad3d459542f5",
+      "booklet_sha256_16": "1ac4853f4beadc30"
+    },
+    "1902-03-23": {
+      "bucket": "pascha_03-30_1902",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "90ba9ad892a0b29e",
+      "booklet_sha256_16": "2f0dcf32400600bd"
+    },
+    "1902-03-30": {
+      "bucket": "pascha_03-30_1902",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "72a3eaed5b8e2007",
+      "booklet_sha256_16": "22007fe3e0f600e9"
+    },
+    "1902-05-08": {
+      "bucket": "pascha_03-30_1902",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_ascension",
+      "digest_sha256_16": "598362bc17583667",
+      "booklet_sha256_16": "fc5ab597f1d0a8d5"
+    },
+    "1902-05-18": {
+      "bucket": "pascha_03-30_1902",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "e75dbdcad66f7630",
+      "booklet_sha256_16": "2940cfd97d916229"
+    },
+    "1907-02-02": {
+      "bucket": "pascha_03-31_1907",
+      "tone": 1,
+      "pascha_offset": -57,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "d09eaeb4e575f0c8",
+      "booklet_sha256_16": "699ec6b542c79190"
+    },
+    "1907-03-25": {
+      "bucket": "pascha_03-31_1907",
+      "tone": null,
+      "pascha_offset": -6,
+      "rank": 1,
+      "katavasia_id": "katavasia_passion_week",
+      "digest_sha256_16": "3bd1aa5a81d3c437",
+      "booklet_sha256_16": "c913832d827da750"
+    },
+    "1907-04-23": {
+      "bucket": "pascha_03-31_1907",
+      "tone": 3,
+      "pascha_offset": 23,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "3dec5c7b929167fe",
+      "booklet_sha256_16": "c31bb12f2ab3acaf"
+    },
+    "1907-02-11": {
+      "bucket": "pascha_03-31_1907",
+      "tone": 3,
+      "pascha_offset": -48,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "343fb65610c8a025",
+      "booklet_sha256_16": "fe8577ea14f745f0"
+    },
+    "1907-03-24": {
+      "bucket": "pascha_03-31_1907",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "19dd86be22e3417e",
+      "booklet_sha256_16": "8fde2167444b1149"
+    },
+    "1907-03-31": {
+      "bucket": "pascha_03-31_1907",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "b28793158b37598f",
+      "booklet_sha256_16": "518721c092ad0e5f"
+    },
+    "1907-05-09": {
+      "bucket": "pascha_03-31_1907",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "cf7e865e0656f572",
+      "booklet_sha256_16": "53d755f5071b87a5"
+    },
+    "1907-05-19": {
+      "bucket": "pascha_03-31_1907",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "81425bdc48cde110",
+      "booklet_sha256_16": "17a56284a5093c0a"
+    },
+    "1923-02-02": {
+      "bucket": "pascha_04-01_1923",
+      "tone": 1,
+      "pascha_offset": -58,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "fb6593919246cada",
+      "booklet_sha256_16": "e461e20b6544f374"
+    },
+    "1923-03-25": {
+      "bucket": "pascha_04-01_1923",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "bf6cce687940055e",
+      "booklet_sha256_16": "ef89b23f648a1a10"
+    },
+    "1923-04-23": {
+      "bucket": "pascha_04-01_1923",
+      "tone": 3,
+      "pascha_offset": 22,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "bcf257d864622529",
+      "booklet_sha256_16": "ff7993ad6d71767a"
+    },
+    "1923-02-12": {
+      "bucket": "pascha_04-01_1923",
+      "tone": 3,
+      "pascha_offset": -48,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "634ddd9b2d131b48",
+      "booklet_sha256_16": "a1851c5f00f3574c"
+    },
+    "1923-04-01": {
+      "bucket": "pascha_04-01_1923",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "414d27a542bcc79d",
+      "booklet_sha256_16": "67b5319dc7bddb4f"
+    },
+    "1923-05-10": {
+      "bucket": "pascha_04-01_1923",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "9659385fa81e0eb4",
+      "booklet_sha256_16": "577585e9d5edeec5"
+    },
+    "1923-05-20": {
+      "bucket": "pascha_04-01_1923",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "a172f79e6f92ef65",
+      "booklet_sha256_16": "0288008ed20a82c5"
+    },
+    "1961-02-02": {
+      "bucket": "pascha_04-02_1961",
+      "tone": 1,
+      "pascha_offset": -59,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "a85a9550eec1250e",
+      "booklet_sha256_16": "31e83ae362d106f4"
+    },
+    "1961-03-25": {
+      "bucket": "pascha_04-02_1961",
+      "tone": null,
+      "pascha_offset": -8,
+      "rank": 1,
+      "katavasia_id": "katavasia_lazarus",
+      "digest_sha256_16": "33b0ee401c7d134d",
+      "booklet_sha256_16": "36776ccc6e1fc1ed"
+    },
+    "1961-04-23": {
+      "bucket": "pascha_04-02_1961",
+      "tone": 3,
+      "pascha_offset": 21,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "1754749a4a1f61fc",
+      "booklet_sha256_16": "ca291833fe6d3814"
+    },
+    "1961-02-13": {
+      "bucket": "pascha_04-02_1961",
+      "tone": 3,
+      "pascha_offset": -48,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "9e6c325c099d5af1",
+      "booklet_sha256_16": "c1bf4e3742f7d11d"
+    },
+    "1961-03-26": {
+      "bucket": "pascha_04-02_1961",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "b33c1f08570a6089",
+      "booklet_sha256_16": "ed8ed4db4bb36b7a"
+    },
+    "1961-04-02": {
+      "bucket": "pascha_04-02_1961",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "4d5d7a16f2228380",
+      "booklet_sha256_16": "c2170d28d180ff25"
+    },
+    "1961-05-11": {
+      "bucket": "pascha_04-02_1961",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "36a9b66d3dd4c268",
+      "booklet_sha256_16": "6e88c690592cd60e"
+    },
+    "1961-05-21": {
+      "bucket": "pascha_04-02_1961",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "4af96ea2b249675c",
+      "booklet_sha256_16": "7ac90183ef102caf"
+    },
+    "1904-02-02": {
+      "bucket": "pascha_04-03_1904",
+      "tone": 2,
+      "pascha_offset": -61,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "457cd4b41c34e550",
+      "booklet_sha256_16": "9e66c85e61db802d"
+    },
+    "1904-03-25": {
+      "bucket": "pascha_04-03_1904",
+      "tone": 1,
+      "pascha_offset": -9,
+      "rank": 1,
+      "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
+      "digest_sha256_16": "acf68f84c5ecbfea",
+      "booklet_sha256_16": "f46230b6ad1c38c9"
+    },
+    "1904-04-23": {
+      "bucket": "pascha_04-03_1904",
+      "tone": 2,
+      "pascha_offset": 20,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "55ec858f9cc52adb",
+      "booklet_sha256_16": "adaa81f2eb9ebe7b"
+    },
+    "1904-02-15": {
+      "bucket": "pascha_04-03_1904",
+      "tone": 4,
+      "pascha_offset": -48,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "07291750037920de",
+      "booklet_sha256_16": "77560eae54ae726f"
+    },
+    "1904-03-27": {
+      "bucket": "pascha_04-03_1904",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "0d4039fdd40b3fee",
+      "booklet_sha256_16": "255bff793a07a072"
+    },
+    "1904-04-03": {
+      "bucket": "pascha_04-03_1904",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "29dce5a920e8b4eb",
+      "booklet_sha256_16": "694b142355571e31"
+    },
+    "1904-05-12": {
+      "bucket": "pascha_04-03_1904",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "6c727e62dff00527",
+      "booklet_sha256_16": "1afbf398471115a5"
+    },
+    "1904-05-22": {
+      "bucket": "pascha_04-03_1904",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "fbbbef0bd42c3520",
+      "booklet_sha256_16": "316047feb4d06e67"
+    },
+    "1915-02-02": {
+      "bucket": "pascha_04-04_1915",
+      "tone": 2,
+      "pascha_offset": -61,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "a31671bf58965b80",
+      "booklet_sha256_16": "3d640fd9e97b24a2"
+    },
+    "1915-03-25": {
+      "bucket": "pascha_04-04_1915",
+      "tone": 1,
+      "pascha_offset": -10,
+      "rank": 1,
+      "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
+      "digest_sha256_16": "269b99307e390f34",
+      "booklet_sha256_16": "b946d06f5a6944ee"
+    },
+    "1915-04-23": {
+      "bucket": "pascha_04-04_1915",
+      "tone": 2,
+      "pascha_offset": 19,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "86fd6e35abbcfea2",
+      "booklet_sha256_16": "ecd63221f63e1534"
+    },
+    "1915-02-15": {
+      "bucket": "pascha_04-04_1915",
+      "tone": 4,
+      "pascha_offset": -48,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "0d4f45487f1359ba",
+      "booklet_sha256_16": "a93bc05d9fb4f751"
+    },
+    "1915-03-28": {
+      "bucket": "pascha_04-04_1915",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "cea06a67f09a2334",
+      "booklet_sha256_16": "207b72a07ccb5b52"
+    },
+    "1915-04-04": {
+      "bucket": "pascha_04-04_1915",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "ade8b308992c28ad",
+      "booklet_sha256_16": "d5052c0f7d72f828"
+    },
+    "1915-05-13": {
+      "bucket": "pascha_04-04_1915",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "8842757569733e5f",
+      "booklet_sha256_16": "b761065758a5395a"
+    },
+    "1915-05-23": {
+      "bucket": "pascha_04-04_1915",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "ff49361e3f7516c9",
+      "booklet_sha256_16": "e27f0879fa9ff023"
+    },
+    "1931-02-02": {
+      "bucket": "pascha_04-05_1931",
+      "tone": 1,
+      "pascha_offset": -62,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "96cebd88f22d52fa",
+      "booklet_sha256_16": "9affaeccd49ca585"
+    },
+    "1931-03-25": {
+      "bucket": "pascha_04-05_1931",
+      "tone": 8,
+      "pascha_offset": -11,
+      "rank": 1,
+      "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
+      "digest_sha256_16": "7778f23fd2d201b5",
+      "booklet_sha256_16": "7636f38257a22765"
+    },
+    "1931-04-23": {
+      "bucket": "pascha_04-05_1931",
+      "tone": 2,
+      "pascha_offset": 18,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "c0c19bd19961d828",
+      "booklet_sha256_16": "b084eb4bf32fe41a"
+    },
+    "1931-02-16": {
+      "bucket": "pascha_04-05_1931",
+      "tone": 3,
+      "pascha_offset": -48,
+      "rank": 6,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "1a76dc39f8ef8b82",
+      "booklet_sha256_16": "8ce9aba345b01e0f"
+    },
+    "1931-03-29": {
+      "bucket": "pascha_04-05_1931",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "d33c39beb84063d3",
+      "booklet_sha256_16": "204ffab58d1760b2"
+    },
+    "1931-04-05": {
+      "bucket": "pascha_04-05_1931",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "26a9d07291048af5",
+      "booklet_sha256_16": "ea02af40b549953a"
+    },
+    "1931-05-14": {
+      "bucket": "pascha_04-05_1931",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "cc2d56fb75361120",
+      "booklet_sha256_16": "720cf89b6542c2f1"
+    },
+    "1931-05-24": {
+      "bucket": "pascha_04-05_1931",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "6e3cf3dc9aa5b1c2",
+      "booklet_sha256_16": "a0afd60c46b34642"
+    },
+    "1947-02-02": {
+      "bucket": "pascha_04-06_1947",
+      "tone": 1,
+      "pascha_offset": -63,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "92e73058e6b633f5",
+      "booklet_sha256_16": "7026b872ea89fab4"
+    },
+    "1947-03-25": {
+      "bucket": "pascha_04-06_1947",
+      "tone": 8,
+      "pascha_offset": -12,
+      "rank": 1,
+      "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
+      "digest_sha256_16": "5b9b658f8dffe75f",
+      "booklet_sha256_16": "95c4136e822eeed1"
+    },
+    "1947-04-23": {
+      "bucket": "pascha_04-06_1947",
+      "tone": 2,
+      "pascha_offset": 17,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "3b30a0d29a7bed7d",
+      "booklet_sha256_16": "1dbaa538054d963e"
+    },
+    "1947-02-17": {
+      "bucket": "pascha_04-06_1947",
+      "tone": 3,
+      "pascha_offset": -48,
+      "rank": 4,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "01e32e20a2b687fe",
+      "booklet_sha256_16": "22ca0f1d53b239ae"
+    },
+    "1947-03-30": {
+      "bucket": "pascha_04-06_1947",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "8f68b0be84158fe2",
+      "booklet_sha256_16": "af999c0b45908dca"
+    },
+    "1947-04-06": {
+      "bucket": "pascha_04-06_1947",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "0a5dfd2506f7c6fd",
+      "booklet_sha256_16": "4fd1d669a63ffa23"
+    },
+    "1947-05-15": {
+      "bucket": "pascha_04-06_1947",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "598edbed302531fe",
+      "booklet_sha256_16": "d6c8f35178de0ae9"
+    },
+    "1947-05-25": {
+      "bucket": "pascha_04-06_1947",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "a851b505c7afc7ed",
+      "booklet_sha256_16": "6d1aae54b7748ce7"
+    },
+    "1901-02-02": {
+      "bucket": "pascha_04-07_1901",
+      "tone": 1,
+      "pascha_offset": -64,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "bba626d59a626f32",
+      "booklet_sha256_16": "8e69c6475296d808"
+    },
+    "1901-03-25": {
+      "bucket": "pascha_04-07_1901",
+      "tone": 1,
+      "pascha_offset": -13,
+      "rank": 1,
+      "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
+      "digest_sha256_16": "8dd0433c7fc52836",
+      "booklet_sha256_16": "1b7df1e40118145a"
+    },
+    "1901-04-23": {
+      "bucket": "pascha_04-07_1901",
+      "tone": 2,
+      "pascha_offset": 16,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "12d63a54d41788b3",
+      "booklet_sha256_16": "024a76c0395f339b"
+    },
+    "1901-02-18": {
+      "bucket": "pascha_04-07_1901",
+      "tone": 4,
+      "pascha_offset": -48,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "2d9091f7ff2b8ab3",
+      "booklet_sha256_16": "e2f377f87b7db5c2"
+    },
+    "1901-03-31": {
+      "bucket": "pascha_04-07_1901",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "06207d19f6d59ec8",
+      "booklet_sha256_16": "8727418a131f0f4d"
+    },
+    "1901-04-07": {
+      "bucket": "pascha_04-07_1901",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "28d38679b6fd28de",
+      "booklet_sha256_16": "99136c9f667f0897"
+    },
+    "1901-05-16": {
+      "bucket": "pascha_04-07_1901",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "7e5245b80f8fe763",
+      "booklet_sha256_16": "0d8bde4ea50be965"
+    },
+    "1901-05-26": {
+      "bucket": "pascha_04-07_1901",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "3954d5e67efc0866",
+      "booklet_sha256_16": "38dcf326be88c9be"
+    },
+    "1917-02-02": {
+      "bucket": "pascha_04-08_1917",
+      "tone": 8,
+      "pascha_offset": -65,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "d07ae5e4374aa870",
+      "booklet_sha256_16": "fe5c336fc240537c"
+    },
+    "1917-03-25": {
+      "bucket": "pascha_04-08_1917",
+      "tone": 8,
+      "pascha_offset": -14,
+      "rank": 1,
+      "katavasia_id": "katavasia_annunciation",
+      "digest_sha256_16": "b8977ac4a2d0e069",
+      "booklet_sha256_16": "ee6cffc924d8c365"
+    },
+    "1917-04-23": {
+      "bucket": "pascha_04-08_1917",
+      "tone": 2,
+      "pascha_offset": 15,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "7c2fbd25af19e9fc",
+      "booklet_sha256_16": "4704daaebb88af87"
+    },
+    "1917-02-19": {
+      "bucket": "pascha_04-08_1917",
+      "tone": 3,
+      "pascha_offset": -48,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "5379c4ad86066f12",
+      "booklet_sha256_16": "5e8c24efa770ac8b"
+    },
+    "1917-04-01": {
+      "bucket": "pascha_04-08_1917",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "fc01173beb79982d",
+      "booklet_sha256_16": "a47e4e799d22ad14"
+    },
+    "1917-04-08": {
+      "bucket": "pascha_04-08_1917",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "355d003a0efd23a8",
+      "booklet_sha256_16": "8ea57243f0a93230"
+    },
+    "1917-05-17": {
+      "bucket": "pascha_04-08_1917",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "17fcdaccbe905778",
+      "booklet_sha256_16": "f18a858fa4856f7b"
+    },
+    "1917-05-27": {
+      "bucket": "pascha_04-08_1917",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "b81cd5b885889248",
+      "booklet_sha256_16": "f2da2c35fc3a0a65"
+    },
+    "1939-02-02": {
+      "bucket": "pascha_04-09_1939",
+      "tone": 1,
+      "pascha_offset": -66,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "39abd65301adcd03",
+      "booklet_sha256_16": "7c790a260a3d835b"
+    },
+    "1939-03-25": {
+      "bucket": "pascha_04-09_1939",
+      "tone": 8,
+      "pascha_offset": -15,
+      "rank": 1,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "1498956401dfadc7",
+      "booklet_sha256_16": "26d19a084987ccee"
+    },
+    "1939-04-23": {
+      "bucket": "pascha_04-09_1939",
+      "tone": 2,
+      "pascha_offset": 14,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "a43ed37261b6c2fe",
+      "booklet_sha256_16": "35206586ac57f0db"
+    },
+    "1939-02-20": {
+      "bucket": "pascha_04-09_1939",
+      "tone": 4,
+      "pascha_offset": -48,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "7fcedff3d66917fd",
+      "booklet_sha256_16": "612a25afc2ea1791"
+    },
+    "1939-04-02": {
+      "bucket": "pascha_04-09_1939",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "2f5b7f45ff0bf37a",
+      "booklet_sha256_16": "54a999f098dc768f"
+    },
+    "1939-04-09": {
+      "bucket": "pascha_04-09_1939",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "78bf56ef8d7b2c7b",
+      "booklet_sha256_16": "07620ddc6cb35a48"
+    },
+    "1939-05-18": {
+      "bucket": "pascha_04-09_1939",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "44b864fe591d9245",
+      "booklet_sha256_16": "8852f12436c2e337"
+    },
+    "1939-05-28": {
+      "bucket": "pascha_04-09_1939",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "c28203f64b79a3d7",
+      "booklet_sha256_16": "9372422677eab710"
+    },
+    "1955-02-02": {
+      "bucket": "pascha_04-10_1955",
+      "tone": 1,
+      "pascha_offset": -67,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "aa30c6f9dd8dbdf9",
+      "booklet_sha256_16": "3a6bb0bb98a1e00b"
+    },
+    "1955-03-25": {
+      "bucket": "pascha_04-10_1955",
+      "tone": 8,
+      "pascha_offset": -16,
+      "rank": 1,
+      "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
+      "digest_sha256_16": "38ab7e8a7d67e740",
+      "booklet_sha256_16": "1f9aa1638133c897"
+    },
+    "1955-04-23": {
+      "bucket": "pascha_04-10_1955",
+      "tone": 1,
+      "pascha_offset": 13,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "d9f1cc56f4b8e3d1",
+      "booklet_sha256_16": "b81d9d00bbc4962c"
+    },
+    "1955-02-21": {
+      "bucket": "pascha_04-10_1955",
+      "tone": 4,
+      "pascha_offset": -48,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "f3e057fdc2e4fc0b",
+      "booklet_sha256_16": "3773ce30b27259da"
+    },
+    "1955-04-03": {
+      "bucket": "pascha_04-10_1955",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "6ad2751ba0ab3c76",
+      "booklet_sha256_16": "e2fdda43b7630b80"
+    },
+    "1955-04-10": {
+      "bucket": "pascha_04-10_1955",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "20730e22ea05f142",
+      "booklet_sha256_16": "2e0c73b59e34b7e6"
+    },
+    "1955-05-19": {
+      "bucket": "pascha_04-10_1955",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "6040fc3655cc64f5",
+      "booklet_sha256_16": "2717510ee346a79e"
+    },
+    "1955-05-29": {
+      "bucket": "pascha_04-10_1955",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "09e8cce71c6f198f",
+      "booklet_sha256_16": "62613fb71145eae7"
+    },
+    "1909-02-02": {
+      "bucket": "pascha_04-11_1909",
+      "tone": 1,
+      "pascha_offset": -68,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "c99d6068fc1815ca",
+      "booklet_sha256_16": "4360a4ecb0477409"
+    },
+    "1909-03-25": {
+      "bucket": "pascha_04-11_1909",
+      "tone": 8,
+      "pascha_offset": -17,
+      "rank": 1,
+      "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
+      "digest_sha256_16": "63debe335da74ba2",
+      "booklet_sha256_16": "91eb014c8ab610ff"
+    },
+    "1909-04-23": {
+      "bucket": "pascha_04-11_1909",
+      "tone": 1,
+      "pascha_offset": 12,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "f732a45b4013c863",
+      "booklet_sha256_16": "1ae357adb68a15f8"
+    },
+    "1909-02-22": {
+      "bucket": "pascha_04-11_1909",
+      "tone": 4,
+      "pascha_offset": -48,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "64cd4364f31c67d8",
+      "booklet_sha256_16": "152218b2a34860f6"
+    },
+    "1909-04-04": {
+      "bucket": "pascha_04-11_1909",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "60b6a6fbc829eb8b",
+      "booklet_sha256_16": "11acd56a75a72e44"
+    },
+    "1909-04-11": {
+      "bucket": "pascha_04-11_1909",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "4166ffba60f192c6",
+      "booklet_sha256_16": "17db819e93c59386"
+    },
+    "1909-05-20": {
+      "bucket": "pascha_04-11_1909",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "fa038d4241b2dda7",
+      "booklet_sha256_16": "a969df7af6b3629e"
+    },
+    "1909-05-30": {
+      "bucket": "pascha_04-11_1909",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "e2a0b53627477021",
+      "booklet_sha256_16": "cc6541473dd8bebf"
+    },
+    "1903-02-02": {
+      "bucket": "pascha_04-12_1903",
+      "tone": 4,
+      "pascha_offset": -69,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "1feb7b8c91ee91b1",
+      "booklet_sha256_16": "fae1c6913bd6d9af"
+    },
+    "1903-03-25": {
+      "bucket": "pascha_04-12_1903",
+      "tone": 3,
+      "pascha_offset": -18,
+      "rank": 1,
+      "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
+      "digest_sha256_16": "9d12cfae8f957f3a",
+      "booklet_sha256_16": "2fc1f376285e2daf"
+    },
+    "1903-04-23": {
+      "bucket": "pascha_04-12_1903",
+      "tone": 1,
+      "pascha_offset": 11,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "af5301d7acb0bd73",
+      "booklet_sha256_16": "daf36081882265d0"
+    },
+    "1903-02-23": {
+      "bucket": "pascha_04-12_1903",
+      "tone": 7,
+      "pascha_offset": -48,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "5cde77f662e1adda",
+      "booklet_sha256_16": "3150a4e9defa63b9"
+    },
+    "1903-04-05": {
+      "bucket": "pascha_04-12_1903",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "b6e4a6636c4c245f",
+      "booklet_sha256_16": "e26f43d19edd6ede"
+    },
+    "1903-04-12": {
+      "bucket": "pascha_04-12_1903",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "3dcf248ab368b59b",
+      "booklet_sha256_16": "62f7fcce9fb866ed"
+    },
+    "1903-05-21": {
+      "bucket": "pascha_04-12_1903",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "1bcfa52f54d3dc43",
+      "booklet_sha256_16": "6ead44c588cc2aeb"
+    },
+    "1903-05-31": {
+      "bucket": "pascha_04-12_1903",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "bb898076af5bfd9e",
+      "booklet_sha256_16": "10678b3a5dd69919"
+    },
+    "1941-02-02": {
+      "bucket": "pascha_04-13_1941",
+      "tone": 5,
+      "pascha_offset": -70,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "5b38d683f6052c4e",
+      "booklet_sha256_16": "1fec7eb37ee8d2f2"
+    },
+    "1941-03-25": {
+      "bucket": "pascha_04-13_1941",
+      "tone": 4,
+      "pascha_offset": -19,
+      "rank": 1,
+      "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
+      "digest_sha256_16": "c5564a6cd2da909b",
+      "booklet_sha256_16": "dad80a483b4dad19"
+    },
+    "1941-04-23": {
+      "bucket": "pascha_04-13_1941",
+      "tone": 1,
+      "pascha_offset": 10,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "88fa3d519c45f15a",
+      "booklet_sha256_16": "a1110737b2638e03"
+    },
+    "1941-02-24": {
+      "bucket": "pascha_04-13_1941",
+      "tone": 8,
+      "pascha_offset": -48,
+      "rank": 2,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "c37a1857aa931a6b",
+      "booklet_sha256_16": "6f32a3b2316c5ad8"
+    },
+    "1941-04-06": {
+      "bucket": "pascha_04-13_1941",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "a3a3b4d6f47a0265",
+      "booklet_sha256_16": "7f4d8589abdb8273"
+    },
+    "1941-04-13": {
+      "bucket": "pascha_04-13_1941",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "4b546dd8451a0e54",
+      "booklet_sha256_16": "07345e9c0b5ff2b5"
+    },
+    "1941-05-22": {
+      "bucket": "pascha_04-13_1941",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "81fa36d7f1736d99",
+      "booklet_sha256_16": "eafe37dbb7a2b71f"
+    },
+    "1941-06-01": {
+      "bucket": "pascha_04-13_1941",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "dc14ecc05528bfcd",
+      "booklet_sha256_16": "d8410458085d4c18"
+    },
+    "1963-02-02": {
+      "bucket": "pascha_04-14_1963",
+      "tone": 8,
+      "pascha_offset": -71,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "74da3633b5b6e427",
+      "booklet_sha256_16": "0a1beeff621c44a0"
+    },
+    "1963-03-25": {
+      "bucket": "pascha_04-14_1963",
+      "tone": 8,
+      "pascha_offset": -20,
+      "rank": 1,
+      "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
+      "digest_sha256_16": "102ac91d5a5d995f",
+      "booklet_sha256_16": "043bf1550dab719a"
+    },
+    "1963-04-23": {
+      "bucket": "pascha_04-14_1963",
+      "tone": 1,
+      "pascha_offset": 9,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "96db1527c08b6de8",
+      "booklet_sha256_16": "4667cd60868313c1"
+    },
+    "1963-02-25": {
+      "bucket": "pascha_04-14_1963",
+      "tone": 4,
+      "pascha_offset": -48,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "dbf5e775c551dd0d",
+      "booklet_sha256_16": "4cc0396db53a9385"
+    },
+    "1963-04-07": {
+      "bucket": "pascha_04-14_1963",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "a88ec27e8f1c93ae",
+      "booklet_sha256_16": "7246e1b6c1f9a784"
+    },
+    "1963-04-14": {
+      "bucket": "pascha_04-14_1963",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "e28df0c7c5f8916b",
+      "booklet_sha256_16": "fe5825cdb42d536c"
+    },
+    "1963-05-23": {
+      "bucket": "pascha_04-14_1963",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "798bafcd0e061676",
+      "booklet_sha256_16": "7ec42c96ee9a03a8"
+    },
+    "1963-06-02": {
+      "bucket": "pascha_04-14_1963",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "3306e8b48ad50576",
+      "booklet_sha256_16": "0c0ffed2cf1d6b72"
+    },
+    "1900-02-02": {
+      "bucket": "pascha_04-15_1900",
+      "tone": 3,
+      "pascha_offset": -72,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "82569656feaca915",
+      "booklet_sha256_16": "611c48ce7828a27c"
+    },
+    "1900-03-25": {
+      "bucket": "pascha_04-15_1900",
+      "tone": 3,
+      "pascha_offset": -21,
+      "rank": 1,
+      "katavasia_id": "katavasia_annunciation",
+      "digest_sha256_16": "d1307f85498292ee",
+      "booklet_sha256_16": "61d9a246a9275ee3"
+    },
+    "1900-04-23": {
+      "bucket": "pascha_04-15_1900",
+      "tone": 1,
+      "pascha_offset": 8,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "46987b4ddfa4d1d0",
+      "booklet_sha256_16": "032fec2588dcd0b8"
+    },
+    "1900-02-26": {
+      "bucket": "pascha_04-15_1900",
+      "tone": 7,
+      "pascha_offset": -48,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "c0d1628a30a1f812",
+      "booklet_sha256_16": "29b7d4280cacb587"
+    },
+    "1900-04-08": {
+      "bucket": "pascha_04-15_1900",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "4ce658ecd5bd199e",
+      "booklet_sha256_16": "b8afbc1de169be4a"
+    },
+    "1900-04-15": {
+      "bucket": "pascha_04-15_1900",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "10d0044973d2920e",
+      "booklet_sha256_16": "e8c454e24c94c113"
+    },
+    "1900-05-24": {
+      "bucket": "pascha_04-15_1900",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "5a0a7297a2310afe",
+      "booklet_sha256_16": "74b1ff6bc34b4e84"
+    },
+    "1900-06-03": {
+      "bucket": "pascha_04-15_1900",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "7dee790159399441",
+      "booklet_sha256_16": "036bd3e88ffaac9b"
+    },
+    "1911-02-02": {
+      "bucket": "pascha_04-16_1911",
+      "tone": 4,
+      "pascha_offset": -73,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "e73edb9637e21558",
+      "booklet_sha256_16": "a0473d73d6adbbfb"
+    },
+    "1911-03-25": {
+      "bucket": "pascha_04-16_1911",
+      "tone": 3,
+      "pascha_offset": -22,
+      "rank": 1,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "9f69351be927caee",
+      "booklet_sha256_16": "679c5a39605a8d26"
+    },
+    "1911-04-23": {
+      "bucket": "pascha_04-16_1911",
+      "tone": 1,
+      "pascha_offset": 7,
+      "rank": 2,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "dd0d0eebcfe07485",
+      "booklet_sha256_16": "d13212a4039c9a97"
+    },
+    "1911-02-27": {
+      "bucket": "pascha_04-16_1911",
+      "tone": 8,
+      "pascha_offset": -48,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "1be2371b0d3ff9a2",
+      "booklet_sha256_16": "ca76e45db87e9328"
+    },
+    "1911-04-09": {
+      "bucket": "pascha_04-16_1911",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "3d6dae324ef76cb9",
+      "booklet_sha256_16": "61824cb3b31de527"
+    },
+    "1911-04-16": {
+      "bucket": "pascha_04-16_1911",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "65434eadb43f177b",
+      "booklet_sha256_16": "acec9ee19ce1393e"
+    },
+    "1911-05-25": {
+      "bucket": "pascha_04-16_1911",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "78a7f5d70d37665e",
+      "booklet_sha256_16": "f1f02d4ef49fa4ad"
+    },
+    "1911-06-04": {
+      "bucket": "pascha_04-16_1911",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "4ae9e3c83430baff",
+      "booklet_sha256_16": "81c393149f2a663c"
+    },
+    "1927-02-02": {
+      "bucket": "pascha_04-17_1927",
+      "tone": 3,
+      "pascha_offset": -74,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "6df73bba4df74935",
+      "booklet_sha256_16": "cd159f5f7729b3c8"
+    },
+    "1927-03-25": {
+      "bucket": "pascha_04-17_1927",
+      "tone": 2,
+      "pascha_offset": -23,
+      "rank": 1,
+      "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
+      "digest_sha256_16": "e3de03b894c7546e",
+      "booklet_sha256_16": "204c43e6d4a9e524"
+    },
+    "1927-04-23": {
+      "bucket": "pascha_04-17_1927",
+      "tone": 8,
+      "pascha_offset": 6,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "41b708407a22c69e",
+      "booklet_sha256_16": "09d4aa8fd202823a"
+    },
+    "1927-02-28": {
+      "bucket": "pascha_04-17_1927",
+      "tone": 7,
+      "pascha_offset": -48,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "3b71684e921bbaff",
+      "booklet_sha256_16": "e15c3f5170bdc5f2"
+    },
+    "1927-04-10": {
+      "bucket": "pascha_04-17_1927",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "b1b2e58e8342e221",
+      "booklet_sha256_16": "b13c48c51fbaf8af"
+    },
+    "1927-04-17": {
+      "bucket": "pascha_04-17_1927",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "3fe753785bf20629",
+      "booklet_sha256_16": "013b1ef1f693b50f"
+    },
+    "1927-05-26": {
+      "bucket": "pascha_04-17_1927",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "6b5c50202286451d",
+      "booklet_sha256_16": "7c998bf131c930dd"
+    },
+    "1927-06-05": {
+      "bucket": "pascha_04-17_1927",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "c05186985d0c999a",
+      "booklet_sha256_16": "8f2c62ede7c8925e"
+    },
+    "1954-02-02": {
+      "bucket": "pascha_04-18_1954",
+      "tone": 3,
+      "pascha_offset": -75,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "e1fbe667e4400805",
+      "booklet_sha256_16": "ef1b4d42b1e03cec"
+    },
+    "1954-03-25": {
+      "bucket": "pascha_04-18_1954",
+      "tone": 2,
+      "pascha_offset": -24,
+      "rank": 1,
+      "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
+      "digest_sha256_16": "bbd79d22b057a353",
+      "booklet_sha256_16": "8a5685f8d7ab1d96"
+    },
+    "1954-04-23": {
+      "bucket": "pascha_04-18_1954",
+      "tone": 6,
+      "pascha_offset": 5,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "969226ba3a1a5a85",
+      "booklet_sha256_16": "26cc70ac60c3e9ce"
+    },
+    "1954-03-01": {
+      "bucket": "pascha_04-18_1954",
+      "tone": 7,
+      "pascha_offset": -48,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "62a9801515052624",
+      "booklet_sha256_16": "7dad24ca5ad661b9"
+    },
+    "1954-04-11": {
+      "bucket": "pascha_04-18_1954",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "d67391dad213a2e0",
+      "booklet_sha256_16": "b8923f23f67cc643"
+    },
+    "1954-04-18": {
+      "bucket": "pascha_04-18_1954",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "9f7917e8bdc8f199",
+      "booklet_sha256_16": "8ff07f4abbb14828"
+    },
+    "1954-05-27": {
+      "bucket": "pascha_04-18_1954",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "2ce27d7738a56e49",
+      "booklet_sha256_16": "9d46cb89eb0962f4"
+    },
+    "1954-06-06": {
+      "bucket": "pascha_04-18_1954",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "0d68cac7b1bac34e",
+      "booklet_sha256_16": "6ccc16d59b9e7f9f"
+    },
+    "1908-02-02": {
+      "bucket": "pascha_04-19_1908",
+      "tone": 4,
+      "pascha_offset": -77,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "ea8347d94fc0ab1c",
+      "booklet_sha256_16": "7d9f65edde13683b"
+    },
+    "1908-03-25": {
+      "bucket": "pascha_04-19_1908",
+      "tone": 3,
+      "pascha_offset": -25,
+      "rank": 1,
+      "katavasia_id": "katavasia_cross",
+      "digest_sha256_16": "8fcbf762ade71942",
+      "booklet_sha256_16": "4a1258c404e34db9"
+    },
+    "1908-04-23": {
+      "bucket": "pascha_04-19_1908",
+      "tone": 5,
+      "pascha_offset": 4,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "0b4f92ca3b6e7958",
+      "booklet_sha256_16": "5e4c8b4a6d9ed2db"
+    },
+    "1908-03-02": {
+      "bucket": "pascha_04-19_1908",
+      "tone": 8,
+      "pascha_offset": -48,
+      "rank": 6,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "798010f76ab40cfb",
+      "booklet_sha256_16": "ad181ade70568290"
+    },
+    "1908-04-12": {
+      "bucket": "pascha_04-19_1908",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "8358cf5886a395c3",
+      "booklet_sha256_16": "13d47d7ebebb7452"
+    },
+    "1908-04-19": {
+      "bucket": "pascha_04-19_1908",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "9041d6e58192bd58",
+      "booklet_sha256_16": "1b90c236f6d40c17"
+    },
+    "1908-05-28": {
+      "bucket": "pascha_04-19_1908",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "003483caa8daba3d",
+      "booklet_sha256_16": "fc9a4e5a5da8866b"
+    },
+    "1908-06-07": {
+      "bucket": "pascha_04-19_1908",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "5f1fe5a0680c5685",
+      "booklet_sha256_16": "4eab5c8ca209d666"
+    },
+    "1919-02-02": {
+      "bucket": "pascha_04-20_1919",
+      "tone": 4,
+      "pascha_offset": -77,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "a50ad09a3aca99e6",
+      "booklet_sha256_16": "39c08bd145de4f9b"
+    },
+    "1919-03-25": {
+      "bucket": "pascha_04-20_1919",
+      "tone": 3,
+      "pascha_offset": -26,
+      "rank": 1,
+      "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
+      "digest_sha256_16": "0d9cc68f91eec171",
+      "booklet_sha256_16": "60f9a9330601173c"
+    },
+    "1919-04-23": {
+      "bucket": "pascha_04-20_1919",
+      "tone": 4,
+      "pascha_offset": 3,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "5077efca0d98727e",
+      "booklet_sha256_16": "c4666bfe808538f0"
+    },
+    "1919-03-03": {
+      "bucket": "pascha_04-20_1919",
+      "tone": 8,
+      "pascha_offset": -48,
+      "rank": 6,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "f609afcb5e8ceaad",
+      "booklet_sha256_16": "c3daddf9ef87fbc8"
+    },
+    "1919-04-13": {
+      "bucket": "pascha_04-20_1919",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "b5fad3356aa516dd",
+      "booklet_sha256_16": "649451cfa540036f"
+    },
+    "1919-04-20": {
+      "bucket": "pascha_04-20_1919",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "1d144806c442546c",
+      "booklet_sha256_16": "3e9e9f69ff4b15de"
+    },
+    "1919-05-29": {
+      "bucket": "pascha_04-20_1919",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "1774208308ad4a00",
+      "booklet_sha256_16": "a7120f776ed13ade"
+    },
+    "1919-06-08": {
+      "bucket": "pascha_04-20_1919",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "5b04db63e8c6b900",
+      "booklet_sha256_16": "f664e8337307347e"
+    },
+    "1935-02-02": {
+      "bucket": "pascha_04-21_1935",
+      "tone": 3,
+      "pascha_offset": -78,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "27f69f41191dd931",
+      "booklet_sha256_16": "e5d07daf1af5a903"
+    },
+    "1935-03-25": {
+      "bucket": "pascha_04-21_1935",
+      "tone": 3,
+      "pascha_offset": -27,
+      "rank": 1,
+      "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
+      "digest_sha256_16": "ec6d08e7d002d43d",
+      "booklet_sha256_16": "92c4d8a92f6e39ad"
+    },
+    "1935-04-23": {
+      "bucket": "pascha_04-21_1935",
+      "tone": 3,
+      "pascha_offset": 2,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "947170fcf08e1d10",
+      "booklet_sha256_16": "29ee42d4705e3d88"
+    },
+    "1935-03-04": {
+      "bucket": "pascha_04-21_1935",
+      "tone": 8,
+      "pascha_offset": -48,
+      "rank": 6,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "896bc2526789acf1",
+      "booklet_sha256_16": "3310fb60b49af45b"
+    },
+    "1935-04-14": {
+      "bucket": "pascha_04-21_1935",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "3b1be4ef042de963",
+      "booklet_sha256_16": "94fae56d61d65060"
+    },
+    "1935-04-21": {
+      "bucket": "pascha_04-21_1935",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "c3f94261b5175317",
+      "booklet_sha256_16": "68e603a560b6549b"
+    },
+    "1935-05-30": {
+      "bucket": "pascha_04-21_1935",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "29f42aabcd94bd75",
+      "booklet_sha256_16": "afa719d1d96a37ef"
+    },
+    "1935-06-09": {
+      "bucket": "pascha_04-21_1935",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "0be35f933c6e1645",
+      "booklet_sha256_16": "bc6a6ad32793570a"
+    },
+    "1962-02-02": {
+      "bucket": "pascha_04-22_1962",
+      "tone": 3,
+      "pascha_offset": -79,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "ac6fed854f70de87",
+      "booklet_sha256_16": "5cf22041b7a0e4bb"
+    },
+    "1962-03-25": {
+      "bucket": "pascha_04-22_1962",
+      "tone": 3,
+      "pascha_offset": -28,
+      "rank": 1,
+      "katavasia_id": "katavasia_cross",
+      "digest_sha256_16": "c6dcb0600c79e5f1",
+      "booklet_sha256_16": "514d211c0da5d47e"
+    },
+    "1962-04-23": {
+      "bucket": "pascha_04-22_1962",
+      "tone": 2,
+      "pascha_offset": 1,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "1416337892491e59",
+      "booklet_sha256_16": "4381fc762f59dc97"
+    },
+    "1962-03-05": {
+      "bucket": "pascha_04-22_1962",
+      "tone": 8,
+      "pascha_offset": -48,
+      "rank": 6,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "4902cd857f6f1a64",
+      "booklet_sha256_16": "fd295ee1a2a70400"
+    },
+    "1962-04-15": {
+      "bucket": "pascha_04-22_1962",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "048a4d7845fe522e",
+      "booklet_sha256_16": "6b3fc9c258b8a19c"
+    },
+    "1962-04-22": {
+      "bucket": "pascha_04-22_1962",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "c5af7acc341f78eb",
+      "booklet_sha256_16": "f58869b2fd3ec2a8"
+    },
+    "1962-05-31": {
+      "bucket": "pascha_04-22_1962",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "3d065aa1478f7a08",
+      "booklet_sha256_16": "057b0d27875899e5"
+    },
+    "1962-06-10": {
+      "bucket": "pascha_04-22_1962",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "40eb3ff2849b0a6d",
+      "booklet_sha256_16": "4ff8379d8751ec23"
+    },
+    "1905-02-02": {
+      "bucket": "pascha_04-23_1905",
+      "tone": 3,
+      "pascha_offset": -80,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "13cb279103660c4a",
+      "booklet_sha256_16": "397add2dbebbb4da"
+    },
+    "1905-03-25": {
+      "bucket": "pascha_04-23_1905",
+      "tone": 2,
+      "pascha_offset": -29,
+      "rank": 1,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "ec40486fc86b6789",
+      "booklet_sha256_16": "1f90569f7a71ad57"
+    },
+    "1905-04-23": {
+      "bucket": "pascha_04-23_1905",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 4,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "3fe5e96a2618fb5c",
+      "booklet_sha256_16": "4507270de6aca37f"
+    },
+    "1905-03-06": {
+      "bucket": "pascha_04-23_1905",
+      "tone": 8,
+      "pascha_offset": -48,
+      "rank": 5,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "4e9915e426433a80",
+      "booklet_sha256_16": "21b02c85ef25d243"
+    },
+    "1905-04-16": {
+      "bucket": "pascha_04-23_1905",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "39347d9b46aead40",
+      "booklet_sha256_16": "4f99072158451ab2"
+    },
+    "1905-06-01": {
+      "bucket": "pascha_04-23_1905",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "efb5a13a592d63b2",
+      "booklet_sha256_16": "1e4b7d0b38ff6bb8"
+    },
+    "1905-06-11": {
+      "bucket": "pascha_04-23_1905",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "389f246ed0b5b9a0",
+      "booklet_sha256_16": "6421858eb9fd5d73"
+    },
+    "2011-02-02": {
+      "bucket": "pascha_04-24_2011",
+      "tone": 3,
+      "pascha_offset": -81,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "2a6766e443573c02",
+      "booklet_sha256_16": "83d0594bc2ba1f6e"
+    },
+    "2011-03-25": {
+      "bucket": "pascha_04-24_2011",
+      "tone": 2,
+      "pascha_offset": -30,
+      "rank": 1,
+      "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
+      "digest_sha256_16": "1d2aba5e2067857e",
+      "booklet_sha256_16": "bd75ff46e32bb686"
+    },
+    "2011-04-23": {
+      "bucket": "pascha_04-24_2011",
+      "tone": null,
+      "pascha_offset": -1,
+      "rank": 5,
+      "katavasia_id": "katavasia_passion_week",
+      "digest_sha256_16": "0f5934e6486fa21f",
+      "booklet_sha256_16": "0b41c6f03a8ef696"
+    },
+    "2011-03-07": {
+      "bucket": "pascha_04-24_2011",
+      "tone": 8,
+      "pascha_offset": -48,
+      "rank": 6,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "4e2282132900eb36",
+      "booklet_sha256_16": "718b484e79f103ee"
+    },
+    "2011-04-17": {
+      "bucket": "pascha_04-24_2011",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "cb707dda88bf96db",
+      "booklet_sha256_16": "f285563148ec3e1e"
+    },
+    "2011-04-24": {
+      "bucket": "pascha_04-24_2011",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "392e5fa8736b5897",
+      "booklet_sha256_16": "1316d325f62030cc"
+    },
+    "2011-06-02": {
+      "bucket": "pascha_04-24_2011",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "03746d33a2cab8a1",
+      "booklet_sha256_16": "bf2e1bbb851d86fe"
+    },
+    "2011-06-12": {
+      "bucket": "pascha_04-24_2011",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "38b750b4f8319c37",
+      "booklet_sha256_16": "4bd9912ad1cb87ac"
+    },
+    "1943-02-02": {
+      "bucket": "pascha_04-25_1943",
+      "tone": 3,
+      "pascha_offset": -82,
+      "rank": 1,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "ed44b4065cd7ca89",
+      "booklet_sha256_16": "f70ed5e32513cd4d"
+    },
+    "1943-03-25": {
+      "bucket": "pascha_04-25_1943",
+      "tone": 2,
+      "pascha_offset": -31,
+      "rank": 1,
+      "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
+      "digest_sha256_16": "7fe6fcbe2409f687",
+      "booklet_sha256_16": "42f5a8992fc6a204"
+    },
+    "1943-04-23": {
+      "bucket": "pascha_04-25_1943",
+      "tone": null,
+      "pascha_offset": -2,
+      "rank": 5,
+      "katavasia_id": "katavasia_passion_week",
+      "digest_sha256_16": "5f53423ea38691f1",
+      "booklet_sha256_16": "c9d4caccbf877008"
+    },
+    "1943-03-08": {
+      "bucket": "pascha_04-25_1943",
+      "tone": 8,
+      "pascha_offset": -48,
+      "rank": 6,
+      "katavasia_id": "i_will_open_my_mouth",
+      "digest_sha256_16": "e2b7f9f5bfc0900b",
+      "booklet_sha256_16": "100093f96103fc42"
+    },
+    "1943-04-18": {
+      "bucket": "pascha_04-25_1943",
+      "tone": null,
+      "pascha_offset": -7,
+      "rank": 1,
+      "katavasia_id": "katavasia_palm_sunday",
+      "digest_sha256_16": "9566072e9d0b1768",
+      "booklet_sha256_16": "311a17dd4e8f4a7b"
+    },
+    "1943-04-25": {
+      "bucket": "pascha_04-25_1943",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "a6c5c938d7fcd930",
+      "booklet_sha256_16": "385d34d4a4a0a8ad"
+    },
+    "1943-06-03": {
+      "bucket": "pascha_04-25_1943",
+      "tone": 5,
+      "pascha_offset": 39,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "3c83d902f05840a3",
+      "booklet_sha256_16": "034094594e9f0107"
+    },
+    "1943-06-13": {
+      "bucket": "pascha_04-25_1943",
+      "tone": null,
+      "pascha_offset": 49,
+      "rank": 1,
+      "katavasia_id": "katavasia_pentecost",
+      "digest_sha256_16": "445e6c0685fec5f8",
+      "booklet_sha256_16": "c6891f00d2bda34a"
+    },
+    "1899-01-06": {
+      "bucket": "boundary_1899",
+      "tone": 6,
+      "pascha_offset": -86,
+      "rank": 1,
+      "katavasia_id": "katavasia_theophany",
+      "digest_sha256_16": "a65bb61a573c4cce",
+      "booklet_sha256_16": "0964829bda5393e4"
+    },
+    "1899-01-19": {
+      "bucket": "boundary_1899",
+      "tone": 8,
+      "pascha_offset": -73,
+      "rank": 4,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "0aab555e288a329e",
+      "booklet_sha256_16": "245a39b39e3533b4"
+    },
+    "1899-03-25": {
+      "bucket": "boundary_1899",
+      "tone": null,
+      "pascha_offset": -8,
+      "rank": 1,
+      "katavasia_id": "katavasia_lazarus",
+      "digest_sha256_16": "6fce08064f309866",
+      "booklet_sha256_16": "3cdc03594758699e"
+    },
+    "1899-04-02": {
+      "bucket": "boundary_1899",
+      "tone": 1,
+      "pascha_offset": 0,
+      "rank": 1,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "dc5eac25093a27ec",
+      "booklet_sha256_16": "01edc8cdaff5f60f"
+    },
+    "1899-12-25": {
+      "bucket": "boundary_1899",
+      "tone": 6,
+      "pascha_offset": 267,
+      "rank": 1,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "7902b3fd15415c61",
+      "booklet_sha256_16": "a00c31db5d3dd1ef"
+    },
+    "2101-01-06": {
+      "bucket": "boundary_2101",
+      "tone": 8,
+      "pascha_offset": -101,
+      "rank": 1,
+      "katavasia_id": "katavasia_theophany",
+      "digest_sha256_16": "0b9938276dcd5882",
+      "booklet_sha256_16": "b53cf49bbdee8e40"
+    },
+    "2101-01-19": {
+      "bucket": "boundary_2101",
+      "tone": 2,
+      "pascha_offset": -88,
+      "rank": 4,
+      "katavasia_id": "katavasia_meeting",
+      "digest_sha256_16": "be885e08e6785191",
+      "booklet_sha256_16": "a7427602efcab6f7"
+    },
+    "2101-03-25": {
+      "bucket": "boundary_2101",
+      "tone": 3,
+      "pascha_offset": -23,
+      "rank": 1,
+      "katavasia_id": "katavasia_annunciation_lenten_tripesnets",
+      "digest_sha256_16": "5269c0f122212c38",
+      "booklet_sha256_16": "419a98c696832049"
+    },
+    "2101-04-24": {
+      "bucket": "boundary_2101",
+      "tone": 1,
+      "pascha_offset": 7,
+      "rank": 4,
+      "katavasia_id": "katavasia_pascha",
+      "digest_sha256_16": "361fc54e4b63cdd0",
+      "booklet_sha256_16": "d31b4369f64f3844"
+    },
+    "2101-12-25": {
+      "bucket": "boundary_2101",
+      "tone": 4,
+      "pascha_offset": 252,
+      "rank": 1,
+      "katavasia_id": "katavasia_nativity",
+      "digest_sha256_16": "73b249c1e2070a95",
+      "booklet_sha256_16": "12f16080be847faf"
+    }
+  },
+  "promotion_receipt": {
+    "gate": "G4 / HD-08",
+    "operator_signoff": "Proceed All",
+    "promoted_at_utc": "2026-12-21T20:24:35Z",
+    "conversation_id": "d03c373c-3981-4839-8dd1-0b7c527fb4ef",
+    "source_characterization_baseline_path": "reports/audit_results/helium_365_35_characterization_baseline.json",
+    "source_characterization_baseline_sha256": "bb914a59fa7d93cc403a62923143ce0eb58c4b643be28ba1b96967c8c3461fbe",
+    "a1_a2_a3_651_date_audit": {
+      "A1": 0,
+      "A2": 0,
+      "A3": 0
+    },
+    "canonical_anchors_verified": 12,
+    "p0_rubric_defects_resolved": 6,
+    "p1_rubric_defects_resolved": 11,
+    "fasting_authority": "2010 Lviv Typikon, Intro §6.2 Point 2 (L214-218) — Binding 1966 UGCC Synod Norms",
+    "spot_check_pack": "reports/audit_results/helium_12_anchor_spot_check.md"
+  }
+}

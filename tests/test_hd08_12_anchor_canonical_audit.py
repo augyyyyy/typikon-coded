@@ -99,10 +99,12 @@ def test_p0_anchor_02_great_friday_3ode_canon_typika_violet_fasting(eng: Rutheni
 
 
 def test_p0_anchor_03_palm_sunday_and_04_pentecost_vigil_and_tone(eng: RuthenianEngine):
-    ctx_palm, _, ast_palm, _ = _resolve_ast(eng, date(2026, 3, 29))
+    ctx_palm, rub_palm, ast_palm, _ = _resolve_ast(eng, date(2026, 3, 29))
     assert ctx_palm["tone"] is None
     assert ast_palm["service_combination"]["is_all_night_vigil"] is True
     assert "All-Night Vigil" in ast_palm["service_combination"]["label"]
+    assert "without Litiya" not in ast_palm["service_combination"]["label"]
+    assert rub_palm["variables"].get("has_litiya") is True
 
     ctx_pent, _, ast_pent, _ = _resolve_ast(eng, date(2026, 5, 24))
     assert ctx_pent["tone"] is None
