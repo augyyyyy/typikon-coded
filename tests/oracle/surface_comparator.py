@@ -49,27 +49,6 @@ def normalize_heirmos_to_irmos_equivalence(text: str) -> str:
     return res
 
 
-def is_quarantined_zero_praises(oracle_spec: FullOracleDaySpec) -> bool:
-    """
-    Liturgical-condition-keyed quarantine (Plan P4 D1; 0 hardcoded civil dates) for the
-    surfaced Great-Doxology zero-Praises engine defects tracked via strict xfail
-    (Pre-Lenten/Triodion offsets -70,-63,-56,-50,-49,-43,-15,-1 and Menologion Sep 9 / Sep 13).
-    """
-    return (
-        oracle_spec.pascha_offset in (-70, -63, -56, -50, -49, -43, -15, -1)
-        or oracle_spec.menologion_date in ((9, 9), (9, 13))
-    )
-
-
-def is_quarantined_sunday_meeting_praises_split_brain(oracle_spec: FullOracleDaySpec) -> bool:
-    """
-    Liturgical-condition-keyed quarantine (Plan P4 D1; 0 hardcoded civil dates) for
-    Meeting of the Lord on Sunday (Feb 2, Sunday): resolve_praises_stack returns 4 (overridden_collision)
-    while the rendered Digest emits 8 (4 Octoechos + 4 Feast). Preserves 0/651 NORMATIVE_GOLDEN v1 lock.
-    """
-    return oracle_spec.menologion_date == (2, 2) and oracle_spec.day_of_week == 0
-
-
 def _extract_stichera_total_from_line(line: str) -> Optional[int]:
     """Extract total stichera count from a rendered 'At Lord, I Call' or 'At the Praises' line."""
     if not line:
@@ -265,7 +244,6 @@ def validate_stichera_structural_invariants(
             if (
                 oracle_spec.doxology_type == "great"
                 and not (0 <= oracle_spec.pascha_offset <= 6)
-                and not is_quarantined_zero_praises(oracle_spec)
                 and p_tot < 4
             ):
                 violations.append(
@@ -277,7 +255,6 @@ def validate_stichera_structural_invariants(
                 elif (
                     parsed_digest.praises_stichera_counts
                     and p_tot not in parsed_digest.praises_stichera_counts
-                    and not is_quarantined_sunday_meeting_praises_split_brain(oracle_spec)
                 ):
                     violations.append(
                         f"{civil_date}: Praises stichera resolver total_count={p_tot} not in rendered Digest counts "

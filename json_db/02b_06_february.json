@@ -103,6 +103,53 @@
                   ],
                   "glory": "triodion.doxasticon",
                   "both_now": "feast.glory"
+                },
+                "praises_distribution": {
+                  "total_count": 8,
+                  "distribution": [
+                    {
+                      "source": "octoechos",
+                      "type": "resurrection",
+                      "qty": 4
+                    },
+                    {
+                      "source": "menaion",
+                      "type": "feast",
+                      "qty": 4
+                    }
+                  ],
+                  "glory": "triodion.doxasticon",
+                  "both_now": "most_blessed_art_thou",
+                  "source_ref": "Dolnytsky_Typikon_Master.md:3.6.2"
+                }
+              }
+            }
+          },
+          {
+            "condition": {
+              "day_of_week": [
+                0
+              ]
+            },
+            "action": {
+              "variables": {
+                "praises_distribution": {
+                  "total_count": 8,
+                  "distribution": [
+                    {
+                      "source": "octoechos",
+                      "type": "resurrection",
+                      "qty": 4
+                    },
+                    {
+                      "source": "menaion",
+                      "type": "feast",
+                      "qty": 4
+                    }
+                  ],
+                  "glory": "meeting_praises_doxastikon",
+                  "both_now": "most_blessed_art_thou",
+                  "source_ref": "Dolnytsky_Typikon_Master.md:3.6.2"
                 }
               }
             }

@@ -26,7 +26,6 @@ from ruthenian_engine import RuthenianEngine
 from tests.oracle.day_spec_builder import build_oracle_day_spec
 from tests.oracle.models import CalendarRegime, OraclePracticeProfile
 from tests.oracle.surface_comparator import (
-    is_quarantined_zero_praises,
     normalize_heirmos_to_irmos_equivalence,
     parse_rendered_digest,
     validate_canon_ode_and_interlude_invariants,
@@ -237,29 +236,110 @@ def test_structural_oracle_zero_false_positives_and_normative_golden_zero_sha256
     )
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="Tracked T2 surfaced rubric defects (Plan P4 D1): 9 Great-Doxology dates return resolve_praises_stack total_count==0",
-)
-def test_known_zero_praises_great_doxology_defects_strict_xfail(shared_engine, golden_payload):
+def test_remediated_great_doxology_and_sunday_praises_regression_lock(shared_engine, golden_payload):
     """
-    Strictly tracks the 9 quarantined Great-Doxology zero-Praises dates so that any future
-    engine remediation immediately turns this xfail into an XPASS alert for un-quarantining.
+    Permanent strict PASS regression lock after lifting both Stage-3 Praises quarantines:
+      1. 0/651 Great-Doxology (non-Bright-Week) dates return resolve_praises_stack total_count < 4.
+      2. All 6 Feb 2 Sunday Meeting dates return total_count==8 (4 octoechos + 4 menaion feast),
+         with Ordinary Sundays taking meeting_praises_doxastikon and Pre-Lenten Sundays taking
+         triodion.doxasticon (Dolnytsky §3.6.2.I), matching rendered Digest (8,) with 0 'of the Saint'.
+      3. All 9 previously quarantined Great-Doxology dates return canonical Praises counts & sources.
+      4. Both newly hardened Polyeleos/Afterfeast Sundays (2026-01-11 & 2026-12-27) return
+         total_count==8 (4 octoechos + 4 menaion) directly from resolve_praises_stack().
+      5. Weekday Feb 2 (2026-02-02) preserves total_count==4 + glory_both_now='meeting_praises_doxastikon'.
+      6. Weekday Sep 13 (2027-09-13) returns total_count==6 while Sunday Sep 13 (2026-09-13) returns 8.
+      7. Non-collision Publican (-70, 2026-01-25) & Prodigal (-63, 2026-02-01) Sundays resolve 8
+         (or canonical 8 on ordinary years such as 2027-02-14 & 2027-02-21).
     """
+    def _resolve(ds: str):
+        d = date.fromisoformat(ds)
+        ctx = shared_engine.get_liturgical_context(d)
+        rub = shared_engine.resolve_rubrics(ctx)
+        rv = rub.get("variables", {})
+        enr = {**ctx, **rv, "variables": rv}
+        ps = shared_engine.resolve_praises_stack(enr)
+        dig = shared_engine.generate_typikon_digest(ctx, rub, mode="full")
+        return d, enr, ps, parse_rendered_digest(dig)
+
+    # 1. Zero Great-Doxology non-Bright-Week dates in 651-matrix with total_count < 4
     entries = golden_payload.get("fingerprints") or golden_payload.get("entries") or golden_payload.get("dates") or {}
     items = list(entries.items()) if isinstance(entries, dict) else [(e["date"], e) for e in entries]
     prof = OraclePracticeProfile(calendar_regime=CalendarRegime.FULL_GREGORIAN)
-    zero_praises = []
+    low_praises = []
     for date_str, _ in items:
         d = date.fromisoformat(date_str)
-        oracle_spec = build_oracle_day_spec(d, prof)
-        if not is_quarantined_zero_praises(oracle_spec) or oracle_spec.doxology_type != "great":
+        spec = build_oracle_day_spec(d, prof)
+        if spec.doxology_type != "great" or (0 <= spec.pascha_offset <= 6):
             continue
         ctx = shared_engine.get_liturgical_context(d)
         rub = shared_engine.resolve_rubrics(ctx)
         rv = rub.get("variables", {})
-        enriched = {**ctx, **rv, "variables": rv}
-        ps = shared_engine.resolve_praises_stack(enriched)
-        if (ps or {}).get("total_count", 0) == 0:
-            zero_praises.append(date_str)
-    assert not zero_praises, f"Quarantined Great-Doxology zero-Praises dates still active ({len(zero_praises)}): {zero_praises}"
+        ps = shared_engine.resolve_praises_stack({**ctx, **rv, "variables": rv})
+        if (ps or {}).get("total_count", 0) < 4:
+            low_praises.append((date_str, ps))
+    assert not low_praises, f"Great-Doxology dates with Praises < 4: {low_praises}"
+
+    # 2. All 6 Feb 2 Sunday Meeting dates (Ordinary + Pre-Lenten)
+    feb2_expected = {
+        "1908-02-02": ("meeting_praises_doxastikon", False),
+        "1919-02-02": ("meeting_praises_doxastikon", False),
+        "1941-02-02": ("triodion.doxasticon", False),
+        "1947-02-02": ("triodion.doxasticon", False),
+        "1902-02-02": ("triodion.doxasticon", True),
+        "1913-02-02": ("triodion.doxasticon", True),
+    }
+    for ds, (exp_glory, expect_samohlasen) in feb2_expected.items():
+        _, _, ps, pd = _resolve(ds)
+        assert ps["total_count"] == 8, f"{ds}: expected 8 praises, got {ps}"
+        sources = {(x["source"], x.get("type"), x["qty"]) for x in ps["distribution"]}
+        assert sources == {("octoechos", "resurrection", 4), ("menaion", "feast", 4)}, f"{ds}: bad dist {ps}"
+        assert ps.get("glory") == exp_glory, f"{ds}: expected glory={exp_glory}, got {ps}"
+        assert ps.get("both_now") == "most_blessed_art_thou", f"{ds}: bad both_now {ps}"
+        assert 8 in pd.praises_stichera_counts, f"{ds}: digest counts {pd.praises_stichera_counts}"
+        joined_praises = " ".join(pd.praises_lines)
+        assert "of the Saint" not in joined_praises, f"{ds}: mislabeled Feast as Saint: {joined_praises}"
+        if expect_samohlasen:
+            assert "Arise, O Lord" in joined_praises, f"{ds}: missing Samohlasen note: {joined_praises}"
+
+    # 3. All 9 previously quarantined Great-Doxology dates
+    quarantined_expected = {
+        "2026-02-08": (8, {"octoechos", "triodion"}),
+        "2026-02-14": (4, {"triodion"}),
+        "2026-02-15": (8, {"octoechos", "triodion"}),
+        "2026-02-21": (4, {"triodion"}),
+        "2026-03-21": (4, {"triodion"}),
+        "2026-04-04": (4, {"triodion"}),
+        "1967-03-25": (4, {"triodion"}),
+        "2011-04-23": (4, {"triodion"}),
+        "2026-09-09": (4, {"menaion"}),
+    }
+    for ds, (exp_tot, exp_srcs) in quarantined_expected.items():
+        _, _, ps, pd = _resolve(ds)
+        assert ps["total_count"] == exp_tot, f"{ds}: expected {exp_tot}, got {ps}"
+        assert {x["source"] for x in ps["distribution"]} == exp_srcs, f"{ds}: bad sources {ps}"
+        assert exp_tot in pd.praises_stichera_counts, f"{ds}: digest counts {pd.praises_stichera_counts}"
+
+    # 4. Newly hardened Polyeleos/Afterfeast Sundays (Jan 11 & Dec 27)
+    for ds in ("2026-01-11", "2026-12-27"):
+        _, _, ps, pd = _resolve(ds)
+        assert ps["total_count"] == 8, f"{ds}: expected 8 directly from resolver, got {ps}"
+        assert {x["source"] for x in ps["distribution"]} == {"octoechos", "menaion"}, f"{ds}: {ps}"
+        assert 8 in pd.praises_stichera_counts, f"{ds}: digest counts {pd.praises_stichera_counts}"
+
+    # 5. Weekday Feb 2 preserves 4 Feast + glory_both_now
+    _, _, ps_wk_feb2, pd_wk_feb2 = _resolve("2026-02-02")
+    assert ps_wk_feb2["total_count"] == 4
+    assert ps_wk_feb2.get("glory_both_now") == "meeting_praises_doxastikon"
+    assert 4 in pd_wk_feb2.praises_stichera_counts
+
+    # 6. Weekday Sep 13 (6) vs Sunday Sep 13 (8)
+    _, _, ps_wk_sep13, _ = _resolve("2027-09-13")
+    _, _, ps_sun_sep13, _ = _resolve("2026-09-13")
+    assert ps_wk_sep13["total_count"] == 6
+    assert ps_sun_sep13["total_count"] == 8
+
+    # 7. Non-collision Publican (-70) & Prodigal (-63) Sundays (2027: Pascha 2027-03-28 -> Jan 17 & Jan 24)
+    for ds in ("2027-01-17", "2027-01-24"):
+        _, _, ps_pl, _ = _resolve(ds)
+        assert ps_pl["total_count"] == 8, f"{ds}: expected 8, got {ps_pl}"
+        assert {x["source"] for x in ps_pl["distribution"]} == {"octoechos", "triodion"}, f"{ds}: {ps_pl}"

@@ -223,18 +223,36 @@ class MatinsFormatterMixin:
         glory = []
         both_now = []
         other_refs = []
+        is_sunday = context.get("day_of_week") == 0 or context.get("is_sunday_vigil")
+        is_suppress_octoechos = (
+            context.get("suppress_octoechos") or
+            context.get("feast_level") == "lord" or
+            context.get("dolnytsky_rank") == "LORD"
+        )
         
         for item in res:
             t = item.get("type")
             if t == "sticheron":
-                source = self.humanize_key(item.get("source", "Octoechos"))
+                raw_source = item.get("source", "Octoechos")
+                sub_type = item.get("st_type", "")
+                if raw_source == "menaion" and is_sunday and sub_type == "feast":
+                    source = f"Feast ({self._get_feast_display_name(context, form='short')})"
+                elif raw_source == "menaion" and is_sunday and not is_suppress_octoechos and sub_type in ("saint", "theodosius", "stephen", "saint_or_feast") and context.get("saints"):
+                    sname = self._get_saint_display_name(context, 0, form="full")
+                    source = f"Menaion (including the Doxastikon of {sname} with the proper refrains)"
+                else:
+                    source = self.humanize_key(raw_source)
                 stichera_counts[source] = stichera_counts.get(source, 0) + 1
                 total += 1
             elif t == "stichera_block":
-                sub_type = item.get("type", "")
+                raw_source = item.get("source", "Menaion")
+                sub_type = item.get("st_type", "")
                 qty = item.get("qty", 0)
-                if sub_type == "feast":
-                    source = f"the Feast ({self._get_feast_display_name(context, form='short')})"
+                if raw_source == "menaion" and is_sunday and sub_type == "feast":
+                    source = f"Feast ({self._get_feast_display_name(context, form='short')})"
+                elif raw_source == "menaion" and is_sunday and not is_suppress_octoechos and sub_type in ("saint", "theodosius", "stephen", "saint_or_feast") and context.get("saints"):
+                    sname = self._get_saint_display_name(context, 0, form="full")
+                    source = f"Menaion (including the Doxastikon of {sname} with the proper refrains)"
                 elif sub_type in ("clement", "peter", "catherine", "mercurius"):
                     s_name = None
                     if context.get("saints"):
@@ -244,9 +262,9 @@ class MatinsFormatterMixin:
                                 break
                     if not s_name:
                         s_name = self.humanize_key(sub_type, context)
-                    source = f"the Menaion ({s_name})"
+                    source = f"Menaion ({s_name})"
                 else:
-                    source = self.humanize_key(item.get("source", "Menaion"))
+                    source = self.humanize_key(raw_source)
                 stichera_counts[source] = stichera_counts.get(source, 0) + qty
                 total += qty
             elif t == "fixed_ref":
@@ -254,27 +272,39 @@ class MatinsFormatterMixin:
                 note = item.get("rubric_note")
                 val = note if note else self.humanize_key(ref, context)
                 saints_list = context.get("saints", [])
-                if ("doxastikon" in ref.lower() or "doxastikon" in str(val).lower() or "glory" in ref.lower() or "glory" in str(note).lower()) and saints_list and not ("feast" in ref.lower() or "feast" in str(val).lower()):
+                ref_low = ref.lower()
+                val_low = str(val).lower()
+                note_low = str(note or "").lower()
+                is_non_saint_dox = any(
+                    tok in ref_low or tok in val_low or tok in note_low
+                    for tok in ("feast", "triodion")
+                )
+                if ("doxastikon" in ref_low or "doxastikon" in val_low or "glory" in ref_low or "glory" in note_low) and saints_list and not is_non_saint_dox:
                     matched_s = saints_list[0]
                     for s_c in saints_list:
-                        if any(w in s_c.get("id", "").lower() or w in s_c.get("name", "").lower() for w in ["peter", "catherine", "mercurius", "clement"] if w in ref.lower()):
+                        if any(w in s_c.get("id", "").lower() or w in s_c.get("name", "").lower() for w in ["peter", "catherine", "mercurius", "clement"] if w in ref_low):
                             matched_s = s_c
                             break
                     s_title = matched_s.get("title", "")
                     s_name = matched_s.get("name", "")
                     s_full = f"{s_title} {s_name}".strip() if s_title else s_name
                     val = f"Doxastikon of {s_full or 'the Saint'}"
-                elif ("feast" in ref.lower() or "entrance" in ref.lower() or "feast" in str(val).lower() or "feast" in str(note).lower()):
+                elif ("feast" in ref_low or "entrance" in ref_low or "feast" in val_low or "feast" in note_low) and "forefeast" not in ref_low and "forefeast" not in note_low:
                     fname = self._get_feast_display_name(context, form="short")
-                    if "doxastikon" in ref.lower() or "doxastikon" in str(val).lower() or "doxastikon" in str(note).lower():
+                    if "doxastikon" in ref_low or "doxastikon" in val_low or "doxastikon" in note_low:
                         val = f"Doxastikon of {fname}"
-                    elif "theotokion" in ref.lower() or "theotokion" in str(val).lower() or "theotokion" in str(note).lower() or "both_now" in ref.lower():
+                    elif "theotokion" in ref_low or "theotokion" in val_low or "theotokion" in note_low or "both_now" in ref_low:
                         val = f"Theotokion of {fname}"
-                if "glory" in ref.lower() or "glory" in str(note).lower():
+                if "glory_both_now" in ref_low or "glory, both now" in note_low:
+                    import re as _re
+                    gbn_clean = _re.sub(r'^glory\s*,?\s*both\s+now\b[.,:\s]*', '', str(val).strip(), flags=_re.IGNORECASE).strip()
+                    glory.append(gbn_clean)
+                    both_now.append(gbn_clean)
+                elif "glory" in ref_low or "glory" in note_low:
                     glory.append(val)
-                elif any(w in ref.lower() for w in ["both_now", "theotokion", "now_and_ever"]) or any(w in str(note).lower() for w in ["both now", "theotokion", "now and ever"]):
+                elif any(w in ref_low for w in ["both_now", "theotokion", "now_and_ever"]) or any(w in note_low for w in ["both now", "theotokion", "now and ever"]):
                     both_now.append(val)
-                elif "psalms_praises" in ref.lower():
+                elif "psalms_praises" in ref_low:
                     pass
                 else:
                     other_refs.append(val)
@@ -285,32 +315,6 @@ class MatinsFormatterMixin:
                     total += 1
             if total > 0:
                 stichera_counts["Octoechos"] = total
-
-        # Force Sunday praises count to be 8 only when no Triodion/Pentecostarion distribution is present
-        is_sunday = context.get("day_of_week") == 0 or context.get("is_sunday_vigil")
-        is_suppress_octoechos = (
-            context.get("suppress_octoechos") or
-            context.get("feast_level") == "lord" or
-            context.get("dolnytsky_rank") == "LORD"
-        )
-        has_triodion_or_pentecostarion = any(
-            item.get("source") in ("triodion", "pentecostarion") or
-            "triodion" in str(item.get("source", "")).lower() or
-            "pentecostarion" in str(item.get("source", "")).lower()
-            for item in res
-        )
-        if is_sunday and total > 0 and not is_suppress_octoechos and not has_triodion_or_pentecostarion:
-            has_menaion = any("menaion" in str(item.get("addr", "")).lower() or item.get("source") == "menaion" for item in res)
-            if has_menaion:
-                sname = self._get_saint_display_name(context, 0, form="full") if context.get("saints") else "the Saint"
-                stichera_counts = {
-                    "Octoechos": 4,
-                    f"Menaion (including the Doxastikon of {sname} with the proper refrains)": 4,
-                }
-                total = 8
-            else:
-                stichera_counts = {"Octoechos": 8}
-                total = 8
 
         dist_str = ", and ".join(f"{qty} from the {source}" for source, qty in stichera_counts.items())
         
@@ -339,6 +343,7 @@ class MatinsFormatterMixin:
             not (context.get("is_forefeast") or context.get("is_afterfeast") or context.get("is_apodosis"))
             and (context.get("feast_level") in ("lord", "theotokos") or context.get("dolnytsky_rank") in ("LORD", "THEOTOKOS"))
             and not context.get("saints")
+            and (not is_sunday or is_suppress_octoechos)
         )
 
         eoth_tones = {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 5, 10: 6, 11: 8}

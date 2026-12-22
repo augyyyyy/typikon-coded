@@ -147,21 +147,31 @@ class MatinsMixin:
                     switch_key = "1_saint"
                     if s_count >= 2: switch_key = "2_saints"
                 sub_rule = praises_logic["logic_switch"].get(switch_key, {})
-                return {
+                res = {
                     "total_count": sub_rule.get("total_count", praises_logic.get("total_count")),
                     "distribution": sub_rule.get("distribution", []),
                     "glory": praises_logic.get("glory"),
                     "both_now": praises_logic.get("both_now"),
                     "case_id": "overridden_collision"
                 }
+                if praises_logic.get("glory_both_now") is not None:
+                    res["glory_both_now"] = praises_logic.get("glory_both_now")
+                if praises_logic.get("extra_samohlasen_note") is not None:
+                    res["extra_samohlasen_note"] = praises_logic.get("extra_samohlasen_note")
+                return res
 
-            return {
+            res = {
                 "total_count": praises_logic.get("total_count", 8),
                 "distribution": praises_logic.get("distribution", []),
                 "glory": praises_logic.get("glory"),
                 "both_now": praises_logic.get("both_now"),
                 "case_id": "overridden_collision"
             }
+            if praises_logic.get("glory_both_now") is not None:
+                res["glory_both_now"] = praises_logic.get("glory_both_now")
+            if praises_logic.get("extra_samohlasen_note") is not None:
+                res["extra_samohlasen_note"] = praises_logic.get("extra_samohlasen_note")
+            return res
 
         # Logic Gate 10 depends on the general case
         case_def = self.resolve_general_case(context)
@@ -217,21 +227,31 @@ class MatinsMixin:
                 if s_count >= 2: switch_key = "2_saints"
             
             sub_rule = praises_logic["logic_switch"].get(switch_key, {})
-            return {
+            res = {
                 "total_count": sub_rule.get("total_count", praises_logic.get("total_count")),
                 "distribution": sub_rule.get("distribution", []),
                 "glory": praises_logic.get("glory"),
                 "both_now": praises_logic.get("both_now"),
                 "case_id": case_def.get("id")
             }
+            if praises_logic.get("glory_both_now") is not None:
+                res["glory_both_now"] = praises_logic.get("glory_both_now")
+            if praises_logic.get("extra_samohlasen_note") is not None:
+                res["extra_samohlasen_note"] = praises_logic.get("extra_samohlasen_note")
+            return res
 
-        return {
+        res = {
             "total_count": praises_logic.get("total_count", 8),
             "distribution": praises_logic.get("distribution", []),
             "glory": praises_logic.get("glory"),
             "both_now": praises_logic.get("both_now"),
             "case_id": case_def.get("id")
         }
+        if praises_logic.get("glory_both_now") is not None:
+            res["glory_both_now"] = praises_logic.get("glory_both_now")
+        if praises_logic.get("extra_samohlasen_note") is not None:
+            res["extra_samohlasen_note"] = praises_logic.get("extra_samohlasen_note")
+        return res
 
 
 
@@ -2283,6 +2303,7 @@ class MatinsMixin:
                             "type": "sticheron",
                             "content": segment_list[i % len(segment_list)],
                             "source": source,
+                            "st_type": st_type,
                             "addr": f"{base_key}[{i % len(segment_list)}]"
                         })
                         active_count += 1
@@ -2324,6 +2345,7 @@ class MatinsMixin:
                     items.append({
                         "type": "stichera_block",
                         "source": source,
+                        "st_type": st_type,
                         "qty": qty,
                         "note": f"Sing {qty} Stichera from {humanized_base} (propers missing)"
                     })
@@ -2334,6 +2356,34 @@ class MatinsMixin:
             eoth_num = context.get("eothinon_number") or context.get("eothinon") or 1
             eoth_rom = rom_nums.get(eoth_num, str(eoth_num))
             eoth_tone_rom = eoth_tones.get(eoth_num, "I")
+            if stack_recipe.get("extra_samohlasen_note"):
+                items.append({
+                    "type": "fixed_ref",
+                    "ref_key": "triodion.praises_extra_samohlasen",
+                    "rubric_note": stack_recipe["extra_samohlasen_note"]
+                })
+
+            if stack_recipe.get("glory_both_now") and not stack_recipe.get("glory") and not stack_recipe.get("both_now"):
+                gbn_key = stack_recipe["glory_both_now"]
+                if gbn_key == "triodion.doxasticon":
+                    items.append({
+                        "type": "fixed_ref",
+                        "ref_key": "glory_both_now_triodion_doxastikon",
+                        "rubric_note": "Glory, Both now... Doxastikon from the Triodion"
+                    })
+                elif gbn_key in ("meeting_praises_doxastikon", "feast_doxastikon") or str(gbn_key).endswith("_praises_doxastikon"):
+                    items.append({
+                        "type": "fixed_ref",
+                        "ref_key": "glory_both_now_feast_doxastikon",
+                        "rubric_note": "Glory, Both now... Doxastikon of the Feast"
+                    })
+                else:
+                    items.append({
+                        "type": "fixed_ref",
+                        "ref_key": f"glory_both_now_{gbn_key}",
+                        "rubric_note": f"Glory, Both now... {gbn_key}"
+                    })
+
             if stack_recipe.get("glory"):
                 glory_key = stack_recipe["glory"]
                 if glory_key == "saint_doxastikon":
@@ -2353,6 +2403,18 @@ class MatinsMixin:
                         "type": "fixed_ref",
                         "ref_key": f"eothinon.praises_glory_gospel_{eoth_num}",
                         "rubric_note": f"Glory... Gospel Sticheron {eoth_rom} in Tone {eoth_tone_rom}"
+                    })
+                elif glory_key == "triodion.doxasticon":
+                    items.append({
+                        "type": "fixed_ref",
+                        "ref_key": "glory_triodion_doxastikon",
+                        "rubric_note": "Glory... Doxastikon from the Triodion"
+                    })
+                elif glory_key == "meeting_praises_doxastikon":
+                    items.append({
+                        "type": "fixed_ref",
+                        "ref_key": "glory_feast_doxastikon",
+                        "rubric_note": "Glory... Doxastikon of the Feast"
                     })
                 elif glory_key == "triodion.doxasticon_repeat":
                     items.append({
@@ -2389,11 +2451,29 @@ class MatinsMixin:
                         "ref_key": "both_now_feast_theotokion",
                         "rubric_note": "Both now... Theotokion of the Feast"
                     })
+                elif both_now_key == "forefeast_theotokion":
+                    items.append({
+                        "type": "fixed_ref",
+                        "ref_key": "both_now_forefeast_theotokion",
+                        "rubric_note": "Both now... Theotokion of the Forefeast"
+                    })
                 elif both_now_key == "most_blessed_art_thou":
                     items.append({
                         "type": "fixed_ref",
                         "ref_key": "horologion.most_blessed_art_thou",
                         "rubric_note": "Both now... Theotokion in Tone II ('Most blessed are you')"
+                    })
+                elif both_now_key == "theotokion_true_vine":
+                    items.append({
+                        "type": "fixed_ref",
+                        "ref_key": "both_now_theotokion_true_vine",
+                        "rubric_note": "Both now... Theotokion ('O Theotokos, thou art the true vine')"
+                    })
+                elif both_now_key == "triodion.theotokion":
+                    items.append({
+                        "type": "fixed_ref",
+                        "ref_key": "both_now_triodion_theotokion",
+                        "rubric_note": "Both now... Theotokion from the Triodion"
                     })
                 else:
                     items.append({"type": "fixed_ref", "ref_key": f"now_and_ever", "rubric_note": "Now and ever..."})

@@ -278,6 +278,19 @@
             "saint_canon_4"
           ],
           "matins_katavasia": "cross_canon_september",
+          "praises_distribution": {
+            "total_count": 4,
+            "distribution": [
+              {
+                "source": "menaion",
+                "type": "saint",
+                "qty": 4
+              }
+            ],
+            "glory": "saint_doxastikon",
+            "both_now": "feast_theotokion",
+            "source_ref": "Dolnytsky_Typikon_Master.md:3.1.2.2.2"
+          },
           "liturgy_readings": [
             "galatians_4_22_31",
             "luke_8_16_21"
@@ -339,7 +352,30 @@
                 0
               ]
             },
-            "base_template": "CASE_08"
+            "base_template": "CASE_08",
+            "action": {
+              "variables": {
+                "praises_distribution": {
+                  "total_count": 8,
+                  "distribution": [
+                    {
+                      "source": "octoechos",
+                      "type": "resurrection",
+                      "qty": 4
+                    },
+                    {
+                      "source": "menaion",
+                      "type": "saint_or_feast",
+                      "qty": 4,
+                      "note": "4 to saint if he has, otherwise 4 of feast from Aposticha with refrains"
+                    }
+                  ],
+                  "glory": "feast_doxastikon",
+                  "both_now": "most_blessed_art_thou",
+                  "source_ref": "Dolnytsky_Typikon_Master.md:3.1.3"
+                }
+              }
+            }
           }
         ],
         "variables": {
@@ -374,6 +410,19 @@
             "forefeast_canon_8",
             "saint_canon_4"
           ],
+          "praises_distribution": {
+            "total_count": 6,
+            "distribution": [
+              {
+                "source": "menaion",
+                "type": "feast",
+                "qty": 6
+              }
+            ],
+            "glory": "saint_doxastikon",
+            "both_now": "forefeast_theotokion",
+            "source_ref": "Dolnytsky_Typikon_Master.md:3.1.3"
+          },
           "matins_katavasia": "cross_canon_september"
         },
         "multi_saint": true

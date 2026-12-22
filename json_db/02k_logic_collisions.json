@@ -1547,6 +1547,125 @@
         }
       ]
     },
+    "02-02": {
+      "feast_name": "Meeting of Our Lord",
+      "rules": [
+        {
+          "movable_cycle": "Triodion",
+          "movable_day": "Sunday_Publican_Pharisee",
+          "rubric": {
+            "source_ref": "Dolnytsky_Typikon_Master.md:3.6.2.I",
+            "notes": "Meeting of the Lord on Sunday of the Publican and Pharisee: 8 Praises (4 Resurrection + 4 Feast); Glory: Triodion Doxastikon; Both now: Most blessed art thou.",
+            "variables": {
+              "praises_distribution": {
+                "total_count": 8,
+                "distribution": [
+                  {
+                    "source": "octoechos",
+                    "type": "resurrection",
+                    "qty": 4
+                  },
+                  {
+                    "source": "menaion",
+                    "type": "feast",
+                    "qty": 4
+                  }
+                ],
+                "glory": "triodion.doxasticon",
+                "both_now": "most_blessed_art_thou",
+                "source_ref": "Dolnytsky_Typikon_Master.md:3.6.2.I"
+              }
+            }
+          }
+        },
+        {
+          "movable_cycle": "Triodion",
+          "movable_day": "Sunday_Prodigal_Son",
+          "rubric": {
+            "source_ref": "Dolnytsky_Typikon_Master.md:3.6.2.I",
+            "notes": "Meeting of the Lord on Sunday of the Prodigal Son: 8 Praises (4 Resurrection + 4 Feast); Glory: Triodion Doxastikon; Both now: Most blessed art thou.",
+            "variables": {
+              "praises_distribution": {
+                "total_count": 8,
+                "distribution": [
+                  {
+                    "source": "octoechos",
+                    "type": "resurrection",
+                    "qty": 4
+                  },
+                  {
+                    "source": "menaion",
+                    "type": "feast",
+                    "qty": 4
+                  }
+                ],
+                "glory": "triodion.doxasticon",
+                "both_now": "most_blessed_art_thou",
+                "source_ref": "Dolnytsky_Typikon_Master.md:3.6.2.I"
+              }
+            }
+          }
+        },
+        {
+          "movable_cycle": "Triodion",
+          "movable_day": "Sunday_Meatfare",
+          "rubric": {
+            "source_ref": "Dolnytsky_Typikon_Master.md:3.6.2.I",
+            "notes": "Meeting of the Lord on Meatfare Sunday: 8 Praises (4 Resurrection + 4 Feast) plus Triodion Samohlasen with verse 'Arise, O Lord'; Glory: Triodion Doxastikon; Both now: Most blessed art thou.",
+            "variables": {
+              "praises_distribution": {
+                "total_count": 8,
+                "distribution": [
+                  {
+                    "source": "octoechos",
+                    "type": "resurrection",
+                    "qty": 4
+                  },
+                  {
+                    "source": "menaion",
+                    "type": "feast",
+                    "qty": 4
+                  }
+                ],
+                "glory": "triodion.doxasticon",
+                "both_now": "most_blessed_art_thou",
+                "extra_samohlasen_note": "With the verse 'Arise, O Lord', sing the Samohlasen of the Triodion",
+                "source_ref": "Dolnytsky_Typikon_Master.md:3.6.2.I"
+              }
+            }
+          }
+        },
+        {
+          "movable_cycle": "Triodion",
+          "movable_day": "Sunday_Cheesefare",
+          "rubric": {
+            "source_ref": "Dolnytsky_Typikon_Master.md:3.6.2.I",
+            "notes": "Meeting of the Lord on Cheesefare Sunday: 8 Praises (4 Resurrection + 4 Feast) plus Triodion Samohlasen with verse 'Arise, O Lord'; Glory: Triodion Doxastikon; Both now: Most blessed art thou.",
+            "variables": {
+              "praises_distribution": {
+                "total_count": 8,
+                "distribution": [
+                  {
+                    "source": "octoechos",
+                    "type": "resurrection",
+                    "qty": 4
+                  },
+                  {
+                    "source": "menaion",
+                    "type": "feast",
+                    "qty": 4
+                  }
+                ],
+                "glory": "triodion.doxasticon",
+                "both_now": "most_blessed_art_thou",
+                "extra_samohlasen_note": "With the verse 'Arise, O Lord', sing the Samohlasen of the Triodion",
+                "source_ref": "Dolnytsky_Typikon_Master.md:3.6.2.I"
+              }
+            }
+          }
+        }
+      ]
+    },
     "02-08": {
       "feast_name": "Afterfeast of the Meeting",
       "rules": [

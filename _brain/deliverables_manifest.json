@@ -3,7 +3,7 @@
   "project_name": "Typikon Coded",
   "spoke_uuid": "44e7dbeb",
   "role": "Stage 4 Central Liturgical Logic Hub & Cross-Spoke Event Bus",
-  "updated_at": "2026-12-22T05:47:57.894800+00:00",
+  "updated_at": "2026-12-22T13:45:00+00:00",
   "canonical_deliverables": [
     {
       "id": "HUB-ENGINE-CORE",
@@ -127,9 +127,9 @@
     {
       "id": "HUB-NORMATIVE-GOLDEN-HELIUM-365-35",
       "path": "reports/audit_results/helium_365_35_normative_golden.json",
-      "size_bytes": 172527,
-      "sha256": "cd3ba46b34e1b51ff6ca5bae4e0c5c17916e8a7d9c2e30c8a11f20c184152996",
-      "description": "Immutable HD-08 (G4) NORMATIVE_GOLDEN v2 651-date Helium fingerprint lock & 12-anchor canonical audit baseline (Stage 5 Plan P5 B1)"
+      "size_bytes": 178876,
+      "sha256": "cea71245e0e46e784169c0dcd7ff8251365158cc499d0035e2609f53afd4f2ff",
+      "description": "Immutable HD-08 (G4) NORMATIVE_GOLDEN v3 651-date Helium fingerprint lock & 12-anchor canonical audit baseline (Praises Quarantine Remediation; 0 violations, 24/24 DOM PASS)"
     },
     {
       "id": "HUB-HANDOFF-20261221-RESIDUAL-1-SEAM1",
@@ -165,6 +165,13 @@
       "size_bytes": 5216,
       "sha256": "848b7b5c440acf8a1ac8467fc993a2ce2a7dc5bd465340d99bbee165f1aa15f5",
       "description": "Stage-1 (Plan P1) Cross-Monument Bilingual Alignment Drift Audit (41 non-2010_lviv monuments, 211,742 units) & concrete universal_corpus_extractor.py v5.1.0 Section-Anchored Aligner Spec for Stage 6 Translation Track A"
+    },
+    {
+      "id": "HUB-HANDOFF-20261221-MORNING-BRIEF-6PLAN-CHAIN",
+      "path": "reports/handoffs/MORNING_BRIEF_6PLAN_CHAIN_20261221.md",
+      "size_bytes": 2033,
+      "sha256": "d92341e77e654f959cde51b2d9906c990c458270d469626dd1d651e0dab5d7d5",
+      "description": "Morning Brief summary for the 6-plan Typikon Coded overnight execution chain (2026-12-21)"
     }
   ]
 }
