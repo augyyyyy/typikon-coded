@@ -102,3 +102,107 @@ def test_stichera_resolver_never_returns_empty_distribution_on_active_vespers():
         if stichera_res and stichera_res.get("total_count", 0) > 0:
             dist = stichera_res.get("distribution", [])
             assert len(dist) > 0, f"Anti-Pattern Detected: Date {d} resolved total_count={stichera_res.get('total_count')} but empty distribution list!"
+
+
+DO09_RUNTIME_SIGNAL_TOKENS = (
+    "logger.",
+    "logging.",
+    "print(",
+    "_record_runtime_error",
+    "_handle_resolver_exception",
+    "record_runtime_error",
+    "handle_resolver_exception",
+    "unresolved_refs",
+    "[RESOLVE ERROR",
+    "[ERROR",
+    "[Logic Error",
+    "[Generator Error",
+    "send_error",
+    "send_json_error",
+    "traceback.format_exc",
+    "load_errors",
+)
+
+
+def _iter_do09_runtime_files():
+    targets = []
+    for root_name in ("engine", "digest"):
+        root_dir = WORKSPACE_ROOT / root_name
+        if root_dir.exists():
+            targets.extend(sorted(root_dir.rglob("*.py")))
+    server_py = WORKSPACE_ROOT / "Data" / "prototypes" / "cantor_dashboard" / "server.py"
+    if server_py.exists():
+        targets.append(server_py)
+    return targets
+
+
+def _is_silent_except_body(body):
+    if not body:
+        return True
+    if len(body) == 1:
+        stmt = body[0]
+        if isinstance(stmt, (ast.Pass, ast.Continue, ast.Break)):
+            return True
+        if isinstance(stmt, ast.Return):
+            if stmt.value is None:
+                return True
+            if isinstance(stmt.value, ast.Constant) and stmt.value.value in (None, "", False):
+                return True
+            if isinstance(stmt.value, (ast.List, ast.Dict, ast.Tuple)) and not (
+                getattr(stmt.value, "elts", None) or getattr(stmt.value, "keys", None)
+            ):
+                return True
+    return False
+
+
+def _is_broad_except_handler(node: ast.ExceptHandler) -> bool:
+    if node.type is None:
+        return True
+    if isinstance(node.type, ast.Name) and node.type.id in ("Exception", "BaseException"):
+        return True
+    if isinstance(node.type, ast.Tuple):
+        for elt in node.type.elts:
+            if isinstance(elt, ast.Name) and elt.id in ("Exception", "BaseException"):
+                return True
+    return False
+
+
+def _handler_has_explicit_signal(node: ast.ExceptHandler, src_lines: list[str]) -> bool:
+    for sub in ast.walk(node):
+        if isinstance(sub, ast.Raise):
+            return True
+    segment = "\n".join(src_lines[node.lineno - 1 : node.end_lineno])
+    return any(token in segment for token in DO09_RUNTIME_SIGNAL_TOKENS)
+
+
+def test_do09_zero_silent_or_bare_except_ratchet():
+    """
+    DO-09 Absolute-Zero AST Ratchet (Plan P3 / T1):
+    Enforces hard 0 ceiling across `engine/`, `digest/`, and `cantor_dashboard/server.py`:
+      1. 0 bare `except:` handlers
+      2. 0 silent `pass` / `continue` / `break` / empty-`return` handlers (0 escape hatches)
+      3. 0 unlogged broad `except Exception:` / `except BaseException:` handlers
+    """
+    violations = []
+    for py_file in _iter_do09_runtime_files():
+        src = py_file.read_text(encoding="utf-8")
+        src_lines = src.splitlines()
+        tree = ast.parse(src, filename=str(py_file))
+        rel_path = py_file.relative_to(WORKSPACE_ROOT).as_posix()
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.ExceptHandler):
+                continue
+            flags = []
+            if node.type is None:
+                flags.append("BARE_EXCEPT")
+            if _is_silent_except_body(node.body):
+                flags.append("SILENT_HANDLER")
+            if _is_broad_except_handler(node) and not _handler_has_explicit_signal(node, src_lines):
+                flags.append("UNLOGGED_BROAD_EXCEPT")
+            if flags:
+                violations.append(f"{rel_path}:{node.lineno} [{', '.join(flags)}]")
+
+    assert not violations, (
+        "DO-09 Silent-except AST Ratchet VIOLATION (ceiling = 0):\n"
+        + "\n".join(violations)
+    )
