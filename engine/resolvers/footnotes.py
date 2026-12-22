@@ -1,6 +1,9 @@
 import os
 import json
+import logging
 from typing import Dict, List, Any, Optional
+
+logger = logging.getLogger(__name__)
 
 class FootnoteResolverMixin:
     """Mixin providing synodal footnote indexing and dynamic context matching."""
@@ -33,8 +36,8 @@ class FootnoteResolverMixin:
         if not menaion_key and context.get("month") and context.get("day"):
             try:
                 menaion_key = f"menaion.{int(context['month']):02d}{int(context['day']):02d}"
-            except (ValueError, TypeError):
-                pass
+            except (ValueError, TypeError) as exc:
+                logger.debug("Optional month/day coercion skipped in resolve_synodal_footnotes: %s", exc)
         season = context.get("season", "")
         resolved = []
         seen_ids = set()

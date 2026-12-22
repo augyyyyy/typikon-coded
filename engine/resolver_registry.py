@@ -1,12 +1,17 @@
 from collections.abc import Mapping
 import json
+import logging
 import os
 import glob
+
+logger = logging.getLogger(__name__)
+
 
 class ResolverRegistry:
     def __init__(self, base_dir):
         self.base_dir = base_dir
         self.registry = {}
+        self.load_errors = []
         self.build_registry()
 
     def build_registry(self):
@@ -28,8 +33,14 @@ class ResolverRegistry:
                     for sid, sdata in structs.items():
                         all_structures[sid] = sdata
                         scoped_structures[(file_key, sid)] = sdata
-            except Exception:
-                pass
+            except (OSError, json.JSONDecodeError) as exc:
+                logger.error("Failed to load service structure %s: %s", filepath, exc, exc_info=True)
+                self.load_errors.append({
+                    "component": "ResolverRegistry.build_registry",
+                    "path": filepath,
+                    "error_type": type(exc).__name__,
+                    "message": str(exc),
+                })
 
         # Load components from 00_components.json
         self.components = {}
@@ -45,8 +56,14 @@ class ResolverRegistry:
                             name = k.split("components.", 1)[1]
                             if name not in self.components or (isinstance(v, Mapping) and not v.get("_stub")):
                                 self.components[name] = v
-            except Exception:
-                pass
+            except (OSError, json.JSONDecodeError) as exc:
+                logger.error("Failed to load components file %s: %s", comp_file, exc, exc_info=True)
+                self.load_errors.append({
+                    "component": "ResolverRegistry.build_registry.components",
+                    "path": comp_file,
+                    "error_type": type(exc).__name__,
+                    "message": str(exc),
+                })
 
         # Recursively resolve permitted functions per (file_key, structure_id) and union per structure_id
         self.scoped_registry = {}

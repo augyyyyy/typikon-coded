@@ -13,6 +13,10 @@ symbols.
 
 from __future__ import annotations
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 import hashlib
 import importlib.util
 import json
@@ -435,8 +439,8 @@ def _load_genome_module(genome_path: Path | None = None):
         try:
             if cached_file and Path(cached_file).resolve() == resolved.resolve():
                 return cached, "monorepo"
-        except OSError:
-            pass
+        except OSError as exc:
+            logger.debug("Cached genome path resolution probe skipped for %r: %s", cached_file, exc)
     spec = importlib.util.spec_from_file_location(mod_name, str(resolved))
     if spec is None or spec.loader is None:
         raise ImportError(f"Cannot load spec for {resolved}")

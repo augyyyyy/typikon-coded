@@ -7,6 +7,9 @@ into the Byzantine/Ruthenian constraint-logic engine.
 
 import os
 import json
+import logging
+
+logger = logging.getLogger(__name__)
 
 class RegionalChantMixin:
     """
@@ -22,11 +25,13 @@ class RegionalChantMixin:
             if os.path.exists(path):
                 try:
                     self._regional_chant_db = self._load_json(path)
-                except Exception:
+                except (OSError, json.JSONDecodeError, AttributeError) as load_exc:
+                    logger.debug("_load_json fallback for regional_chant_rules.json: %s", load_exc)
                     try:
                         with open(path, 'r', encoding='utf-8') as f:
                             self._regional_chant_db = json.load(f)
-                    except Exception:
+                    except (OSError, json.JSONDecodeError) as exc:
+                        logger.warning("Failed to load regional_chant_rules.json from %s: %s", path, exc)
                         self._regional_chant_db = {}
             else:
                 self._regional_chant_db = {}

@@ -5,11 +5,14 @@ Extracted from ruthenian_engine.py during Phase 1 modularization.
 from collections.abc import Mapping
 
 import json
+import logging
 import os
 import re
 from datetime import date, timedelta
 import copy
 from engine.core import liturgical_source
+
+logger = logging.getLogger(__name__)
 
 
 class CeremonialMixin:
@@ -200,10 +203,7 @@ class CeremonialMixin:
         
         rank_val = context.get("rank")
         if rank_val is None:
-            try:
-                rank_val = self.calculate_rank(context)
-            except Exception:
-                rank_val = 5
+            rank_val = self._safe_calculate_rank(context, default=5)
         from engine.utils.type_utils import parse_rank_integer
         rank_val = parse_rank_integer(rank_val)
         
@@ -619,10 +619,7 @@ class CeremonialMixin:
         if service_point and service_point in protocols:
             rank = context.get("rank")
             if rank is None:
-                try:
-                    rank = self.calculate_rank(context)
-                except Exception:
-                    rank = 5
+                rank = self._safe_calculate_rank(context, default=5)
             
             # Rule 3.1: Polyeleos censing is only active if Rank <= 4
             if service_point == "polyeleos" and rank > 4:
@@ -2348,7 +2345,8 @@ class CeremonialMixin:
         try:
             from engine.utils.type_utils import parse_rank_integer
             rank_val = parse_rank_integer(rank_val)
-        except Exception:
+        except (ValueError, TypeError) as exc:
+            logger.debug("Fallback rank_val=5 for %r: %s", rank_val, exc)
             rank_val = 5
 
         is_festal = (

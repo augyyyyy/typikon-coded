@@ -83,10 +83,7 @@ class HoursMixin:
             from engine.utils.type_utils import parse_rank_integer
             rank = parse_rank_integer(rank)
         else:
-            try:
-                rank = self.calculate_rank(context)
-            except:
-                pass
+            rank = self._safe_calculate_rank(context, default=rank)
 
         is_sunday = context.get("day_of_week") == 0 or context.get("is_sunday_vigil") or "sunday" in context.get("paradigm", "").lower()
         
@@ -234,10 +231,7 @@ class HoursMixin:
             from engine.utils.type_utils import parse_rank_integer
             rank = parse_rank_integer(rank)
         else:
-            try:
-                rank = self.calculate_rank(context)
-            except:
-                pass
+            rank = self._safe_calculate_rank(context, default=rank)
 
         is_sunday = day == 0 or context.get("is_sunday_vigil") or "sunday" in context.get("paradigm", "").lower()
         
@@ -571,10 +565,7 @@ class HoursMixin:
             from engine.utils.type_utils import parse_rank_integer
             rank = parse_rank_integer(rank)
         else:
-            try:
-                rank = self.calculate_rank(context)
-            except:
-                pass
+            rank = self._safe_calculate_rank(context, default=rank)
 
         if rank <= 3:
              return {"mode": "standard"}
@@ -690,10 +681,7 @@ class HoursMixin:
                  context.get("is_apodosis") or
                  context.get("period") in ("afterfeast", "apodosis")
              )
-             try:
-                 rank = self.calculate_rank(context)
-             except:
-                 rank = 5
+             rank = self._safe_calculate_rank(context, default=5)
              is_vigil = context.get("is_vigil", False) or rank <= 3
              
              if not is_lent and (is_afterfeast or is_vigil):

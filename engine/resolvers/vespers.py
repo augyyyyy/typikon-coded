@@ -7,9 +7,12 @@ Extracted from ruthenian_engine.py during Phase 1 modularization.
 """
 
 import json
+import logging
 import os
 import re
 from datetime import date, timedelta
+
+logger = logging.getLogger(__name__)
 import copy
 
 
@@ -1228,10 +1231,7 @@ class VespersMixin:
         if isinstance(rank, str):
             rank = parse_rank_integer(rank)
         else:
-            try:
-                rank = self.calculate_rank(context)
-            except:
-                pass
+            rank = self._safe_calculate_rank(context, default=rank)
         pascha_offset = context.get("pascha_offset")
         is_fore_after = bool(
             context.get("is_fore_or_afterfeast") or
@@ -1956,7 +1956,8 @@ class VespersMixin:
             from engine.utils.type_utils import parse_rank_integer
             try:
                 rank_val = parse_rank_integer(rank_val)
-            except Exception:
+            except (ValueError, TypeError) as exc:
+                logger.debug("Fallback rank_val=5 for %r in resolve_vespers_kathisma: %s", rank_val, exc)
                 rank_val = 5
                 
         rank_id = self._get_rank_id(context) if hasattr(self, "_get_rank_id") else context.get("rank")
@@ -2065,8 +2066,8 @@ class VespersMixin:
                     with open(psalter_path, "r", encoding="utf-8") as f:
                         psalter_db = json.load(f)
                     self._psalter_db = psalter_db
-            except Exception:
-                pass
+            except (OSError, json.JSONDecodeError) as exc:
+                self._record_runtime_error("resolve_daily_kathisma.psalter_db", exc)
 
         if psalter_db and "schedules" in psalter_db and schedule_key in psalter_db["schedules"]:
             entry = psalter_db["schedules"][schedule_key].get("vespers", {}).get(str(eve_day))

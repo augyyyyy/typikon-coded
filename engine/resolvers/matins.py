@@ -7,9 +7,12 @@ Extracted from ruthenian_engine.py during Phase 1 modularization.
 """
 
 import json
+import logging
 import os
 import re
 from datetime import date, timedelta
+
+logger = logging.getLogger(__name__)
 import copy
 
 
@@ -337,7 +340,8 @@ class MatinsMixin:
         if not paradigm:
             try:
                 paradigm = self.identify_paradigm(context)
-            except:
+            except Exception as exc:
+                self._handle_resolver_exception("identify_paradigm.matins_sidalen", exc)
                 paradigm = "p1_sunday_resurrection"
         
         is_feast = (rank == 1 or paradigm in ["p_feast_lord", "p_feast_theotokos"])
@@ -456,8 +460,8 @@ class MatinsMixin:
                     with open(psalter_path, "r", encoding="utf-8") as f:
                         psalter_db = json.load(f)
                     self._psalter_db = psalter_db
-            except Exception:
-                pass
+            except (OSError, json.JSONDecodeError) as exc:
+                self._record_runtime_error("resolve_matins_kathisma.psalter_db", exc)
 
         if psalter_db and "schedules" in psalter_db and schedule_key in psalter_db["schedules"]:
             nums = list(psalter_db["schedules"][schedule_key].get("matins", {}).get(str(day), []))
@@ -687,8 +691,8 @@ class MatinsMixin:
                 parts = context["date"].split("-")
                 month = int(parts[1])
                 day = int(parts[2])
-            except:
-                pass
+            except (ValueError, IndexError, TypeError, AttributeError) as exc:
+                logger.debug("Skipping date parse in resolve_ode_9_logic for %r: %s", context.get("date"), exc)
                 
         # Or specific dates (Transfiguration 08-06, Nativity 12-25)
         if month == 8 and day == 6:
@@ -1592,10 +1596,7 @@ class MatinsMixin:
         if isinstance(rank, str):
             rank = parse_rank_integer(rank)
         elif not isinstance(rank, int):
-            try:
-                rank = self.calculate_rank(context)
-            except Exception:
-                rank = 5
+            rank = self._safe_calculate_rank(context, default=5)
         is_great_feast = (
             context.get("feast_level") in ("lord", "theotokos")
             or context.get("dolnytsky_rank") in ("LORD", "THEOTOKOS", "MOG")
@@ -1671,10 +1672,7 @@ class MatinsMixin:
         if isinstance(rank, str):
             rank = parse_rank_integer(rank)
         else:
-            try:
-                rank = self.calculate_rank(context)
-            except:
-                pass
+            rank = self._safe_calculate_rank(context, default=rank)
         pascha_offset = context.get("pascha_offset")
         is_fore_after = bool(
             context.get("is_fore_or_afterfeast") or
@@ -1877,8 +1875,12 @@ class MatinsMixin:
                     res = self.get_text(rubrics_title)
                     res_val = res.get("title") if isinstance(res, Mapping) else res
                     title = f"Gospel of the Feast ({res_val})"
-                except Exception:
-                    pass
+                except Exception as exc:
+                    self._handle_resolver_exception(
+                        "get_text.matins_gospel_feast",
+                        exc,
+                        detail=str(rubrics_title),
+                    )
             return {
                 "type": "feast",
                 "title": title,
@@ -1898,8 +1900,12 @@ class MatinsMixin:
                         res_val = res.get("title") if isinstance(res, Mapping) else res
                         if res_val:
                             s_name = res_val
-                    except Exception:
-                        pass
+                    except Exception as exc:
+                        self._handle_resolver_exception(
+                            "get_text.matins_gospel_saint",
+                            exc,
+                            detail=str(rubrics_title),
+                        )
                 
                 is_fore_or_after = bool(context.get("is_forefeast") or context.get("is_afterfeast") or context.get("is_fore_or_afterfeast") or context.get("period") in ("forefeast", "afterfeast"))
                 is_pure_feast = (context.get("feast_level") in ("lord", "theotokos") or context.get("dolnytsky_rank") in ("LORD", "THEOTOKOS")) and not is_fore_or_after and not saints
@@ -1928,7 +1934,8 @@ class MatinsMixin:
                 if not readings_data:
                     try:
                         readings_data = self.resolve_liturgy_readings(context)
-                    except Exception:
+                    except Exception as exc:
+                        self._handle_resolver_exception("resolve_liturgy_readings.matins_gospel", exc)
                         readings_data = None
                 
                 gospel_text = "Luke 10:16-21"  # Default fallback
@@ -2257,7 +2264,8 @@ class MatinsMixin:
                     day = context.get("day", 1)
                     try:
                         day_str_z = str(day).zfill(2)
-                    except Exception:
+                    except (ValueError, TypeError, AttributeError) as exc:
+                        logger.debug("Fallback day_str_z='01' for day=%r: %s", day, exc)
                         day_str_z = "01"
                     date_key_4 = f"{month}{day_str_z}"
                     section = "matins"
@@ -2295,7 +2303,8 @@ class MatinsMixin:
                                 month_name = calendar.month_abbr[int(m_d[0])]
                                 day_num = int(m_d[1])
                                 h_name = f"Menaion ({month_name} {day_num})"
-                            except Exception:
+                            except (ValueError, IndexError, TypeError) as exc:
+                                logger.debug("Fallback h_name='Menaion' for %r: %s", m_d, exc)
                                 h_name = "Menaion"
                         else:
                             h_name = "Menaion"

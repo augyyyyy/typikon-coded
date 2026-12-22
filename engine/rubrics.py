@@ -5,12 +5,15 @@ Extracted from ruthenian_engine.py during Phase 1 modularization.
 from collections.abc import Mapping
 
 import json
+import logging
 import os
 import re
 from datetime import date, timedelta
 import copy
 
 from engine.utils.type_utils import parse_rank_integer
+
+logger = logging.getLogger(__name__)
 
 
 class RubricsMixin:
@@ -36,7 +39,8 @@ class RubricsMixin:
             try:
                 parts = date_str.split("-")
                 key = f"{parts[1]}-{parts[2]}" if len(parts) == 3 else None
-            except Exception:
+            except (AttributeError, TypeError, IndexError) as exc:
+                logger.debug("Skipping malformed date_str %r in check_collision: %s", date_str, exc)
                 key = None
         else:
             return None
@@ -47,14 +51,15 @@ class RubricsMixin:
         # Meatfare Friday (-58) when Feb 2 falls on Prodigal Sunday (-63) or Meatfare Mon/Tue (-62, -61).
         skip_meeting_afterfeast = False
         if key and key.startswith("02-") and offset is not None:
+            day_num = None
             try:
                 day_num = int(key.split("-")[1])
-                if 3 <= day_num <= 9:
-                    apod_off = self._get_meeting_apodosis_offset(offset, 2, day_num)
-                    if apod_off is not None and offset > apod_off:
-                        skip_meeting_afterfeast = True
-            except (ValueError, TypeError):
-                pass
+            except (ValueError, TypeError, IndexError) as exc:
+                logger.debug("Skipping Meeting afterfeast day_num parse for key %r: %s", key, exc)
+            if day_num is not None and 3 <= day_num <= 9:
+                apod_off = self._get_meeting_apodosis_offset(offset, 2, day_num)
+                if apod_off is not None and offset > apod_off:
+                    skip_meeting_afterfeast = True
 
         # 1. Check Fixed Date Collision Database
         if key and key in self.collision_db.get("collisions", {}) and not skip_meeting_afterfeast:
@@ -227,7 +232,8 @@ class RubricsMixin:
                 day_of_week = context.get("day_of_week", (date(y, m, d).weekday() + 1) % 7)  # 0=Sun, 6=Sat
             else:
                 return None
-        except Exception:
+        except (ValueError, TypeError, IndexError, AttributeError) as exc:
+            logger.debug("Floating collision date parse skipped for %r: %s", date_str, exc)
             return None
 
         floating_db = self.collision_db.get("floating_collisions", {})
@@ -970,7 +976,8 @@ class RubricsMixin:
                 try:
                     with open(map_path, "r", encoding="utf-8") as f:
                         self._lviv_format_map = json.load(f).get("base_mappings", {})
-                except Exception:
+                except (OSError, json.JSONDecodeError, AttributeError) as exc:
+                    logger.warning("Failed to load lviv_format_map.json from %s: %s", map_path, exc)
                     self._lviv_format_map = {}
             else:
                 self._lviv_format_map = {}
@@ -1297,6 +1304,7 @@ class RubricsMixin:
 
 
     def resolve_rubrics(self, context):
+        self._last_runtime_errors = []
         # Almanac fast-path check (bypassed if temple feast is active to allow Layer 3 resolution)
         if context.get("_almanac_used") and not context.get("is_temple_feast"):
             return {
@@ -1321,15 +1329,16 @@ class RubricsMixin:
                         month_val = parts[1]
                     if day_val is None:
                         day_val = int(parts[2])
-            except Exception:
-                pass
+            except (ValueError, IndexError, TypeError, AttributeError) as exc:
+                logger.debug("Skipping date string split in _resolve_rubrics_logic for %r: %s", context.get("date"), exc)
         day_str = str(day_val or 1).zfill(2)
         month_str = str(month_val).zfill(2) if month_val is not None else None
         month_int = None
         if month_val is not None:
             try:
                 month_int = int(month_val)
-            except Exception:
+            except (ValueError, TypeError) as exc:
+                logger.debug("Non-numeric month_val %r in _resolve_rubrics_logic: %s", month_val, exc)
                 month_int = None
         rubrics = {"title": "", "variables": {}, "overrides": {}, "_trace": []}
 
@@ -1369,72 +1378,81 @@ class RubricsMixin:
             p_offset = context.get("pascha_offset")
             ctx_date_str = context.get("date", "")
             if ctx_date_str and p_offset is not None:
+                ctx_date = None
                 try:
                     ctx_date = date.fromisoformat(ctx_date_str)
-                    
-                    # 1. St. George transferred to Bright Monday (+1)
-                    if p_offset == 1:
-                        st_george_date = date(ctx_date.year, 4, 23)
-                        diff_days = (ctx_date - st_george_date).days
-                        if diff_days in [1, 2, 3]:  # Pascha (diff 1), G. Sat (diff 2), G. Fri (diff 3)
-                            rubrics["_trace"].append("Transfer Lookback: St. George transferred to Bright Monday.")
-                            cg = self.collision_db.get("collisions", {}).get("04-23", {}).get("rules", [])
-                            for rule in cg:
-                                if rule.get("movable_day") == "Bright_Week":
-                                    context["_collision_variables"] = copy.deepcopy(rule.get("rubric", {}).get("variables", {}))
-                                    break
-                            context["transferred_saint_date"] = (4, 23)
-                            george_entry = {
-                                "id": "george",
-                                "name": "Holy Great-Martyr George",
-                                "rank": 2,
-                                "rank_code": "[POL]",
-                            }
-                            existing_saints = [
-                                s for s in (context.get("saints") or [])
-                                if "george" not in str(s.get("id", "")).lower() and "george" not in str(s.get("name", "")).lower()
-                            ]
-                            context["saints"] = [george_entry] + existing_saints
-                            context["transferred_saints_received"] = ["Holy Great-Martyr George"]
-                            month_int = 4
-                            day_val = 23
-                            day_str = "23"
-                            month_str = "04"
+                except (ValueError, TypeError) as exc:
+                    logger.debug("Transfer lookback skipped for non-ISO date %r: %s", ctx_date_str, exc)
 
-                    # 2. Forty Martyrs (03-09) & Finding of Head (02-24) transferred to Saturday 1 (-43)
-                    elif p_offset == -43:
-                        mar9_date = date(ctx_date.year, 3, 9)
-                        pascha_date = ctx_date - timedelta(days=-43)
-                        mar9_offset = (mar9_date - pascha_date).days
-                        if -48 <= mar9_offset <= -44: # fell during Clean Week fast days
-                            rubrics["_trace"].append("Transfer Lookback: Forty Martyrs transferred to Saturday 1.")
-                            cm = self.collision_db.get("collisions", {}).get("03-09", {}).get("rules", [])
-                            for rule in cm:
-                                if rule.get("movable_day") == "Saturday_1_Theodore":
-                                    context["_collision_variables"] = rule.get("rubric", {}).get("variables", {})
-                                    break
-                        feb24_date = date(ctx_date.year, 2, 24)
-                        feb24_offset = (feb24_date - pascha_date).days
-                        if -48 <= feb24_offset <= -44: # fell during Clean Week fast days
-                            rubrics["_trace"].append("Transfer Lookback: Finding of Head transferred to Saturday 1.")
-                            cf = self.collision_db.get("collisions", {}).get("02-24", {}).get("rules", [])
-                            for rule in cf:
-                                if rule.get("movable_day") == "Saturday_1_Theodore":
-                                    context["_collision_variables"] = rule.get("rubric", {}).get("variables", {})
-                                    break
-                    elif p_offset == -58: # Friday before Meatfare Sunday
-                        feb24_date = date(ctx_date.year, 2, 24)
-                        pascha_date = ctx_date - timedelta(days=-58)
-                        feb24_offset = (feb24_date - pascha_date).days
-                        if feb24_offset == -57: # fell on Meatfare Saturday
-                            rubrics["_trace"].append("Transfer Lookback: Finding of Head transferred to Meatfare Friday.")
-                            cf = self.collision_db.get("collisions", {}).get("02-24", {}).get("rules", [])
-                            for rule in cf:
-                                if rule.get("movable_day") == "Friday_Meatfare":
-                                    context["_collision_variables"] = rule.get("rubric", {}).get("variables", {})
-                                    break
-                except Exception:
-                    pass
+                if ctx_date is not None:
+                    try:
+                        # 1. St. George transferred to Bright Monday (+1)
+                        if p_offset == 1:
+                            st_george_date = date(ctx_date.year, 4, 23)
+                            diff_days = (ctx_date - st_george_date).days
+                            if diff_days in [1, 2, 3]:  # Pascha (diff 1), G. Sat (diff 2), G. Fri (diff 3)
+                                rubrics["_trace"].append("Transfer Lookback: St. George transferred to Bright Monday.")
+                                cg = self.collision_db.get("collisions", {}).get("04-23", {}).get("rules", [])
+                                for rule in cg:
+                                    if rule.get("movable_day") == "Bright_Week":
+                                        context["_collision_variables"] = copy.deepcopy(rule.get("rubric", {}).get("variables", {}))
+                                        break
+                                context["transferred_saint_date"] = (4, 23)
+                                george_entry = {
+                                    "id": "george",
+                                    "name": "Holy Great-Martyr George",
+                                    "rank": 2,
+                                    "rank_code": "[POL]",
+                                }
+                                existing_saints = [
+                                    s for s in (context.get("saints") or [])
+                                    if "george" not in str(s.get("id", "")).lower() and "george" not in str(s.get("name", "")).lower()
+                                ]
+                                context["saints"] = [george_entry] + existing_saints
+                                context["transferred_saints_received"] = ["Holy Great-Martyr George"]
+                                month_int = 4
+                                day_val = 23
+                                day_str = "23"
+                                month_str = "04"
+
+                        # 2. Forty Martyrs (03-09) & Finding of Head (02-24) transferred to Saturday 1 (-43)
+                        elif p_offset == -43:
+                            mar9_date = date(ctx_date.year, 3, 9)
+                            pascha_date = ctx_date - timedelta(days=-43)
+                            mar9_offset = (mar9_date - pascha_date).days
+                            if -48 <= mar9_offset <= -44: # fell during Clean Week fast days
+                                rubrics["_trace"].append("Transfer Lookback: Forty Martyrs transferred to Saturday 1.")
+                                cm = self.collision_db.get("collisions", {}).get("03-09", {}).get("rules", [])
+                                for rule in cm:
+                                    if rule.get("movable_day") == "Saturday_1_Theodore":
+                                        context["_collision_variables"] = rule.get("rubric", {}).get("variables", {})
+                                        break
+                            feb24_date = date(ctx_date.year, 2, 24)
+                            feb24_offset = (feb24_date - pascha_date).days
+                            if -48 <= feb24_offset <= -44: # fell during Clean Week fast days
+                                rubrics["_trace"].append("Transfer Lookback: Finding of Head transferred to Saturday 1.")
+                                cf = self.collision_db.get("collisions", {}).get("02-24", {}).get("rules", [])
+                                for rule in cf:
+                                    if rule.get("movable_day") == "Saturday_1_Theodore":
+                                        context["_collision_variables"] = rule.get("rubric", {}).get("variables", {})
+                                        break
+                        elif p_offset == -58: # Friday before Meatfare Sunday
+                            feb24_date = date(ctx_date.year, 2, 24)
+                            pascha_date = ctx_date - timedelta(days=-58)
+                            feb24_offset = (feb24_date - pascha_date).days
+                            if feb24_offset == -57: # fell on Meatfare Saturday
+                                rubrics["_trace"].append("Transfer Lookback: Finding of Head transferred to Meatfare Friday.")
+                                cf = self.collision_db.get("collisions", {}).get("02-24", {}).get("rules", [])
+                                for rule in cf:
+                                    if rule.get("movable_day") == "Friday_Meatfare":
+                                        context["_collision_variables"] = rule.get("rubric", {}).get("variables", {})
+                                        break
+                    except Exception as exc:
+                        self._handle_resolver_exception(
+                            "_resolve_rubrics_logic.transfer_lookback",
+                            exc,
+                            detail=f"date={ctx_date_str!r}, pascha_offset={p_offset!r}",
+                        )
 
 
         # Layer 1: Triodion
@@ -2437,10 +2455,7 @@ class RubricsMixin:
             from engine.utils.type_utils import parse_rank_integer
             rank = parse_rank_integer(rank)
         else:
-            try:
-                rank = self.calculate_rank(context)
-            except:
-                pass
+            rank = self._safe_calculate_rank(context, default=rank)
 
         is_sunday = day == 0 or context.get("is_sunday_vigil") or "sunday" in context.get("paradigm", "").lower()
         is_fore_after = bool(

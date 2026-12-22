@@ -18,14 +18,13 @@ def parse_rank_integer(rank_val):
     if isinstance(rank_val, float):
         return int(rank_val)
     
-    # Try converting numeric strings
-    try:
-        return int(rank_val)
-    except ValueError:
-        pass
-    
-    # Normalize string
-    rank_str = str(rank_val).strip().lower()
+    # Normalize string and convert integer strings without try/except ValueError: pass
+    rank_str = str(rank_val).strip()
+    unsigned = rank_str[1:] if rank_str[:1] in ("+", "-") else rank_str
+    if unsigned and unsigned.isascii() and unsigned.isdigit():
+        return int(rank_str)
+
+    rank_str = rank_str.lower()
     
     if "lord" in rank_str or "theotokos" in rank_str:
         return 1

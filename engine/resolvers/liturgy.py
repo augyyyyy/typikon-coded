@@ -6,10 +6,13 @@ Extracted from ruthenian_engine.py during Phase 1 modularization.
 """
 
 import json
+import logging
 import os
 import re
 from datetime import date, timedelta
 import copy
+
+logger = logging.getLogger(__name__)
 
 
 class LiturgyMixin:
@@ -83,8 +86,8 @@ class LiturgyMixin:
                     content = content.get("en") or content.get("text") or ""
                 if isinstance(content, str) and content.strip() and not content.strip().startswith("[STUB]"):
                     return content.strip()
-        except Exception:
-            pass
+        except Exception as exc:
+            self._handle_resolver_exception("get_text.liturgy_asset", exc, detail=str(ref_key))
         return default_text
 
     def _resolve_isodikon_entry(self, ref_key, context, default_verse, default_refrain):
@@ -342,16 +345,18 @@ class LiturgyMixin:
                 continue # Already set default
                 
             if "rank >=" in cond:
+                req_rank = None
                 try:
                     req_rank = int(cond.split(">=")[1].strip())
+                except (ValueError, IndexError, TypeError) as exc:
+                    logger.debug("Skipping non-numeric rank condition %r: %s", cond, exc)
+                if req_rank is not None:
                     is_theotokos_feast = (
                         context.get("feast_level") == "theotokos"
                         or context.get("dolnytsky_rank") in ("THEOTOKOS", "MOG")
                     )
                     if rank <= req_rank and not is_theotokos_feast: 
                          match = True
-                except:
-                    pass
             elif "day_of_week == 0" in cond:
                 if day == 0: match = True
                 
@@ -909,8 +914,10 @@ class LiturgyMixin:
         # 2. Check Resurrectional Status
         is_resurrection = False
         day = context.get("day_of_week")
-        try: day = int(day)
-        except: pass
+        try:
+            day = int(day)
+        except (ValueError, TypeError) as exc:
+            logger.debug("Non-integer day_of_week %r in resolve_liturgy_dismissal: %s", day, exc)
         
         if day == 0: is_resurrection = True
         
@@ -1051,8 +1058,8 @@ class LiturgyMixin:
                         "ref_key": key,
                         "source": source
                     }
-            except Exception:
-                pass
+            except Exception as exc:
+                self._handle_resolver_exception("get_text.communion_hymn", exc, detail=str(key))
             return {
                 "type": "communion_hymn",
                 "text": key,
@@ -2116,8 +2123,8 @@ class LiturgyMixin:
                                               7: "jul", 8: "aug", 9: "sep", 10: "oct", 11: "nov", 12: "dec"}
                                 month_str = months_map.get(month_int, "jan")
                                 s_id = f"{month_str}_{day_int:02d}"
-                            except ValueError:
-                                pass
+                            except (ValueError, TypeError) as exc:
+                                logger.debug("Skipping month/day coercion (%r, %r) in resolve_liturgy_readings: %s", month_val, day_val, exc)
                     
                     gospel_books = ("matthew", "mark", "luke", "john")
                     epistles = [k for k in l_readings if not any(k.lower().startswith(g) for g in gospel_books)]

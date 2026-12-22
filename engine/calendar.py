@@ -4,10 +4,13 @@ Extracted from ruthenian_engine.py during Phase 1 modularization.
 """
 
 import json
+import logging
 import os
 import re
 from datetime import date, timedelta
 import copy
+
+logger = logging.getLogger(__name__)
 
 def get_liturgical_category(name: str) -> str:
     if not name:
@@ -588,8 +591,8 @@ class CalendarMixin:
             if isinstance(dt, str) and len(dt) >= 10:
                 try:
                     m, d = int(dt[5:7]), int(dt[8:10])
-                except (ValueError, IndexError):
-                    pass
+                except (ValueError, IndexError) as exc:
+                    logger.debug("Skipping optional MM-DD slice for date %r: %s", dt, exc)
 
         # Paramony detection
         if (m == 12 and d == 24) or (m == 1 and d == 5) or context.get("feast_id") in ("paramony_nativity", "paramony_theophany"):
@@ -1480,8 +1483,12 @@ class CalendarMixin:
                 if days_since_prev >= 0:
                     weeks = days_since_prev // 7
                     return (weeks % 11) + 1
-            except Exception:
-                pass
+            except (ValueError, TypeError) as exc:
+                self._record_runtime_error(
+                    "calculate_eothinon_gospel",
+                    exc,
+                    detail=f"date={date_val!r}",
+                )
 
         return 1  # fallback
 

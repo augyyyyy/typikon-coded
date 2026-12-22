@@ -8,8 +8,11 @@ from engine.core import liturgical_source
 from engine.utils.type_utils import parse_rank_integer
 
 import json
+import logging
 import os
 import re
+
+logger = logging.getLogger(__name__)
 from datetime import date, timedelta
 import copy
 
@@ -392,8 +395,8 @@ class CommonResolverMixin:
                 try:
                     variables = self.resolve_general_case(context).get("variables", {})
                     overridden_dist = variables.get("matins_canon_distribution")
-                except Exception:
-                    pass
+                except Exception as exc:
+                    self._handle_resolver_exception("resolve_general_case.canon_structure", exc)
         if overridden_dist:
             if isinstance(overridden_dist, Mapping):
                 # Ode-specific Triodion structures (Saturdays 2/3/4 of Lent, Thursday of Great Canon)
@@ -692,10 +695,7 @@ class CommonResolverMixin:
         if isinstance(rank, str):
              rank = parse_rank_integer(rank)
         else:
-             try:
-                  rank = self.calculate_rank(context)
-             except:
-                  pass
+             rank = self._safe_calculate_rank(context, default=rank)
                   
         paradigm = self.identify_paradigm(context)
         saints = context.get("saints", [])
@@ -1068,7 +1068,8 @@ class CommonResolverMixin:
                 if theotokia_file:
                     self.theotokia_logic = theotokia_file
                     theotokia = theotokia_file.get("theotokia_tables", {})
-            except Exception:
+            except (OSError, json.JSONDecodeError, ValueError) as exc:
+                logger.warning("Failed to load 02b_logic_theotokia.json: %s", exc)
                 self.theotokia_logic = {}
         
         tone = context.get("tone", 1)
@@ -1180,7 +1181,8 @@ class CommonResolverMixin:
                 if refrains_file:
                     self.canon_refrains_logic = refrains_file
                     refrains_data = refrains_file.get("canon_refrains", {}).get("by_canon_type", {})
-            except Exception:
+            except (OSError, json.JSONDecodeError, ValueError) as exc:
+                logger.warning("Failed to load 02d_logic_canon_refrains.json: %s", exc)
                 self.canon_refrains_logic = {}
         
         period = context.get("period", "normal")
@@ -1644,8 +1646,8 @@ class CommonResolverMixin:
                     parts = date_str.split("-")
                     m = int(parts[1])
                     d = int(parts[2])
-            except Exception:
-                pass
+            except (ValueError, IndexError, TypeError) as exc:
+                logger.debug("Skipping katavasia date parse for %r: %s", context.get("date"), exc)
 
         # Check Meeting season overlap window (Jan 15 to Feb 9)
         # Dolnytsky Part V line 262 & note 693:
@@ -1969,10 +1971,7 @@ class CommonResolverMixin:
                 from engine.utils.type_utils import parse_rank_integer
                 rank = parse_rank_integer(rank)
             else:
-                try:
-                    rank = self.calculate_rank(context)
-                except:
-                    pass
+                rank = self._safe_calculate_rank(context, default=rank)
             if rank <= 3:
                 return None
 
@@ -1992,8 +1991,8 @@ class CommonResolverMixin:
                         return {"type": "psalms", "id": k_id, "kathisma_number": k_num}
                 else:
                     return None
-        except Exception:
-            pass
+        except Exception as exc:
+            self._handle_resolver_exception("resolve_matins_kathisma", exc)
 
         return {"type": "psalms", "id": f"kathisma_{num}", "kathisma_number": num}
 
@@ -2056,8 +2055,8 @@ class CommonResolverMixin:
             if matins_kathismas and isinstance(matins_kathismas, (list, tuple)):
                 if num > len(matins_kathismas):
                     return None
-        except Exception:
-            pass
+        except Exception as exc:
+            self._handle_resolver_exception("resolve_matins_kathisma.sessional", exc)
 
         # Check for explicit override in variables
         overridden = context.get("sessional_hymns_override")

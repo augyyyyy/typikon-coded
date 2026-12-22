@@ -5,11 +5,14 @@ Extracted from ruthenian_engine.py during Phase 1 modularization.
 from collections.abc import Mapping
 
 import json
+import logging
 import os
 import re
 from datetime import date, timedelta
 import copy
 from engine.utils.type_utils import parse_rank_integer
+
+logger = logging.getLogger(__name__)
 from engine.core import liturgical_source
 
 
@@ -766,8 +769,8 @@ class LentenMixin:
                                 "text": vr.get("title") or ref_k,
                                 "content": vr.get("content", ""),
                             })
-                except Exception:
-                    pass
+                except Exception as exc:
+                    self._handle_resolver_exception("resolve_vespers_readings_logic", exc)
 
             saints = context.get("saints", [])
             s_ids = " ".join(s.get("id", "") for s in saints) + " " + str(feast_id or "")

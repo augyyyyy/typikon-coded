@@ -7,8 +7,11 @@ from collections.abc import Mapping
 import copy
 from datetime import date, timedelta
 import json
+import logging
 import os
 import re
+
+logger = logging.getLogger(__name__)
 
 from engine.immutable_store import EMPTY_MAPPING, freeze_top_level, get_corpus_store
 
@@ -1107,7 +1110,8 @@ class TextDBMixin:
             inst = mod.MonumentMediaIndex(_Path(media_json))
             _MEDIA_INDEX_CACHE[sl_dir] = (inst, mod.format_media_uri_record)
             return _MEDIA_INDEX_CACHE[sl_dir]
-        except Exception:
+        except (OSError, json.JSONDecodeError, ImportError, AttributeError, ValueError) as exc:
+            logger.warning("Failed to load MonumentMediaIndex from %s: %s", sl_dir, exc)
             _MEDIA_INDEX_CACHE[sl_dir] = None
             return None
 
@@ -1507,8 +1511,8 @@ class TextDBMixin:
                         if m_key not in cube_data or cube_data.get(m_key) in (None, {}, []):
                             try:
                                 cube_data[m_key] = json.loads(m_val)
-                            except Exception:
-                                pass
+                            except (json.JSONDecodeError, TypeError) as exc:
+                                logger.warning("Malformed cube_metadata JSON for key %r: %s", m_key, exc)
                 finally:
                     con.close()
 
@@ -1626,7 +1630,8 @@ class TextDBMixin:
                         raw_slice = mf.read(int(ent["master_length"])).decode("utf-8")
                     full_ent = json.loads(raw_slice)
                     return copy.deepcopy(full_ent.get("adjudication_rationale") or {})
-                except Exception:
+                except (OSError, json.JSONDecodeError, ValueError, KeyError, UnicodeDecodeError) as exc:
+                    logger.warning("Failed to load shard collation slice from %s: %s", master_path, exc)
                     return {}
         return {}
 
@@ -2366,8 +2371,8 @@ class TextDBMixin:
                     try:
                         mm_dd = f"{int(parts[1]):02d}_{int(parts[2]):02d}"
                         mmdd = f"{int(parts[1]):02d}{int(parts[2]):02d}"
-                    except Exception:
-                        pass
+                    except (ValueError, IndexError, TypeError) as exc:
+                        logger.debug("Skipping MM-DD expansion for date %r: %s", dt, exc)
 
         expanded = []
         if text_id in ("troparion_resurrection", "resurrection_troparion"):
@@ -2729,8 +2734,8 @@ class TextDBMixin:
             elif isinstance(dt, str) and len(dt) >= 4:
                 try:
                     year = int(dt[:4])
-                except Exception:
-                    pass
+                except (ValueError, TypeError) as exc:
+                    logger.debug("Skipping year parse for date %r: %s", dt, exc)
 
         # Helper: Compile sequential indexed stichera or doxology suffixes
         def compile_sequential_text(db, base_id, source_name):
@@ -2796,8 +2801,8 @@ class TextDBMixin:
                             if len(parts) >= 3:
                                 try:
                                     mm_dd = f"{int(parts[1]):02d}_{int(parts[2]):02d}"
-                                except Exception:
-                                    pass
+                                except (ValueError, IndexError, TypeError) as exc:
+                                    logger.debug("Skipping drift-db MM-DD parse for date %r: %s", dt, exc)
                     if mm_dd:
                         parts = candidate_key.split(".")
                         if len(parts) >= 3:

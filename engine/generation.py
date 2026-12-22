@@ -5,6 +5,7 @@ Extracted from ruthenian_engine.py during Phase 1 modularization.
 from collections.abc import Mapping
 
 import json
+import logging
 import os
 import re
 from datetime import date, timedelta
@@ -12,6 +13,8 @@ import copy
 
 from typikon_digest_generator import TypikonDigestGenerator
 from engine.utils.type_utils import parse_rank_integer
+
+logger = logging.getLogger(__name__)
 
 
 class GenerationMixin:
@@ -479,6 +482,7 @@ class GenerationMixin:
                                          else:
                                              booklet.append(f"[{slot.get('id','LINK')}] ERROR: Link target '{target_id}' not found.")
                                      except Exception as e:
+                                         self._record_runtime_error("generate_booklet.link", e, detail=str(target_id))
                                          booklet.append(f"[{slot.get('id','LINK')}] ERROR Loading Link: {e}")
                             else:
                                  booklet.append(f"[{slot.get('id','LINK')}] ERROR: Invalid Link Definition")
@@ -524,6 +528,7 @@ class GenerationMixin:
 
 
     def generate_typikon_digest(self, context, rubrics, mode="full"):
+        self._last_runtime_errors = []
         raw_output = TypikonDigestGenerator(self).generate(context, rubrics, mode=mode)
         return self._sanitize_digest_output(raw_output)
 
@@ -743,7 +748,8 @@ class GenerationMixin:
                                         digest.append(f"- {c} from {s}")
                                    if "glory" in res: digest.append(f"Glory... {res['glory']}")
                                    if "both_now" in res: digest.append(f"Both Now... {res['both_now']}")
-                              except:
+                              except Exception as exc:
+                                   self._record_runtime_error("_legacy_generate_typikon_digest.resolve_vespers_stichera", exc)
                                    digest.append("At 'Lord, I Call': (Logic Error)")
 
                 # 4. Sequences (Recurse)
@@ -771,7 +777,12 @@ class GenerationMixin:
                                  with open(full_path, 'r', encoding='utf-8') as f: linked_data = json.load(f)
                                  sub_skeleton = self._get_structure_sequence(linked_data, target)
                                  if sub_skeleton: process_skeleton(sub_skeleton, depth + 1)
-                             except: pass
+                             except (OSError, json.JSONDecodeError, KeyError, TypeError) as exc:
+                                 self._record_runtime_error(
+                                     "_legacy_generate_typikon_digest.link",
+                                     exc,
+                                     detail=f"{full_path}:{target}",
+                                 )
 
         for service in self.daily_cycle:
             service_name = service["name"]
@@ -897,6 +908,7 @@ class GenerationMixin:
             return []
 
         except Exception as e:
+            self._record_runtime_error(f"_format_digest_logic.{func_name}", e)
             return [f"[Error formatting {func_name}: {e}]"]
 
 
@@ -1002,6 +1014,7 @@ class GenerationMixin:
             return output
             
         except Exception as e:
+            self._record_runtime_error(f"_expand_abstract_logic.{func_name}", e)
             return [f"      [Expansion Error: {e}]"]
 
 
@@ -1328,8 +1341,8 @@ class GenerationMixin:
                     if len(parts) >= 2:
                         try:
                             hour_num = int(parts[1])
-                        except ValueError:
-                            pass
+                        except ValueError as exc:
+                            logger.debug("Non-numeric hour segment in slot_id %r: %s", slot_id, exc)
                 if not hour_num:
                     hour_num = 1
                 enriched["hour"] = hour_num
@@ -1434,6 +1447,7 @@ class GenerationMixin:
                             if txt and txt.strip():
                                 output_lines.append(txt)
                 except Exception as e:
+                    self._record_runtime_error(f"_resolve_slot.conditional.{func_name}", e)
                     output_lines.append(f'<p class="rubric">[Conditional Block Error: {func_name} - {e}]</p>')
             else:
                 output_lines.append(f'<p class="rubric">[Missing Conditional Logic: {func_name}]</p>')
