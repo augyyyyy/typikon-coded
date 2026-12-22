@@ -15,7 +15,7 @@ from scripts.ocr_and_rubric_hygiene_gate import (
 
 ENCYCLOPEDIA_DIR = ROOT_DIR / "docs" / "encyclopedia"
 RUBRICS_DIR = ROOT_DIR / "Rubrics"
-EXPORT_DIR = ROOT_DIR / "Data" / "Output" / "short_typikon_exports"
+EXPORT_DIR = ROOT_DIR / "Data" / "Output" / "canonical_rubric_exports"
 JSON_DB_DIR = ROOT_DIR / "json_db"
 DOLNYTSKY_PATH = ROOT_DIR / "Data" / "Service Books" / "Typikon" / "Dolnytsky_Typikon_Master.md"
 ORDO_PATH = ROOT_DIR / "Data" / "Service Books" / "Typikon" / "Ordo" / "Ordo_Celebrationis_1996_CLEAN.md"
@@ -145,20 +145,20 @@ def audit_rubrics_files():
     return len(errors) == 0, errors
 
 
-def audit_short_typikon_exports():
-    """Audits Data/Output/short_typikon_exports/*.json for SHA-256 provenance, line-slice parity, and OCR hygiene."""
-    print("[INFO] Auditing Short-Typikon Canonical Exports...")
+def audit_canonical_rubric_exports():
+    """Audits Data/Output/canonical_rubric_exports/*.json for SHA-256 provenance, line-slice parity, and OCR hygiene."""
+    print("[INFO] Auditing Canonical Rubric Exports...")
     if not EXPORT_DIR.exists():
-        return False, [f"Short-Typikon export directory not found: {EXPORT_DIR}"]
+        return False, [f"Canonical Rubric export directory not found: {EXPORT_DIR}"]
 
     manifest_path = EXPORT_DIR / "manifest.json"
     if not manifest_path.is_file():
-        return False, [f"Short-Typikon manifest missing: {manifest_path}"]
+        return False, [f"Canonical Rubric manifest missing: {manifest_path}"]
 
     defects = audit_target_path(EXPORT_DIR)
     errors = [f"{d.get('location')}: [{d.get('defect_class')}] {d.get('reason') or d.get('snippet')}" for d in defects]
     export_files = [p for p in sorted(EXPORT_DIR.glob("*.json")) if p.name != "manifest.json"]
-    print(f"   Checked {len(export_files)} Short-Typikon export files.")
+    print(f"   Checked {len(export_files)} Canonical Rubric export files.")
     return len(errors) == 0, errors
 
 
@@ -213,7 +213,7 @@ def audit_json_files():
 def main():
     md_ok, md_errors = audit_markdown_files()
     rub_ok, rub_errors = audit_rubrics_files()
-    exp_ok, exp_errors = audit_short_typikon_exports()
+    exp_ok, exp_errors = audit_canonical_rubric_exports()
     json_ok, json_errors = audit_json_files()
 
     all_errors = md_errors + rub_errors + exp_errors + json_errors

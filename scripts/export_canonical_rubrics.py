@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Deterministic Layer-1 Canonical Short-Typikon Exporter.
+Deterministic Layer-1 Canonical Canonical Rubric Exporter.
 
-Generates schema-validated, line-anchored, SHA-256-pinned Short-Typikon JSON
-exports in `Data/Output/short_typikon_exports/<service_slug>.json` + `manifest.json`
+Generates schema-validated, line-anchored, SHA-256-pinned Canonical Rubric JSON
+exports in `Data/Output/canonical_rubric_exports/<service_slug>.json` + `manifest.json`
 directly from Typikon Coded's canonical JSON databases (`01*_struct_*.json`,
 `02a_logic_general.json`, `service_book_partitions.json`) and verified primary
 source line slices (`Final_Dolnytsky_part1_structure.md`,
@@ -32,8 +32,8 @@ if hasattr(sys.stdout, "reconfigure"):
 else:
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
 
-EXPORT_DIR = PROJECT_ROOT / "Data" / "Output" / "short_typikon_exports"
-SCHEMA_PATH = PROJECT_ROOT / "schemas" / "short_typikon_export.schema.json"
+EXPORT_DIR = PROJECT_ROOT / "Data" / "Output" / "canonical_rubric_exports"
+SCHEMA_PATH = PROJECT_ROOT / "schemas" / "canonical_rubric_export.schema.json"
 
 DOL_PART1_REL = "Data/Service Books/Typikon/Monuments/2010_Lviv_Typikon/Final_Dolnytsky_part1_structure.md"
 DOL_PART2_REL = "Data/Service Books/Typikon/Monuments/2010_Lviv_Typikon/Final_Dolnytsky_part2_general_rubrics.md"
@@ -286,7 +286,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
             ],
             "entries": [
                 {
-                    "entry_id": "SHORT_TYPIKON.GREAT_VESPERS.01",
+                    "entry_id": "CANONICAL_RUBRIC.GREAT_VESPERS.01",
                     "appendix_id": "GV-ST-01",
                     "appendix_title": "Opening Rite, Vesting, & Psalm 103",
                     "station_id": "gv_01_opening",
@@ -314,7 +314,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
                     ],
                 },
                 {
-                    "entry_id": "SHORT_TYPIKON.GREAT_VESPERS.02",
+                    "entry_id": "CANONICAL_RUBRIC.GREAT_VESPERS.02",
                     "appendix_id": "GV-ST-02",
                     "appendix_title": "The Kathisma ('Blessed Is the Man')",
                     "station_id": "gv_04_kathisma",
@@ -346,7 +346,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
                     ],
                 },
                 {
-                    "entry_id": "SHORT_TYPIKON.GREAT_VESPERS.03",
+                    "entry_id": "CANONICAL_RUBRIC.GREAT_VESPERS.03",
                     "appendix_id": "GV-ST-03",
                     "appendix_title": "Lord, I Have Cried — Stichera Counts & Paradigm Distribution",
                     "station_id": "gv_06_lucernarium",
@@ -381,7 +381,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
                     ],
                 },
                 {
-                    "entry_id": "SHORT_TYPIKON.GREAT_VESPERS.04",
+                    "entry_id": "CANONICAL_RUBRIC.GREAT_VESPERS.04",
                     "appendix_id": "GV-ST-04",
                     "appendix_title": "Evening Entrance, O Joyful Light, Prokeimenon, & Paremias",
                     "station_id": "gv_07_little_entrance",
@@ -407,7 +407,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
                     ],
                 },
                 {
-                    "entry_id": "SHORT_TYPIKON.GREAT_VESPERS.05",
+                    "entry_id": "CANONICAL_RUBRIC.GREAT_VESPERS.05",
                     "appendix_id": "GV-ST-05",
                     "appendix_title": "The Litiya (All-Night Vigil Only)",
                     "station_id": "gv_14_litiya",
@@ -439,7 +439,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
                     ],
                 },
                 {
-                    "entry_id": "SHORT_TYPIKON.GREAT_VESPERS.06",
+                    "entry_id": "CANONICAL_RUBRIC.GREAT_VESPERS.06",
                     "appendix_id": "GV-ST-06",
                     "appendix_title": "Aposticha Distribution",
                     "station_id": "gv_15_aposticha",
@@ -472,7 +472,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
                     ],
                 },
                 {
-                    "entry_id": "SHORT_TYPIKON.GREAT_VESPERS.07",
+                    "entry_id": "CANONICAL_RUBRIC.GREAT_VESPERS.07",
                     "appendix_id": "GV-ST-07",
                     "appendix_title": "Dismissal Troparia (Standalone Great Vespers vs. Vigil)",
                     "station_id": "gv_17_dismissal_troparia",
@@ -506,7 +506,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
                     ],
                 },
                 {
-                    "entry_id": "SHORT_TYPIKON.GREAT_VESPERS.08",
+                    "entry_id": "CANONICAL_RUBRIC.GREAT_VESPERS.08",
                     "appendix_id": "GV-ST-08",
                     "appendix_title": "Blessing of Loaves (Artoklasia) & Conclusion / Dismissal",
                     "station_id": "gv_17_dismissal_troparia",
@@ -546,7 +546,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
             ],
             "entries": [
                 {
-                    "entry_id": "SHORT_TYPIKON.DAILY_VESPERS.01",
+                    "entry_id": "CANONICAL_RUBRIC.DAILY_VESPERS.01",
                     "appendix_id": "DV-ST-01",
                     "appendix_title": "Opening Rite, Closed Royal Doors, & Psalm 103",
                     "station_id": "dv_01_opening",
@@ -570,7 +570,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
                     ],
                 },
                 {
-                    "entry_id": "SHORT_TYPIKON.DAILY_VESPERS.02",
+                    "entry_id": "CANONICAL_RUBRIC.DAILY_VESPERS.02",
                     "appendix_id": "DV-ST-02",
                     "appendix_title": "Current Kathisma & Seasonal Psalter Matrix",
                     "station_id": "dv_03_kathisma",
@@ -599,7 +599,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
                     ],
                 },
                 {
-                    "entry_id": "SHORT_TYPIKON.DAILY_VESPERS.03",
+                    "entry_id": "CANONICAL_RUBRIC.DAILY_VESPERS.03",
                     "appendix_id": "DV-ST-03",
                     "appendix_title": "Lord, I Have Cried — Always 6 Stichera (Including Great Doxology & Weekday Apodosis)",
                     "station_id": "dv_05_lucernarium",
@@ -638,7 +638,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
                     ],
                 },
                 {
-                    "entry_id": "SHORT_TYPIKON.DAILY_VESPERS.04",
+                    "entry_id": "CANONICAL_RUBRIC.DAILY_VESPERS.04",
                     "appendix_id": "DV-ST-04",
                     "appendix_title": "No Entrance, O Joyful Light, Daily Prokeimenon, & Vouchsafe",
                     "station_id": "dv_06_no_entrance_prokeimenon",
@@ -669,7 +669,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
                     ],
                 },
                 {
-                    "entry_id": "SHORT_TYPIKON.DAILY_VESPERS.05",
+                    "entry_id": "CANONICAL_RUBRIC.DAILY_VESPERS.05",
                     "appendix_id": "DV-ST-05",
                     "appendix_title": "Aposticha, Canticle of Simeon, & Daily Troparia",
                     "station_id": "dv_08_aposticha_troparia",
@@ -700,7 +700,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
                     ],
                 },
                 {
-                    "entry_id": "SHORT_TYPIKON.DAILY_VESPERS.06",
+                    "entry_id": "CANONICAL_RUBRIC.DAILY_VESPERS.06",
                     "appendix_id": "DV-ST-06",
                     "appendix_title": "Short Fervent Litany & Middle Dismissal",
                     "station_id": "dv_10_dismissal",
@@ -742,7 +742,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
             ],
             "entries": [
                 {
-                    "entry_id": "SHORT_TYPIKON.GREAT_MATINS.01",
+                    "entry_id": "CANONICAL_RUBRIC.GREAT_MATINS.01",
                     "appendix_id": "GM-ST-01",
                     "appendix_title": "Opening Rite (Vigil vs. Standalone) & Six Psalms",
                     "station_id": "gm_01_opening_six_psalms",
@@ -767,7 +767,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
                     ],
                 },
                 {
-                    "entry_id": "SHORT_TYPIKON.GREAT_MATINS.02",
+                    "entry_id": "CANONICAL_RUBRIC.GREAT_MATINS.02",
                     "appendix_id": "GM-ST-02",
                     "appendix_title": "'God Is the Lord' & Troparia Stack",
                     "station_id": "gm_02_god_is_the_lord",
@@ -804,7 +804,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
                     ],
                 },
                 {
-                    "entry_id": "SHORT_TYPIKON.GREAT_MATINS.03",
+                    "entry_id": "CANONICAL_RUBRIC.GREAT_MATINS.03",
                     "appendix_id": "GM-ST-03",
                     "appendix_title": "Kathismata, Kathisma 17 vs. Polyeleos, & Evlogitaria",
                     "station_id": "gm_03_kathismata_polyeleos",
@@ -836,7 +836,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
                     ],
                 },
                 {
-                    "entry_id": "SHORT_TYPIKON.GREAT_MATINS.04",
+                    "entry_id": "CANONICAL_RUBRIC.GREAT_MATINS.04",
                     "appendix_id": "GM-ST-04",
                     "appendix_title": "Hypakoe, Polyeleos Sessional Stack, & Gradual",
                     "station_id": "gm_04_graduals",
@@ -873,7 +873,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
                     ],
                 },
                 {
-                    "entry_id": "SHORT_TYPIKON.GREAT_MATINS.05",
+                    "entry_id": "CANONICAL_RUBRIC.GREAT_MATINS.05",
                     "appendix_id": "GM-ST-05",
                     "appendix_title": "Matins Prokeimenon, Gospel, Psalm 50, & Anointing",
                     "station_id": "gm_05_gospel_rite",
@@ -904,7 +904,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
                     ],
                 },
                 {
-                    "entry_id": "SHORT_TYPIKON.GREAT_MATINS.06",
+                    "entry_id": "CANONICAL_RUBRIC.GREAT_MATINS.06",
                     "appendix_id": "GM-ST-06",
                     "appendix_title": "Canons, Katavasia, Ode 9, & Exapostilarion",
                     "station_id": "gm_06_canons",
@@ -936,7 +936,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
                     ],
                 },
                 {
-                    "entry_id": "SHORT_TYPIKON.GREAT_MATINS.07",
+                    "entry_id": "CANONICAL_RUBRIC.GREAT_MATINS.07",
                     "appendix_id": "GM-ST-07",
                     "appendix_title": "The Praises (Lauds — Psalms 148–150)",
                     "station_id": "gm_07_praises",
@@ -972,7 +972,7 @@ def _service_specs() -> Dict[str, Dict[str, Any]]:
                     ],
                 },
                 {
-                    "entry_id": "SHORT_TYPIKON.GREAT_MATINS.08",
+                    "entry_id": "CANONICAL_RUBRIC.GREAT_MATINS.08",
                     "appendix_id": "GM-ST-08",
                     "appendix_title": "Great Doxology, Dismissal Troparion, & Conclusion",
                     "station_id": "gm_08_doxology_dismissal",
@@ -1048,7 +1048,7 @@ def compile_exports(services: List[str]) -> Tuple[Dict[str, Dict[str, Any]], Dic
         payload["export_sha256"] = export_sha256
         exports[slug] = payload
         manifest_services[slug] = {
-            "path": f"Data/Output/short_typikon_exports/{slug}.json",
+            "path": f"Data/Output/canonical_rubric_exports/{slug}.json",
             "service_name": spec["service_name"],
             "entry_count": len(entries),
             "entry_ids": [e["entry_id"] for e in entries],
@@ -1060,15 +1060,15 @@ def compile_exports(services: List[str]) -> Tuple[Dict[str, Dict[str, Any]], Dic
         "schema_version": "1.0.0",
         "layer": "LAYER_1_TYPIKON_STRUCTURAL_LAW",
         "owner_spoke": "Typikon Coded",
-        "schema_path": "schemas/short_typikon_export.schema.json",
-        "schema_sha256": _sha256_file("schemas/short_typikon_export.schema.json"),
+        "schema_path": "schemas/canonical_rubric_export.schema.json",
+        "schema_sha256": _sha256_file("schemas/canonical_rubric_export.schema.json"),
         "services": manifest_services,
     }
     return exports, manifest
 
 
 def main(argv: List[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Compile or verify canonical Layer-1 Short-Typikon exports.")
+    parser = argparse.ArgumentParser(description="Compile or verify canonical Layer-1 Canonical Rubric exports.")
     parser.add_argument(
         "--services",
         nargs="+",

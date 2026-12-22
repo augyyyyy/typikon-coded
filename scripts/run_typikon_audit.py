@@ -40,12 +40,12 @@ AUDIT_COMMANDS: dict[str, tuple[str, str]] = {
     "fuzz-pentecostarion": ("scripts/pentecostarion_fuzzer.py", "Pentecostarion movable-cycle fuzzer"),
     "stress-dolnytsky": ("scripts/stress_test_dolnytsky.py", "Multi-year Dolnytsky stress test"),
     "canonical-oracle": ("scripts/run_canonical_oracle.py", "Layer-1 + Layer-2 canonical oracle"),
-    "audit-short-typikon": ("scripts/export_short_typikon.py", "Short-Typikon export determinism & drift verifier"),
-    "audit-text-hygiene": ("scripts/ocr_and_rubric_hygiene_gate.py", "Blocking OCR/mojibake & Short-Typikon provenance gate"),
+    "audit-canonical-rubrics": ("scripts/export_canonical_rubrics.py", "Canonical Rubric export determinism & drift verifier"),
+    "audit-text-hygiene": ("scripts/ocr_and_rubric_hygiene_gate.py", "Blocking OCR/mojibake & Canonical Rubric provenance gate"),
 }
 
 DEFAULT_SUBCOMMAND_ARGS: dict[str, list[str]] = {
-    "audit-short-typikon": ["--check"],
+    "audit-canonical-rubrics": ["--check"],
 }
 
 MAX_JSON_BYTES = 2000

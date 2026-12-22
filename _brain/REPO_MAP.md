@@ -3,7 +3,7 @@
 **Role**: Stage 4 Central Liturgical Logic Hub & Cross-Spoke Event Bus (2010 Lviv Typikon / Dolnytsky Recension).
 
 ## 6-Tier Layout
-1. **Tier 1 (`.agents/`, `_brain/`, `CHRONICLE.md`)**: Lean governance (`<= 250 KB` budget): `.agents/AGENTS.md` (`<= 7,000 B`), `.agents/STATE.md`, `.agents/hooks.json`, 4 `SKILL.md` routers (`<= 4,000 B` each: `compliance_gate`, `typikon_canonical_auditor`, `typikon_pipeline_builder`, `stamford_short_typikon`), `_brain/EPOCH_PIN.json`, `_brain/deliverables_manifest.json` (`10` deliverables + `8` reports), `_brain/REPO_MAP.md`, root `CHRONICLE.md`.
+1. **Tier 1 (`.agents/`, `_brain/`, `CHRONICLE.md`)**: Lean governance (`<= 250 KB` budget): `.agents/AGENTS.md` (`<= 7,000 B`), `.agents/STATE.md`, `.agents/hooks.json`, 3 `SKILL.md` routers (`<= 4,000 B` each: `compliance_gate`, `typikon_canonical_auditor`, `typikon_pipeline_builder`), `_brain/EPOCH_PIN.json`, `_brain/deliverables_manifest.json` (`9` canonical deliverables + `15` reports), `_brain/REPO_MAP.md`, root `CHRONICLE.md`.
 2. **Tier 2 (`_dedup_meta/`)**: `reorg_manifest.json` & atomic LIFO `rollback_reorg.py`.
 3. **Tier 3 (`Data/`)**:
    - `Data/databases/json_db/` (junction `json_db/`): Dolnytsky Parts I–V & `02l_monument_ceremonial_index.json`

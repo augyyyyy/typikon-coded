@@ -40,7 +40,7 @@
   ],
   "entries": [
     {
-      "entry_id": "SHORT_TYPIKON.DAILY_VESPERS.01",
+      "entry_id": "CANONICAL_RUBRIC.DAILY_VESPERS.01",
       "appendix_id": "DV-ST-01",
       "appendix_title": "Opening Rite, Closed Royal Doors, & Psalm 103",
       "station_id": "dv_01_opening",
@@ -79,10 +79,10 @@
           "excerpt_sha256": "2189024475c004a4173ebcbbbcaf997862727690ef7a891487789b7f06910be0"
         }
       ],
-      "entry_sha256": "f06c85e374d67d1458bd023af86565a6f2c3059945590fb287cada5e8f99af6d"
+      "entry_sha256": "cffe32503b4b7bfc39ffd5f00ae6c551847044aafadde75252ce40ec1dc66202"
     },
     {
-      "entry_id": "SHORT_TYPIKON.DAILY_VESPERS.02",
+      "entry_id": "CANONICAL_RUBRIC.DAILY_VESPERS.02",
       "appendix_id": "DV-ST-02",
       "appendix_title": "Current Kathisma & Seasonal Psalter Matrix",
       "station_id": "dv_03_kathisma",
@@ -127,10 +127,10 @@
           "excerpt_sha256": "7a7cf6b622c1de57d38fd35fc5ad576a6948ae64648f69f95e6cc6fa9cbea3b6"
         }
       ],
-      "entry_sha256": "74041bc87e2ad29ea6482fff302be5d8cb9c987a0020d99db692532d9a0655e3"
+      "entry_sha256": "78d51a4daa70e6ec5c1ec5734b102ed7453ebe721f35cb269d33edcfece6bb1f"
     },
     {
-      "entry_id": "SHORT_TYPIKON.DAILY_VESPERS.03",
+      "entry_id": "CANONICAL_RUBRIC.DAILY_VESPERS.03",
       "appendix_id": "DV-ST-03",
       "appendix_title": "Lord, I Have Cried — Always 6 Stichera (Including Great Doxology & Weekday Apodosis)",
       "station_id": "dv_05_lucernarium",
@@ -181,10 +181,10 @@
           "excerpt_sha256": "196044beb96097eaa14da39bedad74f5471bd8f1d669b718d2124eb367a0b3d5"
         }
       ],
-      "entry_sha256": "1e607adf0a5de3ac36241701f5d1d97c06a637df0cba6601c6f5d808c4ecf8c5"
+      "entry_sha256": "afbcb15a244d3ec325c59af601cdec5a8a30992e71476a7d11447502784f430b"
     },
     {
-      "entry_id": "SHORT_TYPIKON.DAILY_VESPERS.04",
+      "entry_id": "CANONICAL_RUBRIC.DAILY_VESPERS.04",
       "appendix_id": "DV-ST-04",
       "appendix_title": "No Entrance, O Joyful Light, Daily Prokeimenon, & Vouchsafe",
       "station_id": "dv_06_no_entrance_prokeimenon",
@@ -230,10 +230,10 @@
           "excerpt_sha256": "89088b0105b83c9487b03b26f9db9958c0064b4b4350781f2da2020cf6f3a077"
         }
       ],
-      "entry_sha256": "ee7e1747666357876d825ca04cc91b9514a4e5528f54fd8b03bd4577b3722386"
+      "entry_sha256": "51d1f9d6ec10797df36b5ee8d912fa281b308d3fe7e74351a44e353d95ffc8a5"
     },
     {
-      "entry_id": "SHORT_TYPIKON.DAILY_VESPERS.05",
+      "entry_id": "CANONICAL_RUBRIC.DAILY_VESPERS.05",
       "appendix_id": "DV-ST-05",
       "appendix_title": "Aposticha, Canticle of Simeon, & Daily Troparia",
       "station_id": "dv_08_aposticha_troparia",
@@ -280,10 +280,10 @@
           "excerpt_sha256": "cf406b3f222fdaee02747ae60ba05fc154752c415d7af0749a2d38c5dd59ffbf"
         }
       ],
-      "entry_sha256": "4817a82586820681ccd070db274da9601d95cc6838ee9f6b1c291f8f5a8ff988"
+      "entry_sha256": "4ce57d15aca3add8dcd3679aa8c43c13d1fff4f2adfb79f1d958c3a70fe53d3b"
     },
     {
-      "entry_id": "SHORT_TYPIKON.DAILY_VESPERS.06",
+      "entry_id": "CANONICAL_RUBRIC.DAILY_VESPERS.06",
       "appendix_id": "DV-ST-06",
       "appendix_title": "Short Fervent Litany & Middle Dismissal",
       "station_id": "dv_10_dismissal",
@@ -328,7 +328,7 @@
           "excerpt_sha256": "860ea6f443a1267e32a4a47f36c09c9598b11fb9e818e2e1c52f0da61fbb0b46"
         }
       ],
-      "entry_sha256": "1ee2673cfc3045100b964378120fe1e389ddb2a25607cb290e176fd7d1753ada"
+      "entry_sha256": "8892a72b4c3f62b9d26496699c23a15e68161fd983062532ae0ca8d93074df23"
     }
   ],
   "paradigm_matrix": [
@@ -474,5 +474,5 @@
       "reason": "Weekday Feast of Theotokos is Great Vespers (Binder I, Dolnytsky Part II §2.12)"
     }
   ],
-  "export_sha256": "8fb9b134602c9ce284b77b0e32e06572451e52acc2268bfef07b5a2607912f4e"
+  "export_sha256": "68b514735bda42875c3fef0fae2724b2e28d5df8767c771313ebd22d7713d2ab"
 }

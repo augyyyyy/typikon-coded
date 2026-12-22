@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Blocking OCR/Text-Hygiene & Short-Typikon Provenance Gate (can_fail=True).
+Blocking OCR/Text-Hygiene & Canonical Rubric Provenance Gate (can_fail=True).
 
 Aligned with Parent Hub 357984c0 (`ocr_lineage_resume_brief.md`) defect taxonomy:
   - mojibake (UTF-8/CP1251/CP1252 decode garble, Cyrillic-as-Latin OCR, U+FFFD)
@@ -9,9 +9,9 @@ Aligned with Parent Hub 357984c0 (`ocr_lineage_resume_brief.md`) defect taxonomy
   - stray_ocr_I (isolated OCR capital 'I' inside lowercase clauses)
   - raw_pipe_table_leak (leaked `|\\n|` pipes or `<br>` inside prose fields)
   - broken_word / split_italic (`atten § tive`, `re fuge`, split section-sign words)
-  - unverified_short_typikon_synthesis (SHORT_TYPIKON.* lacking SHA-256 export
-    provenance, invalid Dolnytsky/Ordo line slices, prohibited Great Vespers
-    paradigms CASE_02b/CASE_20, or fabricated Dolnytsky §1.2 Litiya counts)
+  - unverified_canonical_rubric_synthesis (CANONICAL_RUBRIC.* lacking SHA-256 export
+    provenance, legacy ejected SHORT_TYPIKON.* keys, invalid Dolnytsky/Ordo line slices,
+    prohibited Great Vespers paradigms CASE_02b/CASE_20, or fabricated Dolnytsky §1.2 Litiya counts)
 
 Exits 0 on clean pass, 1 on any blocking violation.
 """
@@ -34,7 +34,7 @@ if hasattr(sys.stdout, "reconfigure"):
 else:
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
 
-EXPORT_DIR = PROJECT_ROOT / "Data" / "Output" / "short_typikon_exports"
+EXPORT_DIR = PROJECT_ROOT / "Data" / "Output" / "canonical_rubric_exports"
 MANIFEST_PATH = EXPORT_DIR / "manifest.json"
 ORDO_PATH = PROJECT_ROOT / "Data" / "Service Books" / "Typikon" / "Ordo" / "Ordo_Celebrationis_1996_CLEAN.md"
 
@@ -170,12 +170,12 @@ def _load_manifest_entry_hashes(manifest_path: Path) -> Tuple[Dict[str, str], Di
     return svc_hashes, entry_hashes
 
 
-def verify_short_typikon_provenance(
+def verify_canonical_rubric_provenance(
     payload: Any,
     location: str,
     manifest_path: Optional[Path] = None,
 ) -> List[Dict[str, Any]]:
-    """Verify Layer-1 Short-Typikon export OR downstream KV JSON against Typikon Coded provenance."""
+    """Verify Layer-1 Canonical Rubric export OR downstream KV JSON against Typikon Coded provenance."""
     defects: List[Dict[str, Any]] = []
     m_path = manifest_path or MANIFEST_PATH
     svc_hashes, entry_hashes = _load_manifest_entry_hashes(m_path)
@@ -184,20 +184,20 @@ def verify_short_typikon_provenance(
     if not isinstance(payload, dict):
         return defects
 
-    # Case A: Canonical Short-Typikon Export file (entries is a list)
+    # Case A: Canonical Rubric Export file (entries is a list)
     if payload.get("layer") == "LAYER_1_TYPIKON_STRUCTURAL_LAW" and isinstance(payload.get("entries"), list):
         slug = str(payload.get("service_slug", ""))
         body = {k: v for k, v in payload.items() if k != "export_sha256"}
         recomputed = _sha256_canonical_json(body)
         if payload.get("export_sha256") != recomputed:
             defects.append({
-                "defect_class": "unverified_short_typikon_synthesis",
+                "defect_class": "unverified_canonical_rubric_synthesis",
                 "location": location,
                 "reason": "export_sha256 tamper/mismatch against canonical payload",
             })
         if slug in svc_hashes and svc_hashes[slug] != payload.get("export_sha256"):
             defects.append({
-                "defect_class": "unverified_short_typikon_synthesis",
+                "defect_class": "unverified_canonical_rubric_synthesis",
                 "location": location,
                 "reason": f"export_sha256 does not match manifest.json for '{slug}'",
             })
@@ -208,7 +208,7 @@ def verify_short_typikon_provenance(
                 cid = row.get("case_id", "")
                 if row.get("status") == "authorized" and cid in PROHIBITED_GV_IDS:
                     defects.append({
-                        "defect_class": "unverified_short_typikon_synthesis",
+                        "defect_class": "unverified_canonical_rubric_synthesis",
                         "location": f"{location}:paradigm_matrix:{cid}",
                         "reason": f"Prohibited Daily Vespers paradigm '{cid}' authorized in great_vespers",
                     })
@@ -216,7 +216,7 @@ def verify_short_typikon_provenance(
                     allowed = row.get("stichera_count_allowed", [])
                     if allowed != [8]:
                         defects.append({
-                            "defect_class": "unverified_short_typikon_synthesis",
+                            "defect_class": "unverified_canonical_rubric_synthesis",
                             "location": f"{location}:paradigm_matrix:CASE_10",
                             "reason": f"CASE_10 Feast of the Lord must be [8], got {allowed}",
                         })
@@ -227,7 +227,7 @@ def verify_short_typikon_provenance(
             e_body = {k: v for k, v in entry.items() if k != "entry_sha256"}
             if entry.get("entry_sha256") != _sha256_canonical_json(e_body):
                 defects.append({
-                    "defect_class": "unverified_short_typikon_synthesis",
+                    "defect_class": "unverified_canonical_rubric_synthesis",
                     "location": eloc,
                     "reason": "entry_sha256 tamper/mismatch",
                 })
@@ -235,7 +235,7 @@ def verify_short_typikon_provenance(
             defects.extend(scan_text_for_ocr_defects(text, eloc, is_markdown=False))
             if FABRICATED_LITIYA_COUNT_REGEX.search(text):
                 defects.append({
-                    "defect_class": "unverified_short_typikon_synthesis",
+                    "defect_class": "unverified_canonical_rubric_synthesis",
                     "location": eloc,
                     "reason": "Unanchored numeric Litiya repetition counts (40x/50x/30x) prohibited in Layer-1 Dolnytsky/Ordo export",
                 })
@@ -247,7 +247,7 @@ def verify_short_typikon_provenance(
                 )
                 if err:
                     defects.append({
-                        "defect_class": "unverified_short_typikon_synthesis",
+                        "defect_class": "unverified_canonical_rubric_synthesis",
                         "location": f"{eloc}:citations[{idx}]",
                         "reason": err,
                     })
@@ -256,7 +256,7 @@ def verify_short_typikon_provenance(
                     for num in re.findall(r"§(\d+)", ordo_ref):
                         if not re.search(rf"^#####\s+{num}\.\s+", ordo_text, re.MULTILINE):
                             defects.append({
-                                "defect_class": "unverified_short_typikon_synthesis",
+                                "defect_class": "unverified_canonical_rubric_synthesis",
                                 "location": f"{eloc}:citations[{idx}]",
                                 "reason": f"Ordo §{num} not found in Ordo_Celebrationis_1996_CLEAN.md",
                             })
@@ -266,7 +266,15 @@ def verify_short_typikon_provenance(
     entries_obj = payload.get("entries") if isinstance(payload.get("entries"), dict) else payload
     if isinstance(entries_obj, dict):
         for k, v in entries_obj.items():
-            if not str(k).startswith("SHORT_TYPIKON.") or not isinstance(v, dict):
+            k_str = str(k)
+            if k_str.startswith("SHORT_TYPIKON."):
+                defects.append({
+                    "defect_class": "unverified_canonical_rubric_synthesis",
+                    "location": f"{location}:{k}",
+                    "reason": f"Deprecated ejected key prefix in {k}; migrate to CANONICAL_RUBRIC.*",
+                })
+                continue
+            if not k_str.startswith("CANONICAL_RUBRIC.") or not isinstance(v, dict):
                 continue
             eloc = f"{location}:{k}"
             text = str(v.get("text") or v.get("content") or "")
@@ -277,19 +285,19 @@ def verify_short_typikon_provenance(
             expected_hash = entry_hashes.get(k)
             if not pinned_hash or (expected_hash and pinned_hash != expected_hash):
                 defects.append({
-                    "defect_class": "unverified_short_typikon_synthesis",
+                    "defect_class": "unverified_canonical_rubric_synthesis",
                     "location": eloc,
                     "reason": (
                         f"Downstream {k} lacks verified Typikon Coded entry_sha256 pin "
                         f"(source_id={v.get('source_id')!r}, section={v.get('section')!r}); "
-                        "consume Data/Output/short_typikon_exports/<service_slug>.json read-only."
+                        "consume Data/Output/canonical_rubric_exports/<service_slug>.json read-only."
                     ),
                 })
 
             # Hard-block fabricated Litiya counts tagged under Dolnytsky Part 1
             if str(v.get("source_id", "")).upper().startswith("DOLNYTSKY") and FABRICATED_LITIYA_COUNT_REGEX.search(text):
                 defects.append({
-                    "defect_class": "unverified_short_typikon_synthesis",
+                    "defect_class": "unverified_canonical_rubric_synthesis",
                     "location": eloc,
                     "reason": "Fabricated Litiya counts (40x/50x/30x) stamped under Dolnytsky source_id",
                 })
@@ -322,7 +330,7 @@ def audit_target_path(target: Path) -> List[Dict[str, Any]]:
             except Exception as e:
                 defects.append({"defect_class": "json_parse_error", "location": rel, "reason": str(e)})
                 continue
-            defects.extend(verify_short_typikon_provenance(data, rel))
+            defects.extend(verify_canonical_rubric_provenance(data, rel))
             # Recursively scan string fields in non-export JSON files
             if data.get("layer") != "LAYER_1_TYPIKON_STRUCTURAL_LAW":
                 def _walk(obj: Any, path_str: str) -> None:
@@ -341,11 +349,11 @@ def audit_target_path(target: Path) -> List[Dict[str, Any]]:
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="Blocking OCR/Text-Hygiene & Short-Typikon Provenance Gate.")
+    parser = argparse.ArgumentParser(description="Blocking OCR/Text-Hygiene & Canonical Rubric Provenance Gate.")
     parser.add_argument(
         "--target",
         nargs="+",
-        help="Optional target file(s) or directory(ies) to audit. Defaults to Short-Typikon exports + Rubrics/*.md.",
+        help="Optional target file(s) or directory(ies) to audit. Defaults to Canonical Rubric exports + Rubrics/*.md.",
     )
     args = parser.parse_args(argv)
 

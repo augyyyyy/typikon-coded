@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "layer": "LAYER_1_TYPIKON_STRUCTURAL_LAW",
+  "owner_spoke": "Typikon Coded",
+  "schema_path": "schemas/canonical_rubric_export.schema.json",
+  "schema_sha256": "456e6469fad6e05b6643207ca823575a05b3e0eab7d6a6c5749d141856f575d7",
+  "services": {
+    "great_vespers": {
+      "path": "Data/Output/canonical_rubric_exports/great_vespers.json",
+      "service_name": "Great Vespers (Vesperae magnae)",
+      "entry_count": 8,
+      "entry_ids": [
+        "CANONICAL_RUBRIC.GREAT_VESPERS.01",
+        "CANONICAL_RUBRIC.GREAT_VESPERS.02",
+        "CANONICAL_RUBRIC.GREAT_VESPERS.03",
+        "CANONICAL_RUBRIC.GREAT_VESPERS.04",
+        "CANONICAL_RUBRIC.GREAT_VESPERS.05",
+        "CANONICAL_RUBRIC.GREAT_VESPERS.06",
+        "CANONICAL_RUBRIC.GREAT_VESPERS.07",
+        "CANONICAL_RUBRIC.GREAT_VESPERS.08"
+      ],
+      "paradigm_count": 25,
+      "export_sha256": "72d64df4700d2cbf1b9f922694ff5a8e66c7749346211c2e11db0d7ca42fddfa"
+    },
+    "daily_vespers": {
+      "path": "Data/Output/canonical_rubric_exports/daily_vespers.json",
+      "service_name": "Daily Vespers (Vesperae quotidianae)",
+      "entry_count": 6,
+      "entry_ids": [
+        "CANONICAL_RUBRIC.DAILY_VESPERS.01",
+        "CANONICAL_RUBRIC.DAILY_VESPERS.02",
+        "CANONICAL_RUBRIC.DAILY_VESPERS.03",
+        "CANONICAL_RUBRIC.DAILY_VESPERS.04",
+        "CANONICAL_RUBRIC.DAILY_VESPERS.05",
+        "CANONICAL_RUBRIC.DAILY_VESPERS.06"
+      ],
+      "paradigm_count": 13,
+      "export_sha256": "68b514735bda42875c3fef0fae2724b2e28d5df8767c771313ebd22d7713d2ab"
+    },
+    "great_matins": {
+      "path": "Data/Output/canonical_rubric_exports/great_matins.json",
+      "service_name": "Great Matins (Matutinum festivum)",
+      "entry_count": 8,
+      "entry_ids": [
+        "CANONICAL_RUBRIC.GREAT_MATINS.01",
+        "CANONICAL_RUBRIC.GREAT_MATINS.02",
+        "CANONICAL_RUBRIC.GREAT_MATINS.03",
+        "CANONICAL_RUBRIC.GREAT_MATINS.04",
+        "CANONICAL_RUBRIC.GREAT_MATINS.05",
+        "CANONICAL_RUBRIC.GREAT_MATINS.06",
+        "CANONICAL_RUBRIC.GREAT_MATINS.07",
+        "CANONICAL_RUBRIC.GREAT_MATINS.08"
+      ],
+      "paradigm_count": 19,
+      "export_sha256": "3048130f2b90c18aa37c19944ac2953acf701399524be46afa825a41ef7834ac"
+    }
+  }
+}

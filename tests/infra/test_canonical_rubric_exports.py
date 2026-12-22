@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Deterministic regression tests for Layer-1 Canonical Short-Typikon Exports,
+Deterministic regression tests for Layer-1 Canonical Canonical Rubric Exports,
 Service-Rank Partition Invariants (CASE_02b / CASE_05 / CASE_10 / CASE_20),
-and Blocking OCR / Short-Typikon Provenance Gates.
+and Blocking OCR / Canonical Rubric Provenance Gates.
 """
 
 from __future__ import annotations
@@ -15,16 +15,16 @@ from pathlib import Path
 import pytest
 
 from scripts.audit_service_booklet import CanonicalBookletAuditor
-from scripts.export_short_typikon import EXPORT_DIR, SCHEMA_PATH, compile_exports
+from scripts.export_canonical_rubrics import EXPORT_DIR, SCHEMA_PATH, compile_exports
 from scripts.ocr_and_rubric_hygiene_gate import (
     scan_text_for_ocr_defects,
-    verify_short_typikon_provenance,
+    verify_canonical_rubric_provenance,
 )
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 
-def test_short_typikon_exports_exist_and_match_deterministic_compile():
+def test_canonical_rubric_exports_exist_and_match_deterministic_compile():
     services = ["great_vespers", "daily_vespers", "great_matins"]
     exports, manifest = compile_exports(services)
 
@@ -45,7 +45,7 @@ def test_short_typikon_exports_exist_and_match_deterministic_compile():
         assert on_disk == exports[slug], f"Export drift detected in {slug}.json"
         if schema is not None:
             jsonschema.validate(instance=on_disk, schema=schema)
-        assert verify_short_typikon_provenance(on_disk, str(path)) == []
+        assert verify_canonical_rubric_provenance(on_disk, str(path)) == []
 
 
 def test_great_vespers_vs_daily_vespers_partition_invariants():
@@ -93,7 +93,7 @@ def test_booklet_auditor_rejects_case_02b_and_case_20_in_great_vespers(tmp_path:
     assert "CASE_05" not in joined
 
 
-def test_hygiene_gate_blocks_ocr_defects_and_unverified_short_typikon():
+def test_hygiene_gate_blocks_ocr_defects_and_unverified_canonical_rubric():
     # 1. OCR / mojibake / border noise / stray I / pipe leak detectors
     assert any(d["defect_class"] == "mojibake" for d in scan_text_for_ocr_defects("Bo>KecTBCHHa Jliiypria", "test"))
     assert any(d["defect_class"] == "border_noise" for d in scan_text_for_ocr_defects("K35a5a5H5E5 text", "test"))
@@ -119,19 +119,19 @@ def test_hygiene_gate_blocks_ocr_defects_and_unverified_short_typikon():
     gv = json.loads((EXPORT_DIR / "great_vespers.json").read_text(encoding="utf-8"))
     tampered = copy.deepcopy(gv)
     tampered["entries"][0]["text"] += " TAMPERED"
-    tamper_defects = verify_short_typikon_provenance(tampered, "tampered_gv.json")
-    assert any(d["defect_class"] == "unverified_short_typikon_synthesis" for d in tamper_defects)
+    tamper_defects = verify_canonical_rubric_provenance(tampered, "tampered_gv.json")
+    assert any(d["defect_class"] == "unverified_canonical_rubric_synthesis" for d in tamper_defects)
 
-    # 3. Downstream LLM-synthesized SHORT_TYPIKON entry without SHA-256 pin & with fabricated Dolnytsky Litiya counts fails
+    # 3. Downstream LLM-synthesized CANONICAL_RUBRIC entry without SHA-256 pin & with fabricated Dolnytsky Litiya counts fails
     fake_kv = {
         "entries": {
-            "SHORT_TYPIKON.GREAT_VESPERS.05": {
+            "CANONICAL_RUBRIC.GREAT_VESPERS.05": {
                 "source_id": "DOLNYTSKY_PART1_STRUCTURE",
                 "section": "§1.2",
                 "text": "Respond Lord, have mercy (40x, 50x, 30x, 3x).",
             }
         }
     }
-    kv_defects = verify_short_typikon_provenance(fake_kv, "fake_kv.json")
+    kv_defects = verify_canonical_rubric_provenance(fake_kv, "fake_kv.json")
     assert len(kv_defects) >= 2
-    assert all(d["defect_class"] == "unverified_short_typikon_synthesis" for d in kv_defects)
+    assert all(d["defect_class"] == "unverified_canonical_rubric_synthesis" for d in kv_defects)

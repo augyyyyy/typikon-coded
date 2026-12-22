@@ -1,16 +1,28 @@
 import glob
 import json
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 from ruthenian_engine import RuthenianEngine
-from scripts.stamford_short_typikon.paschalion_math import calculate_pascha as oracle_calculate_pascha
+
+
+def _oracle_julian_pascha(year: int) -> date:
+    """Self-contained Meeus Julian Easter algorithm converted to proleptic Gregorian date."""
+    a = year % 4
+    b = year % 7
+    c = year % 19
+    d = (19 * c + 15) % 30
+    e = (2 * a + 4 * b - d + 34) % 7
+    month = (d + e + 114) // 31
+    day = ((d + e + 114) % 31) + 1
+    julian_delta = (year // 100) - (year // 400) - 2
+    return date(year, month, day) + timedelta(days=julian_delta)
 
 
 def test_calculate_pascha_dynamic_julian_delta_1583_to_2200():
     eng = RuthenianEngine(paschalion="julian")
     for yr in (1583, 1600, 1699, 1700, 1799, 1800, 1899, 1900, 2000, 2026, 2099, 2100, 2199, 2200):
-        expected = oracle_calculate_pascha(yr, "julian")
+        expected = _oracle_julian_pascha(yr)
         assert eng.calculate_pascha(yr) == expected, f"Julian Pascha mismatch for {yr}"
         assert isinstance(eng.calculate_pascha(yr), date)
 

@@ -3,7 +3,7 @@
   "project_name": "Typikon Coded",
   "spoke_uuid": "44e7dbeb",
   "role": "Stage 4 Central Liturgical Logic Hub & Cross-Spoke Event Bus",
-  "updated_at": "2026-12-22T19:39:42.841939+00:00",
+  "updated_at": "2026-12-22T20:46:48.266389+00:00",
   "canonical_deliverables": [
     {
       "id": "HUB-ENGINE-CORE",
@@ -14,7 +14,7 @@
     {
       "id": "HUB-TEXT-AND-WITNESS-RESOLVER",
       "path": "engine/text_db.py",
-      "sha256": "4d825655c493782e87a932285d41384a89fe6587e9de6bbdf6a6762e1e92a5b0",
+      "sha256": "51ebb4092ab1e6a59e100f808aa719b0f58390004c7fa605f1e6ed99e16c1feb",
       "description": "Stage 4 Hub Text & Witness-Stack Resolver connected to the 5-Shard Shared Atomic Corpus (84,303 verified entries), Two-Tier Backbone (84,864 canonical slots), Witness Coordinate Cube (52,081 Stage-1A chant units across 59 active / 89 registered codices, 14 Stage-1C runs, 23 Score Fact KB records), and 180 Tryzub Prong-1B sidecars"
     },
     {
@@ -44,7 +44,7 @@
     {
       "id": "HUB-CANTOR-DASHBOARD",
       "path": "Data/prototypes/cantor_dashboard/server.py",
-      "sha256": "b8547f817fb9ca35f64be12e709aff7862fe10e1310c54dd4a98b059f7634735",
+      "sha256": "9b9e174476ef58b7f1ac12e2ff3b31378689ea5617b44e4dc438be672d94b8a5",
       "description": "Interactive Cantor Dashboard & Liturgical Verification Server (including GET /api/ecosystem_bridge)"
     },
     {
@@ -54,15 +54,9 @@
       "description": "Root Milestone & Architectural Chronicle"
     },
     {
-      "id": "STAMFORD-SHORT-TYPIKON-SIDECAR",
-      "path": "scripts/compile_stamford_office.py",
-      "sha256": "caeaa1ff5011454888102a3d3cbd72f364f806876f810791e67afedbf472108d",
-      "description": "Isolated 2014 Stamford Divine Office ('4. Short Typicon') Sidecar Compiler (26 services, _Propers.md & linear _Full.md, zero Hub contamination, 68/68 tests)"
-    },
-    {
       "id": "HUB-REPO-MAP",
       "path": "_brain/REPO_MAP.md",
-      "sha256": "17cb9bcc7d5228504c62fb7e6f6053b34aa22ef05d99f01103745f0ba91d6abe",
+      "sha256": "973dbd7522514e3af704c75b7e9f8c9f498f6ade840ec657edfe0589ca09d2cd",
       "description": "Concise 6-Tier Repository Map, Entrypoints, & Data/Inbox/ Hub Contract"
     }
   ],
@@ -105,8 +99,8 @@
     {
       "id": "HUB-REPORT-CHAT-RETIREMENT-86CB6360",
       "path": "reports/CHAT_RETIREMENT_HANDOFF_86cb6360.md",
-      "size_bytes": 5565,
-      "sha256": "9248cb2fd76ed1994404fae116dea127debc115268ce0d703e26263980b19baa",
+      "size_bytes": 5391,
+      "sha256": "6a6eb21fee68bc4d34c82bce536345d11a6877c0b00855ee37d34e6c623cc324",
       "description": "Archival Chat Retirement Handoff Report (Session 86cb6360 â€” Stamford Short Typikon Matins & Daily Vespers Fidelity)"
     },
     {

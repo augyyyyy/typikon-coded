@@ -40,7 +40,7 @@
                 <button id="theme-toggle-btn" class="theme-toggle">
                     <span class="toggle-icon">🌙</span> Dark Mode
                 </button>
-                <div class="recension-badge" id="sidebar-recension-badge">Stamford Recension</div>
+                <div class="recension-badge" id="sidebar-recension-badge">Royal Doors Recension</div>
             </div>
         </aside>
 
@@ -95,8 +95,7 @@
                         <div class="settings-group">
                             <label for="opt-version" class="settings-label">Recension Source Assets (2010 Lviv Typikon Rubrics):</label>
                             <select id="opt-version" class="select-input">
-                                <option value="stamford_2014" selected>Stamford Divine Office (2014)</option>
-                                <option value="royal_doors">Royal Doors (UGCC Standardized)</option>
+                                <option value="royal_doors" selected>Royal Doors (UGCC Standardized)</option>
                                 <option value="st_sergius">St. Sergius Recension</option>
                                 <option value="sheptytsky_2021">Sheptytsky Institute (2021)</option>
                             </select>
@@ -258,8 +257,7 @@
 
                                                 <label for="booklet-recension-select" class="recension-toolbar-label" id="lbl-booklet-recension">Recension:</label>
                                                 <select id="booklet-recension-select" class="select-input recension-select-sm" title="Hot-swap Cantor Service Booklet text recension in place (2010 Lviv Typikon rubrics locked)">
-                                                    <option value="stamford_2014" selected>Stamford 2014</option>
-                                                    <option value="royal_doors">Royal Doors</option>
+                                                    <option value="royal_doors" selected>Royal Doors</option>
                                                     <option value="st_sergius">St. Sergius</option>
                                                     <option value="sheptytsky_2021">Sheptytsky 2021</option>
                                                 </select>
@@ -272,15 +270,13 @@
                                                 <div class="split-recension-controls hidden" id="split-recension-controls">
                                                     <label for="booklet-ordinaries-select" class="recension-sub-label">Ord:</label>
                                                     <select id="booklet-ordinaries-select" class="select-input recension-select-sm" title="Ordinaries Recension (Horologion & Liturgikon)">
-                                                        <option value="stamford_2014" selected>Stamford 2014</option>
-                                                        <option value="royal_doors">Royal Doors</option>
+                                                        <option value="royal_doors" selected>Royal Doors</option>
                                                         <option value="st_sergius">St. Sergius</option>
                                                         <option value="sheptytsky_2021">Sheptytsky 2021</option>
                                                     </select>
                                                     <label for="booklet-propers-select" class="recension-sub-label">Prop:</label>
                                                     <select id="booklet-propers-select" class="select-input recension-select-sm" title="Propers Recension (Octoechos, Menaion, Triodion, Pentecostarion)">
-                                                        <option value="stamford_2014" selected>Stamford 2014</option>
-                                                        <option value="royal_doors">Royal Doors</option>
+                                                        <option value="royal_doors" selected>Royal Doors</option>
                                                         <option value="st_sergius">St. Sergius</option>
                                                         <option value="sheptytsky_2021">Sheptytsky 2021</option>
                                                     </select>
@@ -290,6 +286,7 @@
                                                     <input type="checkbox" id="chk-strict-corpus">
                                                     <span>Strict Corpus</span>
                                                 </label>
+                                                <span id="stamford-deprecation-badge" class="badge-deprecated-stamford hidden" title="Non-strict fallback hit deprecated 2014 Stamford witness data">[DEPRECATED 2014 STAMFORD FALLBACK]</span>
                                             </div>
 
                                             <div class="font-zoom-controls" title="Text Zoom Controls">

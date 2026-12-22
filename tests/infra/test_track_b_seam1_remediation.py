@@ -15,7 +15,7 @@ def test_zero_active_runtime_references_to_readable_parts():
     """D8a: verify 0 active runtime references to truncated readable_parts/ in json_db, engine, digest, and active scripts."""
     targets = [
         REPO_ROOT / "json_db" / "02a_logic_general.json",
-        REPO_ROOT / "scripts" / "export_short_typikon.py",
+        REPO_ROOT / "scripts" / "export_canonical_rubrics.py",
         REPO_ROOT / "scripts" / "run_inbox_ingestion.py",
     ]
     for path in targets:

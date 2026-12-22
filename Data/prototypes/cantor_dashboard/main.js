@@ -326,11 +326,17 @@ document.addEventListener("DOMContentLoaded", () => {
         calendarRegime: localStorage.getItem("cantor-opt-calendar-regime") || "typikon_2010",
         version: (() => {
             const v = localStorage.getItem("cantor-opt-version") || "royal_doors";
-            return v === "lviv" ? "royal_doors" : v;
+            return (v === "lviv" || v === "stamford_2014" || v === "stamford") ? "royal_doors" : v;
         })(),
         splitRecensions: localStorage.getItem("cantor-opt-split-recension") === "true",
-        ordinariesRecension: localStorage.getItem("cantor-opt-ordinaries-recension") || "royal_doors",
-        propersRecension: localStorage.getItem("cantor-opt-propers-recension") || "royal_doors",
+        ordinariesRecension: (() => {
+            const v = localStorage.getItem("cantor-opt-ordinaries-recension") || "royal_doors";
+            return (v === "stamford_2014" || v === "stamford") ? "royal_doors" : v;
+        })(),
+        propersRecension: (() => {
+            const v = localStorage.getItem("cantor-opt-propers-recension") || "royal_doors";
+            return (v === "stamford_2014" || v === "stamford") ? "royal_doors" : v;
+        })(),
         strictCorpusMode: localStorage.getItem("cantor-opt-strict-corpus") === "true",
         calendarSource: localStorage.getItem("cantor-opt-calendar-source") || "default",
         templeFeast: localStorage.getItem("cantor-opt-temple-feast") || "",
@@ -384,6 +390,7 @@ document.addEventListener("DOMContentLoaded", () => {
         bookletOrdinariesSelect: document.getElementById("booklet-ordinaries-select"),
         bookletPropersSelect: document.getElementById("booklet-propers-select"),
         chkStrictCorpus: document.getElementById("chk-strict-corpus"),
+        stamfordDeprecationBadge: document.getElementById("stamford-deprecation-badge"),
         cardFocusModal: document.getElementById("card-focus-modal"),
         focusModalTitle: document.getElementById("focus-modal-title"),
         focusModalIcon: document.getElementById("focus-modal-icon"),
@@ -719,6 +726,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             state.currentBookletText = data.booklet || "";
             state.currentBookletSections = Array.isArray(data.booklet_sections) ? data.booklet_sections : [];
+            updateStamfordDeprecationBadge(data.recension_meta);
             renderBookletGrid();
 
             if (el.cardFocusModal && !el.cardFocusModal.classList.contains("hidden") && state.currentFocusService) {
@@ -797,6 +805,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 ast
             );
             renderTraceLogs(data.rubrics ? data.rubrics.trace : []);
+            updateStamfordDeprecationBadge(data.recension_meta);
             renderBookletGrid();
             renderServiceDigestDropdown();
             renderServiceDigestContent();
@@ -1982,11 +1991,23 @@ document.addEventListener("DOMContentLoaded", () => {
     /* ==========================================================================
        RECENSION & CALENDAR REGIME TOOLBAR CONTROLS
        ========================================================================== */
+    function updateStamfordDeprecationBadge(recensionMeta) {
+        const badge = el.stamfordDeprecationBadge;
+        if (!badge) return;
+        const isDeprecatedFallback = Boolean(
+            recensionMeta && (
+                recensionMeta.deprecation_status === "DEPRECATED_WITNESS_ONLY"
+                || (recensionMeta.provenance_summary && recensionMeta.provenance_summary.has_stamford_fallback)
+            )
+        );
+        badge.textContent = "[DEPRECATED 2014 STAMFORD FALLBACK]";
+        badge.classList.toggle("hidden", !isDeprecatedFallback);
+    }
+
     function updateRecensionBadge() {
         const badge = document.querySelector(".recension-badge");
         if (!badge) return;
         const labelMap = {
-            "stamford_2014": "Stamford 2014",
             "royal_doors": "Royal Doors",
             "st_sergius": "St. Sergius",
             "sheptytsky_2021": "Sheptytsky 2021"
@@ -1996,7 +2017,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const propLbl = labelMap[state.propersRecension] || state.propersRecension;
             badge.textContent = `${ordLbl} / ${propLbl}`;
         } else {
-            const recLbl = labelMap[state.version] || "Stamford 2014";
+            const recLbl = labelMap[state.version] || "Royal Doors";
             badge.textContent = `${recLbl} Recension`;
         }
     }

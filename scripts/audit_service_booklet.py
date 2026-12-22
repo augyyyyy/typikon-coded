@@ -244,11 +244,11 @@ class CanonicalBookletAuditor:
 
         from scripts.ocr_and_rubric_hygiene_gate import (
             scan_text_for_ocr_defects,
-            verify_short_typikon_provenance,
+            verify_canonical_rubric_provenance,
         )
 
         layer_6 = self._audit_layer_6_ocr_and_provenance(
-            content, json_data, str(file_path), scan_text_for_ocr_defects, verify_short_typikon_provenance
+            content, json_data, str(file_path), scan_text_for_ocr_defects, verify_canonical_rubric_provenance
         )
 
         report = {
@@ -619,7 +619,7 @@ class CanonicalBookletAuditor:
         scan_fn,
         verify_prov_fn,
     ) -> Dict[str, Any]:
-        """Layer 6: Hard-blocking OCR/text-hygiene & Short-Typikon SHA-256 provenance gate."""
+        """Layer 6: Hard-blocking OCR/text-hygiene & Canonical Rubric SHA-256 provenance gate."""
         is_md = json_data is None
         defects = scan_fn(text, file_label, is_markdown=is_md)
         if json_data is not None:

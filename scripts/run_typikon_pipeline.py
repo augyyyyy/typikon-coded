@@ -43,7 +43,7 @@ PIPELINE_COMMANDS: dict[str, tuple[str, str]] = {
     "register-primitives": ("scripts/register_hub_atomic_primitives.py", "Register Hub atomic primitives"),
     "register-katavasia": ("scripts/register_seasonal_katavasia_odes.py", "Register seasonal katavasia odes"),
     "sync-master-keys": ("scripts/sync_master_key_registry.py", "Sync master key registry"),
-    "export-short-typikon": ("scripts/export_short_typikon.py", "Compile canonical Layer-1 Short-Typikon JSON exports"),
+    "export-canonical-rubrics": ("scripts/export_canonical_rubrics.py", "Compile canonical Layer-1 Rubric JSON exports"),
 }
 
 MAX_JSON_BYTES = 2000

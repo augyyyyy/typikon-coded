@@ -799,6 +799,19 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
 
             booklet = engine.generate_full_booklet(context, rubrics, include_ceremonial=include_ceremonial)
             provenance_summary = self._summarize_booklet_provenance(booklet)
+            _active_recs = {
+                str(engine.version or "").lower(),
+                str(engine.ordinaries_recension or "").lower(),
+                str(engine.propers_recension or "").lower(),
+            }
+            _deprecation_status = (
+                "DEPRECATED_WITNESS_ONLY"
+                if (
+                    bool(_active_recs & {"stamford_2014", "stamford"})
+                    or provenance_summary.get("has_stamford_fallback")
+                )
+                else None
+            )
             if booklet_only:
                 recension_meta = {
                     "version": engine.version,
@@ -810,6 +823,7 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
                     "split_recensions": bool(
                         ordinaries_recension and propers_recension and ordinaries_recension != propers_recension
                     ),
+                    "deprecation_status": _deprecation_status,
                     "provenance_summary": provenance_summary,
                 }
                 self.send_json_response({
@@ -886,6 +900,7 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
                     "split_recensions": bool(
                         ordinaries_recension and propers_recension and ordinaries_recension != propers_recension
                     ),
+                    "deprecation_status": _deprecation_status,
                     "provenance_summary": provenance_summary,
                 },
                 "seasonal_repertoire": seasonal_repertoire,
@@ -926,12 +941,19 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
             witness_sources[label] = witness_sources.get(label, 0) + 1
             witness_slots += 1
         gap_slots = len(re.findall(r"\[(?:TYPED_CORPUS_GAP|UNRESOLVED_CANONICAL_GAP):", text))
+        stamford_fallback_count = sum(
+            cnt for lbl, cnt in fallback_sources.items() if "Stamford" in lbl
+        )
+        has_stamford_fallback = stamford_fallback_count > 0
         return {
             "fallback_slots": fallback_slots,
             "witness_slots": witness_slots,
             "gap_slots": gap_slots,
             "fallback_sources": fallback_sources,
             "witness_sources": witness_sources,
+            "stamford_fallback_count": stamford_fallback_count,
+            "has_stamford_fallback": has_stamford_fallback,
+            "deprecation_status": "DEPRECATED_WITNESS_ONLY" if has_stamford_fallback else None,
         }
 
     def api_recensions(self):
@@ -968,6 +990,8 @@ class CantorDashboardHandler(http.server.SimpleHTTPRequestHandler):
             "stamford_2014": {
                 "hydrated_keys": len(getattr(engine, "stamford_db", {}) or {}),
                 "book_shards": len(shards.get("stamford_2014") or {}),
+                "deprecation_status": "DEPRECATED_WITNESS_ONLY",
+                "primary_selectable": False,
             },
             "lviv": {
                 "uk_propers_keys": len(getattr(engine, "lviv_2010_uk_db", {}) or {}),

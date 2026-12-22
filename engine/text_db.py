@@ -2484,6 +2484,8 @@ class TextDBMixin:
                     out["slot_provenance"] = "FALLBACK_RECENSION"
                     out["is_fallback"] = True
                     out["provenance_pill"] = f"[Fallback: {fb_label}]"
+                    if is_st:
+                        out["deprecation_status"] = "DEPRECATED_WITNESS_ONLY"
                     return out
             return None
 
@@ -2539,6 +2541,7 @@ class TextDBMixin:
                     out["recension_resolved"] = "stamford_2014"
                     out["slot_provenance"] = "NATIVE_RECENSION"
                     out["is_fallback"] = False
+                    out["deprecation_status"] = "DEPRECATED_WITNESS_ONLY"
                     return out
             for w_key in ("stamford_2014", "stamford_or_1988_source"):
                 w_obj = witnesses.get(w_key)
@@ -2551,6 +2554,7 @@ class TextDBMixin:
                     out["recension_resolved"] = "stamford_2014"
                     out["slot_provenance"] = "NATIVE_RECENSION"
                     out["is_fallback"] = False
+                    out["deprecation_status"] = "DEPRECATED_WITNESS_ONLY"
                     return out
             return None
 
@@ -3206,19 +3210,31 @@ class TextDBMixin:
                 st_domain_db = getattr(self, f"stamford_{domain}_db", None)
                 st_direct = (db_get(self.stamford_db, candidate_key) if hasattr(self, "stamford_db") else None) or (db_get(st_domain_db, candidate_key) if st_domain_db else None)
                 if st_direct and not self._is_stub_record(st_direct) and not is_hub_alias:
-                    return copy.deepcopy(st_direct)
+                    out_st = copy.deepcopy(st_direct)
+                    if isinstance(out_st, dict):
+                        out_st["deprecation_status"] = "DEPRECATED_WITNESS_ONLY"
+                    return out_st
                 atom_res = self._resolve_from_atomic_corpus(candidate_key, "stamford_2014", strict_mode=strict_mode)
                 if atom_res:
+                    if isinstance(atom_res, dict):
+                        atom_res["deprecation_status"] = "DEPRECATED_WITNESS_ONLY"
                     return atom_res
                 if st_direct and not self._is_unpopulated_gap(st_direct):
-                    return copy.deepcopy(st_direct)
+                    out_st = copy.deepcopy(st_direct)
+                    if isinstance(out_st, dict):
+                        out_st["deprecation_status"] = "DEPRECATED_WITNESS_ONLY"
+                    return out_st
                 if hasattr(self, "stamford_db") and self.stamford_db:
                     seq = compile_sequential_text(self.stamford_db, candidate_key, "Stamford 2014")
                     if seq:
+                        if isinstance(seq, dict):
+                            seq["deprecation_status"] = "DEPRECATED_WITNESS_ONLY"
                         return seq
                 if st_domain_db:
                     seq_dom = compile_sequential_text(st_domain_db, candidate_key, "Stamford 2014")
                     if seq_dom:
+                        if isinstance(seq_dom, dict):
+                            seq_dom["deprecation_status"] = "DEPRECATED_WITNESS_ONLY"
                         return seq_dom
                 if hasattr(self, "text_db") and self.text_db:
                     t_res = db_get(self.text_db, candidate_key)
@@ -3533,6 +3549,12 @@ class TextDBMixin:
                 item.setdefault("recension_resolved", resolved_recension)
                 item.setdefault("is_fallback", False)
                 item.setdefault("slot_provenance", "NATIVE_RECENSION")
+
+            if (
+                resolved_recension in ("stamford_2014", "stamford")
+                or item.get("recension_resolved") in ("stamford_2014", "stamford")
+            ):
+                item["deprecation_status"] = "DEPRECATED_WITNESS_ONLY"
 
             # 1.1 Content Processing
             if isinstance(item, Mapping) and "content" in item:

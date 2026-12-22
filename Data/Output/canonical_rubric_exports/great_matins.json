@@ -40,7 +40,7 @@
   ],
   "entries": [
     {
-      "entry_id": "SHORT_TYPIKON.GREAT_MATINS.01",
+      "entry_id": "CANONICAL_RUBRIC.GREAT_MATINS.01",
       "appendix_id": "GM-ST-01",
       "appendix_title": "Opening Rite (Vigil vs. Standalone) & Six Psalms",
       "station_id": "gm_01_opening_six_psalms",
@@ -82,10 +82,10 @@
           "excerpt_sha256": "209e3638c7cacfbcc42f5c2066691a24fbd17367457c784c3c308f77e83da24c"
         }
       ],
-      "entry_sha256": "90e9e9273077490c426c771bfdf6a5fa7543574f2f5c0cb890da1831b90bf006"
+      "entry_sha256": "3c3f79b66f364a9ed01736f07a88061cf1abcfdb22d9326f67bad1a2c775de27"
     },
     {
-      "entry_id": "SHORT_TYPIKON.GREAT_MATINS.02",
+      "entry_id": "CANONICAL_RUBRIC.GREAT_MATINS.02",
       "appendix_id": "GM-ST-02",
       "appendix_title": "'God Is the Lord' & Troparia Stack",
       "station_id": "gm_02_god_is_the_lord",
@@ -140,10 +140,10 @@
           "excerpt_sha256": "1e609797ada5659025a35685b8a188409ea4ee708e97f07995e8cb886403d337"
         }
       ],
-      "entry_sha256": "647f7069e87788fedc9676d85df5d5ba2e27202adf318a910bf3281652fd5f78"
+      "entry_sha256": "64cb6aafb15082c6763060aae91d050d3a0d66b1db7164b3cfbe60a9a0a447fb"
     },
     {
-      "entry_id": "SHORT_TYPIKON.GREAT_MATINS.03",
+      "entry_id": "CANONICAL_RUBRIC.GREAT_MATINS.03",
       "appendix_id": "GM-ST-03",
       "appendix_title": "Kathismata, Kathisma 17 vs. Polyeleos, & Evlogitaria",
       "station_id": "gm_03_kathismata_polyeleos",
@@ -192,10 +192,10 @@
           "excerpt_sha256": "d01cc5cce35ac5f4841b3c7e0c31f380d1e7b2e44001437c55a29ad4785e6005"
         }
       ],
-      "entry_sha256": "3c6c7bbd2d791ddcc03394c1da8b7c1ec1c22aaa8681e8f2e8ff815c320c62d0"
+      "entry_sha256": "8d3505254efe922859dd78bd13c71ea8b5f05cf3386f3f14ee7ceb761a47c78a"
     },
     {
-      "entry_id": "SHORT_TYPIKON.GREAT_MATINS.04",
+      "entry_id": "CANONICAL_RUBRIC.GREAT_MATINS.04",
       "appendix_id": "GM-ST-04",
       "appendix_title": "Hypakoe, Polyeleos Sessional Stack, & Gradual",
       "station_id": "gm_04_graduals",
@@ -250,10 +250,10 @@
           "excerpt_sha256": "73b109d18383e88a13cfc469c2e082157b81b4e87a0242a86bb4dd7199aa857e"
         }
       ],
-      "entry_sha256": "49d76c8128e1f99e1d2f2a71486d6459d83246f2dcc4cded9cd54ed529eade88"
+      "entry_sha256": "ed061751b6b8d611886ded3cb9fe27dcd351e7b2e13e7e276beba98a69d9ab72"
     },
     {
-      "entry_id": "SHORT_TYPIKON.GREAT_MATINS.05",
+      "entry_id": "CANONICAL_RUBRIC.GREAT_MATINS.05",
       "appendix_id": "GM-ST-05",
       "appendix_title": "Matins Prokeimenon, Gospel, Psalm 50, & Anointing",
       "station_id": "gm_05_gospel_rite",
@@ -301,10 +301,10 @@
           "excerpt_sha256": "ab4242c026b9216ec7e03ba7c53d6940986fc361694458f26303a563618eb549"
         }
       ],
-      "entry_sha256": "f4f4c65ad74b633cc343628e61526b1429f785cf13f89d7f21055b5a482ff6bd"
+      "entry_sha256": "29672d24d20065df23214d252f291ff192db5e676ef167d02b2b3c283f27ab91"
     },
     {
-      "entry_id": "SHORT_TYPIKON.GREAT_MATINS.06",
+      "entry_id": "CANONICAL_RUBRIC.GREAT_MATINS.06",
       "appendix_id": "GM-ST-06",
       "appendix_title": "Canons, Katavasia, Ode 9, & Exapostilarion",
       "station_id": "gm_06_canons",
@@ -352,10 +352,10 @@
           "excerpt_sha256": "2dffc9f636e25e1b287a50820105af8f9f09bde931be0615e7a7370ad09afd2f"
         }
       ],
-      "entry_sha256": "c55958a4aebfa56a74b7631921303dbde2862c8de9c263b2fc5763ed5acf9ecb"
+      "entry_sha256": "de32991addfa0238b02569f20cc569c2c858e03886ca1ba0222a1872d07bfde1"
     },
     {
-      "entry_id": "SHORT_TYPIKON.GREAT_MATINS.07",
+      "entry_id": "CANONICAL_RUBRIC.GREAT_MATINS.07",
       "appendix_id": "GM-ST-07",
       "appendix_title": "The Praises (Lauds — Psalms 148–150)",
       "station_id": "gm_07_praises",
@@ -410,10 +410,10 @@
           "excerpt_sha256": "21ad55534311dce01bb72cd0782e6b8f254f934ab6d4638f84ee7c28e6a664c7"
         }
       ],
-      "entry_sha256": "0fc1d75b160a5bbd2c1b228f7496fe211f9fbeca4c8f9dfdb2350c90fab9e21d"
+      "entry_sha256": "7afc34ffe183a762fcedc48a545c3f609101c28e0c9d07ff33c1748551581937"
     },
     {
-      "entry_id": "SHORT_TYPIKON.GREAT_MATINS.08",
+      "entry_id": "CANONICAL_RUBRIC.GREAT_MATINS.08",
       "appendix_id": "GM-ST-08",
       "appendix_title": "Great Doxology, Dismissal Troparion, & Conclusion",
       "station_id": "gm_08_doxology_dismissal",
@@ -463,7 +463,7 @@
           "excerpt_sha256": "63db2b210459857297defb114e60036674ccaebd161deeb90065ebaaf5126eb5"
         }
       ],
-      "entry_sha256": "2fe4d73a37e2a8c1191237bc57e20787a9fa9e67f626812d2735421bdc15b403"
+      "entry_sha256": "25614acb90c019eb68bb939922e8d2cd080e98a17f65838c23df9b02851f4b67"
     }
   ],
   "paradigm_matrix": [
@@ -639,5 +639,5 @@
       "reason": "Weekday Afterfeast with Simple Saint uses Daily Matins (Dolnytsky Part II §2.14)"
     }
   ],
-  "export_sha256": "821b68cf0ae971f65bdd86dfba170d0b53655315aba4253039c7dce6214b3abf"
+  "export_sha256": "3048130f2b90c18aa37c19944ac2953acf701399524be46afa825a41ef7834ac"
 }

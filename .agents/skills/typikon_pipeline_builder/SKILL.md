@@ -4,7 +4,7 @@ description: Orchestrates 2010 Lviv Typikon compilation, forensic day-bundle tra
 ---
 ## Trigger Conditions
 Triggers when generating 2010 Lviv Typikon almanacs, weekly/monthly/range logic traces, forensic day bundles, parish schedules, grounding indices, or executing Stage-4 Hub `Data/Inbox/` and Monument/Shard-06 ingestion pipelines.
-- **Strict Authority Separation**: For 2014 Stamford Divine Office ("4. Short Typicon") requests, use `stamford_short_typikon` (`compile_stamford_office.py`) instead.
+- **Strict Authority Separation**: The 2014 Stamford Divine Office ("4. Short Typicon") quick-print utility has been ejected into the walled-off standalone workspace `../Short Typikon/` (zero Hub coupling).
 
 ## Progressive-Disclosure References
 - [resolution_and_trace_pipeline.md](references/resolution_and_trace_pipeline.md) — Almanac, forensic day-bundle, trace, parish schedule, service-book, and index/encyclopedia workflows.

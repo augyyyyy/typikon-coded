@@ -44,7 +44,7 @@
   ],
   "entries": [
     {
-      "entry_id": "SHORT_TYPIKON.GREAT_VESPERS.01",
+      "entry_id": "CANONICAL_RUBRIC.GREAT_VESPERS.01",
       "appendix_id": "GV-ST-01",
       "appendix_title": "Opening Rite, Vesting, & Psalm 103",
       "station_id": "gv_01_opening",
@@ -93,10 +93,10 @@
           "excerpt_sha256": "032b63197b14edbff0b53eb453ddb3dcc55fe81b0b26e62b2f86c5c342cee3a4"
         }
       ],
-      "entry_sha256": "f2b807801c36d0374215a485c30daff07411fcc0eb73a9a9a41bd23405963d44"
+      "entry_sha256": "b0c0c81b21933a3732817b621c0e969d3471ae36ec9f66c52dafe2ba60750fe2"
     },
     {
-      "entry_id": "SHORT_TYPIKON.GREAT_VESPERS.02",
+      "entry_id": "CANONICAL_RUBRIC.GREAT_VESPERS.02",
       "appendix_id": "GV-ST-02",
       "appendix_title": "The Kathisma ('Blessed Is the Man')",
       "station_id": "gv_04_kathisma",
@@ -151,10 +151,10 @@
           "excerpt_sha256": "f335624877b2cae13e50de48ebd2b164c653b7daf30c20871997cf848bf86853"
         }
       ],
-      "entry_sha256": "ffc5180294dd183eeb4221f0af594f3dd83359a086128cc1f4343fc0bcc40bdc"
+      "entry_sha256": "82ed99043c4954eb5c072bf5dfb8bc3b677dc24e99f3f8f15292b5e4b6e554ca"
     },
     {
-      "entry_id": "SHORT_TYPIKON.GREAT_VESPERS.03",
+      "entry_id": "CANONICAL_RUBRIC.GREAT_VESPERS.03",
       "appendix_id": "GV-ST-03",
       "appendix_title": "Lord, I Have Cried — Stichera Counts & Paradigm Distribution",
       "station_id": "gv_06_lucernarium",
@@ -209,10 +209,10 @@
           "excerpt_sha256": "f5ae68ca573ae519f630e912843e629ba3d8c21f4309e70f3ad0e1ed134e1f5d"
         }
       ],
-      "entry_sha256": "9e446644deeba0a03dc00007e8d91a1c6512b76bcf337af427b4e633017bd86b"
+      "entry_sha256": "d2f548d573896bab3b4a192e9647bc03e20bfff1e370e15a75a767a276c58a2c"
     },
     {
-      "entry_id": "SHORT_TYPIKON.GREAT_VESPERS.04",
+      "entry_id": "CANONICAL_RUBRIC.GREAT_VESPERS.04",
       "appendix_id": "GV-ST-04",
       "appendix_title": "Evening Entrance, O Joyful Light, Prokeimenon, & Paremias",
       "station_id": "gv_07_little_entrance",
@@ -262,10 +262,10 @@
           "excerpt_sha256": "2796ede831d74c41a3b68b67823fcf24a63a6dca71453ce862ecdbee30f511fb"
         }
       ],
-      "entry_sha256": "ab5b735ba48cc4a8465518f921071ea955bc14d7b215f84e87e53103810cef33"
+      "entry_sha256": "85f3d1332607dfdf82bc04724f3f25cefd3d06195873f1069bae0e7f4cd3e393"
     },
     {
-      "entry_id": "SHORT_TYPIKON.GREAT_VESPERS.05",
+      "entry_id": "CANONICAL_RUBRIC.GREAT_VESPERS.05",
       "appendix_id": "GV-ST-05",
       "appendix_title": "The Litiya (All-Night Vigil Only)",
       "station_id": "gv_14_litiya",
@@ -308,10 +308,10 @@
         "HOROLOGION_CITATION_STATUS: PENDING_ROME_1950_CASOSLOV_VERIFICATION (Neither Dolnytsky Part I §1.2.1.6 nor Ordo §57 prescribes numeric 'Lord, have mercy' counts).",
         "LAYER_3_SEPARATION: Parish abridged Litiya repetition counts (e.g., 2 petitions with 12x responses) belong strictly to Layer 3 (PARISH_PRACTICE.*) and must never be stamped under Dolnytsky Part I §1.2."
       ],
-      "entry_sha256": "9af9bdd8e47f2f22ce2fa1a7eee368d1a0aff3056ea680110614ea86c018afbb"
+      "entry_sha256": "fd21b5d0cf30e7975ae8e35fa014a51f1e20f8c980530bd29cd612ef6aaa2358"
     },
     {
-      "entry_id": "SHORT_TYPIKON.GREAT_VESPERS.06",
+      "entry_id": "CANONICAL_RUBRIC.GREAT_VESPERS.06",
       "appendix_id": "GV-ST-06",
       "appendix_title": "Aposticha Distribution",
       "station_id": "gv_15_aposticha",
@@ -365,10 +365,10 @@
           "excerpt_sha256": "db4ae50da7f7fd890b634718622bd1f45d27f4c15bd2f05a2df9df28023c3bc8"
         }
       ],
-      "entry_sha256": "7ecb27b29e5ecc921cc4f32fb46fd21bd01e05655f3d6f4f41719304bc6025c7"
+      "entry_sha256": "da1e4c6ac451a4f51cbe0fbaefa84661e43a9d384e8ed14501dcebe1a641399c"
     },
     {
-      "entry_id": "SHORT_TYPIKON.GREAT_VESPERS.07",
+      "entry_id": "CANONICAL_RUBRIC.GREAT_VESPERS.07",
       "appendix_id": "GV-ST-07",
       "appendix_title": "Dismissal Troparia (Standalone Great Vespers vs. Vigil)",
       "station_id": "gv_17_dismissal_troparia",
@@ -423,10 +423,10 @@
           "excerpt_sha256": "595f8ae3765244630855f63d321349560069074abe8c2b2d11e646478d090aa9"
         }
       ],
-      "entry_sha256": "5a57ecdb6ccd54e72d4ad33309caf5b3a81be38164c1bcba9131173a4b115680"
+      "entry_sha256": "942f5b28ed349fc9db3087214823bcc5ffc36d049483e1020ff2bd7e98fb7aba"
     },
     {
-      "entry_id": "SHORT_TYPIKON.GREAT_VESPERS.08",
+      "entry_id": "CANONICAL_RUBRIC.GREAT_VESPERS.08",
       "appendix_id": "GV-ST-08",
       "appendix_title": "Blessing of Loaves (Artoklasia) & Conclusion / Dismissal",
       "station_id": "gv_17_dismissal_troparia",
@@ -474,7 +474,7 @@
           "excerpt_sha256": "6bfd20410862203def662380d03fc189fef547cd8c23ee9944621ed5ccd4df77"
         }
       ],
-      "entry_sha256": "cf819fe7bfe3d0123d92cd7749017cf78ed501362f1d8ca43535829a87073b2a"
+      "entry_sha256": "1f8dd4670c3a8945d63268b92c59f5e95a50688af270651e0b6b0cab521e89fa"
     }
   ],
   "paradigm_matrix": [
@@ -756,5 +756,5 @@
       "reason": "Weekday Apodosis of a Feast is strictly Daily Vespers with 6 stichera and no Entrance (Binder II, Dolnytsky Part II §2.20 L874-L881)"
     }
   ],
-  "export_sha256": "00caf664c59e22be13023e4ed063f59fd9381c7d105aa792faa2ef903e1524e7"
+  "export_sha256": "72d64df4700d2cbf1b9f922694ff5a8e66c7749346211c2e11db0d7ca42fddfa"
 }

@@ -1,6 +1,6 @@
 """
 Wave 4 Tests: 5-Surface Equivalence (Angle 3), Server Cache-Key Isolation,
-Stamford Sidecar Differential Check (Angle 6), and <10s Parish Schedule Exporter.
+and <10s Parish Schedule Exporter.
 """
 
 from __future__ import annotations
@@ -10,7 +10,6 @@ from pathlib import Path
 import time
 
 from Data.prototypes.cantor_dashboard.server import CantorDashboardHandler
-from scripts.compile_stamford_office import main as stamford_main
 from scripts.generate_parish_schedule_md import generate_schedule_markdown
 from tests.oracle.adapter_engine import build_engine_for_profile
 from tests.oracle.models import CalendarRegime, OraclePracticeProfile
@@ -60,22 +59,3 @@ def test_server_engine_cache_key_isolates_temple_profiles():
     assert "temple_feast_date" in src.split("engine_key = (")[1].split(")")[0]
     assert "temple_patron" in src.split("engine_key = (")[1].split(")")[0]
     assert "parish_profile" in src.split("engine_key = (")[1].split(")")[0]
-
-
-def test_angle6_stamford_short_typicon_sidecar_differential(tmp_path: Path):
-    """
-    Angle 6: Verify Stamford 2014 Short Typicon sidecar compiler executes cleanly
-    and preserves canonical Sunday/Weekday service structure.
-    """
-    out_dir = tmp_path / "stamford_out"
-    rc = stamford_main([
-        "--date", "2026-12-20",
-        "--paschalion", "gregorian",
-        "--mode", "propers",
-        "--output-dir", str(out_dir),
-    ])
-    assert rc == 0
-    md_files = list(out_dir.glob("*.md"))
-    assert md_files, "compile_stamford_office.py produced no .md output"
-    content = md_files[0].read_text(encoding="utf-8")
-    assert "Tone 5" in content or "Vespers" in content or "Matins" in content
