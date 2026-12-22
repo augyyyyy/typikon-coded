@@ -93,14 +93,14 @@ class MatinsFormatterMixin:
         if pascha_off in (-36, -29, -22):
             return (
                 "At the Canon: Full order of the canon (according to the Typikon): "
-                "In Odes 1, 3, 4, and 5: Menaion - 6 (including the Heirmos), Temple - 4, Octoechos - 4 "
+                "In Odes 1, 3, 4, and 5: Menaion - 6 (including the Irmos), Temple - 4, Octoechos - 4 "
                 "(or Temple - 6, Menaion - 4, Octoechos - 4 in a Temple of the Lord or the Theotokos); "
-                "in Odes 6, 7, 8, and 9: Menaion - 6 (including the Heirmos), Triodion Tetraodion - 8."
+                "in Odes 6, 7, 8, and 9: Menaion - 6 (including the Irmos), Triodion Tetraodion - 8."
             )
         if pascha_off == -17:
             return (
                 "At the Canon: Full order of the canon (according to the Typikon): "
-                "In Odes 4, 8, and 9: Three-Ode Canon of the Triodion - 10 (including the Heirmos), "
+                "In Odes 4, 8, and 9: Three-Ode Canon of the Triodion - 10 (including the Irmos), "
                 "followed by the Great Canon of St. Andrew of Crete in full (all other odes from the Great Canon in full)."
             )
         parts = []
@@ -113,7 +113,7 @@ class MatinsFormatterMixin:
             else:
                 src = self.humanize_key(item.get('source', 'Unknown'))
             cnt = item.get('count', item.get('qty', '?'))
-            extra = " (including the Heirmos)" if item.get('irmos') else ""
+            extra = " (including the Irmos)" if item.get('irmos') else ""
             parts.append(f"{src} - {cnt}{extra}")
         return f"At the Canon: Full order of the canon (according to the Typikon): {', '.join(parts)}."
 
@@ -514,17 +514,17 @@ class MatinsFormatterMixin:
             return "**At Ode IX:** We sing the Paschal magnification: 'The Angel cried out...'."
         elif typ == "festal_magnificat":
             fname = self._get_feast_display_name(context, form="short")
-            return f"**At Ode IX:** We do not sing 'More honorable than the Cherubim' nor the Magnification ('My soul magnifies the Lord'), but we sing the Festal Refrains and the Heirmos of Ode IX of {fname}."
+            return f"**At Ode IX:** We do not sing 'More honorable than the Cherubim' nor the Magnification ('My soul magnifies the Lord'), but we sing the Festal Refrains and the Irmos of Ode IX of {fname}."
         elif typ == "suppressed_magnificat":
-            return "**At Ode IX:** We do not sing the Magnification, but immediately the Heirmos of Ode IX of the Canon."
+            return "**At Ode IX:** We do not sing the Magnification, but immediately the Irmos of Ode IX of the Canon."
         elif typ in ("sunday_magnificat", "festal_with_more_honorable"):
             if context.get("is_afterfeast") or context.get("period") == "afterfeast" or typ == "festal_with_more_honorable":
                 fname = self._get_feast_display_name(context, form="short")
-                return f"**At Ode IX:** We sing the Magnification ('My soul magnifies the Lord...') and the refrains ('More honorable than the Cherubim...'), followed by the Heirmos of Ode IX of {fname}."
+                return f"**At Ode IX:** We sing the Magnification ('My soul magnifies the Lord...') and the refrains ('More honorable than the Cherubim...'), followed by the Irmos of Ode IX of {fname}."
             return "**At Ode IX:** We sing the Magnification ('My soul magnifies the Lord...') and the refrains ('More honorable than the Cherubim...')."
         if context.get("is_afterfeast") or context.get("period") == "afterfeast":
             fname = self._get_feast_display_name(context, form="short")
-            return f"**At Ode IX:** We sing the Magnification ('My soul magnifies the Lord...') and the refrains ('More honorable than the Cherubim...'), followed by the Heirmos of Ode IX of {fname}."
+            return f"**At Ode IX:** We sing the Magnification ('My soul magnifies the Lord...') and the refrains ('More honorable than the Cherubim...'), followed by the Irmos of Ode IX of {fname}."
         return "**At Ode IX:** We sing the Magnification ('My soul magnifies the Lord...') and the refrains ('More honorable than the Cherubim...')."
 
 
@@ -812,10 +812,10 @@ class MatinsFormatterMixin:
         if context.get("pascha_offset") == -17 and context.get("feast_level") not in ("lord", "theotokos"):
             return (
                 f"Lenten Triodion Canon: {action}.\n"
-                "**Canons:** In Odes 4, 8, and 9: Three-Ode Canon of the Triodion - 10 (First Canon - 6 including the Heirmos, Second Canon - 4), "
+                "**Canons:** In Odes 4, 8, and 9: Three-Ode Canon of the Triodion - 10 (First Canon - 6 including the Irmos, Second Canon - 4), "
                 "followed by the Great Canon of St. Andrew of Crete in full; "
                 "in Odes 1, 2, 3, 5, 6, and 7: the Great Canon of St. Andrew of Crete in full (Dolnytsky §4.1.17:7883).\n"
-                "**Katavasia:** of the Triodion in Odes 4, 8, and 9, and the Heirmos of the Great Canon in all other Odes."
+                "**Katavasia:** of the Triodion in Odes 4, 8, and 9, and the Irmos of the Great Canon in all other Odes."
             )
         return f"Lenten Triodion Canon: {action}."
 
@@ -1035,10 +1035,10 @@ class MatinsFormatterMixin:
             "**Dismissal Troparia at Alleluia:** Troparion *\"Behold, the Bridegroom comes at midnight, and blessed is the servant whom He shall find watchful...\"* (thrice, slowly in Tone VIII).",
             "**Kathismata:** Kathismata 4, 5, and 6 (Monday); 9, 10, and 11 (Tuesday); 14, 15, and 16 (Wednesday) are read. After each Kathisma, Sessional Hymns from the Holy Week Triodion.",
             f"**Holy Gospel:** {gospel_str}; then Psalm 50 and immediately the Canon.",
-            f"**At the Canon:** Triode / Diode of {day_str} from the Holy Week Triodion. Heirmoi twice, Troparia on 12. Katavasia: Heirmos of the canon. (Menaion is suppressed).",
+            f"**At the Canon:** Triode / Diode of {day_str} from the Holy Week Triodion. Irmoi twice, Troparia on 12. Katavasia: Irmos of the canon. (Menaion is suppressed).",
             "**After Ode III:** Sessional Hymn from the Triodion.",
             "**After Ode VI:** Kontakion and Ikos from the Triodion.",
-            "**At Ode IX:** The Magnification is suppressed; instead we sing immediately the Heirmos of Ode IX. (Priest censes as at Great Matins).",
+            "**At Ode IX:** The Magnification is suppressed; instead we sing immediately the Irmos of Ode IX. (Priest censes as at Great Matins).",
             "**Exaposteilarion (The Bridal Chamber):** *\"Thy bridal chamber I see adorned, O my Savior, and I have no wedding garment that I may enter there. O Giver of Light, enlighten the vesture of my soul and save me.\"* (thrice in Tone III).",
             "**At the Praises:** We sing 4 Stichera from the Holy Week Triodion; Small Doxology (read).",
             "**At the Aposticha:** We sing the Aposticha from the Holy Week Triodion with specific verses.",
@@ -1051,10 +1051,10 @@ class MatinsFormatterMixin:
             "*At Alleluia:* We sing Alleluia in Tone VIII, with the special melody of the Troparion.",
             "**Dismissal Troparia at Alleluia:** Troparion *\"When the glorious disciples were enlightened at the washing of the feet...\"* (twice); Glory, Both now: once more the same.",
             "There are no Kathismata or Sessional Hymns, but immediately the Holy Gospel: **Luke §108 [22:39–23:1]**; then Psalm 50 and immediately the Canon.",
-            "**At the Canon:** Canon of St. Cosmas on 6: Heirmoi twice, Troparia on 6 with the refrain *\"Glory to Thee, our God, glory to Thee\"*. Katavasia after each ode: Heirmos of the same canon once, both choirs together.",
+            "**At the Canon:** Canon of St. Cosmas on 6: Irmoi twice, Troparia on 6 with the refrain *\"Glory to Thee, our God, glory to Thee\"*. Katavasia after each ode: Irmos of the same canon once, both choirs together.",
             "**After Ode III:** Sessional hymn from the Triodion.",
             "**After Ode VI:** Kontakion and Ikos of Great and Holy Thursday.",
-            "**At Ode IX:** The Magnification is suppressed; instead we sing immediately the Heirmos of Ode IX (*\"Come, O faithful, let us enjoy the Master's hospitality and the table of immortality in the upper room...\"*).",
+            "**At Ode IX:** The Magnification is suppressed; instead we sing immediately the Irmos of Ode IX (*\"Come, O faithful, let us enjoy the Master's hospitality and the table of immortality in the upper room...\"*).",
             "**Exaposteilarion:** *\"Thy bridal chamber I see adorned, O my Savior, and I have no wedding garment that I may enter there. O Giver of Light, enlighten the vesture of my soul and save me.\"* (twice); Glory, Both now: once more the same.",
             "**At the Praises:** We sing 4 Stichera from the Triodion; Glory, Both now: Doxastikon from the Triodion; Small Doxology (read).",
             "**At the Aposticha:** We sing the Aposticha from the Triodion with specific verses.",

@@ -2415,7 +2415,7 @@ class DigestGeneratorBase:
                                 src = d.get("source", "")
                                 typ = d.get("type", "")
                                 qty = d.get("qty", d.get("count", 4))
-                                irmos = "with the Heirmos " if (d.get("irmos") or (d_idx == 0 and canon_stack.get("irmos_rule") == "first_canon_starts")) else ""
+                                irmos = "with the Irmos " if (d.get("irmos") or (d_idx == 0 and canon_stack.get("irmos_rule") == "first_canon_starts")) else ""
                                 if src == "menaion" and typ in ("feast", "forefeast", "afterfeast"):
                                     fname = self._get_feast_display_name(enriched, form="short")
                                     canon_parts.append(f"Canon of {fname} {irmos}on {qty}".strip())
@@ -2448,11 +2448,11 @@ class DigestGeneratorBase:
                         if canon_parts:
                             canon_details = "; ".join(canon_parts) + "."
                         elif is_simple_6:
-                            canon_details = f"First Canon of the Octoechos with the Heirmos on 4; second Canon of the Octoechos on 4; Canon of {s_name_disp_1} on 6."
+                            canon_details = f"First Canon of the Octoechos with the Irmos on 4; second Canon of the Octoechos on 4; Canon of {s_name_disp_1} on 6."
                         elif s_name_disp_2:
-                            canon_details = f"Canon of the Octoechos with the Heirmos on 6; Canon of {s_name_disp_1} on 4; Canon of {s_name_disp_2} on 4."
+                            canon_details = f"Canon of the Octoechos with the Irmos on 6; Canon of {s_name_disp_1} on 4; Canon of {s_name_disp_2} on 4."
                         else:
-                            canon_details = f"First Canon of the Octoechos with the Heirmos on 6; second Canon of the Octoechos on 4; Canon of {s_name_disp_1} on 4."
+                            canon_details = f"First Canon of the Octoechos with the Irmos on 6; second Canon of the Octoechos on 4; Canon of {s_name_disp_1} on 4."
                         
                         kat_res = None
                         try:
@@ -2475,11 +2475,11 @@ class DigestGeneratorBase:
                             k_tone = kat_res.get("tone")
                             k_tone_str = f" in Tone {self._roman_tone(k_tone)}" if k_tone else ""
                             k_freq = "after each Ode" if kat_res.get("frequency") == "after_each_ode" else "after Odes 3, 6, 8, and 9"
-                            kat_str = f"Katavasia: Heirmos (*\"{k_text}\"*{k_tone_str}) {k_freq}."
+                            kat_str = f"Katavasia: Irmos (*\"{k_text}\"*{k_tone_str}) {k_freq}."
                         elif enriched.get("day_of_week") == 6 or (canon_stack and canon_stack.get("katavasia_rule") == "octoechos_irmos"):
-                            kat_str = "Katavasia: Heirmos of the Octoechos canon after Odes 3, 6, 8, and 9."
+                            kat_str = "Katavasia: Irmos of the Octoechos canon after Odes 3, 6, 8, and 9."
                         else:
-                            kat_str = f"Katavasia: Heirmos of the last canon (of {s_name_disp_kat}) after Odes 3, 6, 8, and 9."
+                            kat_str = f"Katavasia: Irmos of the last canon (of {s_name_disp_kat}) after Odes 3, 6, 8, and 9."
                         digest.append(f"**Canon:** Order of the Canon: {canon_details} {kat_str}  ")
                         digest.append("")
                         ode3_theo = "Stavrotheotokion from the Menaion" if (enriched.get("day_of_week") in (3, 5) and not is_after_or_fore) else "Theotokion from the Menaion"
@@ -2496,9 +2496,9 @@ class DigestGeneratorBase:
                         try:
                             res = self.engine.resolve_magnificat(enriched)
                             if res and res.get("type") == "festal_magnificat":
-                                digest.append("**At Ode IX:** We do not sing 'More honorable than the Cherubim' nor the Magnification ('My soul magnifies the Lord'), but we sing the Festal Refrains and the Heirmos of Ode IX of the Feast.  ")
+                                digest.append("**At Ode IX:** We do not sing 'More honorable than the Cherubim' nor the Magnification ('My soul magnifies the Lord'), but we sing the Festal Refrains and the Irmos of Ode IX of the Feast.  ")
                             elif res and res.get("type") == "suppressed_magnificat":
-                                digest.append("**After Ode VIII:** We sing 'We praise, we bless, we worship the Lord...'; at Ode IX we do not sing 'More honorable' but immediately the Heirmos of the Feast.  ")
+                                digest.append("**After Ode VIII:** We sing 'We praise, we bless, we worship the Lord...'; at Ode IX we do not sing 'More honorable' but immediately the Irmos of the Feast.  ")
                             else:
                                 digest.append("**At Ode IX:** We sing the Magnification ('My soul magnifies the Lord...') and the refrains ('More honorable than the Cherubim...').  ")
                         except Exception as exc:
@@ -3541,7 +3541,7 @@ class DigestGeneratorBase:
                                 src = d.get("source", "")
                                 typ = d.get("type", "")
                                 qty = d.get("qty", d.get("count", 4))
-                                irmos = "with the Heirmos " if (d.get("irmos") or (d_idx == 0 and canon_stack.get("irmos_rule") == "first_canon_starts")) else ""
+                                irmos = "with the Irmos " if (d.get("irmos") or (d_idx == 0 and canon_stack.get("irmos_rule") == "first_canon_starts")) else ""
                                 if src == "menaion" and typ in ("feast", "forefeast", "afterfeast"):
                                     fname = self._get_feast_display_name(enriched, form="short")
                                     canon_parts.append(f"Canon of {fname} {irmos}on {qty}".strip())
@@ -3574,11 +3574,11 @@ class DigestGeneratorBase:
                         if canon_parts:
                             canon_details = "; ".join(canon_parts) + "."
                         elif is_simple_6:
-                            canon_details = f"First Canon of the Octoechos with the Heirmos on 4; second Canon of the Octoechos on 4; Canon of {s_name_disp_1} on 6."
+                            canon_details = f"First Canon of the Octoechos with the Irmos on 4; second Canon of the Octoechos on 4; Canon of {s_name_disp_1} on 6."
                         elif s_name_disp_2:
-                            canon_details = f"Canon of the Octoechos with the Heirmos on 6; Canon of {s_name_disp_1} on 4; Canon of {s_name_disp_2} on 4."
+                            canon_details = f"Canon of the Octoechos with the Irmos on 6; Canon of {s_name_disp_1} on 4; Canon of {s_name_disp_2} on 4."
                         else:
-                            canon_details = f"First Canon of the Octoechos with the Heirmos on 6; second Canon of the Octoechos on 4; Canon of {s_name_disp_1} on 4."
+                            canon_details = f"First Canon of the Octoechos with the Irmos on 6; second Canon of the Octoechos on 4; Canon of {s_name_disp_1} on 4."
                         
                         kat_res = None
                         try:
@@ -3601,11 +3601,11 @@ class DigestGeneratorBase:
                             k_tone = kat_res.get("tone")
                             k_tone_str = f" in Tone {self._roman_tone(k_tone)}" if k_tone else ""
                             k_freq = "after each Ode" if kat_res.get("frequency") == "after_each_ode" else "after Odes 3, 6, 8, and 9"
-                            kat_str = f"Katavasia: Heirmos (*\"{k_text}\"*{k_tone_str}) {k_freq}."
+                            kat_str = f"Katavasia: Irmos (*\"{k_text}\"*{k_tone_str}) {k_freq}."
                         elif enriched.get("day_of_week") == 6 or (canon_stack and canon_stack.get("katavasia_rule") == "octoechos_irmos"):
-                            kat_str = "Katavasia: Heirmos of the Octoechos canon after Odes 3, 6, 8, and 9."
+                            kat_str = "Katavasia: Irmos of the Octoechos canon after Odes 3, 6, 8, and 9."
                         else:
-                            kat_str = f"Katavasia: Heirmos of the last canon (of {s_name_disp_kat}) after Odes 3, 6, 8, and 9."
+                            kat_str = f"Katavasia: Irmos of the last canon (of {s_name_disp_kat}) after Odes 3, 6, 8, and 9."
                         digest.append(f"**Canon:** Order of the Canon: {canon_details} {kat_str}")
                         digest.append("")
                         ode3_theo = "Stavrotheotokion from the Menaion" if (enriched.get("day_of_week") in (3, 5) and not is_after_or_fore) else "Theotokion from the Menaion"
@@ -3651,7 +3651,7 @@ class DigestGeneratorBase:
                         def _fmt_ode_kat(ode_n):
                             r = ode_romans[ode_n]
                             if kat_id == "irmos_last_canon":
-                                return f"  * *End of Ode {r}:* Katavasia (Ode {r}): Heirmos of the last canon"
+                                return f"  * *End of Ode {r}:* Katavasia (Ode {r}): Irmos of the last canon"
                             ode_entry = kat_odes.get(str(ode_n)) or kat_odes.get(ode_n) or {}
                             ode_inc = ode_entry.get("incipit")
                             if ode_inc:
@@ -4122,14 +4122,14 @@ class DigestGeneratorBase:
         lines = []
         
         if offset in (-70, -63, -56, -49, -42, -35, -28):
-            lines.append("At each ode, the heirmos of the resurrection from the Octoechos.")
+            lines.append("At each ode, the irmos of the resurrection from the Octoechos.")
         elif offset == -8:
             pass
         else:
             if context.get("day_of_week") == 0:
-                lines.append("At each ode, the heirmos of the resurrection from the Octoechos.")
+                lines.append("At each ode, the irmos of the resurrection from the Octoechos.")
             else:
-                lines.append("At each ode, the heirmos from the Octoechos.")
+                lines.append("At each ode, the irmos from the Octoechos.")
 
         if offset == -70:
             lines.append("1 troparion of the resurrection.  ℟. Glory to Your holy resurrection, O Lord!")
@@ -4171,7 +4171,7 @@ class DigestGeneratorBase:
                     lines.append(f"1 troparion of the Saint.  ℟. Holy {name}, pray to God for us!")
                 lines.append("Glory... both now... Theotokion.")
             else:
-                lines.append("At each ode: Heirmos, troparia with refrains, Glory... both now.")
+                lines.append("At each ode: Irmos, troparia with refrains, Glory... both now.")
 
         if katavasia_str:
             kat_line = katavasia_str

@@ -95,7 +95,7 @@ def test_mutant_killer_100_percent_detection(monkeypatch):
     _assert_day_part1_to_3_matches_oracle(engine, date(2027, 1, 7), CalendarRegime.FULL_GREGORIAN)
 
     mutants_killed = 0
-    total_mutants = 66
+    total_mutants = 72
 
     orig_calc = engine.calculate_pascha
     orig_ctx = engine.get_liturgical_context
@@ -417,5 +417,55 @@ def test_mutant_killer_100_percent_detection(monkeypatch):
     )
     _expect_kill(lambda: _assert_5_surfaces(date(2026, 12, 26)))
     monkeypatch.setattr(engine, "resolve_service_card", orig_card)
+
+    # --- T2 Structural Oracle Mutants (67..72) ---
+    # 67. Vespers stichera drops to 0 on an ordinary Sunday
+    orig_vs = engine.resolve_vespers_stichera
+    monkeypatch.setattr(engine, "resolve_vespers_stichera", lambda c: {"total_count": 0, "distribution": []})
+    _expect_kill(lambda: _assert_12_slots(date(2026, 8, 23)))
+
+    # 68. Vespers stichera distribution sum(qty) != total_count (conservation violation)
+    monkeypatch.setattr(
+        engine,
+        "resolve_vespers_stichera",
+        lambda c: {"total_count": 10, "distribution": [{"source": "octoechos", "qty": 4}, {"source": "menaion", "qty": 4}]},
+    )
+    _expect_kill(lambda: _assert_12_slots(date(2026, 8, 23)))
+    monkeypatch.setattr(engine, "resolve_vespers_stichera", orig_vs)
+
+    # 69. Matins Canon Blueprint drops Ode 6
+    orig_bp = engine.resolve_matins_canon_blueprint
+    monkeypatch.setattr(
+        engine,
+        "resolve_matins_canon_blueprint",
+        lambda c: {"active_odes": [1, 3, 4, 5, 7, 8, 9], "odes": [{"ode": n} for n in (1, 3, 4, 5, 7, 8, 9)]},
+    )
+    _expect_kill(lambda: _assert_12_slots(date(2026, 8, 23)))
+    monkeypatch.setattr(engine, "resolve_matins_canon_blueprint", orig_bp)
+
+    # 70. resolve_canon_interludes(6) collapses onto pos == 3
+    orig_ci = engine.resolve_canon_interludes
+    monkeypatch.setattr(
+        engine,
+        "resolve_canon_interludes",
+        lambda pos, c, *a, **kw: {"pos": 3, "items": [{"type": "sessional"}]},
+    )
+    _expect_kill(lambda: _assert_12_slots(date(2026, 8, 23)))
+    monkeypatch.setattr(engine, "resolve_canon_interludes", orig_ci)
+
+    # 71. Rendered Digest leaks legacy non-UGCC 'Heirmos' literal
+    monkeypatch.setattr(
+        engine,
+        "generate_typikon_digest",
+        lambda c, r, mode="full": orig_dig(c, r, mode=mode) + "\nKatavasia: Heirmos of the Octoechos.\n",
+    )
+    _expect_kill(lambda: _assert_5_surfaces(date(2026, 8, 23)))
+    monkeypatch.setattr(engine, "generate_typikon_digest", orig_dig)
+
+    # 72. Great Doxology Sunday unexpectedly drops Praises to 0
+    orig_ps = engine.resolve_praises_stack
+    monkeypatch.setattr(engine, "resolve_praises_stack", lambda c: {"total_count": 0, "distribution": []})
+    _expect_kill(lambda: _assert_12_slots(date(2026, 8, 23)))
+    monkeypatch.setattr(engine, "resolve_praises_stack", orig_ps)
 
     assert mutants_killed == total_mutants

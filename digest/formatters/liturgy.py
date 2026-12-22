@@ -302,7 +302,7 @@ class LiturgyFormatterMixin:
                     text = f"*{text}*"
                 return f"**Instead of 'It is truly proper':**  \n> {text}."
         elif res.get("type") == "irmos_ode_9" or res.get("ref_key") == "festal_zadostoinyk" or res.get("type") == "variable":
-            return "**Instead of 'It is truly proper':**  \n> we sing the Heirmos of Ode 9 of the Canon."
+            return "**Instead of 'It is truly proper':**  \n> we sing the Irmos of Ode 9 of the Canon."
         return ""
 
 

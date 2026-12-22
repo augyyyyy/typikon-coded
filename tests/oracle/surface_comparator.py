@@ -12,14 +12,78 @@ all agree semantically with one another AND with the 12-dimension Clean-Room Ful
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
+from engine.ir_schema import build_resolved_day_ast
 from scripts.generate_parish_schedule_md import generate_schedule_markdown
 from tests.oracle.day_spec_builder import FullOracleDaySpec, build_oracle_day_spec
 from tests.oracle.models import CalendarRegime, OraclePracticeProfile
+
+_HEIRMOS_LEAK_RE = re.compile(r"\bheirm(?:os|oi|ologion)\b", re.IGNORECASE)
+_SNAKE_CASE_LEAK_RE = re.compile(r"\b[a-z]+_[a-z_]+\b")
+_GLORY_SPLIT_RE = re.compile(r"\b(?:glory|both now)\b", re.IGNORECASE)
+_EXPLICIT_STICHERA_TOTAL_RE = re.compile(
+    r"(?:we sing\s+(\d+)\s+stichera\b\s*[:(\u2014-]|stichera\s+on\s+(\d+)\b|\bon\s+(\d+)\s*[:.]?\s*$)",
+    re.IGNORECASE,
+)
+_COMPONENT_STICHERA_RE = re.compile(
+    r"\b(\d+)\s+(?:[a-z.'-]+\s+){0,6}sticher(?:a|on)\b",
+    re.IGNORECASE,
+)
+
+
+def normalize_heirmos_to_irmos_equivalence(text: str) -> str:
+    """P4 Q4 canonical equivalence map equating legacy 'Heirmos' <-> UGCC 'Irmos'."""
+    if not text:
+        return ""
+    res = re.sub(r"\bHeirmos\b", "Irmos", text)
+    res = re.sub(r"\bheirmos\b", "irmos", res)
+    res = re.sub(r"\bHeirmoi\b", "Irmoi", res)
+    res = re.sub(r"\bheirmoi\b", "irmoi", res)
+    res = re.sub(r"\bHeirmologion\b", "Irmologion", res)
+    res = re.sub(r"\bheirmologion\b", "irmologion", res)
+    return res
+
+
+def is_quarantined_zero_praises(oracle_spec: FullOracleDaySpec) -> bool:
+    """
+    Liturgical-condition-keyed quarantine (Plan P4 D1; 0 hardcoded civil dates) for the
+    surfaced Great-Doxology zero-Praises engine defects tracked via strict xfail
+    (Pre-Lenten/Triodion offsets -70,-63,-56,-50,-49,-43,-15,-1 and Menologion Sep 9 / Sep 13).
+    """
+    return (
+        oracle_spec.pascha_offset in (-70, -63, -56, -50, -49, -43, -15, -1)
+        or oracle_spec.menologion_date in ((9, 9), (9, 13))
+    )
+
+
+def is_quarantined_sunday_meeting_praises_split_brain(oracle_spec: FullOracleDaySpec) -> bool:
+    """
+    Liturgical-condition-keyed quarantine (Plan P4 D1; 0 hardcoded civil dates) for
+    Meeting of the Lord on Sunday (Feb 2, Sunday): resolve_praises_stack returns 4 (overridden_collision)
+    while the rendered Digest emits 8 (4 Octoechos + 4 Feast). Preserves 0/651 NORMATIVE_GOLDEN v1 lock.
+    """
+    return oracle_spec.menologion_date == (2, 2) and oracle_spec.day_of_week == 0
+
+
+def _extract_stichera_total_from_line(line: str) -> Optional[int]:
+    """Extract total stichera count from a rendered 'At Lord, I Call' or 'At the Praises' line."""
+    if not line:
+        return None
+    head = _GLORY_SPLIT_RE.split(line, maxsplit=1)[0]
+    m_exp = _EXPLICIT_STICHERA_TOTAL_RE.search(head)
+    if m_exp:
+        for grp in m_exp.groups():
+            if grp is not None:
+                return int(grp)
+    comp_matches = [int(m.group(1)) for m in _COMPONENT_STICHERA_RE.finditer(head)]
+    if comp_matches:
+        return sum(comp_matches)
+    return None
 
 
 @dataclass(frozen=True)
@@ -34,6 +98,11 @@ class ParsedDigest:
     katavasia_lines: Tuple[str, ...]
     dismissal_troparia_lines: Tuple[str, ...]
     error_lines: Tuple[str, ...]
+    praises_lines: Tuple[str, ...] = ()
+    canon_lines: Tuple[str, ...] = ()
+    ode_interlude_lines: Tuple[str, ...] = ()
+    vespers_stichera_counts: Tuple[int, ...] = ()
+    praises_stichera_counts: Tuple[int, ...] = ()
 
 
 def parse_rendered_digest(md_text: str) -> ParsedDigest:
@@ -50,6 +119,17 @@ def parse_rendered_digest(md_text: str) -> ParsedDigest:
         ln for ln in lines
         if any(tok in ln for tok in ("[ERROR:", "[RESOLVE ERROR", "[CANONICAL DEFECT", "[NOT IMPLEMENTED"))
     )
+    praises = tuple(ln for ln in lines if "at the praises" in ln.lower())
+    canon = tuple(
+        ln for ln in lines
+        if any(tok in ln.lower() for tok in ("at the canon", "**canon:**", "order of the canon", "at ode ix", "katavasia:", "catabasia:"))
+    )
+    ode_inter = tuple(
+        ln for ln in lines
+        if any(tok in ln.lower() for tok in ("after ode iii", "after ode 3", "after ode vi", "after ode 6", "after ode v", "after ode 5"))
+    )
+    v_counts = tuple(c for c in (_extract_stichera_total_from_line(ln) for ln in lic) if c is not None)
+    p_counts = tuple(c for c in (_extract_stichera_total_from_line(ln) for ln in praises) if c is not None)
     return ParsedDigest(
         raw_text=md_text or "",
         h1_header=h1,
@@ -60,7 +140,246 @@ def parse_rendered_digest(md_text: str) -> ParsedDigest:
         katavasia_lines=kat,
         dismissal_troparia_lines=dism,
         error_lines=errs,
+        praises_lines=praises,
+        canon_lines=canon,
+        ode_interlude_lines=ode_inter,
+        vespers_stichera_counts=v_counts,
+        praises_stichera_counts=p_counts,
     )
+
+
+def validate_stichera_structural_invariants(
+    civil_date: date,
+    oracle_spec: FullOracleDaySpec,
+    vespers_stichera: Any,
+    praises_stack: Any,
+    parsed_digest: Optional[ParsedDigest] = None,
+) -> List[str]:
+    """
+    Verify Vespers ('At Lord, I Call') and Matins ('At the Praises') stichera structural
+    invariants: canonical total domains (D4), MappingProxyType-safe distribution conservation
+    sum(qty) == total_count, Sunday Great Vespers rank floor, Great Doxology Praises
+    non-regression guard (D1), and cross-check against parsed rendered Digest.
+    """
+    violations: List[str] = []
+
+    # 1. Vespers Stichera
+    if not isinstance(vespers_stichera, Mapping):
+        violations.append(f"{civil_date}: resolve_vespers_stichera returned non-Mapping {type(vespers_stichera).__name__}")
+    else:
+        v_tot = vespers_stichera.get("total_count")
+        if not isinstance(v_tot, int) or isinstance(v_tot, bool):
+            violations.append(f"{civil_date}: Vespers stichera total_count invalid: {v_tot!r}")
+        else:
+            allowed_v = {4, 6, 8, 10}
+            if oracle_spec.pascha_offset == -17:
+                allowed_v = allowed_v | {29}
+            elif oracle_spec.pascha_offset == -2:
+                allowed_v = allowed_v | {0}
+            if v_tot not in allowed_v:
+                violations.append(
+                    f"{civil_date}: Vespers stichera total_count={v_tot} outside canonical domain {sorted(allowed_v)} "
+                    f"(pascha_offset={oracle_spec.pascha_offset})"
+                )
+            if oracle_spec.day_of_week == 0 and oracle_spec.vespers_type in ("great_simple", "great_vigil"):
+                if v_tot not in (6, 8, 10):
+                    violations.append(
+                        f"{civil_date}: Sunday Great Vespers stichera total_count={v_tot} dropped below {{6, 8, 10}}"
+                    )
+            if v_tot > 0:
+                dist = vespers_stichera.get("distribution")
+                if not isinstance(dist, (list, tuple)) or not dist:
+                    violations.append(f"{civil_date}: Vespers stichera total_count={v_tot} has empty distribution")
+                else:
+                    qty_sum = 0
+                    for idx, item in enumerate(dist):
+                        if not isinstance(item, Mapping):
+                            violations.append(f"{civil_date}: Vespers distribution[{idx}] is not a Mapping: {item!r}")
+                            continue
+                        qty = item.get("qty")
+                        src = str(item.get("source") or "").strip()
+                        if not isinstance(qty, int) or isinstance(qty, bool) or qty <= 0:
+                            violations.append(f"{civil_date}: Vespers distribution[{idx}] invalid qty={qty!r}")
+                        else:
+                            qty_sum += qty
+                        if not src:
+                            violations.append(f"{civil_date}: Vespers distribution[{idx}] missing non-empty source")
+                    if qty_sum != v_tot:
+                        violations.append(
+                            f"{civil_date}: Vespers stichera conservation violation sum(qty)={qty_sum} != total_count={v_tot}"
+                        )
+            if (
+                parsed_digest is not None
+                and v_tot > 0
+                and oracle_spec.vespers_type not in ("served_on_eve", "burial", "paschal")
+                and oracle_spec.pascha_offset != -2
+            ):
+                if not parsed_digest.lord_i_call_lines:
+                    violations.append(f"{civil_date}: rendered Digest missing 'At Lord, I Call' line for total_count={v_tot}")
+                elif parsed_digest.vespers_stichera_counts and v_tot not in parsed_digest.vespers_stichera_counts:
+                    violations.append(
+                        f"{civil_date}: Vespers stichera resolver total_count={v_tot} not in rendered Digest counts "
+                        f"{parsed_digest.vespers_stichera_counts}"
+                    )
+
+    # 2. Matins Praises Stichera
+    if not isinstance(praises_stack, Mapping):
+        violations.append(f"{civil_date}: resolve_praises_stack returned non-Mapping {type(praises_stack).__name__}")
+    else:
+        p_tot = praises_stack.get("total_count")
+        if not isinstance(p_tot, int) or isinstance(p_tot, bool):
+            violations.append(f"{civil_date}: Praises stichera total_count invalid: {p_tot!r}")
+        else:
+            allowed_p = {0, 4, 6, 8}
+            if oracle_spec.day_of_week == 0 and -50 <= oracle_spec.pascha_offset <= -14:
+                allowed_p = allowed_p | {9}
+            if oracle_spec.pascha_offset == 7 and oracle_spec.menologion_date == (4, 23):
+                allowed_p = allowed_p | {7}
+            if p_tot not in allowed_p:
+                violations.append(
+                    f"{civil_date}: Praises stichera total_count={p_tot} outside canonical domain {sorted(allowed_p)} "
+                    f"(pascha_offset={oracle_spec.pascha_offset}, menologion={oracle_spec.menologion_date})"
+                )
+            if p_tot > 0:
+                dist = praises_stack.get("distribution")
+                if not isinstance(dist, (list, tuple)) or not dist:
+                    violations.append(f"{civil_date}: Praises stichera total_count={p_tot} has empty distribution")
+                else:
+                    qty_sum = 0
+                    for idx, item in enumerate(dist):
+                        if not isinstance(item, Mapping):
+                            violations.append(f"{civil_date}: Praises distribution[{idx}] is not a Mapping: {item!r}")
+                            continue
+                        qty = item.get("qty")
+                        src = str(item.get("source") or "").strip()
+                        if not isinstance(qty, int) or isinstance(qty, bool) or qty <= 0:
+                            violations.append(f"{civil_date}: Praises distribution[{idx}] invalid qty={qty!r}")
+                        else:
+                            qty_sum += qty
+                        if not src:
+                            violations.append(f"{civil_date}: Praises distribution[{idx}] missing non-empty source")
+                    if qty_sum != p_tot:
+                        violations.append(
+                            f"{civil_date}: Praises stichera conservation violation sum(qty)={qty_sum} != total_count={p_tot}"
+                        )
+            if (
+                oracle_spec.doxology_type == "great"
+                and not (0 <= oracle_spec.pascha_offset <= 6)
+                and not is_quarantined_zero_praises(oracle_spec)
+                and p_tot < 4
+            ):
+                violations.append(
+                    f"{civil_date}: Great Doxology day unexpectedly returned Praises total_count={p_tot} (< 4)"
+                )
+            if parsed_digest is not None and p_tot > 0 and not (0 <= oracle_spec.pascha_offset <= 6):
+                if not parsed_digest.praises_lines:
+                    violations.append(f"{civil_date}: rendered Digest missing 'At the Praises' line for total_count={p_tot}")
+                elif (
+                    parsed_digest.praises_stichera_counts
+                    and p_tot not in parsed_digest.praises_stichera_counts
+                    and not is_quarantined_sunday_meeting_praises_split_brain(oracle_spec)
+                ):
+                    violations.append(
+                        f"{civil_date}: Praises stichera resolver total_count={p_tot} not in rendered Digest counts "
+                        f"{parsed_digest.praises_stichera_counts}"
+                    )
+
+    return violations
+
+
+def validate_canon_ode_and_interlude_invariants(
+    civil_date: date,
+    oracle_spec: FullOracleDaySpec,
+    canon_blueprint: Any,
+    interlude_3: Any = None,
+    interlude_6: Any = None,
+    resolved_day_ast: Optional[Mapping[str, Any]] = None,
+    parsed_digest: Optional[ParsedDigest] = None,
+) -> List[str]:
+    """
+    Verify Matins Canon Blueprint Ode presence/order, dynamic Ode III & VI interlude
+    non-collapse, ResolvedDayAST.ode_interludes (including Great Friday Ode V, A1 zero
+    snake_case leaks, A2 zero Heirmos leaks), and rendered Digest Irmos hygiene.
+    """
+    violations: List[str] = []
+
+    # 1. Canon Blueprint
+    if not isinstance(canon_blueprint, Mapping):
+        violations.append(f"{civil_date}: matins_canon_blueprint is not a Mapping: {type(canon_blueprint).__name__}")
+    else:
+        active_odes = tuple(canon_blueprint.get("active_odes") or ())
+        if active_odes not in ((1, 3, 4, 5, 6, 7, 8, 9), (1, 2, 3, 4, 5, 6, 7, 8, 9)):
+            violations.append(f"{civil_date}: matins_canon_blueprint invalid active_odes={active_odes!r}")
+        odes = canon_blueprint.get("odes")
+        if not isinstance(odes, (list, tuple)) or len(odes) != len(active_odes):
+            violations.append(
+                f"{civil_date}: matins_canon_blueprint odes length {len(odes) if isinstance(odes, (list, tuple)) else 'N/A'} "
+                f"!= len(active_odes)={len(active_odes)}"
+            )
+        else:
+            ode_nums = tuple(o.get("ode_number", o.get("ode")) for o in odes if isinstance(o, Mapping))
+            if ode_nums != active_odes:
+                violations.append(f"{civil_date}: matins_canon_blueprint ode sequence {ode_nums!r} != active_odes {active_odes!r}")
+            for req_ode in (1, 3, 6, 8, 9):
+                if req_ode not in ode_nums:
+                    violations.append(f"{civil_date}: matins_canon_blueprint missing core Ode {req_ode}")
+
+    # 2. Dynamic Ode III & VI Interludes (when supplied)
+    if interlude_3 is not None:
+        if not isinstance(interlude_3, Mapping) or interlude_3.get("pos") != 3:
+            violations.append(f"{civil_date}: resolve_canon_interludes(3) invalid pos={getattr(interlude_3, 'get', lambda *_: None)('pos')!r}")
+        elif oracle_spec.pascha_offset != -2 and not (interlude_3.get("items") or interlude_3.get("components")):
+            violations.append(f"{civil_date}: resolve_canon_interludes(3) missing non-empty items/components")
+    if interlude_6 is not None:
+        if not isinstance(interlude_6, Mapping) or interlude_6.get("pos") != 6:
+            violations.append(f"{civil_date}: resolve_canon_interludes(6) invalid pos={getattr(interlude_6, 'get', lambda *_: None)('pos')!r}")
+        elif oracle_spec.pascha_offset != -2 and not (interlude_6.get("items") or interlude_6.get("components")):
+            violations.append(f"{civil_date}: resolve_canon_interludes(6) missing non-empty items/components")
+
+    # 3. ResolvedDayAST ode_interludes & katavasia_policy (A1 + A2)
+    if resolved_day_ast is not None:
+        ode_inter = resolved_day_ast.get("ode_interludes")
+        if not isinstance(ode_inter, Mapping):
+            violations.append(f"{civil_date}: ResolvedDayAST.ode_interludes missing or non-Mapping")
+        else:
+            o3 = ode_inter.get("ode_3")
+            o6 = ode_inter.get("ode_6")
+            if not isinstance(o3, str) or not o3.strip():
+                violations.append(f"{civil_date}: ResolvedDayAST.ode_interludes['ode_3'] empty or missing")
+            if not isinstance(o6, str) or not o6.strip():
+                violations.append(f"{civil_date}: ResolvedDayAST.ode_interludes['ode_6'] empty or missing")
+            if oracle_spec.pascha_offset == -2:
+                o5 = ode_inter.get("ode_5")
+                if not isinstance(o5, str) or not o5.strip():
+                    violations.append(f"{civil_date}: Great Friday ResolvedDayAST.ode_interludes missing non-empty 'ode_5'")
+            if isinstance(o3, str) and isinstance(o6, str) and o3.strip() and o3.strip() == o6.strip():
+                low = o3.lower()
+                if "3-ode" not in low and "three-ode" not in low:
+                    violations.append(f"{civil_date}: ResolvedDayAST ode_3 and ode_6 collapsed to identical string {o3!r}")
+            for k_ode, v_ode in ode_inter.items():
+                if not isinstance(v_ode, str):
+                    continue
+                m_snake = _SNAKE_CASE_LEAK_RE.search(v_ode)
+                if m_snake:
+                    violations.append(
+                        f"{civil_date}: ResolvedDayAST.ode_interludes[{k_ode!r}] leaked raw snake_case token {m_snake.group(0)!r}"
+                    )
+                m_heirm = _HEIRMOS_LEAK_RE.search(v_ode)
+                if m_heirm:
+                    violations.append(
+                        f"{civil_date}: ResolvedDayAST.ode_interludes[{k_ode!r}] leaked legacy Heirmos token {m_heirm.group(0)!r}"
+                    )
+        kat_pol = resolved_day_ast.get("katavasia_policy")
+        if isinstance(kat_pol, str) and _HEIRMOS_LEAK_RE.search(kat_pol):
+            violations.append(f"{civil_date}: ResolvedDayAST.katavasia_policy leaked legacy Heirmos token: {kat_pol!r}")
+
+    # 4. Rendered Digest A2 Heirmos Hygiene
+    if parsed_digest is not None:
+        m_dig = _HEIRMOS_LEAK_RE.search(parsed_digest.raw_text)
+        if m_dig:
+            violations.append(f"{civil_date}: rendered Digest leaked legacy Heirmos token {m_dig.group(0)!r}")
+
+    return violations
 
 
 def normalize_engine_liturgy_type(raw: object) -> str:
@@ -255,6 +574,26 @@ def verify_engine_day_12_slots(
     elif oracle_spec.vestment_category == "lenten_dark" and v_col not in ("purple", "dark_purple", "violet", "black"):
         violations.append(f"{civil_date}: Lenten weekday must use dark/purple/violet vestments, got {vest_res}")
 
+    # 13. Structural Stichera, Canon Ode Blueprint, & Dynamic Interlude Invariants (T2)
+    enriched = {**ctx, **rv, "variables": rv}
+    vesp_stich = engine.resolve_vespers_stichera(enriched)
+    praises_st = engine.resolve_praises_stack(enriched)
+    violations.extend(
+        validate_stichera_structural_invariants(civil_date, oracle_spec, vesp_stich, praises_st)
+    )
+    canon_bp = engine.resolve_matins_canon_blueprint(enriched)
+    inter_3 = engine.resolve_canon_interludes(3, enriched) if hasattr(engine, "resolve_canon_interludes") else None
+    inter_6 = engine.resolve_canon_interludes(6, enriched) if hasattr(engine, "resolve_canon_interludes") else None
+    violations.extend(
+        validate_canon_ode_and_interlude_invariants(
+            civil_date,
+            oracle_spec,
+            canon_bp,
+            interlude_3=inter_3,
+            interlude_6=inter_6,
+        )
+    )
+
     return violations
 
 
@@ -426,13 +765,34 @@ def compare_five_surfaces(
         if err_tok in booklet_str:
             violations.append(f"{civil_date}: Surface 4 booklet contains error marker {err_tok!r}")
 
-    # Canon Ode 3 / Ode 6 Interlude Independence Check (catches _make_memo positional-arg collapse)
-    if hasattr(engine, "resolve_canon_interludes"):
-        inter3 = engine.resolve_canon_interludes(3, ctx)
-        inter6 = engine.resolve_canon_interludes(6, ctx)
-        if isinstance(inter3, dict) and isinstance(inter6, dict):
-            if inter3.get("pos") == 3 and inter6.get("pos") == 3:
-                violations.append(f"{civil_date}: resolve_canon_interludes(6) collapsed onto Ode 3 pos")
+    # Canon Ode 3 / Ode 6 Interlude Independence & Structural Cross-Surface Check (T2)
+    enriched = {**ctx, **rv, "variables": rv}
+    vesp_stich = engine.resolve_vespers_stichera(enriched)
+    praises_st = engine.resolve_praises_stack(enriched)
+    canon_bp = engine.resolve_matins_canon_blueprint(enriched)
+    inter3 = engine.resolve_canon_interludes(3, enriched) if hasattr(engine, "resolve_canon_interludes") else None
+    inter6 = engine.resolve_canon_interludes(6, enriched) if hasattr(engine, "resolve_canon_interludes") else None
+    day_ast = build_resolved_day_ast(engine, ctx, rub, digest_full, booklet=booklet_str)
+    violations.extend(
+        validate_stichera_structural_invariants(
+            civil_date,
+            oracle_spec,
+            vesp_stich,
+            praises_st,
+            parsed_digest=p_full,
+        )
+    )
+    violations.extend(
+        validate_canon_ode_and_interlude_invariants(
+            civil_date,
+            oracle_spec,
+            canon_bp,
+            interlude_3=inter3,
+            interlude_6=inter6,
+            resolved_day_ast=day_ast,
+            parsed_digest=p_full,
+        )
+    )
 
     # Surface 5: Parish Schedule Markdown Exporter
     md = generate_schedule_markdown(
@@ -616,5 +976,16 @@ def compare_http_resolve_payload(
     rmeta = payload.get("recension_meta") or {}
     if rmeta.get("corpus_mode") not in ("STANDALONE_GIT_TRACKED", "FULL_LOCAL_CORPUS"):
         violations.append(f"{civil_date}: HTTP recension_meta missing valid corpus_mode: {rmeta!r}")
+
+    # T2 Structural Canon Blueprint, ResolvedDayAST, & Rendered Digest Irmos Hygiene Checks
+    violations.extend(
+        validate_canon_ode_and_interlude_invariants(
+            civil_date,
+            oracle_spec,
+            payload.get("matins_canon_blueprint"),
+            resolved_day_ast=payload.get("resolved_day_ast"),
+            parsed_digest=pd,
+        )
+    )
 
     return violations

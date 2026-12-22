@@ -206,3 +206,68 @@ def test_do09_zero_silent_or_bare_except_ratchet():
         "DO-09 Silent-except AST Ratchet VIOLATION (ceiling = 0):\n"
         + "\n".join(violations)
     )
+
+
+HEIRMOS_LITERAL_PATTERN = re.compile(r"\bheirm(?:os|oi|ologion)\b", re.IGNORECASE)
+_HEIRMOS_SANITIZER_PATTERNS = frozenset({
+    r"\bHeirmos\b",
+    r"\bheirmos\b",
+    r"\bHeirmoi\b",
+    r"\bheirmoi\b",
+    r"\bHeirmologion\b",
+    r"\bheirmologion\b",
+})
+
+
+def test_no_raw_heirmos_emitter_literals_in_digest():
+    """
+    AST Source-Hygiene Gate (Plan P4 / T2 — UGCC Royal Doors Master Rule 8):
+    Forbids raw 'Heirmos' / 'Heirmoi' / 'Heirmologion' emitter string literals anywhere
+    under `digest/**/*.py`, allowlisting ONLY:
+      1. `digest/base.py:humanize_key` DB-key lookup predicate `"heirmos"`
+      2. `digest/base.py:generate` belt-and-suspenders regex sanitizer patterns.
+    """
+    digest_root = WORKSPACE_ROOT / "digest"
+    violations = []
+
+    for py_file in sorted(digest_root.rglob("*.py")):
+        src = py_file.read_text(encoding="utf-8")
+        tree = ast.parse(src, filename=str(py_file))
+        rel_path = py_file.relative_to(WORKSPACE_ROOT).as_posix()
+
+        func_by_line = {}
+
+        class _FuncTracker(ast.NodeVisitor):
+            def __init__(self):
+                self.stack = []
+
+            def visit_FunctionDef(self, node):
+                self.stack.append(node.name)
+                for ln in range(node.lineno, (node.end_lineno or node.lineno) + 1):
+                    func_by_line[ln] = self.stack[-1]
+                self.generic_visit(node)
+                self.stack.pop()
+
+            visit_AsyncFunctionDef = visit_FunctionDef
+
+        _FuncTracker().visit(tree)
+
+        for node in ast.walk(tree):
+            if not (isinstance(node, ast.Constant) and isinstance(node.value, str)):
+                continue
+            val = node.value
+            if not HEIRMOS_LITERAL_PATTERN.search(val):
+                continue
+            enclosing_fn = func_by_line.get(node.lineno, "<module>")
+            if rel_path == "digest/base.py" and enclosing_fn == "humanize_key" and val == "heirmos":
+                continue
+            if rel_path == "digest/base.py" and enclosing_fn == "generate" and val in _HEIRMOS_SANITIZER_PATTERNS:
+                continue
+            violations.append(
+                f"{rel_path}:{node.lineno} [{enclosing_fn}] -> raw Heirmos emitter literal: {val[:80]!r}"
+            )
+
+    assert not violations, (
+        "Anti-Pattern Detected: Raw Heirmos/Heirmoi/Heirmologion emitter literals in digest/:\n"
+        + "\n".join(violations)
+    )

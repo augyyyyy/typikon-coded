@@ -779,7 +779,7 @@ class CommonFormatterMixin:
         elif typ == "paschal_troparion":
             return "Paschal Troparion refrains."
         elif typ == "zadostojnyk":
-            return "Zadostoinyk (Feast Heirmos)."
+            return "Zadostoinyk (Feast Irmos)."
         return ""
 
 

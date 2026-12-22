@@ -3,7 +3,7 @@
   "project_name": "Typikon Coded",
   "spoke_uuid": "44e7dbeb",
   "role": "Stage 4 Central Liturgical Logic Hub & Cross-Spoke Event Bus",
-  "updated_at": "2026-12-22T00:42:06.652501+00:00",
+  "updated_at": "2026-12-22T01:11:42.054549+00:00",
   "canonical_deliverables": [
     {
       "id": "HUB-ENGINE-CORE",
@@ -50,7 +50,7 @@
     {
       "id": "HUB-CHRONICLE",
       "path": "CHRONICLE.md",
-      "sha256": "8138ad20adbc6c5e68f836e573ae42535a05a264424c0300c26890fcebc43dfe",
+      "sha256": "6b1868e57ebd8b5434d3d6f5368fd5362d04758314fdd9f878c681bebdd266ce",
       "description": "Root Milestone & Architectural Chronicle"
     },
     {
