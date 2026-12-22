@@ -3,7 +3,7 @@
   "project_name": "Typikon Coded",
   "spoke_uuid": "44e7dbeb",
   "role": "Stage 4 Central Liturgical Logic Hub & Cross-Spoke Event Bus",
-  "updated_at": "2026-12-21T23:50:48.220327+00:00",
+  "updated_at": "2026-12-22T00:08:24.910444+00:00",
   "canonical_deliverables": [
     {
       "id": "HUB-ENGINE-CORE",
@@ -50,7 +50,7 @@
     {
       "id": "HUB-CHRONICLE",
       "path": "CHRONICLE.md",
-      "sha256": "c1f30ca896bdff19c7f41f8673609f9d0f79eab6bb8addce1800b68d9edebdca",
+      "sha256": "ff1b6e00fc25f313938f7bf12b90a9be16471d994e682a192489d00f7c353890",
       "description": "Root Milestone & Architectural Chronicle"
     },
     {
@@ -157,6 +157,13 @@
       "size_bytes": 4228,
       "sha256": "514577803a435cabf3b049f1cd59ada1ee60fe7fc4988fc35d7980725f6c4384",
       "description": "Forensic Audit 85b5c04b Residual Handoff 4: T6 non-Stamford corpus hydration (Royal Doors horologion stubs, json_db/lviv, sheptytsky_2021)"
+    },
+    {
+      "id": "HUB-HANDOFF-20261221-UNIVERSAL-EXTRACTOR-V51-ALIGNER-FIX",
+      "path": "reports/handoffs/HANDOFF_20261221_UNIVERSAL_EXTRACTOR_V51_ALIGNER_FIX.md",
+      "size_bytes": 5216,
+      "sha256": "848b7b5c440acf8a1ac8467fc993a2ce2a7dc5bd465340d99bbee165f1aa15f5",
+      "description": "Stage-1 (Plan P1) Cross-Monument Bilingual Alignment Drift Audit (41 non-2010_lviv monuments, 211,742 units) & concrete universal_corpus_extractor.py v5.1.0 Section-Anchored Aligner Spec for Stage 6 Translation Track A"
     }
   ]
 }
