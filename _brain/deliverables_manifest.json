@@ -3,7 +3,7 @@
   "project_name": "Typikon Coded",
   "spoke_uuid": "44e7dbeb",
   "role": "Stage 4 Central Liturgical Logic Hub & Cross-Spoke Event Bus",
-  "updated_at": "2026-12-22T01:49:17.431227+00:00",
+  "updated_at": "2026-12-22T02:16:51.822556+00:00",
   "canonical_deliverables": [
     {
       "id": "HUB-ENGINE-CORE",
@@ -14,7 +14,7 @@
     {
       "id": "HUB-TEXT-AND-WITNESS-RESOLVER",
       "path": "engine/text_db.py",
-      "sha256": "6aff9c77b1b85a51ef5172213c52d7be67e70936f7feeea852016b306b81f096",
+      "sha256": "1f1ace84b626d14343c34a5ad98daf2fefaaff566424f5eca67cb6f7cb2f28fa",
       "description": "Stage 4 Hub Text & Witness-Stack Resolver connected to the 5-Shard Shared Atomic Corpus (83,026 verified entries), Two-Tier Backbone (83,593 canonical slots), Witness Coordinate Cube (48,227 Stage-1A chant units across 56 active / 89 registered codices, 14 Stage-1C runs, 23 Score Fact KB records), and 180 Tryzub Prong-1B sidecars"
     },
     {
