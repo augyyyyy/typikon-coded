@@ -3,7 +3,7 @@
   "project_name": "Typikon Coded",
   "spoke_uuid": "44e7dbeb",
   "role": "Stage 4 Central Liturgical Logic Hub & Cross-Spoke Event Bus",
-  "updated_at": "2026-12-22T20:46:48.266389+00:00",
+  "updated_at": "2026-12-23T17:21:23Z",
   "canonical_deliverables": [
     {
       "id": "HUB-ENGINE-CORE",
@@ -32,7 +32,7 @@
     {
       "id": "HUB-ECOSYSTEM-BRIDGE",
       "path": "Data/Inbox/ecosystem_hub_bridge/ecosystem_hub_spoke_bridge.json",
-      "sha256": "4aedd2c11f532e9d4d0cf8388b5cbee4b8578fbedad84e949d110651698a88e7",
+      "sha256": "6b8c100b4e5fe377ac805cbadac6468e8939a57dbd3245ad768d391418007cb1",
       "description": "Schema v2.0 Cross-Spoke Provenance, Spoke Status, & Dispatch Queue Manifest (6 streams linking Chant Indexer, Translation, Kyivan Musicology, Festal Propers Comparisons, Cantor Work Orders, Shared_Lexicon, Chant Laboratory, and Liturgical Aggregator)"
     },
     {
@@ -71,8 +71,8 @@
     {
       "id": "HUB-REPORT-CHAT-RETIREMENT-69B392CE",
       "path": "reports/CHAT_RETIREMENT_HANDOFF_69b392ce.md",
-      "size_bytes": 8878,
-      "sha256": "077878580fd80b59f6ef2ed74bdc4ffd0553a3ff81e16456e9a27498a9a9c3a0",
+      "size_bytes": 8635,
+      "sha256": "6ef308ad3496cdcbcc577eb7e35870ede4435d70a0012e00891d2ae31381edfe",
       "description": "Archival Chat Retirement Handoff Report (Session 69b392ce)"
     },
     {
@@ -85,15 +85,15 @@
     {
       "id": "HUB-REPORT-CHAT-RETIREMENT-A7287EB8",
       "path": "reports/CHAT_RETIREMENT_HANDOFF_a7287eb8.md",
-      "size_bytes": 9184,
-      "sha256": "d530a0032e61d85c7b1f98deaa5fcd218f823697467477a7b04875a3a1d214e1",
+      "size_bytes": 9040,
+      "sha256": "99270a5e4424df1b0cc9c20890aa6e8d1748e126a8d76ac856a00a925c017a58",
       "description": "Archival Chat Retirement Handoff Report (Session a7287eb8)"
     },
     {
       "id": "HUB-HANDOFF-20261124-WAVE1-SHARD06-40",
       "path": "reports/handoffs/HANDOFF_20261124_WAVE1_SHARD06_40_INGEST_SYNC.md",
-      "size_bytes": 5090,
-      "sha256": "644bc311d9910c90cb182f137d98582a6cdc1f63074dd38f4484a0a39f4e2be9",
+      "size_bytes": 4992,
+      "sha256": "dd6b41dc13905d9de852027fe685f0946c1909561aa7b100c176e4375f86c018",
       "description": "Wave-1 40-Corpus Shard 06 Ingest, 120 Tryzub Sidecars, Inbox Sweep & Parent Hub Sync Handoff"
     },
     {

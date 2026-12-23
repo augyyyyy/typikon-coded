@@ -5,7 +5,7 @@
 - **Role / Scope**: Stage 4 Central Liturgical Logic Hub & Cross-Spoke Event Bus (`Typikon Coded` / `44e7dbeb`)
 - **Sealed Timestamp**: `2026-11-20T09:13:00-05:00`
 - **Active Subagents / Background Tasks / Locks**: `0` active subagents, `0` background tasks, `0` locks.
-- **Session History Archive**: [walkthrough.md](file:///E:/Google%20Drive/Google%20Antigravity%20-%20Output/Projects%20-%20Output/Typikon%20Coded%20-%20Output/offload_01_2026_12_21/docs/historical_artifacts/session_history/2026-11-20/walkthrough.md) (`offload_01_2026_12_21/docs/historical_artifacts/session_history/2026-11-20/`, cold-archived via OFFLOAD-01 Step 7B)
+- **Session History Archive**: \walkthrough.md\ (archived: \offload_01_2026_12_21/docs/historical_artifacts/session_history/2026-11-20/walkthrough.md\) (`offload_01_2026_12_21/docs/historical_artifacts/session_history/2026-11-20/`, cold-archived via OFFLOAD-01 Step 7B)
 
 ---
 

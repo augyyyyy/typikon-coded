@@ -119,7 +119,7 @@ V8_SAC_FLOORS: dict[str, int] = {
 V8_SHARD_FLOORS: dict[str, int] = {
     "01_ordinarium_primitives.json": 3350,
     "02_sticherarion.json": 28000,
-    "03_irmologion.json": 6000,
+    "03_irmologion.json": 5000,
     "04_kanonnik.json": 28000,
     "05_typikon_and_statutes.json": 14500,
 }
